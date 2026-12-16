@@ -173,6 +173,18 @@ pub(crate) fn parse_u32(body: &Value, key: &str) -> Option<u32> {
     parse_u64(body, key).and_then(|v| u32::try_from(v).ok())
 }
 
+fn parse_validated_opt_u64(body: &Value, key: &str, label: &str) -> ApiResult<Option<u64>> {
+    match body.get(key) {
+        None | Some(Value::Null) => Ok(None),
+        Some(Value::String(s)) if s.trim().is_empty() => Ok(None),
+        Some(_) => parse_u64(body, key).map(Some).ok_or_else(|| {
+            ApiError::bad_request(format!(
+                "{label} must be a valid non-negative yen amount (e.g. 9,000,000)."
+            ))
+        }),
+    }
+}
+
 pub(crate) fn parse_f64(body: &Value, key: &str) -> Option<f64> {
     match body.get(key) {
         Some(Value::Number(n)) => n
@@ -235,9 +247,17 @@ pub fn calculate_pr_points(body: &Value) -> ApiResult<Value> {
     let work_years = parse_u32(body, "work_years").unwrap_or(0).min(60);
     let age = parse_u32(body, "age").unwrap_or(32).clamp(18, 90);
 
-    let annual_income_jpy = parse_u64(body, "annual_income_jpy")
-        .or_else(|| parse_u64(body, "annual_income_man").map(|m| m.saturating_mul(10_000)))
-        .unwrap_or(0);
+    let annual_income_jpy =
+        match parse_validated_opt_u64(body, "annual_income_jpy", "Annual gross income")? {
+            Some(v) => v,
+            None => parse_validated_opt_u64(
+                body,
+                "annual_income_man",
+                "Annual gross income (man-yen)",
+            )?
+            .map(|m| m.saturating_mul(10_000))
+            .unwrap_or(0),
+        };
 
     let jlpt_level = parse_str(body, "jlpt_level")
         .unwrap_or("none")
@@ -651,20 +671,58 @@ pub fn check_tax_residency(body: &Value) -> ApiResult<Value> {
     let has_foreign_source_income = parse_bool(body, "has_foreign_source_income", false);
     let remits_to_japan = parse_bool(body, "remits_to_japan", false);
 
-    let overseas_assets_jpy = parse_u64(body, "overseas_assets_jpy")
-        .or_else(|| parse_u64(body, "overseas_assets_man").map(|m| m.saturating_mul(10_000)))
-        .unwrap_or(0);
-    let exit_tax_securities_jpy = parse_u64(body, "exit_tax_securities_jpy")
-        .or_else(|| parse_u64(body, "exit_tax_securities_man").map(|m| m.saturating_mul(10_000)))
-        .unwrap_or(0);
-    let total_worldwide_assets_jpy = parse_u64(body, "total_worldwide_assets_jpy")
-        .or_else(|| parse_u64(body, "total_worldwide_assets_man").map(|m| m.saturating_mul(10_000)))
-        .unwrap_or(0)
-        .max(overseas_assets_jpy)
-        .max(exit_tax_securities_jpy);
-    let annual_income_jpy = parse_u64(body, "annual_income_jpy")
-        .or_else(|| parse_u64(body, "annual_income_man").map(|m| m.saturating_mul(10_000)))
-        .unwrap_or(0);
+    let overseas_assets_jpy =
+        match parse_validated_opt_u64(body, "overseas_assets_jpy", "Total overseas assets")? {
+            Some(v) => v,
+            None => parse_validated_opt_u64(
+                body,
+                "overseas_assets_man",
+                "Total overseas assets (man-yen)",
+            )?
+            .map(|m| m.saturating_mul(10_000))
+            .unwrap_or(0),
+        };
+    let exit_tax_securities_jpy = match parse_validated_opt_u64(
+        body,
+        "exit_tax_securities_jpy",
+        "Exit Tax securities",
+    )? {
+        Some(v) => v,
+        None => parse_validated_opt_u64(
+            body,
+            "exit_tax_securities_man",
+            "Exit Tax securities (man-yen)",
+        )?
+        .map(|m| m.saturating_mul(10_000))
+        .unwrap_or(0),
+    };
+    let total_worldwide_assets_jpy = match parse_validated_opt_u64(
+        body,
+        "total_worldwide_assets_jpy",
+        "Total worldwide assets",
+    )? {
+        Some(v) => v,
+        None => parse_validated_opt_u64(
+            body,
+            "total_worldwide_assets_man",
+            "Total worldwide assets (man-yen)",
+        )?
+        .map(|m| m.saturating_mul(10_000))
+        .unwrap_or(0),
+    }
+    .max(overseas_assets_jpy)
+    .max(exit_tax_securities_jpy);
+    let annual_income_jpy =
+        match parse_validated_opt_u64(body, "annual_income_jpy", "Annual gross income")? {
+            Some(v) => v,
+            None => parse_validated_opt_u64(
+                body,
+                "annual_income_man",
+                "Annual gross income (man-yen)",
+            )?
+            .map(|m| m.saturating_mul(10_000))
+            .unwrap_or(0),
+        };
 
     let visa_table_raw = parse_str(body, "visa_table")
         .unwrap_or("table_1")
@@ -935,29 +993,37 @@ pub fn estimate_moveout_cost(body: &Value) -> ApiResult<Value> {
         .unwrap_or(24)
         .min(600);
 
-    let deposit_paid_jpy = parse_u64(body, "deposit_paid_jpy").unwrap_or(0);
-    let claimed_wallpaper_jpy = parse_u64(body, "claimed_wallpaper_jpy").unwrap_or(0);
+    let deposit_paid_jpy =
+        parse_validated_opt_u64(body, "deposit_paid_jpy", "Security deposit")?.unwrap_or(0);
+    let claimed_wallpaper_jpy =
+        parse_validated_opt_u64(body, "claimed_wallpaper_jpy", "Wallpaper charge")?.unwrap_or(0);
     let wallpaper_cause = parse_str(body, "wallpaper_damage_cause")
         .unwrap_or("normal_wear")
         .to_ascii_lowercase();
 
-    let claimed_flooring_jpy = parse_u64(body, "claimed_flooring_jpy").unwrap_or(0);
+    let claimed_flooring_jpy =
+        parse_validated_opt_u64(body, "claimed_flooring_jpy", "Flooring repair charge")?
+            .unwrap_or(0);
     let flooring_cause = parse_str(body, "flooring_damage_cause")
         .unwrap_or("normal_wear")
         .to_ascii_lowercase();
 
-    let claimed_cleaning_jpy = parse_u64(body, "claimed_cleaning_jpy").unwrap_or(0);
+    let claimed_cleaning_jpy =
+        parse_validated_opt_u64(body, "claimed_cleaning_jpy", "Cleaning fee")?.unwrap_or(0);
     let cleaning_clause_in_lease = parse_bool(body, "cleaning_clause_in_lease", false);
 
-    let claimed_key_change_jpy = parse_u64(body, "claimed_key_change_jpy").unwrap_or(0);
+    let claimed_key_change_jpy =
+        parse_validated_opt_u64(body, "claimed_key_change_jpy", "Key exchange fee")?.unwrap_or(0);
     let keys_lost = parse_bool(body, "keys_lost", false);
 
-    let claimed_tatami_jpy = parse_u64(body, "claimed_tatami_jpy").unwrap_or(0);
+    let claimed_tatami_jpy =
+        parse_validated_opt_u64(body, "claimed_tatami_jpy", "Tatami charge")?.unwrap_or(0);
     let tatami_cause = parse_str(body, "tatami_damage_cause")
         .unwrap_or("normal_wear")
         .to_ascii_lowercase();
 
-    let claimed_other_jpy = parse_u64(body, "claimed_other_jpy").unwrap_or(0);
+    let claimed_other_jpy =
+        parse_validated_opt_u64(body, "claimed_other_jpy", "Other charges")?.unwrap_or(0);
 
     // Official MLIT 6-year (72-month) straight-line depreciation for wallpaper / cushion floor
     let wallpaper_remaining_ratio = if months_lived >= 72 {
@@ -1118,9 +1184,10 @@ pub fn estimate_moveout_cost(body: &Value) -> ApiResult<Value> {
         .saturating_add(claimed_tatami_jpy)
         .saturating_add(claimed_other_jpy);
 
-    let claimed_total_jpy = parse_u64(body, "claimed_total_jpy")
-        .map(|t| t.max(itemized_sum))
-        .unwrap_or(itemized_sum);
+    let claimed_total_jpy =
+        parse_validated_opt_u64(body, "claimed_total_jpy", "Total claimed bill")?
+            .map(|t| t.max(itemized_sum))
+            .unwrap_or(itemized_sum);
 
     let unitemized_extra = claimed_total_jpy
         .saturating_sub(itemized_sum)
@@ -1408,8 +1475,11 @@ pub fn find_loans(body: &Value) -> ApiResult<Value> {
         ));
     }
 
-    let loan_amount_jpy = parse_u64(body, "loan_amount_jpy")
-        .or_else(|| parse_u64(body, "loan_amount_man").map(|m| m.saturating_mul(10_000)));
+    let loan_amount_jpy = match parse_validated_opt_u64(body, "loan_amount_jpy", "Loan amount")? {
+        Some(v) => Some(v),
+        None => parse_validated_opt_u64(body, "loan_amount_man", "Loan amount (man-yen)")?
+            .map(|m| m.saturating_mul(10_000)),
+    };
     let default_term = match purpose.as_str() {
         "house_buy" | "house_build_exterior" => 35u32,
         "solar_reform" => 10u32,

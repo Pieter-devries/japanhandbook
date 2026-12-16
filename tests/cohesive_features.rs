@@ -1924,7 +1924,7 @@ fn japanese_reader_language_set_lang_cookie_overlay_and_city_personalization() {
                 "手取り給与・ふるさと納税シミュレーター",
                 "海外処方薬・市販薬の日本持ち込みチェッカー",
                 "西暦・和暦変換＆日本の役所書類記入ガイド",
-                "47品目対応",
+                "永住権・高度専門職（HSP）ポイント計算機",
             ],
         ),
         (

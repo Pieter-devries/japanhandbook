@@ -172,8 +172,12 @@ fn parse_strict_nonneg_u64(body: &Value, key: &str) -> Option<u64> {
     match body.get(key) {
         Some(Value::Number(n)) => n.as_u64(),
         Some(Value::String(s)) => {
-            let trimmed = s.trim();
-            if trimmed.is_empty() {
+            let mut trimmed = s.trim();
+            if trimmed.is_empty() || trimmed.starts_with('-') || trimmed.starts_with('+') {
+                return None;
+            }
+            trimmed = trimmed.trim_start_matches(['¥', '￥']).trim();
+            if trimmed.is_empty() || trimmed.starts_with('-') || trimmed.starts_with('+') {
                 return None;
             }
             let mut digits = String::with_capacity(trimmed.len());

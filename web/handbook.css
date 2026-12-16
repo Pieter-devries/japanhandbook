@@ -1223,6 +1223,15 @@ body:has(.hero .search-shell) .header-search {
   gap: var(--space-4);
 }
 
+.field-row-4 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.input-yen {
+  font-variant-numeric: tabular-nums;
+}
+
 /* ¥-prefixed / unit-suffixed input */
 .input-affix {
   display: flex;
@@ -1246,10 +1255,20 @@ body:has(.hero .search-shell) .header-search {
   place-items: center;
   padding: 0 var(--space-3);
   background: var(--bg-paper-subtle);
+  border-right: 1px solid var(--border-stone);
   color: var(--ink-secondary);
   font-weight: var(--weight-semibold);
   font-size: var(--text-sm);
   flex-shrink: 0;
+  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease);
+}
+
+.input-affix:focus-within > span,
+.input-affix:focus-within > .input-affix-unit {
+  background: var(--accent-indigo-soft);
+  color: var(--accent-indigo);
+  border-right-color: var(--accent-indigo-line);
 }
 
 .field .input-affix input:not([type="checkbox"]):not([type="radio"]) {
@@ -3405,10 +3424,35 @@ form.situation-card-free {
 
 .question > .option-list,
 .question > .choice-pill-group,
+.question > .calc-check-grid,
+.question > .calc-option-grid,
 .question > .field,
 .question > .field-row,
 .question > .input-affix {
   margin-top: var(--space-2);
+}
+
+.calc-check-grid,
+.calc-option-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+}
+
+.calc-check-grid .option-card,
+.calc-option-grid .option-card {
+  min-height: 40px;
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--text-sm);
+}
+
+.calc-check-grid .option-card input[type="checkbox"],
+.calc-option-grid .option-card input[type="radio"] {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
 }
 
 .option-list {
@@ -5709,6 +5753,8 @@ section:has(> .packet-sheet) > .no-print,
 
 .tool-section-head {
   margin: 0 0 var(--space-4);
+  padding-left: var(--space-3);
+  border-left: 3px solid var(--accent-indigo);
 }
 
 .tool-section-head h2 {
@@ -5720,12 +5766,6 @@ section:has(> .packet-sheet) > .no-print,
   margin: 0;
   font-size: var(--text-sm);
   color: var(--ink-secondary);
-}
-
-.tool-badges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-1);
 }
 
 .tool-grid {
@@ -5745,7 +5785,7 @@ section:has(> .packet-sheet) > .no-print,
   gap: var(--space-2);
   min-width: 0;
   height: 100%;
-  padding: var(--space-5);
+  padding: var(--space-4) var(--space-5);
   background: var(--bg-surface);
   border: 1px solid var(--border-stone);
   border-radius: var(--radius-lg);
@@ -5754,11 +5794,12 @@ section:has(> .packet-sheet) > .no-print,
   text-decoration: none;
   overflow-wrap: anywhere;
   transition: border-color var(--dur-fast) var(--ease), box-shadow var(--dur-base) var(--ease),
-    transform var(--dur-base) var(--ease);
+    background-color var(--dur-fast) var(--ease), transform var(--dur-base) var(--ease);
 }
 
 .tool-card:hover {
   color: var(--ink-primary);
+  background: var(--bg-surface-hover);
   border-color: var(--accent-indigo-line);
   box-shadow: var(--shadow-raised);
   transform: translateY(-2px);
@@ -5771,7 +5812,7 @@ section:has(> .packet-sheet) > .no-print,
 
 .tool-title {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
   font-family: var(--font-heading);
@@ -5784,14 +5825,23 @@ section:has(> .packet-sheet) > .no-print,
 
 .tool-title::after {
   content: "\2192";
-  color: var(--accent-indigo);
-  font-size: var(--text-base);
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-paper-subtle);
+  color: var(--ink-muted);
+  font-size: var(--text-sm);
   flex-shrink: 0;
-  transition: transform var(--dur-fast) var(--ease);
+  transition: transform var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease),
+    color var(--dur-fast) var(--ease);
 }
 
 .tool-card:hover .tool-title::after {
-  transform: translateX(3px);
+  background: var(--accent-indigo-soft);
+  color: var(--accent-indigo);
+  transform: translateX(2px);
 }
 
 .tool-desc {
@@ -5805,6 +5855,19 @@ section:has(> .packet-sheet) > .no-print,
 .calc-shell {
   min-width: 0;
   max-width: 1640px;
+  margin-inline: auto;
+}
+
+.calc-shell:not(:has(.calc-workspace-split)) {
+  max-width: 820px;
+}
+
+.calc-shell .page-header .flow-step {
+  color: var(--accent-indigo);
+  font-weight: var(--weight-semibold);
+  font-size: var(--text-2xs);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
 }
 
 .calc-workspace {
@@ -5822,9 +5885,40 @@ section:has(> .packet-sheet) > .no-print,
   margin-bottom: 0;
 }
 
+.calc-form-pane.panel {
+  box-shadow: var(--shadow-raised);
+}
+
+.calc-workspace:not(.calc-workspace-split) > .calc-form-pane {
+  max-width: none;
+}
+
 .calc-form-pane .flow-form {
   max-width: none;
-  gap: var(--space-5);
+  gap: var(--space-3);
+}
+
+.calc-form-pane .flow-form .question + .question,
+.calc-form-pane .flow-form .question + .field,
+.calc-form-pane .flow-form .field + .question {
+  padding-top: var(--space-3);
+}
+
+.calc-form-pane .question-legend {
+  margin-bottom: var(--space-2);
+}
+
+.calc-form-pane .choice-pill {
+  min-height: 38px;
+  padding: var(--space-2) var(--space-3);
+}
+
+.calc-form-pane .choice-pill:active {
+  transform: scale(0.98);
+}
+
+.calc-form-pane .choice-pill:has(input:checked) {
+  box-shadow: var(--shadow-subtle);
 }
 
 .calc-form-pane .field-row {
@@ -5853,6 +5947,7 @@ section:has(> .packet-sheet) > .no-print,
   padding: var(--space-4) var(--space-5);
   background: var(--bg-surface);
   border: 1px solid var(--border-stone);
+  border-top: 2px solid var(--accent-indigo-line);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-subtle);
   min-width: 0;
@@ -7118,6 +7213,10 @@ section:has(> .packet-sheet) > .no-print,
 }
 
 @media (max-width: 479px) {
+  .field-row-4 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .topbar-inner {
     gap: var(--space-2);
   }
@@ -7251,6 +7350,21 @@ section:has(> .packet-sheet) > .no-print,
   .verdict,
   .verdict-box {
     padding: var(--space-6) var(--space-6) var(--space-6) var(--space-8);
+  }
+}
+
+@media (min-width: 720px) {
+  .field-row-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .calc-check-grid,
+  .calc-option-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .calc-option-grid.calc-option-grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
@@ -7576,6 +7690,16 @@ section:has(> .packet-sheet) > .no-print,
 
   .calc-workspace-split > .calc-form-pane .option-card {
     padding: var(--space-3) var(--space-4);
+  }
+
+  .calc-workspace-split > .calc-form-pane .field-row-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .calc-workspace-split > .calc-form-pane .calc-check-grid,
+  .calc-workspace-split > .calc-form-pane .calc-option-grid,
+  .calc-workspace-split > .calc-form-pane .calc-option-grid.calc-option-grid-3 {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .calc-workspace-split > .calc-result-pane {
@@ -8112,8 +8236,10 @@ section:has(> .packet-sheet) > .no-print,
   .rule-item,
   .local-playbook-card,
   .local-city-desk,
-  .search-chip {
-    box-shadow: none;
+  .search-chip,
+  .calc-form-pane.panel,
+  .calc-form-pane .choice-pill:has(input:checked) {
+    box-shadow: none !important;
     break-inside: avoid;
   }
 
@@ -8985,7 +9111,6 @@ details:not(.quick-prefs)::details-content {
 
 .journey-card:hover,
 .guide-card:hover,
-.tool-card:hover,
 .area-card:hover,
 .packet-card:hover,
 .domain-card:hover,
@@ -8996,13 +9121,11 @@ details:not(.quick-prefs)::details-content {
   border-color: var(--border-strong);
 }
 
-.journey-count::after,
-.tool-title::after {
+.journey-count::after {
   transition: transform var(--dur-base) var(--ease-spring);
 }
 
-.journey-card:hover .journey-count::after,
-.tool-card:hover .tool-title::after {
+.journey-card:hover .journey-count::after {
   transform: translateX(3px);
 }
 
@@ -9088,12 +9211,14 @@ table th {
 
   .btn:active,
   .chip:active,
+  .calc-form-pane .choice-pill:active,
   .quick-prefs-btn:active,
   .quick-prefs-pill:active,
   .guide-quick-jump a:active,
   .journey-card:hover .journey-count::after,
   .tool-card:hover .tool-title::after {
     transform: none !important;
+    transition: none !important;
   }
 }
 

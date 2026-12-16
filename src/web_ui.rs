@@ -9041,7 +9041,7 @@ pub fn render_packet_detail_page(slug: &str, viewer: Option<&ViewerSession>) -> 
 pub fn render_tools_index_page(viewer: Option<&ViewerSession>) -> ApiResult<String> {
     let lang = i18n::current_reader_lang();
     let ui = i18n::ui(lang);
-    let tool_card = |href: &str, slug: &str, badges_html: &str, en_title: &str, en_desc: &str| {
+    let tool_card = |href: &str, slug: &str, en_title: &str, en_desc: &str| {
         let (title, desc) = if lang != ReaderLang::En {
             i18n::localized_tool_title_summary(slug, lang).unwrap_or((en_title, en_desc))
         } else {
@@ -9049,77 +9049,43 @@ pub fn render_tools_index_page(viewer: Option<&ViewerSession>) -> ApiResult<Stri
         };
         format!(
             r#"<a class="tool-card" href="{href}">
-            <span class="tool-badges">{badges_html}</span>
             <span class="tool-title">{title}</span>
             <span class="tool-desc">{desc}</span>
           </a>"#,
             href = href,
-            badges_html = badges_html,
             title = esc(title),
             desc = esc(desc),
         )
     };
 
-    let badge_loc = |en: &'static str, ja: &'static str, zh: &'static str| -> &'static str {
-        match lang {
-            ReaderLang::En => en,
-            ReaderLang::Ja => ja,
-            ReaderLang::ZhHans => zh,
-        }
-    };
-    let b_new = esc(ui.badge_new);
-    let b_nosave = esc(ui.badge_nothing_saved);
-    let b_share = esc(ui.badge_shareable_url);
-    let b_print = esc(ui.badge_printable);
-
     let money_cards = [
         tool_card(
             "/tools/take-home",
             "take-home",
-            &format!(
-                r#"<span class="pill pill-indigo">{b_new}</span><span class="pill">{}</span>"#,
-                badge_loc("2026 / 2025", "2026 / 2025 税制", "2026 / 2025 税制")
-            ),
             "Take-home pay & Furusato Nozei calculator",
             "Estimate monthly & annual net pay, Year-2 Resident Tax drop, Kanto Kyokai Kenpo, iDeCo, and safe Furusato Nozei limits.",
         ),
         tool_card(
             "/tools/movein-cost",
             "movein-cost",
-            &format!(
-                r#"<span class="pill pill-indigo">{b_new}</span><span class="pill">{}</span>"#,
-                badge_loc("Art. 46 audit", "仲介手数料チェック", "仲介费核查")
-            ),
             "Apartment move-in cost & affordability estimator",
             "Break down refundable deposit vs. sunk fees, compare UR \u{201C}4 Zeros\u{201D} savings, and flag 0.5-month brokerage caps.",
         ),
         tool_card(
             "/tools/loan-finder",
             "loan-finder",
-            &format!(
-                r#"<span class="pill">{}</span>"#,
-                badge_loc("Lenders &amp; APR", "金融機関・金利比較", "银行与利率")
-            ),
             "Foreigner-friendly loan finder & rate comparator",
             "Compare verified Japan mortgage, solar/reform, car, education, and startup lenders by visa status, language, and total interest.",
         ),
         tool_card(
             "/tools/moveout-cost",
             "moveout-cost",
-            &format!(
-                r#"<span class="pill">{}</span>"#,
-                badge_loc("6-yr depreciation", "6年減価償却", "6 年折旧规则")
-            ),
             "Rental move-out bill & depreciation estimator",
             "Check wallpaper depreciation after years lived and spot unfair wear-and-tear deductions before signing.",
         ),
         tool_card(
             "/tools/tax-residency",
             "tax-residency",
-            &format!(
-                r#"<span class="pill">{}</span>"#,
-                badge_loc("5-year rule", "5年ルール", "5 年税务规则")
-            ),
             "5-year tax residency & overseas assets checker",
             "Check Non-Permanent vs Permanent tax resident status, the ¥50M overseas asset report, and Exit Tax thresholds.",
         ),
@@ -9130,109 +9096,58 @@ pub fn render_tools_index_page(viewer: Option<&ViewerSession>) -> ApiResult<Stri
         tool_card(
             "/tools/medicine-checker",
             "medicine-checker",
-            &format!(
-                r#"<span class="pill pill-indigo">{b_new}</span><span class="pill">{}</span>"#,
-                badge_loc("47 meds", "47品目対応", "47 种药物")
-            ),
             "Japan medicine & prescription import checker",
             "Check ADHD meds, sleep aids, painkillers, and chronic prescriptions against MHLW NCD gram caps, bans, and Yunyu Kakunin-sho rules.",
         ),
         tool_card(
             "/tools/form-helper",
             "form-helper",
-            &format!(
-                r#"<span class="pill pill-indigo">{b_new}</span><span class="pill">{}</span>"#,
-                badge_loc("Wareki + 5 forms", "和暦 + 5大書類", "和历 + 5 种表格")
-            ),
             "Wareki converter & Japanese paper-form helper",
             "Convert exact Western & Wareki era dates (Reiwa to Meiji) and walk through Japan\u{2019}s 5 scariest government forms field by field.",
         ),
         tool_card(
             "/tools/mail-decoder",
             "mail-decoder",
-            &format!(
-                r#"<span class="pill">{}</span>"#,
-                badge_loc("35 notices", "35種類の郵便物", "35 类常见信件")
-            ),
             "Japanese mail & notice decoder",
             "Triage red/yellow envelopes, tax strips, delivery slips, NHK bills, and pension postcards with paper anatomy guides.",
         ),
         tool_card(
             "/tools/pr-points",
             "pr-points",
-            &format!(
-                r#"<span class="pill">{}</span>"#,
-                badge_loc("70 / 80 pts", "70 / 80点試算", "70 / 80 积分")
-            ),
             "Permanent Residency & HSP points calculator",
             "Estimate your Highly Skilled Professional score (70 or 80 points) and check the 1-year, 3-year, or 10-year PR path.",
         ),
         tool_card(
             "/scam-check",
             "scam-check",
-            &format!(
-                r#"<span class="pill">{}</span>"#,
-                badge_loc("11 situations", "11の事例対応", "11 类常见场景")
-            ),
             "Am I being scammed? Contract & quote checker",
             "Check renovation quotes, solar loans, brokers, movers, NHK visits, job offers, and suspicious messages.",
         ),
     ]
     .concat();
 
-    let deadline_count = crate::services::calendar::all_deadlines().len();
-    let phrase_count = crate::services::phrases::all_phrases().len();
-    let packet_count = packets::all_packets().len();
     let plan_cards = [
         tool_card(
             "/checklist",
             "checklist",
-            &format!(
-                r#"<span class="pill pill-sage">{b_nosave}</span><span class="pill">{b_share}</span>"#
-            ),
             "My Japan checklist",
             "Get matched guides, urgent alerts, counter packets, and ward links tailored to your household — nothing saved.",
         ),
         tool_card(
             "/calendar",
             "calendar",
-            &format!(
-                r#"<span class="pill">{}</span><span class="pill">{}</span>"#,
-                badge_loc(".ics export", ".ics 出力", ".ics 导出"),
-                match lang {
-                    ReaderLang::ZhHans => format!("{deadline_count} 项时限"),
-                    ReaderLang::Ja => format!("{deadline_count} 件の締切"),
-                    ReaderLang::En => format!("{deadline_count} deadlines"),
-                }
-            ),
             "Resident calendar & deadlines",
             "Browse Jan\u{2013}Dec statutory dates and life-event action windows (14-day moving, 30-day baby visa) with .ics export.",
         ),
         tool_card(
             "/phrases",
             "phrases",
-            &format!(
-                r#"<span class="pill">{}</span><span class="pill">{b_print}</span>"#,
-                match lang {
-                    ReaderLang::ZhHans => format!("{phrase_count} 条词汇"),
-                    ReaderLang::Ja => format!("{phrase_count} 語収録"),
-                    ReaderLang::En => format!("{phrase_count} terms"),
-                }
-            ),
             "Japanese phrasebook & glossary",
-            "Search 463 kanji, kana, and romaji bureaucracy phrases and launch full-screen cards at any counter.",
+            "Search kanji, kana, and romaji bureaucracy phrases and launch full-screen cards at any counter.",
         ),
         tool_card(
             "/packets",
             "packets",
-            &format!(
-                r#"<span class="pill">{}</span><span class="pill">{b_print}</span>"#,
-                match lang {
-                    ReaderLang::ZhHans => format!("{packet_count} 份清单"),
-                    ReaderLang::Ja => format!("{packet_count} 種類のシート"),
-                    ReaderLang::En => format!("{packet_count} sheets"),
-                }
-            ),
             "Take this to City Hall",
             "Open printable visit sheets with what to bring, deadlines, step-by-step flow, and Japanese counter phrases.",
         ),
@@ -9346,7 +9261,7 @@ fn render_calc_result_blocks(res: &Value) -> String {
             } else if let Some(val) = row.get("value").and_then(Value::as_str) {
                 val.to_string()
             } else if let Some(fair) = row.get("estimated_fair_jpy").and_then(Value::as_u64) {
-                format!("Est. fair: ¥{fair}")
+                format!("Est. fair: ¥{}", crate::services::tools::format_yen(fair))
             } else {
                 String::new()
             };
@@ -9570,64 +9485,61 @@ pub fn render_pr_points_page(
         <div class="calc-form-pane panel">
           <form method="POST" action="/tools/pr-points#result" class="flow-form" id="edit-inputs">
         <fieldset class="question">
-          <legend class="question-legend">Which work track fits you best?</legend>
-          <div class="option-list">
-            <label class="option-card"><input type="radio" name="track" value="technical"{t_tech} /><span class="option-text">Engineer, specialist or humanities (most salaried jobs)</span></label>
-            <label class="option-card"><input type="radio" name="track" value="research"{t_res} /><span class="option-text">Academic research or university faculty</span></label>
-            <label class="option-card"><input type="radio" name="track" value="management"{t_mgmt} /><span class="option-text">Business management or executive</span></label>
+          <legend class="question-legend">Work track</legend>
+          <div class="choice-pill-group">
+            <label class="choice-pill"><input type="radio" name="track" value="technical"{t_tech} /><span>Engineer / specialist</span></label>
+            <label class="choice-pill"><input type="radio" name="track" value="research"{t_res} /><span>Academic research</span></label>
+            <label class="choice-pill"><input type="radio" name="track" value="management"{t_mgmt} /><span>Business management</span></label>
           </div>
         </fieldset>
 
         <fieldset class="question">
-          <legend class="question-legend">Highest completed degree</legend>
-          <div class="option-list">
-            <label class="option-card"><input type="radio" name="education" value="doctorate"{e_phd} /><span class="option-text">Doctorate (PhD)</span></label>
-            <label class="option-card"><input type="radio" name="education" value="masters"{e_ms} /><span class="option-text">Master&rsquo;s degree or MBA</span></label>
-            <label class="option-card"><input type="radio" name="education" value="bachelors"{e_bs} /><span class="option-text">Bachelor&rsquo;s degree</span></label>
-            <label class="option-card"><input type="radio" name="education" value="none"{e_none} /><span class="option-text">No university degree</span></label>
+          <legend class="question-legend">Highest degree</legend>
+          <div class="choice-pill-group">
+            <label class="choice-pill"><input type="radio" name="education" value="doctorate"{e_phd} /><span>Doctorate (PhD)</span></label>
+            <label class="choice-pill"><input type="radio" name="education" value="masters"{e_ms} /><span>Master&rsquo;s / MBA</span></label>
+            <label class="choice-pill"><input type="radio" name="education" value="bachelors"{e_bs} /><span>Bachelor&rsquo;s</span></label>
+            <label class="choice-pill"><input type="radio" name="education" value="none"{e_none} /><span>No degree</span></label>
           </div>
         </fieldset>
 
-        <div class="field-row">
+        <div class="field-row field-row-4">
           <div class="field">
             <label for="pr-age">Age</label>
             <input id="pr-age" name="age" type="number" min="18" max="80" step="1" value="{cur_age}" required />
           </div>
           <div class="field">
-            <label for="pr-work">Relevant work experience (years)</label>
+            <label for="pr-work">Experience (yrs)</label>
             <input id="pr-work" name="work_years" type="number" min="0" max="50" step="1" value="{cur_work}" required />
           </div>
-        </div>
-
-        <div class="field-row">
           <div class="field">
-            <label for="pr-income">Annual gross income (¥ JPY)</label>
+            <label for="pr-income">Annual gross (¥)</label>
             <div class="input-affix">
               <span>&yen;</span>
-              <input id="pr-income" name="annual_income_jpy" type="number" min="0" step="1" value="{cur_income}" required />
+              <input id="pr-income" name="annual_income_jpy" type="text" inputmode="numeric" autocomplete="off" class="input-yen" value="{cur_income}" required />
             </div>
           </div>
           <div class="field">
-            <label for="pr-years-jp">Total years lived in Japan</label>
+            <label for="pr-years-jp">Years in Japan</label>
             <input id="pr-years-jp" name="years_in_japan" type="number" min="0" max="60" step="any" value="{cur_years_jp}" />
           </div>
         </div>
 
         <fieldset class="question">
-          <legend class="question-legend">Japanese language level (JLPT)</legend>
-          <div class="option-list">
-            <label class="option-card"><input type="radio" name="jlpt_level" value="N1"{j_n1} /><span class="option-text">JLPT N1 (15 points)</span></label>
-            <label class="option-card"><input type="radio" name="jlpt_level" value="N2"{j_n2} /><span class="option-text">JLPT N2 (10 points)</span></label>
-            <label class="option-card"><input type="radio" name="jlpt_level" value="none"{j_none} /><span class="option-text">None / below N2</span></label>
+          <legend class="question-legend">Japanese level (JLPT)</legend>
+          <div class="choice-pill-group">
+            <label class="choice-pill"><input type="radio" name="jlpt_level" value="N1"{j_n1} /><span>JLPT N1 (+15 pts)</span></label>
+            <label class="choice-pill"><input type="radio" name="jlpt_level" value="N2"{j_n2} /><span>JLPT N2 (+10 pts)</span></label>
+            <label class="choice-pill"><input type="radio" name="jlpt_level" value="none"{j_none} /><span>None / below N2</span></label>
           </div>
         </fieldset>
 
         <fieldset class="question">
-          <legend class="question-legend">Bonus qualifications (tick any that apply)</legend>
-          <div class="option-list">
-            <label class="option-card"><input type="checkbox" name="graduated_japan_university" value="true"{chk_jp} /><span class="option-text">Graduated from a Japanese university (+10 points)</span></label>
-            <label class="option-card"><input type="checkbox" name="top_world_university" value="true"{chk_top} /><span class="option-text">Graduated from an ISA-listed top-ranked world university (+10 points)</span></label>
-            <label class="option-card"><input type="checkbox" name="dual_degree_bonus" value="true"{chk_dual} /><span class="option-text">Hold doctorates or master&rsquo;s degrees in multiple fields (+5 points)</span></label>
+          <legend class="question-legend">Bonus qualifications (optional)</legend>
+          <div class="calc-check-grid">
+            <label class="option-card"><input type="checkbox" name="graduated_japan_university" value="true"{chk_jp} /><span class="option-text">Japanese university graduate (+10 pts)</span></label>
+            <label class="option-card"><input type="checkbox" name="top_world_university" value="true"{chk_top} /><span class="option-text">ISA-listed top world university (+10 pts)</span></label>
+            <label class="option-card"><input type="checkbox" name="dual_degree_bonus" value="true"{chk_dual} /><span class="option-text">Multiple degrees in different fields (+5 pts)</span></label>
           </div>
         </fieldset>
 
@@ -9654,7 +9566,7 @@ pub fn render_pr_points_page(
         e_none = checked_attr(cur_edu == "none"),
         cur_age = esc(&cur_age),
         cur_work = esc(&cur_work),
-        cur_income = esc(&cur_income),
+        cur_income = esc(&format_int_commas(&cur_income)),
         cur_years_jp = esc(&cur_years_jp),
         j_n1 = checked_attr(cur_jlpt == "n1"),
         j_n2 = checked_attr(cur_jlpt == "n2"),
@@ -9724,18 +9636,18 @@ pub fn render_tax_residency_page(
         </div>
 
         <fieldset class="question">
-          <legend class="question-legend">Which visa group do you hold?</legend>
-          <div class="option-list">
-            <label class="option-card"><input type="radio" name="visa_table" value="table_1"{vt_1} /><span class="option-text">Work, student, or dependent visa (Table 1)</span></label>
-            <label class="option-card"><input type="radio" name="visa_table" value="table_2"{vt_2} /><span class="option-text">Permanent Resident, Spouse of Japanese National, or Long-Term Resident (Table 2)</span></label>
+          <legend class="question-legend">Visa group</legend>
+          <div class="choice-pill-group">
+            <label class="choice-pill"><input type="radio" name="visa_table" value="table_1"{vt_1} /><span>Work, student or dependent (Table 1)</span></label>
+            <label class="choice-pill"><input type="radio" name="visa_table" value="table_2"{vt_2} /><span>PR, Spouse or Long-Term Resident (Table 2)</span></label>
           </div>
         </fieldset>
 
         <fieldset class="question">
           <legend class="question-legend">Foreign income &amp; transfers</legend>
-          <div class="option-list">
-            <label class="option-card"><input type="checkbox" name="has_foreign_source_income" value="true"{chk_for} /><span class="option-text">I have overseas rental, dividend, interest or capital-gains income</span></label>
-            <label class="option-card"><input type="checkbox" name="remits_to_japan" value="true"{chk_rem} /><span class="option-text">I send money to Japan or use foreign cards/accounts to pay expenses in Japan</span></label>
+          <div class="calc-check-grid">
+            <label class="option-card"><input type="checkbox" name="has_foreign_source_income" value="true"{chk_for} /><span class="option-text">Overseas rental, dividend, interest or capital-gains income</span></label>
+            <label class="option-card"><input type="checkbox" name="remits_to_japan" value="true"{chk_rem} /><span class="option-text">Remit money or spend via foreign cards in Japan</span></label>
           </div>
         </fieldset>
 
@@ -9744,7 +9656,7 @@ pub fn render_tax_residency_page(
             <label for="tax-overseas">Total overseas assets on Dec 31 (optional, ¥ JPY)</label>
             <div class="input-affix">
               <span>&yen;</span>
-              <input id="tax-overseas" name="overseas_assets_jpy" type="number" min="0" step="1" value="{cur_overseas}" placeholder="e.g. 60000000" />
+              <input id="tax-overseas" name="overseas_assets_jpy" type="text" inputmode="numeric" autocomplete="off" class="input-yen" value="{cur_overseas}" placeholder="e.g. 60,000,000" />
             </div>
             <p class="field-hint">Reporting applies above ¥50 million for Permanent Tax Residents.</p>
           </div>
@@ -9752,7 +9664,7 @@ pub fn render_tax_residency_page(
             <label for="tax-sec">Financial securities subject to Exit Tax (optional, ¥ JPY)</label>
             <div class="input-affix">
               <span>&yen;</span>
-              <input id="tax-sec" name="exit_tax_securities_jpy" type="number" min="0" step="1" value="{cur_sec}" placeholder="e.g. 120000000" />
+              <input id="tax-sec" name="exit_tax_securities_jpy" type="text" inputmode="numeric" autocomplete="off" class="input-yen" value="{cur_sec}" placeholder="e.g. 120,000,000" />
             </div>
             <p class="field-hint">Applies at ¥100 million+ after 5+ years on a Table 2 visa.</p>
           </div>
@@ -9777,8 +9689,8 @@ pub fn render_tax_residency_page(
         vt_2 = checked_attr(cur_visa == "table_2"),
         chk_for = checked_attr(has_foreign),
         chk_rem = checked_attr(remits),
-        cur_overseas = esc(&cur_overseas),
-        cur_sec = esc(&cur_sec),
+        cur_overseas = esc(&format_int_commas(&cur_overseas)),
+        cur_sec = esc(&format_int_commas(&cur_sec)),
         reset_lbl = esc(ui.reset_btn),
     );
 
@@ -9840,14 +9752,14 @@ pub fn render_moveout_cost_page(
           <form method="POST" action="/tools/moveout-cost#result" class="flow-form" id="edit-inputs">
         <div class="field-row">
           <div class="field">
-            <label for="mo-years">How many years did you live there?</label>
+            <label for="mo-years">Years lived there</label>
             <input id="mo-years" name="years_lived" type="number" min="0" max="40" step="any" value="{cur_years}" required />
           </div>
           <div class="field">
             <label for="mo-deposit">Security deposit paid (¥ JPY, optional)</label>
             <div class="input-affix">
               <span>&yen;</span>
-              <input id="mo-deposit" name="deposit_paid_jpy" type="number" min="0" step="1" value="{cur_dep}" placeholder="e.g. 200000" />
+              <input id="mo-deposit" name="deposit_paid_jpy" type="text" inputmode="numeric" autocomplete="off" class="input-yen" value="{cur_dep}" placeholder="e.g. 200,000" />
             </div>
           </div>
         </div>
@@ -9857,31 +9769,31 @@ pub fn render_moveout_cost_page(
             <label for="mo-wall">Wallpaper charge billed (¥ JPY, optional)</label>
             <div class="input-affix">
               <span>&yen;</span>
-              <input id="mo-wall" name="claimed_wallpaper_jpy" type="number" min="0" step="1" value="{cur_wall}" placeholder="e.g. 120000" />
+              <input id="mo-wall" name="claimed_wallpaper_jpy" type="text" inputmode="numeric" autocomplete="off" class="input-yen" value="{cur_wall}" placeholder="e.g. 120,000" />
             </div>
           </div>
           <div class="field">
             <label for="mo-clean">Cleaning fee billed (¥ JPY, optional)</label>
             <div class="input-affix">
               <span>&yen;</span>
-              <input id="mo-clean" name="claimed_cleaning_jpy" type="number" min="0" step="1" value="{cur_clean}" placeholder="e.g. 55000" />
+              <input id="mo-clean" name="claimed_cleaning_jpy" type="text" inputmode="numeric" autocomplete="off" class="input-yen" value="{cur_clean}" placeholder="e.g. 55,000" />
             </div>
           </div>
         </div>
 
         <fieldset class="question">
-          <legend class="question-legend">Why are they charging for wallpaper?</legend>
-          <div class="option-list">
-            <label class="option-card"><input type="radio" name="wallpaper_damage_cause" value="normal_wear"{wc_norm} /><span class="option-text">Normal wear, sunlight fading, or everyday use</span></label>
-            <label class="option-card"><input type="radio" name="wallpaper_damage_cause" value="tenant_fault"{wc_ten} /><span class="option-text">Smoking, pet scratches, or accidental damage I caused</span></label>
+          <legend class="question-legend">Reason for wallpaper charge</legend>
+          <div class="choice-pill-group">
+            <label class="choice-pill"><input type="radio" name="wallpaper_damage_cause" value="normal_wear"{wc_norm} /><span>Normal wear &amp; sunlight fading</span></label>
+            <label class="choice-pill"><input type="radio" name="wallpaper_damage_cause" value="tenant_fault"{wc_ten} /><span>Smoking, pet scratches or accidental damage</span></label>
           </div>
         </fieldset>
 
         <fieldset class="question">
           <legend class="question-legend">Extra charges</legend>
-          <div class="option-list">
-            <label class="option-card"><input type="checkbox" name="cleaning_clause_in_lease" value="true"{chk_clean} /><span class="option-text">My lease specifically lists a fixed tenant-paid cleaning fee</span></label>
-            <label class="option-card"><input type="checkbox" name="keys_lost" value="true"{chk_keys} /><span class="option-text">I lost a key (otherwise routine key replacement is usually the landlord&rsquo;s cost)</span></label>
+          <div class="calc-check-grid">
+            <label class="option-card"><input type="checkbox" name="cleaning_clause_in_lease" value="true"{chk_clean} /><span class="option-text">Fixed tenant-paid cleaning clause in lease</span></label>
+            <label class="option-card"><input type="checkbox" name="keys_lost" value="true"{chk_keys} /><span class="option-text">Lost a key (otherwise landlord&rsquo;s cost)</span></label>
           </div>
         </fieldset>
 
@@ -9890,14 +9802,14 @@ pub fn render_moveout_cost_page(
             <label for="mo-floor">Flooring repair billed (¥ JPY, optional)</label>
             <div class="input-affix">
               <span>&yen;</span>
-              <input id="mo-floor" name="claimed_flooring_jpy" type="number" min="0" step="1" value="{cur_floor}" placeholder="e.g. 80000" />
+              <input id="mo-floor" name="claimed_flooring_jpy" type="text" inputmode="numeric" autocomplete="off" class="input-yen" value="{cur_floor}" placeholder="e.g. 80,000" />
             </div>
           </div>
           <div class="field">
             <label for="mo-key">Key exchange billed (¥ JPY, optional)</label>
             <div class="input-affix">
               <span>&yen;</span>
-              <input id="mo-key" name="claimed_key_change_jpy" type="number" min="0" step="1" value="{cur_key}" placeholder="e.g. 22000" />
+              <input id="mo-key" name="claimed_key_change_jpy" type="text" inputmode="numeric" autocomplete="off" class="input-yen" value="{cur_key}" placeholder="e.g. 22,000" />
             </div>
           </div>
         </div>
@@ -9917,19 +9829,52 @@ pub fn render_moveout_cost_page(
         err_html = err_html,
         result_html = result_html,
         cur_years = esc(&cur_years),
-        cur_dep = esc(&cur_dep),
-        cur_wall = esc(&cur_wall),
-        cur_clean = esc(&cur_clean),
+        cur_dep = esc(&format_int_commas(&cur_dep)),
+        cur_wall = esc(&format_int_commas(&cur_wall)),
+        cur_clean = esc(&format_int_commas(&cur_clean)),
         wc_norm = checked_attr(cur_cause != "tenant_fault"),
         wc_ten = checked_attr(cur_cause == "tenant_fault"),
         chk_clean = checked_attr(clean_clause),
         chk_keys = checked_attr(keys_lost),
-        cur_floor = esc(&cur_floor),
-        cur_key = esc(&cur_key),
+        cur_floor = esc(&format_int_commas(&cur_floor)),
+        cur_key = esc(&format_int_commas(&cur_key)),
         reset_lbl = esc(ui.reset_btn),
     );
 
     Ok(layout(page_title, "tools", "", "", viewer, &body))
+}
+
+pub(crate) fn format_int_commas(raw: &str) -> String {
+    let trimmed = raw.trim();
+    if trimmed.is_empty() || trimmed.starts_with('-') || trimmed.starts_with('+') {
+        return trimmed.to_string();
+    }
+    let body = trimmed.trim_start_matches(['¥', '￥']).trim();
+    if body.is_empty() || body.starts_with('-') || body.starts_with('+') {
+        return trimmed.to_string();
+    }
+    let mut digits = String::with_capacity(body.len());
+    for ch in body.chars() {
+        if ch.is_ascii_digit() {
+            digits.push(ch);
+        } else if matches!(ch, ',' | ' ') {
+            continue;
+        } else {
+            return trimmed.to_string();
+        }
+    }
+    let Ok(val) = digits.parse::<u64>() else {
+        return trimmed.to_string();
+    };
+    let s = val.to_string();
+    let mut out = String::with_capacity(s.len() + s.len() / 3);
+    for (idx, ch) in s.chars().rev().enumerate() {
+        if idx > 0 && idx % 3 == 0 {
+            out.push(',');
+        }
+        out.push(ch);
+    }
+    out.chars().rev().collect()
 }
 
 pub(crate) fn format_yen_ui(amount: i64) -> String {
@@ -10296,33 +10241,33 @@ pub fn render_loan_finder_page(
           <form method="POST" action="/tools/loan-finder#result" class="flow-form" id="edit-inputs">
         <fieldset class="question">
           <legend class="question-legend">What are you financing?</legend>
-          <div class="option-list">
-            <label class="option-card"><input type="radio" name="purpose" value="house_buy"{p_hb} /><span class="option-text">Buying a home or condo (住宅ローン)</span></label>
-            <label class="option-card"><input type="radio" name="purpose" value="house_build_exterior"{p_hbe} /><span class="option-text">Building a custom home or bundling exterior / gaiko (注文住宅・外構)</span></label>
-            <label class="option-card"><input type="radio" name="purpose" value="solar_reform"{p_sr} /><span class="option-text">Solar panels, battery, or home renovation (リフォーム・ソーラーローン)</span></label>
-            <label class="option-card"><input type="radio" name="purpose" value="car"{p_car} /><span class="option-text">Buying a car — bank loan vs dealer / Zan-kure (マイカーローン・残クレ)</span></label>
-            <label class="option-card"><input type="radio" name="purpose" value="education_personal"{p_edu} /><span class="option-text">Education or personal financing (教育ローン・カードローン)</span></label>
-            <label class="option-card"><input type="radio" name="purpose" value="business_startup"{p_biz} /><span class="option-text">Starting a business in Japan (日本政策金融公庫 創業融資)</span></label>
+          <div class="choice-pill-group">
+            <label class="choice-pill"><input type="radio" name="purpose" value="house_buy"{p_hb} /><span>Home / condo</span></label>
+            <label class="choice-pill"><input type="radio" name="purpose" value="house_build_exterior"{p_hbe} /><span>Custom build &amp; exterior</span></label>
+            <label class="choice-pill"><input type="radio" name="purpose" value="solar_reform"{p_sr} /><span>Solar / renovation</span></label>
+            <label class="choice-pill"><input type="radio" name="purpose" value="car"{p_car} /><span>Car (bank vs dealer)</span></label>
+            <label class="choice-pill"><input type="radio" name="purpose" value="education_personal"{p_edu} /><span>Education / personal</span></label>
+            <label class="choice-pill"><input type="radio" name="purpose" value="business_startup"{p_biz} /><span>Startup (JFC)</span></label>
           </div>
         </fieldset>
 
         <fieldset class="question">
-          <legend class="question-legend">What is your residency / visa status?</legend>
-          <div class="option-list">
-            <label class="option-card"><input type="radio" name="visa_status" value="pr"{v_pr} /><span class="option-text">Permanent Resident (永住者) or Special PR</span></label>
-            <label class="option-card"><input type="radio" name="visa_status" value="spouse_jp_or_pr"{v_sp} /><span class="option-text">Married to a Japanese citizen or PR holder (non-PR applicant)</span></label>
-            <label class="option-card"><input type="radio" name="visa_status" value="work_visa_3plus"{v_w3} /><span class="option-text">Work visa (Engineer/HSP/Business Manager), 3+ years in Japan</span></label>
-            <label class="option-card"><input type="radio" name="visa_status" value="work_visa_under3"{v_wu3} /><span class="option-text">Work visa, under 3 years in Japan</span></label>
-            <label class="option-card"><input type="radio" name="visa_status" value="student_dependent"{v_sd} /><span class="option-text">Student or Dependent visa</span></label>
+          <legend class="question-legend">Residency / visa status</legend>
+          <div class="choice-pill-group">
+            <label class="choice-pill"><input type="radio" name="visa_status" value="pr"{v_pr} /><span>Permanent Resident</span></label>
+            <label class="choice-pill"><input type="radio" name="visa_status" value="spouse_jp_or_pr"{v_sp} /><span>Spouse of JP / PR</span></label>
+            <label class="choice-pill"><input type="radio" name="visa_status" value="work_visa_3plus"{v_w3} /><span>Work visa (3+ yrs)</span></label>
+            <label class="choice-pill"><input type="radio" name="visa_status" value="work_visa_under3"{v_wu3} /><span>Work visa (&lt;3 yrs)</span></label>
+            <label class="choice-pill"><input type="radio" name="visa_status" value="student_dependent"{v_sd} /><span>Student / Dependent</span></label>
           </div>
         </fieldset>
 
         <fieldset class="question">
-          <legend class="question-legend">How comfortable are you reading a Japanese loan contract?</legend>
-          <div class="option-list">
-            <label class="option-card"><input type="radio" name="japanese_ability" value="english_needed"{j_en} /><span class="option-text">I need English support or English contract explanations</span></label>
-            <label class="option-card"><input type="radio" name="japanese_ability" value="basic"{j_ba} /><span class="option-text">Conversational Japanese, but legal/financial contracts are tough</span></label>
-            <label class="option-card"><input type="radio" name="japanese_ability" value="fluent"{j_fl} /><span class="option-text">Fluent / JLPT N1 — I can read and sign Japanese bank contracts directly</span></label>
+          <legend class="question-legend">Japanese contract comfort</legend>
+          <div class="choice-pill-group">
+            <label class="choice-pill"><input type="radio" name="japanese_ability" value="english_needed"{j_en} /><span>Need English support</span></label>
+            <label class="choice-pill"><input type="radio" name="japanese_ability" value="basic"{j_ba} /><span>Conversational only</span></label>
+            <label class="choice-pill"><input type="radio" name="japanese_ability" value="fluent"{j_fl} /><span>Fluent / JLPT N1</span></label>
           </div>
         </fieldset>
 
@@ -10331,13 +10276,13 @@ pub fn render_loan_finder_page(
             <label for="lf-amount">Loan amount (optional, ¥ JPY)</label>
             <div class="input-affix">
               <span>&yen;</span>
-              <input id="lf-amount" name="loan_amount_jpy" type="number" min="100000" step="1" value="{cur_amt}" placeholder="e.g. 50000000 or 3000000" />
+              <input id="lf-amount" name="loan_amount_jpy" type="text" inputmode="numeric" autocomplete="off" class="input-yen" value="{cur_amt}" placeholder="e.g. 50,000,000 or 3,000,000" />
             </div>
             <p class="field-hint">Enter an amount to compare monthly payments and total interest.</p>
           </div>
           <div class="field">
             <label for="lf-term">Loan term in years (optional)</label>
-            <input id="lf-term" name="term_years" type="number" min="1" max="50" step="1" value="{cur_term}" placeholder="e.g. 35 for house, 10 for solar, 5 for car" />
+            <input id="lf-term" name="term_years" type="number" min="1" max="50" step="1" value="{cur_term}" placeholder="e.g. 35 house, 10 solar, 5 car" />
           </div>
         </div>
 
@@ -10381,7 +10326,7 @@ pub fn render_loan_finder_page(
         j_en = chk(cur_jp, "english_needed"),
         j_ba = chk(cur_jp, "basic"),
         j_fl = chk(cur_jp, "fluent"),
-        cur_amt = esc(&cur_amt),
+        cur_amt = esc(&format_int_commas(&cur_amt)),
         cur_term = esc(&cur_term),
         cur_apr = esc(&cur_apr),
         cur_dp = esc(&cur_dp),

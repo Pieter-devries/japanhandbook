@@ -5,8 +5,8 @@ use std::sync::OnceLock;
 use crate::error::ApiResult;
 use crate::i18n::{self, ReaderLang};
 use crate::web_ui::{
-    checked_attr, domain_meta, esc, form_bool, form_val, format_yen_ui, human_date, layout,
-    selected_attr, url_enc, ViewerSession,
+    checked_attr, domain_meta, esc, form_bool, form_val, format_int_commas, format_yen_ui,
+    human_date, layout, selected_attr, url_enc, ViewerSession,
 };
 
 fn guide_title_index() -> &'static HashMap<String, String> {
@@ -358,7 +358,7 @@ fn render_take_home_form(src: Option<&Value>) -> String {
             <label for="th-gross">Annual gross compensation (¥ JPY)</label>
             <div class="input-affix">
               <span>&yen;</span>
-              <input id="th-gross" name="annual_gross_yen" type="number" min="1" max="500000000" step="1" value="{gross}" required />
+              <input id="th-gross" name="annual_gross_yen" type="text" inputmode="numeric" autocomplete="off" class="input-yen" value="{gross}" required />
             </div>
             <p class="field-hint">Total salary + bonuses (or annual business net profit for freelancers).</p>
           </div>
@@ -378,7 +378,7 @@ fn render_take_home_form(src: Option<&Value>) -> String {
 
         <fieldset class="question">
           <legend class="question-legend">Insurance &amp; tax regime</legend>
-          <div class="option-list">
+          <div class="calc-option-grid">
             <label class="option-card"><input type="radio" name="employment_mode" value="employee"{m_emp} /><span class="option-text"><strong>Company employee (Shakai Hoken)</strong><small>Employer splits Kyokai Kenpo health &amp; Kosei Nenkin pension 50/50</small></span></label>
             <label class="option-card"><input type="radio" name="employment_mode" value="freelancer"{m_free} /><span class="option-text"><strong>Freelancer / sole proprietor</strong><small>Municipal NHI benchmark + National Pension + optional Blue Return</small></span></label>
           </div>
@@ -392,7 +392,7 @@ fn render_take_home_form(src: Option<&Value>) -> String {
                 <label for="th-bonus">Annual bonus portion (¥ JPY, included in gross)</label>
                 <div class="input-affix">
                   <span>&yen;</span>
-                  <input id="th-bonus" name="bonus_annual_yen" type="number" min="0" step="1" value="{bonus}" />
+                  <input id="th-bonus" name="bonus_annual_yen" type="text" inputmode="numeric" autocomplete="off" class="input-yen" value="{bonus}" />
                 </div>
               </div>
               <div class="field">
@@ -409,7 +409,7 @@ fn render_take_home_form(src: Option<&Value>) -> String {
                 <label for="th-ideco">Monthly iDeCo contribution (employee max ¥23,000 / freelancer ¥68,000)</label>
                 <div class="input-affix">
                   <span>&yen;</span>
-                  <input id="th-ideco" name="ideco_monthly_yen" type="number" min="0" max="68000" step="1" value="{ideco}" />
+                  <input id="th-ideco" name="ideco_monthly_yen" type="text" inputmode="numeric" autocomplete="off" class="input-yen" value="{ideco}" />
                 </div>
                 <p class="field-hint">Employee limit is ¥23,000/mo max (¥20,000 or ¥12,000 with a corporate pension); freelancers may contribute up to ¥68,000/mo.</p>
               </div>
@@ -428,7 +428,7 @@ fn render_take_home_form(src: Option<&Value>) -> String {
               </select>
             </div>
 
-            <div class="option-list">
+            <div class="calc-check-grid">
               <label class="option-card"><input type="checkbox" name="age_40_to_64" value="true"{chk_40} /><span class="option-text">Aged 40&ndash;64 (adds Nursing Care / Kaigo insurance)</span></label>
               <label class="option-card"><input type="checkbox" name="has_spouse" value="true"{chk_sp} /><span class="option-text">Qualifying spouse deduction</span></label>
               <label class="option-card"><input type="checkbox" name="first_year_in_japan" value="true"{chk_y1} /><span class="option-text">First year in Japan (Year-1 paycheck Resident Tax is ¥0; billed June Year 2)</span></label>
@@ -443,8 +443,8 @@ fn render_take_home_form(src: Option<&Value>) -> String {
       </form>"#,
         submit_lbl = esc(ui.extras_take_home_btn),
         reset_lbl = esc(ui.reset_btn),
-        gross = esc(&gross),
-        bonus = esc(&bonus),
+        gross = esc(&format_int_commas(&gross)),
+        bonus = esc(&format_int_commas(&bonus)),
         p_tyo = selected_attr(pref == "tokyo"),
         p_kng = selected_attr(pref == "kanagawa"),
         p_sai = selected_attr(pref == "saitama"),
@@ -457,7 +457,7 @@ fn render_take_home_form(src: Option<&Value>) -> String {
         adv_open = adv_open,
         y_26 = selected_attr(tax_year != "2025"),
         y_25 = selected_attr(tax_year == "2025"),
-        ideco = esc(&ideco),
+        ideco = esc(&format_int_commas(&ideco)),
         deps = esc(&deps),
         br_t = selected_attr(blue_ret),
         br_f = selected_attr(!blue_ret),
@@ -791,21 +791,21 @@ fn render_movein_form(prefill: Option<&Value>, result: Option<&Value>) -> String
             <label for="mi-rent">Monthly base rent (¥ JPY)</label>
             <div class="input-affix">
               <span>&yen;</span>
-              <input id="mi-rent" name="monthly_rent_yen" type="number" min="10000" max="5000000" step="1" value="{rent}" required />
+              <input id="mi-rent" name="monthly_rent_yen" type="text" inputmode="numeric" autocomplete="off" class="input-yen" value="{rent}" required />
             </div>
           </div>
           <div class="field">
             <label for="mi-mgmt">Monthly management / common fee (管理費)</label>
             <div class="input-affix">
               <span>&yen;</span>
-              <input id="mi-mgmt" name="management_fee_yen" type="number" min="0" max="5000000" step="1" value="{mgmt}" />
+              <input id="mi-mgmt" name="management_fee_yen" type="text" inputmode="numeric" autocomplete="off" class="input-yen" value="{mgmt}" />
             </div>
           </div>
         </div>
 
         <fieldset class="question">
           <legend class="question-legend">Lease type</legend>
-          <div class="option-list">
+          <div class="calc-option-grid calc-option-grid-3">
             <label class="option-card"><input type="radio" name="lease_type" value="standard"{l_std} /><span class="option-text"><strong>Standard private rental</strong><small>Defaults: 1 mo deposit, 1 mo key money, 0.5 mo + tax broker, 50% guarantor</small></span></label>
             <label class="option-card"><input type="radio" name="lease_type" value="ur"{l_ur} /><span class="option-text"><strong>UR Housing (&ldquo;4 Zeros&rdquo;)</strong><small>Defaults: 2 mo refundable deposit, ¥0 key money, ¥0 brokerage, ¥0 guarantor</small></span></label>
             <label class="option-card"><input type="radio" name="lease_type" value="sharehouse"{l_sh} /><span class="option-text"><strong>Sharehouse</strong><small>Defaults: ¥0 deposit/reikin/brokerage; first month rent + fee only</small></span></label>
@@ -816,7 +816,7 @@ fn render_movein_form(prefill: Option<&Value>, result: Option<&Value>) -> String
           <label for="mi-net">Your monthly net take-home pay (optional, ¥ JPY)</label>
           <div class="input-affix">
             <span>&yen;</span>
-            <input id="mi-net" name="monthly_net_income_yen" type="number" min="0" step="1" value="{net_inc}" placeholder="e.g. 327000 (auto-filled from Take-Home calculator)" />
+            <input id="mi-net" name="monthly_net_income_yen" type="text" inputmode="numeric" autocomplete="off" class="input-yen" value="{net_inc}" placeholder="e.g. 327,000 (auto-filled from Take-Home calculator)" />
           </div>
           <p class="field-hint">Checks rent-to-net-income ratio (&le;25% comfortable, 25–33% tight, &gt;33% strained).</p>
         </div>
@@ -856,29 +856,29 @@ fn render_movein_form(prefill: Option<&Value>, result: Option<&Value>) -> String
               </div>
               <div class="field">
                 <label for="mi-fire">Fire / renter&rsquo;s insurance (¥ JPY)</label>
-                <input id="mi-fire" name="fire_insurance_yen" type="number" min="0" step="1" value="{fire}" placeholder="Auto (¥18,000 / ¥0 share)" />
+                <input id="mi-fire" name="fire_insurance_yen" type="text" inputmode="numeric" autocomplete="off" class="input-yen" value="{fire}" placeholder="Auto (¥18,000 / ¥0 share)" />
               </div>
             </div>
 
             <div class="field-row">
               <div class="field">
                 <label for="mi-lock">Lock replacement fee (¥ JPY)</label>
-                <input id="mi-lock" name="lock_change_yen" type="number" min="0" step="1" value="{lock}" placeholder="Auto (¥22,000 std / ¥0 UR)" />
+                <input id="mi-lock" name="lock_change_yen" type="text" inputmode="numeric" autocomplete="off" class="input-yen" value="{lock}" placeholder="Auto (¥22,000 std / ¥0 UR)" />
               </div>
               <div class="field">
                 <label for="mi-dis">Disinfection / pest spray add-on (¥ JPY)</label>
-                <input id="mi-dis" name="disinfection_fee_yen" type="number" min="0" step="1" value="{disinfect}" placeholder="0 (challenge optional upsells)" />
+                <input id="mi-dis" name="disinfection_fee_yen" type="text" inputmode="numeric" autocomplete="off" class="input-yen" value="{disinfect}" placeholder="0 (challenge optional upsells)" />
               </div>
             </div>
 
             <div class="field-row">
               <div class="field">
                 <label for="mi-sup">24h hotline / support add-on (¥ JPY)</label>
-                <input id="mi-sup" name="support_24h_yen" type="number" min="0" step="1" value="{support24}" placeholder="0 (optional upsell)" />
+                <input id="mi-sup" name="support_24h_yen" type="text" inputmode="numeric" autocomplete="off" class="input-yen" value="{support24}" placeholder="0 (optional upsell)" />
               </div>
               <div class="field">
                 <label for="mi-doc">Admin / document fee (¥ JPY)</label>
-                <input id="mi-doc" name="document_fee_yen" type="number" min="0" step="1" value="{doc_fee}" placeholder="0 (check against Art. 46 cap)" />
+                <input id="mi-doc" name="document_fee_yen" type="text" inputmode="numeric" autocomplete="off" class="input-yen" value="{doc_fee}" placeholder="0 (check against Art. 46 cap)" />
               </div>
             </div>
           </div>
@@ -891,12 +891,12 @@ fn render_movein_form(prefill: Option<&Value>, result: Option<&Value>) -> String
       </form>"#,
         submit_lbl = esc(ui.extras_movein_btn),
         reset_lbl = esc(ui.reset_btn),
-        rent = esc(&rent),
-        mgmt = esc(&mgmt),
+        rent = esc(&format_int_commas(&rent)),
+        mgmt = esc(&format_int_commas(&mgmt)),
         l_std = checked_attr(lease != "ur" && lease != "sharehouse"),
         l_ur = checked_attr(lease == "ur"),
         l_sh = checked_attr(lease == "sharehouse"),
-        net_inc = esc(&net_inc),
+        net_inc = esc(&format_int_commas(&net_inc)),
         adv_open = adv_open,
         shikikin = esc(&shikikin),
         reikin = esc(&reikin),
@@ -904,11 +904,11 @@ fn render_movein_form(prefill: Option<&Value>, result: Option<&Value>) -> String
         guarantor = esc(&guarantor),
         chk_con = checked_attr(consent),
         move_day = esc(&move_day),
-        fire = esc(&fire),
-        lock = esc(&lock),
-        disinfect = esc(&disinfect),
-        support24 = esc(&support24),
-        doc_fee = esc(&doc_fee),
+        fire = esc(&format_int_commas(&fire)),
+        lock = esc(&format_int_commas(&lock)),
+        disinfect = esc(&format_int_commas(&disinfect)),
+        support24 = esc(&format_int_commas(&support24)),
+        doc_fee = esc(&format_int_commas(&doc_fee)),
     )
 }
 

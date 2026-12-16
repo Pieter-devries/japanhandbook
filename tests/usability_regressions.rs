@@ -8,12 +8,14 @@ use serde_json::json;
 fn p0_take_home_number_steps_and_prefecture_handoff_work() {
     let srv = TestServer::start();
 
-    // 1. Every yen number input on take-home, movein-cost, and POST calculators uses step="1"
-    // so HTML5 step validation never blocks default/round values like 5000000 with min="1".
+    // 1. Every yen currency input on take-home and movein-cost uses zero-JS comma-formatted
+    // text+inputmode="numeric" inputs (never broken min=1 + step=100000 HTML5 step validation).
     let th_html = srv.get("/tools/take-home").text();
     assert!(
-        th_html.contains(r#"name="annual_gross_yen" type="number" min="1" max="500000000" step="1""#),
-        "annual_gross_yen must use step=\"1\" so default 5000000 submits in real browsers"
+        th_html.contains(
+            r#"name="annual_gross_yen" type="text" inputmode="numeric" autocomplete="off" class="input-yen" value="5,000,000""#
+        ),
+        "annual_gross_yen must render zero-JS comma-formatted numeric input with default 5,000,000"
     );
     assert!(
         !th_html.contains(r#"min="1" max="500000000" step="100000""#),
@@ -21,8 +23,12 @@ fn p0_take_home_number_steps_and_prefecture_handoff_work() {
     );
 
     let mi_html = srv.get("/tools/movein-cost").text();
-    assert!(mi_html.contains(r#"name="monthly_rent_yen" type="number" min="10000" max="5000000" step="1""#));
-    assert!(mi_html.contains(r#"name="monthly_net_income_yen" type="number" min="0" step="1""#));
+    assert!(mi_html.contains(
+        r#"name="monthly_rent_yen" type="text" inputmode="numeric" autocomplete="off" class="input-yen" value="120,000""#
+    ));
+    assert!(mi_html.contains(
+        r#"name="monthly_net_income_yen" type="text" inputmode="numeric" autocomplete="off" class="input-yen""#
+    ));
 
     // 2. /areas/compare emits ?prefecture=<pref> AND /tools/take-home accepts both prefecture & pref aliases
     let cmp_html = srv.get("/areas/compare?a=yokohama-shi&b=setagaya-ku").text();
@@ -151,7 +157,7 @@ fn p0_styled_html_errors_and_sticky_post_calculator_validation() {
     assert_eq!(bad_pr.status, 200);
     let pr_html = bad_pr.text();
     assert!(pr_html.contains("error-summary"));
-    assert!(pr_html.contains(r#"value="9500000""#));
+    assert!(pr_html.contains(r#"value="9,500,000""#));
     assert!(pr_html.contains(r#"href="/tools/pr-points">Reset</a>"#));
 
     let ok_pr = http_request(
@@ -326,8 +332,8 @@ fn p1_p2_accessibility_landmarks_titles_counts_and_zh_hans_chrome() {
 
     // 8. zh-Hans chrome localization across tools, phrases, calendar, checklist, scam-check
     let tools_zh = srv.get("/tools?lang=zh-Hans").text();
-    assert!(tools_zh.contains("上新"));
-    assert!(tools_zh.contains("不保存数据"));
+    assert!(tools_zh.contains("税后到手薪资与故乡纳税计算器"));
+    assert!(tools_zh.contains("日本租房初期费用与负担力评估器"));
     assert!(tools_zh.contains("税后薪资、租房初期费用"));
 
     let phrases_zh = srv.get("/phrases?lang=zh-Hans").text();
@@ -916,4 +922,99 @@ fn zh_hans_term_and_counter_cards_omit_romaji_and_english_fallbacks() {
         .text();
     assert!(!mail_zh.contains(r#"class="phrase-romaji""#));
     assert!(!mail_zh.contains("gofuzai renrakuhyo"));
+}
+
+#[test]
+fn tools_index_no_badge_clutter_and_compact_comma_calculators() {
+    let srv = TestServer::start();
+
+    // 1. /tools index cards drop noisy jargon/internal-count badge pills
+    let tools_html = srv.get("/tools").text();
+    assert!(!tools_html.contains("tool-badges"));
+    for noisy in ["70 / 80 pts", "11 situations", "Art. 46 audit", "47 meds"] {
+        assert!(
+            !tools_html.contains(noisy),
+            "/tools should not display noisy badge pill '{noisy}'"
+        );
+    }
+
+    // 2. /tools/pr-points uses compact pill groups, 4-col numeric row, compact bonus grid, and comma yen input
+    let pr_init = srv.get("/tools/pr-points").text();
+    assert!(pr_init.contains("choice-pill-group"));
+    assert!(pr_init.contains("field-row-4"));
+    assert!(pr_init.contains("calc-check-grid"));
+    assert!(pr_init.contains("input-yen"));
+    assert!(pr_init.contains(r#"value="9,000,000""#));
+
+    // 3. Comma-formatted yen submissions work across PR points, Take-Home, and Move-In Cost
+    let pr_post = http_request(
+        &srv.base_url,
+        "POST",
+        "/tools/pr-points",
+        &[("Content-Type", "application/x-www-form-urlencoded")],
+        Some(b"track=technical&education=masters&age=32&work_years=7&annual_income_jpy=9%2C000%2C000&jlpt_level=N1"),
+    )
+    .unwrap();
+    assert_eq!(pr_post.status, 200);
+    let pr_post_html = pr_post.text();
+    assert!(pr_post_html.contains("calc-workspace-split"));
+    assert!(pr_post_html.contains(r#"value="9,000,000""#));
+
+    let th_resp = srv.get("/tools/take-home?annual_gross_yen=8,000,000&prefecture=tokyo");
+    assert_eq!(th_resp.status, 200);
+    let th_html = th_resp.text();
+    assert!(th_html.contains("calc-workspace-split"));
+    assert!(th_html.contains(r#"value="8,000,000""#));
+
+    let mi_resp = srv.get("/tools/movein-cost?monthly_rent_yen=150,000&management_fee_yen=10,000");
+    assert_eq!(mi_resp.status, 200);
+    let mi_html = mi_resp.text();
+    assert!(mi_html.contains("calc-workspace-split"));
+    assert!(mi_html.contains(r#"value="150,000""#));
+    assert!(mi_html.contains(r#"value="10,000""#));
+
+    // 4. Negative/invalid/underscore yen inputs render styled error banners and preserve sticky inputs across all calculators
+    let th_bad = srv.get("/tools/take-home?annual_gross_yen=-500").text();
+    assert!(th_bad.contains("error-summary"));
+    assert!(th_bad.contains(r#"value="-500""#));
+
+    let th_underscore = srv.get("/tools/take-home?annual_gross_yen=5_000_000").text();
+    assert!(th_underscore.contains("error-summary"));
+    assert!(th_underscore.contains(r#"value="5_000_000""#));
+
+    for (path, payload, sticky_val) in [
+        (
+            "/tools/pr-points",
+            "track=technical&education=bachelors&age=32&work_years=7&annual_income_jpy=-500&jlpt_level=none",
+            r#"value="-500""#,
+        ),
+        (
+            "/tools/tax-residency",
+            "years_in_japan_last_10_years=4&visa_table=table_1&overseas_assets_jpy=6000%E4%B8%87%E5%86%86",
+            "6000万円",
+        ),
+        (
+            "/tools/moveout-cost",
+            "years_lived=4&claimed_wallpaper_jpy=abc",
+            r#"value="abc""#,
+        ),
+        (
+            "/tools/loan-finder",
+            "purpose=house_buy&visa_status=work_visa_3plus&japanese_ability=english_needed&loan_amount_jpy=-100",
+            r#"value="-100""#,
+        ),
+    ] {
+        let resp = http_request(
+            &srv.base_url,
+            "POST",
+            path,
+            &[("Content-Type", "application/x-www-form-urlencoded")],
+            Some(payload.as_bytes()),
+        )
+        .unwrap();
+        assert_eq!(resp.status, 200, "{path} should render HTML error banner");
+        let html = resp.text();
+        assert!(html.contains("error-summary"), "{path} must reject invalid yen input");
+        assert!(html.contains(sticky_val), "{path} must preserve sticky invalid input");
+    }
 }
