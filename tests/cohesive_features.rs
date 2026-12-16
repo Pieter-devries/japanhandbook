@@ -2585,3 +2585,171 @@ fn search_result_cards_and_city_pills_localize_in_zh_hans_and_ja() {
         );
     }
 }
+
+#[test]
+fn tier1_seo_assets_early_hints_and_speculation_rules_e2e() {
+    let srv = TestServer::start();
+    let defined = defined_css_classes();
+
+    // 1. Public pages emit absolute canonical, self-matching hreflang, OG social card, favicons,
+    //    render-blocking expect hint, Early Hints CSS Link preloads, and HTTP Speculation-Rules header
+    let home = srv.get("/");
+    assert_ssr_hygiene(&home, &defined, "GET / Tier 1");
+    let home_html = home.text();
+    assert!(home_html.contains(r##"<meta name="theme-color" content="#f7f4ed""##));
+    assert!(home_html.contains(r#"<link rel="icon" type="image/svg+xml" href="/favicon.svg""#));
+    assert!(home_html.contains(r#"<link rel="icon" href="/favicon.ico" sizes="any""#));
+    assert!(home_html.contains(r#"<link rel="canonical" href="https://japanhandbook.jp/""#));
+    assert!(home_html.contains(r#"<meta property="og:url" content="https://japanhandbook.jp/""#));
+    assert!(home_html.contains(r#"<meta property="og:image" content="https://japanhandbook.jp/og-card.png""#));
+    assert!(home_html.contains(r#"<meta property="og:image:width" content="1200""#));
+    assert!(home_html.contains(r#"<meta property="og:image:height" content="630""#));
+    assert!(home_html.contains(r#"<meta name="twitter:card" content="summary_large_image""#));
+    assert!(home_html.contains(r#"<meta name="twitter:image" content="https://japanhandbook.jp/og-card.png""#));
+    assert!(home_html.contains(r#"hreflang="x-default" href="https://japanhandbook.jp/""#));
+    assert!(home_html.contains(r#"hreflang="en" href="https://japanhandbook.jp/""#));
+    assert!(home_html.contains(r#"hreflang="ja" href="https://japanhandbook.jp/?lang=ja""#));
+    assert!(home_html.contains(r#"hreflang="zh-Hans" href="https://japanhandbook.jp/?lang=zh-Hans""#));
+    assert!(home_html.contains(r##"<link rel="expect" href="#main-content" blocking="render""##));
+    assert!(!home_html.to_ascii_lowercase().contains("<script"));
+
+    let home_link = home.header("link").unwrap_or("");
+    assert!(home_link.contains("/tokens.css?v="), "missing tokens.css preload in Link: {home_link}");
+    assert!(home_link.contains("/handbook.css?v="), "missing handbook.css preload in Link: {home_link}");
+    assert!(home_link.contains("rel=preload; as=style"), "missing rel=preload in Link: {home_link}");
+    assert!(home_link.contains(r#"rel="alternate"; type="text/markdown""#), "missing alt md in Link: {home_link}");
+    assert_eq!(
+        home.header("speculation-rules"),
+        Some("\"/speculation-rules.json\"")
+    );
+
+    // Localized guide self-canonicalizes to its ?lang= URL matching hreflang
+    let guide_ja = srv.get("/guides/moving-living-kansai-osaka-kyoto-kobe?lang=ja");
+    assert_ssr_hygiene(&guide_ja, &defined, "GET guide ?lang=ja Tier 1");
+    let gja = guide_ja.text();
+    assert!(gja.contains(
+        r#"<link rel="canonical" href="https://japanhandbook.jp/guides/moving-living-kansai-osaka-kyoto-kobe?lang=ja""#
+    ));
+    assert!(gja.contains(
+        r#"<meta property="og:url" content="https://japanhandbook.jp/guides/moving-living-kansai-osaka-kyoto-kobe?lang=ja""#
+    ));
+    assert!(gja.contains(
+        r#"hreflang="ja" href="https://japanhandbook.jp/guides/moving-living-kansai-osaka-kyoto-kobe?lang=ja""#
+    ));
+
+    // Private/noindex and 404 error pages omit canonical, hreflang, and og:url
+    let login = srv.get("/login");
+    assert_ssr_hygiene(&login, &defined, "GET /login Tier 1");
+    let login_html = login.text();
+    assert!(login_html.contains(r#"content="noindex, nofollow""#));
+    assert!(!login_html.contains(r#"rel="canonical""#));
+    assert!(!login_html.contains(r#"hreflang=""#));
+    assert!(!login_html.contains(r#"property="og:url""#));
+    assert!(login.header("link").unwrap_or("").contains("rel=preload; as=style"));
+
+    // Trailing-slash and duplicate-slash paths normalize to canonical paths (preserving noindex on /login/)
+    let login_slash = srv.get("/login/");
+    assert_eq!(login_slash.status, 200);
+    let login_slash_html = login_slash.text();
+    assert!(login_slash_html.contains(r#"content="noindex, nofollow""#));
+    assert!(!login_slash_html.contains(r#"rel="canonical""#));
+    assert!(!login_slash_html.contains(r#"hreflang=""#));
+
+    let guide_slash = srv.get("/guides/moving-living-kansai-osaka-kyoto-kobe/");
+    assert_eq!(guide_slash.status, 200);
+    assert!(guide_slash.text().contains(
+        r#"<link rel="canonical" href="https://japanhandbook.jp/guides/moving-living-kansai-osaka-kyoto-kobe""#
+    ));
+
+    // HEAD preserves canonical request path so ETag and Content-Length match GET identically
+    let guide_get = srv.get("/guides/moving-living-kansai-osaka-kyoto-kobe");
+    let guide_head = http_request(
+        &srv.base_url,
+        "HEAD",
+        "/guides/moving-living-kansai-osaka-kyoto-kobe",
+        &[],
+        None,
+    )
+    .expect("HEAD guide request");
+    assert_eq!(guide_head.status, 200);
+    assert!(guide_head.body.is_empty());
+    assert_eq!(guide_head.header("etag"), guide_get.header("etag"));
+    assert_eq!(
+        guide_head.header("content-length"),
+        guide_get.header("content-length")
+    );
+
+    let err_404 = srv.get_with_headers("/does-not-exist-tier1", &[("Accept", "text/html")]);
+    assert_eq!(err_404.status, 404);
+    let err_html = err_404.text();
+    assert!(err_html.contains(r#"content="noindex, nofollow""#));
+    assert!(!err_html.contains(r#"rel="canonical""#));
+    assert!(!err_html.contains(r#"hreflang=""#));
+
+    // 2. Static brand assets: /favicon.svg, /favicon.ico, /og-card.png (with ETag/304)
+    let fav_svg = srv.get("/favicon.svg");
+    assert_eq!(fav_svg.status, 200);
+    assert_eq!(fav_svg.header("content-type"), Some("image/svg+xml"));
+    assert!(fav_svg.header("cache-control").unwrap_or("").contains("max-age=86400"));
+    assert!(fav_svg.header("content-security-policy").unwrap_or("").contains("sandbox"));
+    assert!(fav_svg.text().contains("<svg"));
+    let svg_etag = fav_svg.header("etag").expect("favicon.svg etag").to_string();
+    let svg_304 = srv.get_with_headers("/favicon.svg", &[("If-None-Match", &svg_etag)]);
+    assert_eq!(svg_304.status, 304);
+
+    let fav_ico = srv.get("/favicon.ico");
+    assert_eq!(fav_ico.status, 200);
+    assert_eq!(fav_ico.header("content-type"), Some("image/x-icon"));
+    assert!(fav_ico.body.len() > 22 && &fav_ico.body[..4] == b"\x00\x00\x01\x00");
+
+    let og_png = srv.get("/og-card.png");
+    assert_eq!(og_png.status, 200);
+    assert_eq!(og_png.header("content-type"), Some("image/png"));
+    assert!(og_png.body.len() > 1000 && &og_png.body[..8] == b"\x89PNG\r\n\x1a\n");
+
+    // 3. HTTP-delivered Speculation Rules (zero <script> tags, safe stateful & bulk-file exclusions)
+    let spec = srv.get("/speculation-rules.json");
+    assert_eq!(spec.status, 200);
+    assert_eq!(
+        spec.header("content-type"),
+        Some("application/speculationrules+json; charset=utf-8")
+    );
+    assert!(spec.header("cache-control").unwrap_or("").contains("max-age=3600"));
+    let spec_json = spec.json().expect("valid speculation-rules json");
+    let prefetch = spec_json["prefetch"].as_array().expect("prefetch rules array");
+    assert_eq!(prefetch.len(), 1);
+    assert_eq!(prefetch[0]["eagerness"], "moderate");
+    let spec_text = spec.text();
+    for excluded in [
+        "/logout",
+        "/login",
+        "/register",
+        "/set-lang",
+        "/set-city",
+        "/account",
+        "/vault",
+        "/contribute",
+        "/review",
+        "/requests",
+        "/calendar.ics",
+        "/calendar/event/*",
+        "/llms.txt",
+        "/llms-full.txt",
+        "/openapi.json",
+        "/sitemap.xml",
+        "/robots.txt",
+        "/*.md",
+        "/*.ics",
+        "/api/*",
+        "[rel~=nofollow]",
+    ] {
+        assert!(
+            spec_text.contains(excluded),
+            "speculation-rules.json missing exclusion for {excluded}"
+        );
+    }
+    let spec_etag = spec.header("etag").expect("speculation-rules etag").to_string();
+    let spec_304 = srv.get_with_headers("/speculation-rules.json", &[("If-None-Match", &spec_etag)]);
+    assert_eq!(spec_304.status, 304);
+}
+
