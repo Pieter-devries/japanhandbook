@@ -196,7 +196,7 @@ pub fn http_request(
     }
 
     let mut resp_body = Vec::new();
-    if status != 204 && status != 304 {
+    if status != 204 && status != 304 && !method.eq_ignore_ascii_case("HEAD") {
         if let Some(cl_str) = resp_headers.get("content-length") {
             if let Ok(cl) = cl_str.parse::<usize>() {
                 if cl > MAX_CLIENT_RESPONSE_BYTES {

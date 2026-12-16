@@ -24,6 +24,7 @@ pub struct ViewerSession {
 }
 
 pub const STRICT_ZERO_JS_CSP: &str = "default-src 'self'; script-src 'none'; style-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'";
+pub const CANONICAL_ORIGIN: &str = "https://japanhandbook.jp";
 
 thread_local! {
     static ACTIVE_REQUEST_PATH: RefCell<String> = const { RefCell::new(String::new()) };
@@ -2454,7 +2455,7 @@ pub(crate) fn layout(
     };
 
     let cur_path = current_request_path();
-    let next_param = if cur_path == "/" {
+    let next_param = if cur_path == "/" || cur_path == "/_error" {
         "/".to_string()
     } else {
         url_enc(&cur_path)
@@ -2510,7 +2511,7 @@ pub(crate) fn layout(
     let clean_path = cur_path.split('?').next().unwrap_or(&cur_path);
     let is_private_page = matches!(
         clean_path,
-        "/vault" | "/login" | "/register" | "/account" | "/contribute" | "/review"
+        "/vault" | "/login" | "/register" | "/account" | "/contribute" | "/review" | "/_error"
     );
     let robots_meta = if is_private_page {
         "noindex, nofollow"
@@ -2573,17 +2574,29 @@ pub(crate) fn layout(
     } else {
         String::new()
     };
-    let hreflang_links = if is_private_page {
-        String::new()
+    let (canonical_and_og_url, hreflang_links) = if is_private_page {
+        (String::new(), String::new())
     } else {
         let p_esc = esc(clean_path);
-        format!(
-            "  <link rel=\"alternate\" hreflang=\"x-default\" href=\"{p_esc}\" />\n\
-             \x20 <link rel=\"alternate\" hreflang=\"en\" href=\"{p_esc}?lang=en\" />\n\
-             \x20 <link rel=\"alternate\" hreflang=\"ja\" href=\"{p_esc}?lang=ja\" />\n\
-             \x20 <link rel=\"alternate\" hreflang=\"zh-Hans\" href=\"{p_esc}?lang=zh-Hans\" />"
-        )
+        let base_abs = format!("{CANONICAL_ORIGIN}{p_esc}");
+        let canonical_url = match lang {
+            ReaderLang::En => base_abs.clone(),
+            ReaderLang::Ja => format!("{base_abs}?lang=ja"),
+            ReaderLang::ZhHans => format!("{base_abs}?lang=zh-Hans"),
+        };
+        let canonical_block = format!(
+            "  <link rel=\"canonical\" href=\"{canonical_url}\" />\n\
+             \x20 <meta property=\"og:url\" content=\"{canonical_url}\" />"
+        );
+        let hreflang_block = format!(
+            "  <link rel=\"alternate\" hreflang=\"x-default\" href=\"{base_abs}\" />\n\
+             \x20 <link rel=\"alternate\" hreflang=\"en\" href=\"{base_abs}\" />\n\
+             \x20 <link rel=\"alternate\" hreflang=\"ja\" href=\"{base_abs}?lang=ja\" />\n\
+             \x20 <link rel=\"alternate\" hreflang=\"zh-Hans\" href=\"{base_abs}?lang=zh-Hans\" />"
+        );
+        (canonical_block, hreflang_block)
     };
+    let og_image_url = format!("{CANONICAL_ORIGIN}/og-card.png");
 
     format!(
         r##"<!DOCTYPE html>
@@ -2591,18 +2604,28 @@ pub(crate) fn layout(
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f7f4ed" />
   <title>{title} — JapanHandbook</title>
   <meta name="description" content="{meta_desc}" />
   <meta name="robots" content="{robots_meta}" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
   <meta property="og:site_name" content="JapanHandbook" />
   <meta property="og:type" content="{og_type}" />
   <meta property="og:title" content="{title} — JapanHandbook" />
   <meta property="og:description" content="{meta_desc}" />
   <meta property="og:locale" content="{og_locale}" />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:image" content="{og_image_url}" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="JapanHandbook — Official-Source Civic Handbook for Foreign Residents in Japan" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="{og_image_url}" />
+{canonical_and_og_url}
 {hreflang_links}
 {alt_md_link}
 {css_links}
+  <link rel="expect" href="#main-content" blocking="render" />
 </head>
 <body>
   <a class="skip-link" href="#main-content">{skip_to_content}</a>
@@ -5164,7 +5187,7 @@ pub fn render_error_page(status: u16, code: &str, message: &str) -> String {
         message = esc(message),
         actions_html = actions_html,
     );
-    layout(heading, "", "", "", None, &body)
+    with_request_path("/_error", || layout(heading, "", "", "", None, &body))
 }
 
 pub fn render_counter_page(

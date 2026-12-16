@@ -29,6 +29,9 @@ use crate::web_ui_extras;
 
 const EMBED_TOKENS_CSS: &str = include_str!("../web/tokens.css");
 const EMBED_HANDBOOK_CSS: &str = include_str!("../web/handbook.css");
+const EMBED_FAVICON_SVG: &[u8] = include_bytes!("../web/favicon.svg");
+const EMBED_FAVICON_ICO: &[u8] = include_bytes!("../web/favicon.ico");
+const EMBED_OG_CARD_PNG: &[u8] = include_bytes!("../web/og-card.png");
 
 const MAX_HEADER_BYTES: usize = 32 * 1024;
 const MAX_LINE_BYTES: usize = 8 * 1024;
@@ -332,6 +335,8 @@ enum AuthPolicy {
 #[derive(Debug, Clone)]
 enum RouteKind {
     StaticCss(&'static str),
+    StaticAsset(&'static str),
+    SpeculationRules,
     UiHome,
     UiGuidesIndex,
     UiTopicHub(String),
@@ -976,6 +981,42 @@ fn match_route(method: &str, pathname: &str, cfg: &Config) -> Option<MatchedRout
         }),
         ("GET", ["handbook.css"]) => Some(MatchedRoute {
             kind: RouteKind::StaticCss("handbook.css"),
+            bucket: RateBucket::None,
+            auth: AuthPolicy::None,
+            roles: &[],
+            scopes: &[],
+            max_body_bytes: 0,
+            allow_empty_body: true,
+        }),
+        ("GET", ["favicon.svg"]) => Some(MatchedRoute {
+            kind: RouteKind::StaticAsset("favicon.svg"),
+            bucket: RateBucket::None,
+            auth: AuthPolicy::None,
+            roles: &[],
+            scopes: &[],
+            max_body_bytes: 0,
+            allow_empty_body: true,
+        }),
+        ("GET", ["favicon.ico"]) => Some(MatchedRoute {
+            kind: RouteKind::StaticAsset("favicon.ico"),
+            bucket: RateBucket::None,
+            auth: AuthPolicy::None,
+            roles: &[],
+            scopes: &[],
+            max_body_bytes: 0,
+            allow_empty_body: true,
+        }),
+        ("GET", ["og-card.png"]) => Some(MatchedRoute {
+            kind: RouteKind::StaticAsset("og-card.png"),
+            bucket: RateBucket::None,
+            auth: AuthPolicy::None,
+            roles: &[],
+            scopes: &[],
+            max_body_bytes: 0,
+            allow_empty_body: true,
+        }),
+        ("GET", ["speculation-rules.json"]) => Some(MatchedRoute {
+            kind: RouteKind::SpeculationRules,
             bucket: RateBucket::None,
             auth: AuthPolicy::None,
             roles: &[],
@@ -1849,10 +1890,17 @@ fn html_ok_negotiated(html: String, alt_md: &str) -> HttpResponse {
             *v = "Accept, Accept-Language, Cookie".to_string();
         }
     }
-    resp.headers.push((
-        "Link".to_string(),
-        format!(r#"<{alt_md}>; rel="alternate"; type="text/markdown""#),
-    ));
+    let alt_link = format!(r#"<{alt_md}>; rel="alternate"; type="text/markdown""#);
+    if let Some((_, existing)) = resp
+        .headers
+        .iter_mut()
+        .find(|(k, _)| k.eq_ignore_ascii_case("link"))
+    {
+        existing.push_str(", ");
+        existing.push_str(&alt_link);
+    } else {
+        resp.headers.push(("Link".to_string(), alt_link));
+    }
     resp
 }
 
@@ -2133,6 +2181,7 @@ fn verify_ui_csrf<'a>(
 fn html_ok(html: String) -> HttpResponse {
     let compact = crate::wire_opt::minify_html(&html);
     let mut resp = HttpResponse::text(200, "text/html; charset=utf-8", compact);
+    let (tv, hv) = web_ui::css_version_hashes();
     resp.headers
         .push(("Content-Security-Policy".to_string(), STRICT_ZERO_JS_CSP.to_string()));
     resp.headers.push((
@@ -2141,6 +2190,14 @@ fn html_ok(html: String) -> HttpResponse {
     ));
     resp.headers
         .push(("Vary".to_string(), "Accept-Language, Cookie".to_string()));
+    resp.headers.push((
+        "Link".to_string(),
+        format!("</tokens.css?v={tv}>; rel=preload; as=style, </handbook.css?v={hv}>; rel=preload; as=style"),
+    ));
+    resp.headers.push((
+        "Speculation-Rules".to_string(),
+        "\"/speculation-rules.json\"".to_string(),
+    ));
     resp
 }
 
@@ -2745,8 +2802,18 @@ fn handle_connection(mut stream: TcpStream, state: &AppState) {
             // Step 5b: Execute Handler under resolved ReaderLang, ReaderCity & RequestPath
             let reader_lang = resolve_request_lang(&query_pairs, &headers);
             let reader_city = resolve_request_city(&query_pairs, &headers);
-            let safe_path = if method == "GET" && !pathname.starts_with("/set-") {
-                safe_relative_next(Some(&pathname))
+            let norm_path = {
+                let segs: Vec<&str> = pathname.split('/').filter(|s| !s.is_empty()).collect();
+                if segs.is_empty() {
+                    "/".to_string()
+                } else {
+                    format!("/{}", segs.join("/"))
+                }
+            };
+            let safe_path = if matches!(method.as_str(), "GET" | "HEAD" | "POST")
+                && !norm_path.starts_with("/set-")
+            {
+                safe_relative_next(Some(&norm_path))
             } else {
                 "/".to_string()
             };
@@ -3040,6 +3107,85 @@ fn dispatch(
                     .push(("Content-Encoding".to_string(), "gzip".to_string()));
             }
             Ok(resp)
+        }
+        RouteKind::StaticAsset(filename) => {
+            let (content_type, fallback): (&str, &[u8]) = match filename {
+                "favicon.svg" => ("image/svg+xml", EMBED_FAVICON_SVG),
+                "favicon.ico" => ("image/x-icon", EMBED_FAVICON_ICO),
+                "og-card.png" => ("image/png", EMBED_OG_CARD_PNG),
+                _ => return Err(ApiError::not_found("Asset not found")),
+            };
+            let disk_path = state.config.web_dir.join(filename);
+            let bytes = std::fs::read(&disk_path).unwrap_or_else(|_| fallback.to_vec());
+            let mut resp = HttpResponse {
+                status: 200,
+                content_type: Some(content_type.to_string()),
+                body: bytes,
+                headers: Vec::new(),
+            };
+            if filename == "favicon.svg" {
+                resp.headers.push((
+                    "Content-Security-Policy".to_string(),
+                    "default-src 'none'; sandbox".to_string(),
+                ));
+            }
+            Ok(resp.with_public_etag_cc(
+                inm,
+                "public, max-age=86400, stale-while-revalidate=604800",
+            ))
+        }
+        RouteKind::SpeculationRules => {
+            let rules = json!({
+                "prefetch": [
+                    {
+                        "where": {
+                            "and": [
+                                { "href_matches": "/*" },
+                                { "not": { "href_matches": "/logout" } },
+                                { "not": { "href_matches": "/logout/*" } },
+                                { "not": { "href_matches": "/login" } },
+                                { "not": { "href_matches": "/login/*" } },
+                                { "not": { "href_matches": "/register" } },
+                                { "not": { "href_matches": "/register/*" } },
+                                { "not": { "href_matches": "/set-lang" } },
+                                { "not": { "href_matches": "/set-lang/*" } },
+                                { "not": { "href_matches": "/set-city" } },
+                                { "not": { "href_matches": "/set-city/*" } },
+                                { "not": { "href_matches": "/account" } },
+                                { "not": { "href_matches": "/account/*" } },
+                                { "not": { "href_matches": "/vault" } },
+                                { "not": { "href_matches": "/vault/*" } },
+                                { "not": { "href_matches": "/contribute" } },
+                                { "not": { "href_matches": "/contribute/*" } },
+                                { "not": { "href_matches": "/review" } },
+                                { "not": { "href_matches": "/review/*" } },
+                                { "not": { "href_matches": "/requests" } },
+                                { "not": { "href_matches": "/requests/*" } },
+                                { "not": { "href_matches": "/calendar.ics" } },
+                                { "not": { "href_matches": "/calendar/event/*" } },
+                                { "not": { "href_matches": "/llms.txt" } },
+                                { "not": { "href_matches": "/llms-full.txt" } },
+                                { "not": { "href_matches": "/openapi.json" } },
+                                { "not": { "href_matches": "/sitemap.xml" } },
+                                { "not": { "href_matches": "/robots.txt" } },
+                                { "not": { "href_matches": "/*.md" } },
+                                { "not": { "href_matches": "/*.ics" } },
+                                { "not": { "href_matches": "/api/*" } },
+                                { "not": { "selector_matches": "[rel~=nofollow]" } }
+                            ]
+                        },
+                        "eagerness": "moderate"
+                    }
+                ]
+            });
+            let body = serde_json::to_vec(&rules).unwrap_or_default();
+            let resp = HttpResponse {
+                status: 200,
+                content_type: Some("application/speculationrules+json; charset=utf-8".to_string()),
+                body,
+                headers: Vec::new(),
+            };
+            Ok(resp.with_public_etag_cc(inm, "public, max-age=3600, stale-while-revalidate=86400"))
         }
         RouteKind::UiHome => {
             if prefers_markdown_over_html(query, accept) {
