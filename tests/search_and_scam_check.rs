@@ -137,7 +137,7 @@ fn progressive_scam_flow_anonymous_requests_head_and_zero_indoor_baseball() {
     assert!(s1_html.contains("What&rsquo;s happening?"));
     assert!(s1_html.contains("situation=door-knock"));
     assert!(s1_html.contains("situation=deposit"));
-    assert!(s1_html.contains("Not sure? Just tell us what happened"));
+    assert!(s1_html.contains("Other situation — describe what happened"));
     assert!(!s1_html.contains("solar_kw"));
 
     // 2. Step 2: scenario-specific form only (rental deposit has zero solar/battery fields)
