@@ -701,7 +701,7 @@ pub fn render_take_home_page(
     };
     let (page_title, page_lead) = i18n::localized_tool_title_summary("take-home", lang).unwrap_or((
         "Take-home pay & Furusato Nozei calculator",
-        "Estimate 2026/2025 net salary, Year-2 Resident Tax impact, social insurance caps, and your safe Furusato Nozei allowance. Bookmark the URL after calculating.",
+        "Estimate 2026/2025 net salary, Year-2 Resident Tax impact, social insurance caps, and safe Furusato Nozei limits.",
     ));
     let src = result.and_then(|r| r.get("inputs")).or(prefill);
     let err_html = render_error_banner(error);
@@ -1153,7 +1153,7 @@ pub fn render_movein_cost_page(
     };
     let (page_title, page_lead) = i18n::localized_tool_title_summary("movein-cost", lang).unwrap_or((
         "Apartment move-in cost & affordability estimator",
-        "Break down upfront move-in cash, spot Real Estate Brokerage Act Art. 46 violations, and compare private leases against UR Housing. Nothing is saved.",
+        "Break down upfront move-in cash, check Real Estate Brokerage Act Art. 46 limits, and compare private leases against UR Housing.",
     ));
     let err_html = render_error_banner(error);
     let form_html = render_movein_form(prefill, result);
@@ -3200,9 +3200,9 @@ fn render_checklist_results(payload: &Value) -> String {
     };
 
     let stateless_note = match lang {
-        ReaderLang::Ja => "入力内容はサーバーに保存されません。このURLをブックマークするか、ブラウザの印刷／PDF保存機能で保管してください。",
-        ReaderLang::ZhHans => "服务器不保存任何信息——请收藏此链接，或使用浏览器“打印 / 另存为 PDF”保存清单。",
-        ReaderLang::En => "Nothing is saved on our server &mdash; bookmark this URL to keep your checklist, or Print / Save as PDF.",
+        ReaderLang::Ja => "このURLをブックマークするか、ブラウザの印刷／PDF保存機能で保管できます。",
+        ReaderLang::ZhHans => "可收藏此链接，或使用浏览器“打印 / 另存为 PDF”保存清单。",
+        ReaderLang::En => "Bookmark this URL to keep your checklist, or use Print / Save as PDF.",
     };
     format!(
         r#"<div class="notice notice-sage no-print"><div>{stateless_note}</div></div>
@@ -3307,13 +3307,13 @@ pub fn render_checklist_page(
 
     let lead_text = match lang {
         ReaderLang::ZhHans => {
-            "按您的居住市区与家庭情况匹配日本官方指南、紧急法定时限、役所窗口清单与计算器——所有输入均不会保存在服务器。"
+            "按您的居住市区与家庭情况匹配日本官方指南、法定时限、役所窗口清单与计算器。"
         }
         ReaderLang::Ja => {
-            "お住まいの市区町村と世帯状況に合わせて、公式ガイド・優先締切・役所窓口シート・計算ツールを自動抽出します（入力内容はサーバーに保存されません）。"
+            "お住まいの市区町村と世帯状況に合わせて、公式ガイド・優先締切・役所窓口シート・計算ツールを抽出します。"
         }
         ReaderLang::En => {
-            "Match official guides, urgent deadlines, City Hall counter packets, and calculators to your household — nothing you enter is saved on our servers."
+            "Match official guides, statutory deadlines, City Hall counter packets, and calculators to your household."
         }
     };
 
@@ -5108,7 +5108,7 @@ pub fn render_form_helper_page(
                 "Era year (use 1 for 元年)",
                 "Example: 平成2年 &rarr; 1990, 昭和64年 &rarr; 1989, 令和8年 &rarr; 2026.",
                 "Quick Wareki cheat table (1980&ndash;2026)",
-                "Annotated field-by-field guides for Japan&rsquo;s 5 scariest forms",
+                "Annotated field-by-field guides for key Japanese government forms",
             ),
         };
 

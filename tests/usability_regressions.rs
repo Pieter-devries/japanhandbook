@@ -364,7 +364,15 @@ fn guides_index_compact_ledger_toc_filter_and_view_toggle() {
     assert!(compact_html.contains("guide-ledger-row"));
     assert!(compact_html.contains(r##"href="#topic-housing""##));
     assert!(compact_html.contains(r#"id="topic-housing""#));
-    assert!(compact_html.contains(r#"href="/guides?view=cards""#));
+    assert!(compact_html.contains("guides-list-bar"));
+    assert!(compact_html.contains(r##"href="/guides?view=cards#guides-list""##));
+    let feat_pos = compact_html.find(r#"class="guides-featured""#).unwrap();
+    let list_bar_pos = compact_html.find(r#"class="guides-list-bar""#).unwrap();
+    let first_band_pos = compact_html.find(r#"<section class="topic-band""#).unwrap();
+    assert!(
+        feat_pos < list_bar_pos && list_bar_pos < first_band_pos,
+        "Compact/Summaries toggle must sit directly below Most Used and immediately above the topic bands"
+    );
     assert!(
         !compact_html.contains(r#"class="guide-card""#),
         "Default compact /guides should use dense ledger rows rather than verbose guide cards"
@@ -378,7 +386,7 @@ fn guides_index_compact_ledger_toc_filter_and_view_toggle() {
     let cards_html = cards_resp.text();
     assert!(cards_html.contains(r#"class="guide-card""#));
     assert!(cards_html.contains("guides-toc-rail"));
-    assert!(cards_html.contains(r#"href="/guides""#));
+    assert!(cards_html.contains(r##"href="/guides#guides-list""##));
 
     // 3. Inline /guides?q=... filter uses shared search engine across HTML & Markdown and localizes cleanly
     let filtered_en = srv.get("/guides?q=deposit");
@@ -1016,5 +1024,53 @@ fn tools_index_no_badge_clutter_and_compact_comma_calculators() {
         let html = resp.text();
         assert!(html.contains("error-summary"), "{path} must reject invalid yen input");
         assert!(html.contains(sticky_val), "{path} must preserve sticky invalid input");
+    }
+}
+
+#[test]
+fn compact_footer_and_editorial_copy_hygiene() {
+    let srv = TestServer::start();
+
+    // 1. Compact 3-tier global footer renders across pages
+    let home_html = srv.get("/").text();
+    for cls in ["footer-main", "footer-meta", "footer-prefs", "footer-about", "footer-dev"] {
+        assert!(home_html.contains(cls), "Missing compact footer class '{cls}'");
+    }
+
+    // 2. Conversational/defensive filler does not appear across EN routes
+    for path in [
+        "/",
+        "/tools",
+        "/scam-check",
+        "/tools/pr-points",
+        "/tools/take-home",
+        "/tools/movein-cost",
+        "/tools/form-helper",
+        "/checklist",
+    ] {
+        let html = srv.get(path).text();
+        for slop in [
+            "It takes about 2 minutes",
+            "nothing you type is saved",
+            "Nothing you enter is saved",
+            "5 scariest",
+            "Bookmark the URL after calculating",
+        ] {
+            assert!(!html.contains(slop), "Found unwanted filler '{slop}' on {path}");
+        }
+    }
+
+    // 3. Localized JA / zh-Hans routes also omit duration/storage filler
+    for path in ["/scam-check?lang=ja", "/tools?lang=ja"] {
+        let html = srv.get(path).text();
+        for slop in ["約2分", "入力内容は保存されません", "入力データは一切保存されません"] {
+            assert!(!html.contains(slop), "Found unwanted JA filler '{slop}' on {path}");
+        }
+    }
+    for path in ["/scam-check?lang=zh-Hans", "/tools?lang=zh-Hans"] {
+        let html = srv.get(path).text();
+        for slop in ["约需 2 分钟", "所有输入均不会保存"] {
+            assert!(!html.contains(slop), "Found unwanted zh-Hans filler '{slop}' on {path}");
+        }
     }
 }

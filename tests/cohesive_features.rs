@@ -1217,7 +1217,7 @@ fn my_city_cookie_set_clear_open_redirect_guards_and_sitewide_personalization() 
     assert!(guide_html.contains("Kamakura City Hall"));
     assert!(guide_html.contains("鎌倉市 建築確認申請 景観条例 緑化"));
     assert!(guide_html.contains("href=\"tel:"));
-    assert!(guide_html.contains("My city: <strong>Kamakura City</strong>"));
+    assert!(guide_html.contains(r#"class="footer-city"><strong>Kamakura City</strong>"#));
     assert!(!guide_html.contains("Set your city to fill in local search terms automatically"));
 
     // Arbitrary untrusted cookie is silently ignored and never echoed
@@ -1232,7 +1232,7 @@ fn my_city_cookie_set_clear_open_redirect_guards_and_sitewide_personalization() 
     assert_ssr_hygiene(&bad_cookie_guide, &defined, "GET guide untrusted jp_city");
     let bad_html = bad_cookie_guide.text();
     assert!(!bad_html.contains("alert(1)"));
-    assert!(bad_html.contains("My city: Not set"));
+    assert!(bad_html.contains(r#"class="footer-city"><a href="/areas">Choose city</a></div>"#));
 
     // 5. /areas & /areas/kamakura-shi show saved-city status & zero nested anchors
     let areas_saved = http_request(
@@ -1723,11 +1723,11 @@ fn zh_hans_reader_language_set_lang_cookie_accept_language_and_overlays() {
                 "按主题浏览",
                 "篇指南，均附日本官方来源链接",
                 "查看全部",
-                "阅读语言",
-                "我的城市",
+                "选择城市",
+                "开发者:",
                 "居民法定日历",
                 "消费者热线",
-                "开源协议：代码采用 Apache-2.0",
+                "Apache-2.0 / CC BY-SA 4.0",
             ],
         ),
         (
@@ -1893,10 +1893,10 @@ fn japanese_reader_language_set_lang_cookie_overlay_and_city_personalization() {
                 "ビザ・永住権・役所手続き",
                 "件のガイド・すべて公式出典リンク付き",
                 "すべてのガイド",
-                "表示言語",
-                "マイ市区町村",
+                "市区町村を選ぶ",
+                "開発者:",
                 "消費者ホットライン",
-                "オープンソース：コード Apache-2.0",
+                "Apache-2.0 / CC BY-SA 4.0",
             ],
         ),
         (

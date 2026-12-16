@@ -2473,13 +2473,11 @@ pub(crate) fn layout(
             ));
         }
         format!(
-            r#"<div class="footer-lang"><span>{}:</span> {links}</div>"#,
-            esc(ui.footer_reader_lang_label),
+            r#"<div class="footer-lang">{links}</div>"#,
         )
     } else {
         format!(
-            r#"<div class="footer-lang">{}: <strong>{}</strong></div>"#,
-            esc(ui.footer_reader_lang_label),
+            r#"<div class="footer-lang"><strong>{}</strong></div>"#,
             esc(lang.native_name()),
         )
     };
@@ -2492,8 +2490,7 @@ pub(crate) fn layout(
         Some(area) => {
             let city_display = localized_area_pill_name(area, lang, false);
             format!(
-                r#"<div class="footer-city">{city_lbl}: <strong>{city_name}</strong> &middot; <a href="/areas">{chg_lbl}</a> &middot; <a href="/set-city?city=clear&amp;next={next_param}">{clr_lbl}</a></div>"#,
-                city_lbl = esc(ui.footer_city_label),
+                r#"<div class="footer-city"><strong>{city_name}</strong> &middot; <a href="/areas">{chg_lbl}</a> &middot; <a href="/set-city?city=clear&amp;next={next_param}">{clr_lbl}</a></div>"#,
                 city_name = esc(city_display),
                 chg_lbl = esc(ui.footer_city_change),
                 clr_lbl = esc(ui.footer_city_clear),
@@ -2501,9 +2498,7 @@ pub(crate) fn layout(
             )
         }
         None => format!(
-            r#"<div class="footer-city">{city_lbl}: {not_set} &middot; <a href="/areas">{choose_lbl}</a></div>"#,
-            city_lbl = esc(ui.footer_city_label),
-            not_set = esc(ui.footer_city_not_set),
+            r#"<div class="footer-city"><a href="/areas">{choose_lbl}</a></div>"#,
             choose_lbl = esc(ui.footer_city_choose),
         ),
     };
@@ -2663,25 +2658,30 @@ pub(crate) fn layout(
   <footer class="site-footer">
     {footer_motif}
     <div class="site-footer-inner">
-      <p>{footer_tagline}</p>
-      <p>{footer_license}</p>
-      {footer_lang_html}
-      {footer_city_html}
-      <ul class="footer-links">
-        <li><a href="/checklist">{fl_checklist}</a></li>
-        <li><a href="/calendar">{fl_calendar}</a></li>
-        <li><a href="/phrases">{fl_phrases}</a></li>
-        <li><a href="/packets">{fl_packets}</a></li>
-        <li><a href="/areas/compare">{fl_compare}</a></li>
-        <li><a href="/vault">{fl_vault}</a></li>
-        <li><a href="/contribute">{fl_contribute}</a></li>
-        {maintainer_footer_link}
-      </ul>
-      <ul class="footer-emergency">
-        <li><strong>110</strong> {fe_police}</li>
-        <li><strong>119</strong> {fe_fire}</li>
-        <li><strong>188</strong> {fe_consumer}</li>
-      </ul>
+      <div class="footer-main">
+        <ul class="footer-links">
+          <li><a href="/checklist">{fl_checklist}</a></li>
+          <li><a href="/calendar">{fl_calendar}</a></li>
+          <li><a href="/phrases">{fl_phrases}</a></li>
+          <li><a href="/packets">{fl_packets}</a></li>
+          <li><a href="/areas/compare">{fl_compare}</a></li>
+          <li><a href="/vault">{fl_vault}</a></li>
+          <li><a href="/contribute">{fl_contribute}</a></li>
+          {maintainer_footer_link}
+        </ul>
+        <ul class="footer-emergency">
+          <li><strong>110</strong> {fe_police}</li>
+          <li><strong>119</strong> {fe_fire}</li>
+          <li><strong>188</strong> {fe_consumer}</li>
+        </ul>
+      </div>
+      <div class="footer-meta">
+        <div class="footer-prefs">
+          {footer_lang_html}
+          {footer_city_html}
+        </div>
+        <p class="footer-about">{footer_tagline} &middot; {footer_license}</p>
+      </div>
       <ul class="footer-dev">
         <li>{fd_prefix}</li>
         <li><a href="/developers">{fd_developers}</a></li>
@@ -3920,8 +3920,8 @@ pub fn render_guides_index_page(
     let cards_view = view.eq_ignore_ascii_case("cards");
     let filter_bar = render_topic_filter_bar(&all_guides, None);
 
-    let compact_href = guides_index_url(trimmed_q, false);
-    let cards_href = guides_index_url(trimmed_q, true);
+    let compact_href = format!("{}#guides-list", guides_index_url(trimmed_q, false));
+    let cards_href = format!("{}#guides-list", guides_index_url(trimmed_q, true));
     let compact_cls = if !cards_view {
         r#" active" aria-current="page"#
     } else {
@@ -3947,6 +3947,20 @@ pub fn render_guides_index_page(
         String::new()
     };
 
+    let view_toggle_html = format!(
+        r#"<div class="guides-view-toggle" role="group" aria-label="{density_aria}">
+          <a class="guides-view-option{compact_cls}" href="{compact_href}">{compact_lbl}</a>
+          <a class="guides-view-option{cards_cls}" href="{cards_href}">{cards_lbl}</a>
+        </div>"#,
+        density_aria = esc(ui.guides_view_density_aria),
+        compact_cls = compact_cls,
+        compact_href = compact_href,
+        compact_lbl = esc(ui.guides_view_compact),
+        cards_cls = cards_cls,
+        cards_href = cards_href,
+        cards_lbl = esc(ui.guides_view_cards),
+    );
+
     let toolbar = format!(
         r#"<div class="guides-toolbar">
         <form method="GET" action="/guides" class="guides-search-form" role="search">
@@ -3956,10 +3970,6 @@ pub fn render_guides_index_page(
           <button type="submit" class="btn btn-primary btn-sm">{search_btn}</button>
           {clear_btn}
         </form>
-        <div class="guides-view-toggle" role="group" aria-label="{density_aria}">
-          <a class="guides-view-option{compact_cls}" href="{compact_href}">{compact_lbl}</a>
-          <a class="guides-view-option{cards_cls}" href="{cards_href}">{cards_lbl}</a>
-        </div>
       </div>"#,
         hidden_view = hidden_view,
         q_val = esc(trimmed_q),
@@ -3967,13 +3977,6 @@ pub fn render_guides_index_page(
         aria = esc(ui.guides_search_placeholder),
         search_btn = esc(ui.search_btn),
         clear_btn = clear_btn,
-        density_aria = esc(ui.guides_view_density_aria),
-        compact_cls = compact_cls,
-        compact_href = compact_href,
-        compact_lbl = esc(ui.guides_view_compact),
-        cards_cls = cards_cls,
-        cards_href = cards_href,
-        cards_lbl = esc(ui.guides_view_cards),
     );
 
     let main_content = if !trimmed_q.is_empty() {
@@ -3990,9 +3993,10 @@ pub fn render_guides_index_page(
             ReaderLang::ZhHans => format!("共找到 {} 篇与“{}”相关的指南", matched.len(), display_q),
         };
         let status_bar = format!(
-            r#"<div class="guides-filter-status">
+            r#"<div class="guides-filter-status" id="guides-list">
           <span>{}</span>
           <div class="guides-filter-actions">
+            {view_toggle_html}
             <a href="/?q={}">{} &rarr;</a>
           </div>
         </div>"#,
@@ -4126,9 +4130,11 @@ pub fn render_guides_index_page(
           <ul class="guides-toc-list">{toc_links}</ul>
           <a class="guides-toc-top" href="#guides-top">&uarr; {back_top}</a>
         </aside>
-        <div class="guides-directory-main">{featured_strip}{bands}</div>
+        <div class="guides-directory-main">{featured_strip}<div class="guides-list-bar" id="guides-list"><span class="guides-list-heading">{browse_heading}</span>{view_toggle_html}</div>{bands}</div>
       </div>"##,
             featured_strip = featured_strip,
+            browse_heading = esc(ui.home_browse_by_topic),
+            view_toggle_html = view_toggle_html,
             jump_lbl = esc(ui.guides_jump_topics),
             total_guides = all_guides.len(),
             jump_links = jump_links,
@@ -9103,7 +9109,7 @@ pub fn render_tools_index_page(viewer: Option<&ViewerSession>) -> ApiResult<Stri
             "/tools/form-helper",
             "form-helper",
             "Wareki converter & Japanese paper-form helper",
-            "Convert exact Western & Wareki era dates (Reiwa to Meiji) and walk through Japan\u{2019}s 5 scariest government forms field by field.",
+            "Convert Western and Wareki era dates (Reiwa to Meiji) and view annotated field-by-field guides for key government forms.",
         ),
         tool_card(
             "/tools/mail-decoder",
@@ -9131,7 +9137,7 @@ pub fn render_tools_index_page(viewer: Option<&ViewerSession>) -> ApiResult<Stri
             "/checklist",
             "checklist",
             "My Japan checklist",
-            "Get matched guides, urgent alerts, counter packets, and ward links tailored to your household — nothing saved.",
+            "Matched guides, urgent deadlines, counter packets, and city office links for your household.",
         ),
         tool_card(
             "/calendar",
@@ -9442,7 +9448,7 @@ pub fn render_pr_points_page(
     let ui = i18n::ui(lang);
     let (page_title, page_lead) = i18n::localized_tool_title_summary("pr-points", lang).unwrap_or((
         "Permanent Residency & HSP points calculator",
-        "Estimate your Highly Skilled Professional score under official Immigration rules. Nothing you enter is saved.",
+        "Estimate your Highly Skilled Professional score under official Immigration Services Agency rules.",
     ));
     let err_html = render_calc_error_banner(error);
     let split_cls = if result.is_some() {
@@ -9906,7 +9912,7 @@ pub fn render_loan_finder_page(
     let (page_title, page_lead) =
         i18n::localized_tool_title_summary("loan-finder", lang).unwrap_or((
             "Foreigner-friendly loan finder & rate comparator",
-            "Compare verified Japanese lenders for mortgages, solar/reform, cars, education, and startups by visa status, Japanese ability, LTV rules, and total interest. Nothing you enter is saved.",
+            "Compare Japanese lenders for mortgages, solar/renovation, auto, education, and startup loans by visa status, language requirements, LTV rules, and total interest.",
         ));
     let err_html = render_calc_error_banner(error);
     let cur_purpose = post_input
