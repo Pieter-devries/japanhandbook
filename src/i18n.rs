@@ -356,6 +356,7 @@ pub struct UiStrings {
     pub error_heading_404: &'static str,
     pub error_heading_422: &'static str,
     pub error_heading_generic: &'static str,
+    pub extras_furusato_btn: &'static str,
     pub extras_take_home_btn: &'static str,
     pub extras_movein_btn: &'static str,
     pub extras_decode_btn: &'static str,
@@ -572,6 +573,7 @@ const STRINGS_EN: UiStrings = UiStrings {
     error_heading_404: "Page not found",
     error_heading_422: "Personal ID numbers are not accepted",
     error_heading_generic: "Something went wrong",
+    extras_furusato_btn: "Calculate safe limit",
     extras_take_home_btn: "Calculate take-home pay",
     extras_movein_btn: "Estimate move-in cash",
     extras_decode_btn: "Decode",
@@ -788,6 +790,7 @@ const STRINGS_ZH_HANS: UiStrings = UiStrings {
     error_heading_404: "未找到该页面",
     error_heading_422: "请勿提交个人编号（My Number）",
     error_heading_generic: "请求无法完成",
+    extras_furusato_btn: "计算安全额度",
     extras_take_home_btn: "计算税后收入",
     extras_movein_btn: "估算搬家初期费用",
     extras_decode_btn: "解码信件",
@@ -1004,6 +1007,7 @@ const STRINGS_JA: UiStrings = UiStrings {
     error_heading_404: "ページが見つかりません",
     error_heading_422: "マイナンバー（個人番号）は入力できません",
     error_heading_generic: "エラーが発生しました",
+    extras_furusato_btn: "上限額・残り枠を試算",
     extras_take_home_btn: "手取り給与を計算",
     extras_movein_btn: "初期費用を試算",
     extras_decode_btn: "郵便物を調べる",
@@ -1687,6 +1691,7 @@ mod tests {
             }
 
             for tool in [
+                "furusato",
                 "take-home",
                 "movein-cost",
                 "mail-decoder",

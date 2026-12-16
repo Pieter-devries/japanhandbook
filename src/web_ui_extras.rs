@@ -63,6 +63,7 @@ fn resolve_tool_title(slug: &str, lang: ReaderLang) -> String {
         }
     }
     match slug {
+        "furusato" => "Furusato Nozei limit & remaining room calculator".to_string(),
         "take-home" => "Take-home pay calculator".to_string(),
         "movein-cost" => "Move-in cost estimator".to_string(),
         "moveout-cost" => "Move-out cost estimator".to_string(),
@@ -523,7 +524,7 @@ fn render_furusato_panel(res: &Value) -> String {
         <div class="panel stack">
           <div class="panel-head">
             <h2>Furusato Nozei donation allowance</h2>
-            <a class="meta-link" href="/calendar?filter=taxes">Deadlines &amp; .ics &rarr;</a>
+            <a class="meta-link" href="/tools/furusato">Have a Gensen slip, mortgage credit, or RSUs? Open dedicated Furusato calculator &rarr;</a>
           </div>
           <div class="breakdown-list">
             <div class="breakdown-row"><div><strong>Recommended safe cap</strong><div class="meta">Includes ¥4,000 buffer rounded down to ¥1,000</div></div><span><strong>{safe}</strong></span></div>
@@ -739,6 +740,1210 @@ pub fn render_take_home_page(
         nav_tools = esc(ui.nav_tools),
         page_title = esc(page_title),
         page_lead = esc(page_lead),
+    );
+
+    Ok(layout(page_title, "tools", "", "", viewer, &body))
+}
+
+// =============================================================================
+// 1B. Dedicated Furusato Nozei Limit & Remaining Room Calculator (/tools/furusato)
+// =============================================================================
+
+fn build_furusato_url(mode: &str, lang: ReaderLang, extra: &[(&str, &str)]) -> String {
+    let mut params: Vec<(&str, &str)> = Vec::new();
+    if mode == "gensen" {
+        params.push(("mode", "gensen"));
+    }
+    params.extend_from_slice(extra);
+    if lang != ReaderLang::En {
+        params.push(("lang", lang.code()));
+    }
+    if params.is_empty() {
+        "/tools/furusato".to_string()
+    } else {
+        let qs: Vec<String> = params
+            .iter()
+            .map(|(k, v)| format!("{}={}", url_enc(k), url_enc(v)))
+            .collect();
+        format!("/tools/furusato?{}", qs.join("&"))
+    }
+}
+
+fn render_furusato_form(prefill: Option<&Value>, result: Option<&Value>) -> String {
+    let lang = i18n::current_reader_lang();
+    let ui = i18n::ui(lang);
+    let src = result.and_then(|r| r.get("inputs")).or(prefill);
+
+    let mode_raw = form_val(src, "mode", "quick").to_ascii_lowercase();
+    let is_gensen = matches!(
+        mode_raw.as_str(),
+        "gensen" | "slip" | "gensen_choshuhyo" | "exact"
+    );
+    let mode_val = if is_gensen { "gensen" } else { "quick" };
+
+    let sal_present = src
+        .and_then(|v| v.get("annual_salary_yen"))
+        .and_then(Value::as_str)
+        .is_some_and(|s| !s.trim().is_empty())
+        || src
+            .and_then(|v| v.get("annual_salary_yen"))
+            .is_some_and(Value::is_number);
+    let salary_raw = if sal_present {
+        form_val(src, "annual_salary_yen", "7500000")
+    } else {
+        form_val(src, "annual_gross_yen", "7500000")
+    };
+    let bonus_raw = form_val(src, "bonus_annual_yen", "0");
+    let default_pref = if src.is_none() {
+        crate::areas::current_reader_city()
+            .map(|a| a.prefecture.to_ascii_lowercase())
+            .unwrap_or_else(|| "tokyo".to_string())
+    } else {
+        "tokyo".to_string()
+    };
+    let pref_from_src = form_val(src, "prefecture", "");
+    let pref = if !pref_from_src.is_empty() {
+        pref_from_src
+    } else {
+        form_val(src, "pref", &default_pref)
+    }
+    .to_ascii_lowercase();
+    let emp_mode = form_val(src, "employment_mode", "employee").to_ascii_lowercase();
+    let tax_year = form_val(src, "tax_year", "2026");
+
+    let ideco_raw = form_val(src, "ideco_monthly_yen", "0");
+    let deps_raw = form_val(src, "dependents", "0");
+    let has_spouse = form_bool(src, "has_spouse", false);
+    let age_40_to_64 = form_bool(src, "age_40_to_64", false);
+    let blue_ret = form_bool(src, "blue_return_650k", false);
+
+    // Gensen slip boxes default to readable example values when opening blank ?mode=gensen tab,
+    // while preserving explicit partial/invalid submissions intact.
+    let slip_has_any = src.is_some_and(|v| {
+        [
+            "slip_gross_yen",
+            "slip_after_earned_yen",
+            "slip_total_deductions_yen",
+            "slip_mortgage_credit_yen",
+        ]
+        .iter()
+        .any(|k| {
+            v.get(k)
+                .and_then(Value::as_str)
+                .is_some_and(|s| !s.trim().is_empty())
+                || v.get(k).is_some_and(Value::is_number)
+        })
+    });
+    let slip_gross = if slip_has_any {
+        let raw = form_val(src, "slip_gross_yen", "");
+        if raw == "0" { String::new() } else { raw }
+    } else {
+        "9500000".to_string()
+    };
+    let slip_after = if slip_has_any {
+        form_val(src, "slip_after_earned_yen", "")
+    } else {
+        "7550000".to_string()
+    };
+    let slip_ded = if slip_has_any {
+        form_val(src, "slip_total_deductions_yen", "0")
+    } else {
+        "1820000".to_string()
+    };
+    let slip_mort = if slip_has_any {
+        form_val(src, "slip_mortgage_credit_yen", "0")
+    } else {
+        "0".to_string()
+    };
+
+    let mort_credit = form_val(src, "mortgage_credit_yen", "0");
+    let mort_year1 = form_bool(src, "mortgage_year_1", false);
+    let medical = form_val(src, "medical_expenses_yen", "0");
+    let insurance = form_val(src, "insurance_deduction_yen", "0");
+    let other_inc = form_val(src, "other_income_yen", "0");
+
+    let donated = form_val(src, "already_donated_yen", "0");
+    let towns_str = form_val(src, "municipalities_count", "0");
+    let towns_num: u32 = if towns_str == "6+" {
+        6
+    } else {
+        towns_str.trim().parse::<u32>().unwrap_or(0)
+    };
+
+    let open_adv = mort_credit != "0"
+        || ideco_raw != "0"
+        || medical != "0"
+        || insurance != "0"
+        || other_inc != "0"
+        || mort_year1
+        || tax_year == "2025"
+        || age_40_to_64
+        || blue_ret
+        || has_spouse
+        || deps_raw != "0";
+    let adv_open = if open_adv { " open" } else { "" };
+
+    let (
+        sal_lbl,
+        bon_lbl,
+        pref_lbl,
+        work_lbl,
+        emp_opt,
+        free_opt,
+        slip_title,
+        slip_sub,
+        b1_jp,
+        b1_en,
+        b2_jp,
+        b2_en,
+        b3_jp,
+        b3_en,
+        b4_jp,
+        b4_en,
+        donated_lbl,
+        towns_lbl,
+        drawer_title,
+        show_lbl,
+        hide_lbl,
+        mort_lbl,
+        ideco_lbl,
+        med_lbl,
+        rsu_lbl,
+        ins_lbl,
+        mort_y1_lbl,
+        spouse_lbl,
+        deps_lbl,
+        age40_lbl,
+        blue_lbl,
+        year_lbl,
+    ) = match lang {
+        ReaderLang::Ja => (
+            "年間給与（基本給・年俸 ¥）",
+            "年間賞与（ボーナス ¥）",
+            "都道府県（協会けんぽ料率）",
+            "働き方",
+            "会社員（給与所得）",
+            "個人事業主・フリーランス",
+            "源泉徴収票の4つの数字（番号どおりに入力）",
+            "12月配布の源泉徴収票と照合",
+            "支払金額",
+            "年収総額",
+            "給与所得控除後の金額",
+            "給与所得",
+            "所得控除の額の合計額",
+            "控除合計",
+            "住宅借入金等特別控除の額",
+            "住宅ローン控除",
+            "今年の寄附済み額（¥）",
+            "今年の寄附先自治体数（同一自治体は1つ）",
+            "控除・追加収入の調整（住宅ローン・医療費・RSU・iDeCo）",
+            "開く",
+            "閉じる",
+            "住宅ローン控除 年間控除額（¥）",
+            "毎月の iDeCo 掛金（¥/月）",
+            "年間の医療費（10万円超が対象 ¥）",
+            "RSU・株式譲渡・副業所得（¥）",
+            "生命・地震保険料控除（¥）",
+            "住宅ローン控除の1年目（確定申告が必須）",
+            "配偶者控除の対象配偶者あり",
+            "扶養親族（16歳以上）の人数",
+            "40〜64歳（介護保険料を加算）",
+            "青色申告特別控除（65万円）を適用",
+            "税制年度",
+        ),
+        ReaderLang::ZhHans => (
+            "年度基本工资（¥ 日元）",
+            "年度奖金（¥ 日元）",
+            "都道府县（协会健保费率）",
+            "工作身份",
+            "公司职员（薪资所得）",
+            "自由职业 / 个体户",
+            "源泉征收票四栏对照（按编号填入）",
+            "核对年底发放的源泉征收票",
+            "支払金額",
+            "税前总收入",
+            "給与所得控除後の金額",
+            "扣除后所得",
+            "所得控除の額の合計額",
+            "所得扣除合计",
+            "住宅借入金等特別控除の額",
+            "房贷税收抵免",
+            "今年已捐赠金额（¥）",
+            "今年已捐自治体数量（同市町村重复捐赠只算 1 个）",
+            "可选调整项（房贷抵免・医疗费・股票期权・iDeCo）",
+            "展开",
+            "收起",
+            "房贷年度税收抵免额（¥）",
+            "每月 iDeCo 缴存额（¥/月）",
+            "全年自付医疗费（超出 10 万部分可抵扣 ¥）",
+            "RSU 股权 / 投资 / 副业所得（¥）",
+            "人寿与地震保险扣除额（¥）",
+            "首次申报房贷税收抵免（须确定申告，一站式特例失效）",
+            "适用配偶税收扣除",
+            "符合条件抚养亲属人数（16 岁以上）",
+            "40–64 岁（计入看护保险费）",
+            "适用蓝色申告 65 万日元扣除",
+            "税制年度",
+        ),
+        ReaderLang::En => (
+            "Annual base salary (¥ JPY)",
+            "Annual bonus (¥ JPY)",
+            "Prefecture (Kyokai Kenpo rate)",
+            "Work status",
+            "Employee (Shakai Hoken)",
+            "Freelancer / Sole Proprietor",
+            "Visual Gensen Choshuhyo Finder (給与所得の源泉徴収票)",
+            "Match numbered boxes 1–4 on your December withholding slip",
+            "支払金額",
+            "Gross pay",
+            "給与所得控除後の金額",
+            "After earned ded.",
+            "所得控除の額の合計額",
+            "Total deductions",
+            "住宅借入金等特別控除の額",
+            "Mortgage credit",
+            "Already donated this year (¥)",
+            "Municipalities donated to this year (same town twice counts as 1)",
+            "Optional adjustments (Mortgage credit, Medical, RSUs, iDeCo)",
+            "Show",
+            "Hide",
+            "Annual Mortgage Credit (住宅ローン控除 ¥)",
+            "Monthly iDeCo contribution (¥/mo)",
+            "Annual Medical Expenses (医療費控除対象 ¥)",
+            "RSUs / Stock / Side Income (¥)",
+            "Life / Earthquake Insurance Deduction (¥)",
+            "First year claiming a mortgage credit (requires Kakutei Shinkoku, voids One-Stop)",
+            "Qualifying spouse deduction",
+            "Qualifying dependents (aged 16+)",
+            "Aged 40–64 (adds Nursing Care insurance)",
+            "Blue Return ¥650k e-Tax deduction",
+            "Tax rule year",
+        ),
+    };
+
+    let form_action = if lang == ReaderLang::En {
+        "/tools/furusato#result".to_string()
+    } else {
+        format!("/tools/furusato?lang={}#result", url_enc(lang.code()))
+    };
+    let reset_href = build_furusato_url(mode_val, lang, &[]);
+
+    let (p_tyo_lbl, p_kng_lbl, p_sai_lbl, p_chb_lbl, p_osa_lbl, p_kyo_lbl, p_hyo_lbl, y26_opt, y25_opt) = match lang {
+        ReaderLang::Ja => (
+            "東京都 (4.925%)",
+            "神奈川県 (4.960%)",
+            "埼玉県 (4.835%)",
+            "千葉県 (4.865%)",
+            "大阪府 (5.065%)",
+            "京都府 (4.945%)",
+            "兵庫県 (5.060%)",
+            "2026年 (基礎控除104万円)",
+            "2025年",
+        ),
+        ReaderLang::ZhHans => (
+            "东京都 (4.925%)",
+            "神奈川县 (4.960%)",
+            "埼玉县 (4.835%)",
+            "千叶县 (4.865%)",
+            "大阪府 (5.065%)",
+            "京都府 (4.945%)",
+            "兵库县 (5.060%)",
+            "2026 年 (基础扣除 104 万日元)",
+            "2025 年",
+        ),
+        ReaderLang::En => (
+            "Tokyo (4.925%)",
+            "Kanagawa (4.960%)",
+            "Saitama (4.835%)",
+            "Chiba (4.865%)",
+            "Osaka (5.065%)",
+            "Kyoto (4.945%)",
+            "Hyogo (5.060%)",
+            "2026 (¥1,040k Basic Ded.)",
+            "2025",
+        ),
+    };
+
+    let mode_specific_fields = if is_gensen {
+        format!(
+            r#"<div class="fn-slip-panel">
+          <div class="fn-slip-head">
+            <span class="fn-slip-head-title">{slip_title}</span>
+            <span class="fn-slip-head-sub">{slip_sub}</span>
+          </div>
+          <div class="fn-slip-map" aria-hidden="true">
+            <div class="fn-slip-box fn-slip-box-1">
+              <div class="fn-slip-box-head"><span class="fn-slip-num fn-slip-num-1">1</span><span class="fn-slip-jp" lang="ja">{b1_jp}</span></div>
+              <div class="fn-slip-en">{b1_en}</div>
+            </div>
+            <div class="fn-slip-box fn-slip-box-2">
+              <div class="fn-slip-box-head"><span class="fn-slip-num fn-slip-num-2">2</span><span class="fn-slip-jp" lang="ja">{b2_jp}</span></div>
+              <div class="fn-slip-en">{b2_en}</div>
+            </div>
+            <div class="fn-slip-box fn-slip-box-3">
+              <div class="fn-slip-box-head"><span class="fn-slip-num fn-slip-num-3">3</span><span class="fn-slip-jp" lang="ja">{b3_jp}</span></div>
+              <div class="fn-slip-en">{b3_en}</div>
+            </div>
+            <div class="fn-slip-box fn-slip-box-4">
+              <div class="fn-slip-box-head"><span class="fn-slip-num fn-slip-num-4">4</span><span class="fn-slip-jp" lang="ja">{b4_jp}</span></div>
+              <div class="fn-slip-en">{b4_en}</div>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="fn-box1" class="fn-slip-label"><span class="fn-slip-num fn-slip-num-1">1</span><span><span lang="ja">{b1_jp}</span> ({b1_en})</span></label>
+              <div class="input-affix">
+                <span>&yen;</span>
+                <input id="fn-box1" name="slip_gross_yen" type="text" inputmode="numeric" autocomplete="off" class="input-yen" value="{sg}" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="fn-box2" class="fn-slip-label"><span class="fn-slip-num fn-slip-num-2">2</span><span><span lang="ja">{b2_jp}</span> ({b2_en})</span></label>
+              <div class="input-affix">
+                <span>&yen;</span>
+                <input id="fn-box2" name="slip_after_earned_yen" type="text" inputmode="numeric" autocomplete="off" class="input-yen" value="{sa}" required />
+              </div>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="fn-box3" class="fn-slip-label"><span class="fn-slip-num fn-slip-num-3">3</span><span><span lang="ja">{b3_jp}</span> ({b3_en})</span></label>
+              <div class="input-affix">
+                <span>&yen;</span>
+                <input id="fn-box3" name="slip_total_deductions_yen" type="text" inputmode="numeric" autocomplete="off" class="input-yen" value="{sd}" required />
+              </div>
+            </div>
+            <div class="field">
+              <label for="fn-box4" class="fn-slip-label"><span class="fn-slip-num fn-slip-num-4">4</span><span><span lang="ja">{b4_jp}</span> ({b4_en})</span></label>
+              <div class="input-affix">
+                <span>&yen;</span>
+                <input id="fn-box4" name="slip_mortgage_credit_yen" type="text" inputmode="numeric" autocomplete="off" class="input-yen" value="{sm}" />
+              </div>
+            </div>
+          </div>
+        </div>"#,
+            slip_title = esc(slip_title),
+            slip_sub = esc(slip_sub),
+            b1_jp = esc(b1_jp),
+            b1_en = esc(b1_en),
+            b2_jp = esc(b2_jp),
+            b2_en = esc(b2_en),
+            b3_jp = esc(b3_jp),
+            b3_en = esc(b3_en),
+            b4_jp = esc(b4_jp),
+            b4_en = esc(b4_en),
+            sg = esc(&format_int_commas(&slip_gross)),
+            sa = esc(&format_int_commas(&slip_after)),
+            sd = esc(&format_int_commas(&slip_ded)),
+            sm = esc(&format_int_commas(&slip_mort)),
+        )
+    } else {
+        format!(
+            r#"<div class="field-row">
+          <div class="field">
+            <label for="fn-salary">{sal_lbl}</label>
+            <div class="input-affix">
+              <span>&yen;</span>
+              <input id="fn-salary" name="annual_salary_yen" type="text" inputmode="numeric" autocomplete="off" class="input-yen" value="{sal}" required />
+            </div>
+          </div>
+          <div class="field">
+            <label for="fn-bonus">{bon_lbl}</label>
+            <div class="input-affix">
+              <span>&yen;</span>
+              <input id="fn-bonus" name="bonus_annual_yen" type="text" inputmode="numeric" autocomplete="off" class="input-yen" value="{bon}" />
+            </div>
+          </div>
+        </div>
+        <div class="field-row">
+          <fieldset class="question">
+            <legend class="question-legend">{work_lbl}</legend>
+            <div class="choice-pill-group">
+              <label class="choice-pill"><input type="radio" name="employment_mode" value="employee"{emp_chk} /><span>{emp_opt}</span></label>
+              <label class="choice-pill"><input type="radio" name="employment_mode" value="freelancer"{free_chk} /><span>{free_opt}</span></label>
+            </div>
+          </fieldset>
+          <div class="field">
+            <label for="fn-pref">{pref_lbl}</label>
+            <select id="fn-pref" name="prefecture">
+              <option value="tokyo"{p_tyo}>{p_tyo_lbl}</option>
+              <option value="kanagawa"{p_kng}>{p_kng_lbl}</option>
+              <option value="saitama"{p_sai}>{p_sai_lbl}</option>
+              <option value="chiba"{p_chb}>{p_chb_lbl}</option>
+              <option value="osaka"{p_osa}>{p_osa_lbl}</option>
+              <option value="kyoto"{p_kyo}>{p_kyo_lbl}</option>
+              <option value="hyogo"{p_hyo}>{p_hyo_lbl}</option>
+            </select>
+          </div>
+        </div>"#,
+            sal_lbl = esc(sal_lbl),
+            bon_lbl = esc(bon_lbl),
+            work_lbl = esc(work_lbl),
+            emp_opt = esc(emp_opt),
+            free_opt = esc(free_opt),
+            pref_lbl = esc(pref_lbl),
+            sal = esc(&format_int_commas(&salary_raw)),
+            bon = esc(&format_int_commas(&bonus_raw)),
+            emp_chk = checked_attr(emp_mode != "freelancer"),
+            free_chk = checked_attr(emp_mode == "freelancer"),
+            p_tyo = selected_attr(pref == "tokyo"),
+            p_kng = selected_attr(pref == "kanagawa"),
+            p_sai = selected_attr(pref == "saitama"),
+            p_chb = selected_attr(pref == "chiba"),
+            p_osa = selected_attr(pref == "osaka"),
+            p_kyo = selected_attr(pref == "kyoto"),
+            p_hyo = selected_attr(pref == "hyogo"),
+            p_tyo_lbl = esc(p_tyo_lbl),
+            p_kng_lbl = esc(p_kng_lbl),
+            p_sai_lbl = esc(p_sai_lbl),
+            p_chb_lbl = esc(p_chb_lbl),
+            p_osa_lbl = esc(p_osa_lbl),
+            p_kyo_lbl = esc(p_kyo_lbl),
+            p_hyo_lbl = esc(p_hyo_lbl),
+        )
+    };
+
+    let mut town_pills = String::new();
+    for (val, label, active) in [
+        ("0", "0", towns_num == 0),
+        ("1", "1", towns_num == 1),
+        ("2", "2", towns_num == 2),
+        ("3", "3", towns_num == 3),
+        ("4", "4", towns_num == 4),
+        ("5", "5", towns_num == 5),
+        ("6", "6+", towns_num >= 6),
+    ] {
+        town_pills.push_str(&format!(
+            r#"<label class="choice-pill"><input type="radio" name="municipalities_count" value="{val}"{} /><span>{label}</span></label>"#,
+            checked_attr(active),
+        ));
+    }
+
+    let quick_extra_drawer_fields = if is_gensen {
+        String::new()
+    } else {
+        format!(
+            r#"<div class="field-row">
+              <div class="field">
+                <label for="fn-mort">{mort_lbl}</label>
+                <div class="input-affix">
+                  <span>&yen;</span>
+                  <input id="fn-mort" name="mortgage_credit_yen" type="text" inputmode="numeric" autocomplete="off" class="input-yen" value="{mort}" />
+                </div>
+              </div>
+              <div class="field">
+                <label for="fn-ideco">{ideco_lbl}</label>
+                <div class="input-affix">
+                  <span>&yen;</span>
+                  <input id="fn-ideco" name="ideco_monthly_yen" type="text" inputmode="numeric" autocomplete="off" class="input-yen" value="{ideco}" />
+                </div>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="fn-year">{year_lbl}</label>
+                <select id="fn-year" name="tax_year">
+                  <option value="2026"{y26}>{y26_opt}</option>
+                  <option value="2025"{y25}>{y25_opt}</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="fn-deps">{deps_lbl}</label>
+                <input id="fn-deps" name="dependents" type="number" min="0" max="15" step="1" value="{deps}" />
+              </div>
+            </div>
+            <div class="calc-check-grid">
+              <label class="option-card"><input type="checkbox" name="has_spouse" value="true"{sp_chk} /><span class="option-text">{spouse_lbl}</span></label>
+              <label class="option-card"><input type="checkbox" name="age_40_to_64" value="true"{a40_chk} /><span class="option-text">{age40_lbl}</span></label>
+              <label class="option-card"><input type="checkbox" name="blue_return_650k" value="true"{br_chk} /><span class="option-text">{blue_lbl}</span></label>
+            </div>"#,
+            mort_lbl = esc(mort_lbl),
+            ideco_lbl = esc(ideco_lbl),
+            year_lbl = esc(year_lbl),
+            deps_lbl = esc(deps_lbl),
+            spouse_lbl = esc(spouse_lbl),
+            age40_lbl = esc(age40_lbl),
+            blue_lbl = esc(blue_lbl),
+            mort = esc(&format_int_commas(&mort_credit)),
+            ideco = esc(&format_int_commas(&ideco_raw)),
+            y26 = selected_attr(tax_year != "2025"),
+            y25 = selected_attr(tax_year == "2025"),
+            y26_opt = esc(y26_opt),
+            y25_opt = esc(y25_opt),
+            deps = esc(&deps_raw),
+            sp_chk = checked_attr(has_spouse),
+            a40_chk = checked_attr(age_40_to_64),
+            br_chk = checked_attr(blue_ret),
+        )
+    };
+
+    let gensen_household_row = if is_gensen {
+        format!(
+            r#"<div class="field-row">
+              <div class="field">
+                <label for="fn-year">{year_lbl}</label>
+                <select id="fn-year" name="tax_year">
+                  <option value="2026"{y26}>{y26_opt}</option>
+                  <option value="2025"{y25}>{y25_opt}</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="fn-deps">{deps_lbl}</label>
+                <input id="fn-deps" name="dependents" type="number" min="0" max="15" step="1" value="{deps}" />
+              </div>
+            </div>
+            <div class="calc-check-grid">
+              <label class="option-card"><input type="checkbox" name="has_spouse" value="true"{sp_chk} /><span class="option-text">{spouse_lbl}</span></label>
+            </div>"#,
+            year_lbl = esc(year_lbl),
+            deps_lbl = esc(deps_lbl),
+            spouse_lbl = esc(spouse_lbl),
+            y26 = selected_attr(tax_year != "2025"),
+            y25 = selected_attr(tax_year == "2025"),
+            y26_opt = esc(y26_opt),
+            y25_opt = esc(y25_opt),
+            deps = esc(&deps_raw),
+            sp_chk = checked_attr(has_spouse),
+        )
+    } else {
+        String::new()
+    };
+
+    format!(
+        r#"<form method="POST" action="{form_action}" class="flow-form">
+        <input type="hidden" name="mode" value="{mode_val}" />
+        {mode_specific_fields}
+        <div class="field-row">
+          <div class="field">
+            <label for="fn-donated">{donated_lbl}</label>
+            <div class="input-affix">
+              <span>&yen;</span>
+              <input id="fn-donated" name="already_donated_yen" type="text" inputmode="numeric" autocomplete="off" class="input-yen" value="{donated}" />
+            </div>
+          </div>
+          <fieldset class="question">
+            <legend class="question-legend">{towns_lbl}</legend>
+            <div class="choice-pill-group">{town_pills}</div>
+          </fieldset>
+        </div>
+
+        <details class="fn-drawer"{adv_open}>
+          <summary class="fn-drawer-summary">
+            <span class="fn-drawer-title">{drawer_title}</span>
+            <span class="fn-drawer-toggle">
+              <span class="fn-lbl-closed">{show_lbl}</span>
+              <span class="fn-lbl-open">{hide_lbl}</span>
+              <svg class="fn-drawer-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" /></svg>
+            </span>
+          </summary>
+          <div class="fn-drawer-body">
+            {quick_extra_drawer_fields}
+            {gensen_household_row}
+            <div class="field-row">
+              <div class="field">
+                <label for="fn-med">{med_lbl}</label>
+                <div class="input-affix">
+                  <span>&yen;</span>
+                  <input id="fn-med" name="medical_expenses_yen" type="text" inputmode="numeric" autocomplete="off" class="input-yen" value="{med}" />
+                </div>
+              </div>
+              <div class="field">
+                <label for="fn-rsu">{rsu_lbl}</label>
+                <div class="input-affix">
+                  <span>&yen;</span>
+                  <input id="fn-rsu" name="other_income_yen" type="text" inputmode="numeric" autocomplete="off" class="input-yen" value="{rsu}" />
+                </div>
+              </div>
+            </div>
+            <div class="field">
+              <label for="fn-ins">{ins_lbl}</label>
+              <div class="input-affix">
+                <span>&yen;</span>
+                <input id="fn-ins" name="insurance_deduction_yen" type="text" inputmode="numeric" autocomplete="off" class="input-yen" value="{ins}" />
+              </div>
+            </div>
+            <label class="option-card"><input type="checkbox" name="mortgage_year_1" value="true"{mort_y1_chk} /><span class="option-text">{mort_y1_lbl}</span></label>
+          </div>
+        </details>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary btn-block btn-lg">{submit_lbl}</button>
+          <a class="back-link" href="{reset_href}">{reset_lbl}</a>
+        </div>
+      </form>"#,
+        form_action = esc(&form_action),
+        donated_lbl = esc(donated_lbl),
+        donated = esc(&format_int_commas(&donated)),
+        towns_lbl = esc(towns_lbl),
+        drawer_title = esc(drawer_title),
+        show_lbl = esc(show_lbl),
+        hide_lbl = esc(hide_lbl),
+        med_lbl = esc(med_lbl),
+        med = esc(&format_int_commas(&medical)),
+        rsu_lbl = esc(rsu_lbl),
+        rsu = esc(&format_int_commas(&other_inc)),
+        ins_lbl = esc(ins_lbl),
+        ins = esc(&format_int_commas(&insurance)),
+        mort_y1_lbl = esc(mort_y1_lbl),
+        mort_y1_chk = checked_attr(mort_year1),
+        submit_lbl = esc(ui.extras_furusato_btn),
+        reset_href = esc(&reset_href),
+        reset_lbl = esc(ui.reset_btn),
+    )
+}
+
+fn render_furusato_result(res: &Value) -> String {
+    let lang = i18n::current_reader_lang();
+    let s = &res["summary"];
+    let f = &res["filing"];
+
+    let hard_cap = u64_at(s, "hard_cap_yen");
+    let donated = u64_at(s, "already_donated_yen");
+    let remaining = u64_at(s, "remaining_safe_yen");
+    let over_hard = u64_at(s, "over_hard_cap_yen");
+    let net_cost = u64_at(s, "net_cost_yen");
+    let marginal = f64_at(s, "marginal_tax_rate_pct");
+
+    let safe_str = yen_from_val(s, "safe_cap_yen");
+    let hard_str = yen_from_val(s, "hard_cap_yen");
+    let donated_str = yen_from_val(s, "already_donated_yen");
+    let rem_str = yen_from_val(s, "remaining_safe_yen");
+    let over_str = yen_from_val(s, "over_hard_cap_yen");
+    let buf_str = yen_from_val(s, "safety_buffer_yen");
+    let cost_str = yen_from_val(s, "net_cost_yen");
+
+    let max_prog = hard_cap.max(donated).max(1);
+    let val_prog = donated.min(max_prog);
+    let pct_prog = ((val_prog as f64) / (max_prog as f64) * 100.0).round() as u64;
+
+    let one_stop_ok = f
+        .get("one_stop_eligible")
+        .and_then(Value::as_bool)
+        .unwrap_or(false);
+    let towns_used = f
+        .get("municipalities_count")
+        .and_then(Value::as_u64)
+        .unwrap_or(0);
+    let towns_left = f
+        .get("towns_remaining")
+        .and_then(Value::as_u64)
+        .unwrap_or(0);
+    let localized_reason_for = |code: &str| -> Option<&'static str> {
+        match (lang, code) {
+            (ReaderLang::Ja, "salary_over_20m") => {
+                Some("年収が2,000万円を超えているため（国税庁No.1900・年末調整対象外）")
+            }
+            (ReaderLang::Ja, "freelancer") => {
+                Some("個人事業主・フリーランス所得は確定申告が必要なため")
+            }
+            (ReaderLang::Ja, "over_5_towns") => {
+                Some("寄附先が6自治体以上でワンストップ上限（5自治体）を超えるため")
+            }
+            (ReaderLang::Ja, "mortgage_year_1") => {
+                Some("住宅ローン控除の1年目は確定申告が必須なため")
+            }
+            (ReaderLang::Ja, "medical_deduction") => {
+                Some("医療費控除の適用には確定申告が必要なため")
+            }
+            (ReaderLang::Ja, "other_income_over_200k") => {
+                Some("給与以外の所得（RSU・副業等）が20万円を超えているため（国税庁No.1900）")
+            }
+            (ReaderLang::ZhHans, "salary_over_20m") => {
+                Some("年薪超过 2,000 万日元（按国税厅第 1900 号规定不适用年底调整）")
+            }
+            (ReaderLang::ZhHans, "freelancer") => Some("自由职业或个体营业所得须办理确定申告"),
+            (ReaderLang::ZhHans, "over_5_towns") => Some("年度捐赠自治体达到 6 个及以上，超出 5 个限制"),
+            (ReaderLang::ZhHans, "mortgage_year_1") => Some("首次申报房贷税收抵免须办理确定申告"),
+            (ReaderLang::ZhHans, "medical_deduction") => Some("申报医疗费扣除须办理确定申告"),
+            (ReaderLang::ZhHans, "other_income_over_200k") => {
+                Some("薪资以外所得（RSU 股票、副业等）超过 20 万日元（国税厅第 1900 号）")
+            }
+            _ => None,
+        }
+    };
+    let en_reasons = f.get("reasons").and_then(Value::as_array);
+    let reason_codes = f.get("reason_codes").and_then(Value::as_array);
+    let sep = match lang {
+        ReaderLang::Ja | ReaderLang::ZhHans => "・",
+        ReaderLang::En => "; ",
+    };
+    let mut reasons_str = String::new();
+    if lang != ReaderLang::En {
+        if let Some(codes) = reason_codes {
+            for (idx, c) in codes.iter().enumerate() {
+                let piece = c.as_str().and_then(localized_reason_for).or_else(|| {
+                    en_reasons
+                        .and_then(|arr| arr.get(idx))
+                        .and_then(Value::as_str)
+                });
+                if let Some(txt) = piece {
+                    if !reasons_str.is_empty() {
+                        reasons_str.push_str(sep);
+                    }
+                    reasons_str.push_str(txt);
+                }
+            }
+        }
+    }
+    if reasons_str.is_empty() {
+        if let Some(arr) = en_reasons {
+            for r in arr {
+                if let Some(txt) = r.as_str() {
+                    if !reasons_str.is_empty() {
+                        reasons_str.push_str("; ");
+                    }
+                    reasons_str.push_str(txt);
+                }
+            }
+        }
+    }
+
+    let (
+        hero_eyebrow,
+        hero_sub,
+        cap_lbl,
+        cap_note,
+        lbl_donated,
+        lbl_ceil,
+        lbl_left,
+        lbl_buf,
+        wf_title,
+        wf_total_lbl,
+        cta_form_title,
+        cta_form_body,
+        cta_th_title,
+        cta_th_body,
+        src_title,
+    ) = match lang {
+        ReaderLang::Ja => (
+            "安全寄附残り枠",
+            if over_hard > 0 {
+                format!("法定上限を {over_str} 上回っています")
+            } else if remaining > 0 {
+                format!("12月31日までにあと {rem_str} 安全に寄附できます")
+            } else {
+                format!("安全上限額（{safe_str}）に到達しています")
+            },
+            "安全年間上限",
+            format!("実質自己負担 {cost_str}"),
+            format!("寄附済み: {donated_str}"),
+            format!("法定上限: {hard_str}"),
+            format!("残り安全枠 {rem_str}"),
+            format!("安全余裕 {buf_str}"),
+            "上限額の内訳",
+            "安全年間上限（¥4,000余裕含む）",
+            "ワンストップ特例申請書の記入ガイド",
+            "1月10日必着の申請書欄とマイナンバー記入ポイントを確認します。",
+            "手取り給与・住民税全体の内訳を見る",
+            "社会保険料や2年目の住民税も含めて手取り全体を確認します。",
+            "総務省・国税庁の一次出典",
+        ),
+        ReaderLang::ZhHans => (
+            "今年安全剩余可捐额度",
+            if over_hard > 0 {
+                format!("已超出法定上限 {over_str}")
+            } else if remaining > 0 {
+                format!("12 月 31 日前还可安全捐赠 {rem_str}")
+            } else {
+                format!("已达到安全年度上限（{safe_str}）")
+            },
+            "安全年度上限",
+            format!("实际自付 {cost_str}"),
+            format!("已捐赠：{donated_str}"),
+            format!("法定上限：{hard_str}"),
+            format!("剩余安全额度 {rem_str}"),
+            format!("安全缓冲 {buf_str}"),
+            "上限构成明细",
+            "推荐安全上限（已预留 ¥4,000 缓冲）",
+            "一站式特例申请表填写助手",
+            "查看 1 月 10 日前寄送的一站式特例申请表各栏填写示范。",
+            "查看完整税后工资与住民税明细",
+            "连同社会保险、所得税与第二年住民税一起测算全年到手收入。",
+            "总务省与国税厅官方来源",
+        ),
+        ReaderLang::En => (
+            "Safe remaining room",
+            if over_hard > 0 {
+                format!("Pause donations — {over_str} above estimated statutory ceiling")
+            } else if remaining > 0 {
+                format!("You can safely donate {rem_str} more before Dec 31")
+            } else {
+                format!("Right at your safe annual cap ({safe_str})")
+            },
+            "Safe annual cap",
+            format!("{cost_str} net cost"),
+            format!("Donated: {donated_str}"),
+            format!("Statutory ceiling: {hard_str}"),
+            format!("Safe room left ({rem_str})"),
+            format!("Safety buffer ({buf_str})"),
+            "How your cap is calculated",
+            "Recommended safe cap (incl. ¥4,000 buffer)",
+            "Furusato One-Stop form guide",
+            "Walk through every kanji box before the January 10 submission deadline.",
+            "Compare against full take-home pay",
+            "Check Kyokai Kenpo, Kosei Nenkin, Child Support, and Year-2 Resident Tax.",
+            "Official MIC & NTA primary sources",
+        ),
+    };
+
+    let verdict_html = if over_hard > 0 {
+        let (title, badge, body) = match lang {
+            ReaderLang::Ja => (
+                format!("法定上限を {over_str} 超過"),
+                "自己負担 ¥2,000超",
+                format!("寄附合計が推計法定上限（{hard_str}）を超えると超過分は全額控除対象外になります。{}", if !one_stop_ok { format!(" あわせて確定申告が必要です（{reasons_str}）。") } else { String::new() }),
+            ),
+            ReaderLang::ZhHans => (
+                format!("超出法定上限 {over_str}"),
+                "自付成本超 ¥2,000",
+                format!("捐赠总额超过估算上限（{hard_str}）的部分无法享受全额税额抵扣。{}", if !one_stop_ok { format!(" 同时须办理确定申告（{reasons_str}）。") } else { String::new() }),
+            ),
+            ReaderLang::En => (
+                format!("Over statutory ceiling by {over_str}"),
+                "Costs > ¥2,000",
+                format!("Donations above {hard_str} no longer receive full tax credit.{}", if !one_stop_ok { format!(" Kakutei Shinkoku is also required ({reasons_str}).") } else { String::new() }),
+            ),
+        };
+        format!(
+            r#"<div class="fn-verdict fn-verdict-vermilion">
+              <div class="fn-verdict-head"><span class="fn-verdict-title">{title}</span><span class="fn-verdict-badge">{badge}</span></div>
+              <p class="fn-verdict-body">{body}</p>
+            </div>"#,
+            title = esc(&title),
+            badge = esc(badge),
+            body = esc(&body),
+        )
+    } else if !one_stop_ok {
+        let (title, badge, body) = match lang {
+            ReaderLang::Ja => (
+                "確定申告が必要（ワンストップ特例不可）",
+                "3月15日まで",
+                format!("理由：{reasons_str}。確定申告を行うとワンストップ申請はすべて無効になるため、全寄附分の受領証明書を申告書に含めてください。"),
+            ),
+            ReaderLang::ZhHans => (
+                "必须办理确定申告（无法使用一站式特例）",
+                "3 月 15 日前",
+                format!("触发原因：{reasons_str}。提交确定申告后此前寄出的一站式特例申请将全部作废，须在确定申告中重新填入全部捐赠凭据。"),
+            ),
+            ReaderLang::En => (
+                "Kakutei Shinkoku required (One-Stop N/A)",
+                "File by Mar 15",
+                format!("Triggered by: {reasons_str}. Any One-Stop applications are voided when filing — declare every donation receipt on your tax return."),
+            ),
+        };
+        format!(
+            r#"<div class="fn-verdict fn-verdict-amber">
+              <div class="fn-verdict-head"><span class="fn-verdict-title">{title}</span><span class="fn-verdict-badge">{badge}</span></div>
+              <p class="fn-verdict-body">{body}</p>
+            </div>"#,
+            title = esc(title),
+            badge = esc(badge),
+            body = esc(&body),
+        )
+    } else {
+        let (title, badge, body) = match lang {
+            ReaderLang::Ja => (
+                "ワンストップ特例が利用可能",
+                format!("残り {towns_left}/5自治体 · 1月10日必着"),
+                format!("現在の寄附先：{towns_used}自治体。年間5自治体以内（同一自治体への複数回寄附は1つカウント）かつ医療費控除等で確定申告をしない場合は1月10日必着で特例申請できます。"),
+            ),
+            ReaderLang::ZhHans => (
+                "可使用一站式特例免申告",
+                format!("剩余 {towns_left}/5 个名额 · 1 月 10 日前"),
+                format!("当前已捐 {towns_used} 个自治体。全年合计不超过 5 个自治体（同市町村多次捐赠计 1 个）且无需确定申告时，在 1 月 10 日前提交特例申请即可。"),
+            ),
+            ReaderLang::En => (
+                "One-Stop Exception OK",
+                format!("{towns_left} of 5 towns left · Jan 10"),
+                format!("Donated to {towns_used} municipality(ies) with salary ≤ ¥20,000,000. Keep total towns ≤ 5 (same town twice counts as 1) and submit One-Stop by Jan 10."),
+            ),
+        };
+        format!(
+            r#"<div class="fn-verdict fn-verdict-sage">
+              <div class="fn-verdict-head"><span class="fn-verdict-title">{title}</span><span class="fn-verdict-badge">{badge}</span></div>
+              <p class="fn-verdict-body">{body}</p>
+            </div>"#,
+            title = esc(title),
+            badge = esc(&badge),
+            body = esc(&body),
+        )
+    };
+
+    let is_gensen_res = res["mode"].as_str() == Some("gensen");
+    let ideco_yr = format_yen_ui(u64_at(&res["inputs"], "ideco_monthly_yen") as i64 * 12);
+    let other_inc_str = format_yen_ui(u64_at(&res["inputs"], "other_income_yen") as i64);
+    let mut waterfall_rows = String::new();
+    if let Some(arr) = res.get("waterfall").and_then(Value::as_array) {
+        for item in arr {
+            let code = str_at(item, "code");
+            let en_lbl = str_at(item, "label");
+            let lbl = match (lang, code) {
+                (ReaderLang::Ja, "base") => {
+                    if is_gensen_res {
+                        "源泉徴収票(2)−(3)の基本上限".to_string()
+                    } else {
+                        "給与・世帯の基本上限".to_string()
+                    }
+                }
+                (ReaderLang::Ja, "ideco") => format!("iDeCo（年額{ideco_yr}）"),
+                (ReaderLang::Ja, "med_ins") => "医療費・保険料控除の調整".to_string(),
+                (ReaderLang::Ja, "mortgage") => "住宅ローン控除の住民税繰越".to_string(),
+                (ReaderLang::Ja, "other_income") => format!("RSU・株式・副業所得（+{other_inc_str}）"),
+                (ReaderLang::ZhHans, "base") => {
+                    if is_gensen_res {
+                        "源泉征收票 (2)−(3) 基础上限".to_string()
+                    } else {
+                        "薪资与家庭基础上限".to_string()
+                    }
+                }
+                (ReaderLang::ZhHans, "ideco") => format!("iDeCo 养老金（年缴 {ideco_yr}）"),
+                (ReaderLang::ZhHans, "med_ins") => "医疗费与保险扣除调整".to_string(),
+                (ReaderLang::ZhHans, "mortgage") => "房贷税收抵免住民税结转".to_string(),
+                (ReaderLang::ZhHans, "other_income") => {
+                    format!("RSU 股票 / 副业所得（+{other_inc_str}）")
+                }
+                _ => en_lbl.to_string(),
+            };
+            let kind = str_at(item, "kind");
+            let delta = item.get("delta_yen").and_then(Value::as_i64).unwrap_or(0);
+            let (cls, val_str) = if kind == "base" {
+                ("fn-delta-base", format_yen_ui(delta))
+            } else if delta >= 0 {
+                ("fn-delta-pos", format!("+{}", format_yen_ui(delta)))
+            } else {
+                ("fn-delta-neg", format!("-{}", format_yen_ui(delta.abs())))
+            };
+            waterfall_rows.push_str(&format!(
+                r#"<div class="breakdown-row"><div><span>{lbl}</span></div><span class="{cls}">{val_str}</span></div>"#,
+                lbl = esc(&lbl),
+                val_str = esc(&val_str),
+            ));
+        }
+    }
+    let _ = net_cost;
+
+    let marginal_badge = match lang {
+        ReaderLang::Ja => format!("所得税率 {marginal:.0}%"),
+        ReaderLang::ZhHans => format!("所得税率 {marginal:.0}%"),
+        ReaderLang::En => format!("IT {marginal:.0}%"),
+    };
+
+    let hero_html = format!(
+        r#"<div class="fn-hero-card">
+        <div class="fn-hero-top">
+          <div>
+            <div class="fn-hero-eyebrow">{hero_eyebrow}</div>
+            <div class="fn-hero-amount">{rem_str}</div>
+            <div class="fn-hero-sub">{hero_sub}</div>
+          </div>
+          <div class="fn-hero-cap-box">
+            <div class="fn-hero-cap-lbl">{cap_lbl}</div>
+            <div class="fn-hero-cap-val">{safe_str}</div>
+            <div class="fn-hero-cap-note">{cap_note}</div>
+          </div>
+        </div>
+        <div class="fn-meter-wrap">
+          <div class="fn-meter-head">
+            <span><strong>{lbl_donated}</strong></span>
+            <span><strong>{lbl_ceil}</strong></span>
+          </div>
+          <progress class="fn-meter-progress" max="{max_prog}" value="{val_prog}">{pct_prog}%</progress>
+          <div class="fn-meter-legend">
+            <span><span class="fn-dot fn-dot-indigo"></span>{lbl_donated}</span>
+            <span><span class="fn-dot fn-dot-sage"></span>{lbl_left}</span>
+            <span><span class="fn-dot fn-dot-amber"></span>{lbl_buf}</span>
+          </div>
+        </div>
+        {verdict_html}
+      </div>"#,
+        hero_eyebrow = esc(hero_eyebrow),
+        rem_str = esc(&rem_str),
+        hero_sub = esc(&hero_sub),
+        cap_lbl = esc(cap_lbl),
+        safe_str = esc(&safe_str),
+        cap_note = esc(&cap_note),
+        lbl_donated = esc(&lbl_donated),
+        lbl_ceil = esc(&lbl_ceil),
+        lbl_left = esc(&lbl_left),
+        lbl_buf = esc(&lbl_buf),
+    );
+
+    let waterfall_panel = format!(
+        r#"<section class="result-section">
+        <div class="panel stack">
+          <div class="panel-head">
+            <h2>{wf_title}</h2>
+            <span class="meta">{marginal_badge}</span>
+          </div>
+          <div class="breakdown-list">
+            {waterfall_rows}
+            <div class="breakdown-row"><div><strong>{wf_total_lbl}</strong></div><span class="fn-delta-base"><strong>{safe_str}</strong></span></div>
+          </div>
+        </div>
+      </section>"#,
+        wf_title = esc(wf_title),
+        marginal_badge = esc(&marginal_badge),
+        wf_total_lbl = esc(wf_total_lbl),
+        safe_str = esc(&safe_str),
+    );
+
+    let form_helper_href = if lang == ReaderLang::En {
+        "/tools/form-helper?form=furusato-one-stop".to_string()
+    } else {
+        format!(
+            "/tools/form-helper?form=furusato-one-stop&lang={}",
+            url_enc(lang.code())
+        )
+    };
+    let take_home_href = if lang == ReaderLang::En {
+        "/tools/take-home".to_string()
+    } else {
+        format!("/tools/take-home?lang={}", url_enc(lang.code()))
+    };
+    let handoffs = format!(
+        r#"<a class="cta-card" href="{form_helper_href}">
+        <span class="cta-card-text">
+          <span class="cta-card-title">{cta_form_title}</span>
+          <span class="cta-card-body">{cta_form_body}</span>
+        </span>
+      </a>
+      <a class="cta-card" href="{take_home_href}">
+        <span class="cta-card-text">
+          <span class="cta-card-title">{cta_th_title}</span>
+          <span class="cta-card-body">{cta_th_body}</span>
+        </span>
+      </a>"#,
+        form_helper_href = esc(&form_helper_href),
+        take_home_href = esc(&take_home_href),
+        cta_form_title = esc(cta_form_title),
+        cta_form_body = esc(cta_form_body),
+        cta_th_title = esc(cta_th_title),
+        cta_th_body = esc(cta_th_body),
+    );
+
+    format!(
+        "{hero_html}{waterfall_panel}{}{handoffs}{}{}",
+        render_warnings(res.get("warnings").and_then(Value::as_array)),
+        render_related_guides(res.get("related_guides").and_then(Value::as_array)),
+        render_sources_disclosure(
+            src_title,
+            res.get("official_sources").and_then(Value::as_array)
+        ),
+    )
+}
+
+pub fn render_furusato_page(
+    prefill: Option<&Value>,
+    result: Option<&Value>,
+    error: Option<&str>,
+    viewer: Option<&ViewerSession>,
+) -> ApiResult<String> {
+    let lang = i18n::current_reader_lang();
+    let ui = i18n::ui(lang);
+    let src = result.and_then(|r| r.get("inputs")).or(prefill);
+    let mode_raw = form_val(src, "mode", "quick").to_ascii_lowercase();
+    let is_gensen = matches!(
+        mode_raw.as_str(),
+        "gensen" | "slip" | "gensen_choshuhyo" | "exact"
+    );
+
+    let quick_href = build_furusato_url("quick", lang, &[]);
+    let gensen_href = build_furusato_url("gensen", lang, &[]);
+
+    let (quick_tab_lbl, gensen_tab_lbl) = match lang {
+        ReaderLang::Ja => ("給与から簡易試算", "源泉徴収票で精密試算"),
+        ReaderLang::ZhHans => ("按薪资快速估算", "源泉征收票精确计算"),
+        ReaderLang::En => ("Quick Estimate", "Exact Gensen Slip (源泉徴収票)"),
+    };
+
+    let c1 = build_furusato_url("quick", lang, &[("annual_salary_yen", "7500000"), ("bonus_annual_yen", "2000000"), ("already_donated_yen", "50000"), ("municipalities_count", "3")]);
+    let c2 = build_furusato_url("quick", lang, &[("annual_salary_yen", "18000000"), ("bonus_annual_yen", "6000000"), ("already_donated_yen", "150000"), ("municipalities_count", "2")]);
+    let c3 = build_furusato_url("gensen", lang, &[("slip_gross_yen", "9500000"), ("slip_after_earned_yen", "7550000"), ("slip_total_deductions_yen", "1820000"), ("slip_mortgage_credit_yen", "140000"), ("already_donated_yen", "50000"), ("municipalities_count", "3")]);
+    let c4 = build_furusato_url("quick", lang, &[("annual_salary_yen", "10000000"), ("bonus_annual_yen", "2500000"), ("other_income_yen", "3500000"), ("medical_expenses_yen", "280000"), ("ideco_monthly_yen", "23000"), ("already_donated_yen", "120000"), ("municipalities_count", "4")]);
+
+    let chips = match lang {
+        ReaderLang::Ja => render_chips(&[
+            ("年収950万円・5万円寄附済み", &c1),
+            ("年収2,400万円（ワンストップ不可）", &c2),
+            ("源泉徴収票＋住宅ローン控除", &c3),
+            ("RSU＋医療費控除", &c4),
+        ]),
+        ReaderLang::ZhHans => render_chips(&[
+            ("年薪 950 万 + 已捐 5 万", &c1),
+            ("年薪 2,400 万（须确定申告）", &c2),
+            ("源泉征收票 + 房贷抵免", &c3),
+            ("RSU 股票 + 医疗费扣除", &c4),
+        ]),
+        ReaderLang::En => render_chips(&[
+            ("¥9.5M + ¥50k done", &c1),
+            ("High salary ¥24M (No One-Stop)", &c2),
+            ("Gensen slip + mortgage", &c3),
+            ("RSUs + medical", &c4),
+        ]),
+    };
+
+    let (page_title, page_lead) = i18n::localized_tool_title_summary("furusato", lang).unwrap_or((
+        "Furusato Nozei limit & remaining room calculator",
+        "Calculate your 2026/2025 safe annual limit, remaining room after donations already made, and One-Stop vs. Kakutei Shinkoku eligibility.",
+    ));
+    let err_html = render_error_banner(error);
+    let form_html = render_furusato_form(prefill, result);
+    let split_cls = if result.is_some() {
+        " calc-workspace-split"
+    } else {
+        ""
+    };
+    let edit_jump_lbl = match lang {
+        ReaderLang::Ja => "入力を修正 &darr;",
+        ReaderLang::ZhHans => "修改输入 &darr;",
+        ReaderLang::En => "Edit inputs &darr;",
+    };
+    let result_html = match result {
+        Some(res) => format!(
+            r##"<div id="result" class="calc-result-pane stack">{}<div class="no-print calc-edit-jump"><a class="back-link" href="#edit-inputs">{edit_jump_lbl}</a></div></div>"##,
+            render_furusato_result(res)
+        ),
+        None => String::new(),
+    };
+
+    let q_cls = if !is_gensen {
+        "fn-mode-tab fn-mode-tab-active"
+    } else {
+        "fn-mode-tab"
+    };
+    let g_cls = if is_gensen {
+        "fn-mode-tab fn-mode-tab-active"
+    } else {
+        "fn-mode-tab"
+    };
+
+    let body = format!(
+        r#"<section class="calc-shell stack">
+      <a class="back-link" href="/tools">&larr; {back_tools}</a>
+      <div class="page-header">
+        <p class="flow-step">{nav_tools}</p>
+        <h1>{page_title}</h1>
+        <p class="lead">{page_lead}</p>
+        <div class="fn-mode-tabs no-print" role="navigation" aria-label="Calculation mode">
+          <a class="{q_cls}" href="{quick_href}">{quick_tab_lbl}</a>
+          <a class="{g_cls}" href="{gensen_href}">{gensen_tab_lbl}</a>
+        </div>
+      </div>
+      {chips}
+      {err_html}
+      <div class="calc-workspace{split_cls}">
+        {result_html}
+        <div class="calc-form-pane panel" id="edit-inputs">{form_html}</div>
+      </div>
+    </section>"#,
+        back_tools = esc(ui.back_all_tools),
+        nav_tools = esc(ui.nav_tools),
+        page_title = esc(page_title),
+        page_lead = esc(page_lead),
+        quick_href = esc(&quick_href),
+        quick_tab_lbl = esc(quick_tab_lbl),
+        gensen_href = esc(&gensen_href),
+        gensen_tab_lbl = esc(gensen_tab_lbl),
     );
 
     Ok(layout(page_title, "tools", "", "", viewer, &body))

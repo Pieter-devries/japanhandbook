@@ -140,7 +140,7 @@ enum Commands {
         #[command(subcommand)]
         action: PacketsCmd,
     },
-    /// Interactive civic calculators and checkers (PR points, tax residency, move-out, loan finder, take-home, move-in, mail decoder, medicine checker, form helper)
+    /// Interactive civic calculators and checkers (PR points, tax residency, move-out, loan finder, take-home, furusato, move-in, mail decoder, medicine checker, form helper)
     Tools {
         #[command(subcommand)]
         action: ToolsCmd,
@@ -226,6 +226,11 @@ enum ToolsCmd {
     },
     /// Estimate FY2025/FY2026 take-home pay, social insurance, Year-2 Resident Tax, and Furusato Nozei caps
     TakeHome {
+        #[arg(long)]
+        payload_json: String,
+    },
+    /// Calculate FY2025/FY2026 Furusato Nozei caps (Quick or Gensen Slip), remaining room, and One-Stop eligibility
+    Furusato {
         #[arg(long)]
         payload_json: String,
     },
@@ -1033,6 +1038,14 @@ fn run() -> Result<(), String> {
                     "/api/v1/tools/take-home",
                     &payload_json,
                     "take-home",
+                )?;
+            }
+            ToolsCmd::Furusato { payload_json } => {
+                post_json_and_print(
+                    &cli.url,
+                    "/api/v1/tools/furusato",
+                    &payload_json,
+                    "furusato",
                 )?;
             }
             ToolsCmd::MoveinCost { payload_json } => {

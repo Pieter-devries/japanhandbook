@@ -162,6 +162,7 @@ cmd_smoke() {
     "/checklist"
     "/tools"
     "/tools/take-home"
+    "/tools/furusato"
     "/tools/movein-cost"
     "/tools/mail-decoder"
     "/tools/medicine-checker"

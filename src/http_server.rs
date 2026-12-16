@@ -21,8 +21,8 @@ use crate::my_number_guard::{
 use crate::packets;
 use crate::rate_limit::RateLimiter;
 use crate::services::{
-    auth, calendar, checklist, form_helper, guides, mail_decoder, medicine_checker, movein_cost,
-    phrases, proposals, requests, salary_tax, scam_check, search, tools, vault,
+    auth, calendar, checklist, form_helper, furusato, guides, mail_decoder, medicine_checker,
+    movein_cost, phrases, proposals, requests, salary_tax, scam_check, search, tools, vault,
 };
 use crate::web_ui::{self, ViewerSession, STRICT_ZERO_JS_CSP};
 use crate::web_ui_extras;
@@ -438,6 +438,8 @@ enum RouteKind {
     UiToolLoanFinderPost,
     UiToolTakeHomeGet,
     UiToolTakeHomePost,
+    UiToolFurusatoGet,
+    UiToolFurusatoPost,
     UiToolMoveinCostGet,
     UiToolMoveinCostPost,
     UiToolMailDecoder,
@@ -500,6 +502,7 @@ enum RouteKind {
     ToolMoveoutCostApi,
     ToolLoanFinderApi,
     ToolTakeHomeApi,
+    ToolFurusatoApi,
     ToolMoveinCostApi,
     ToolMailDecoderGetApi,
     ToolMailDecoderPostApi,
@@ -762,6 +765,24 @@ fn match_route(method: &str, pathname: &str, cfg: &Config) -> Option<MatchedRout
         }),
         ("POST", ["tools", "take-home"]) => Some(MatchedRoute {
             kind: RouteKind::UiToolTakeHomePost,
+            bucket: RateBucket::Public,
+            auth: AuthPolicy::None,
+            roles: &[],
+            scopes: &[],
+            max_body_bytes: cfg.max_json_body_bytes,
+            allow_empty_body: true,
+        }),
+        ("GET", ["tools", "furusato"]) => Some(MatchedRoute {
+            kind: RouteKind::UiToolFurusatoGet,
+            bucket: RateBucket::None,
+            auth: AuthPolicy::None,
+            roles: &[],
+            scopes: &[],
+            max_body_bytes: 0,
+            allow_empty_body: true,
+        }),
+        ("POST", ["tools", "furusato"]) => Some(MatchedRoute {
+            kind: RouteKind::UiToolFurusatoPost,
             bucket: RateBucket::Public,
             auth: AuthPolicy::None,
             roles: &[],
@@ -1389,6 +1410,15 @@ fn match_route(method: &str, pathname: &str, cfg: &Config) -> Option<MatchedRout
         }),
         ("POST", ["api", "v1", "tools", "take-home"]) => Some(MatchedRoute {
             kind: RouteKind::ToolTakeHomeApi,
+            bucket: RateBucket::Public,
+            auth: AuthPolicy::None,
+            roles: &[],
+            scopes: &[],
+            max_body_bytes: cfg.max_json_body_bytes,
+            allow_empty_body: false,
+        }),
+        ("POST", ["api", "v1", "tools", "furusato"]) => Some(MatchedRoute {
+            kind: RouteKind::ToolFurusatoApi,
             bucket: RateBucket::Public,
             auth: AuthPolicy::None,
             roles: &[],
@@ -2537,6 +2567,8 @@ fn route_uses_ui_viewer(kind: &RouteKind) -> bool {
             | RouteKind::UiToolLoanFinderPost
             | RouteKind::UiToolTakeHomeGet
             | RouteKind::UiToolTakeHomePost
+            | RouteKind::UiToolFurusatoGet
+            | RouteKind::UiToolFurusatoPost
             | RouteKind::UiToolMoveinCostGet
             | RouteKind::UiToolMoveinCostPost
             | RouteKind::UiToolMailDecoder
@@ -2844,6 +2876,7 @@ fn handle_connection(mut stream: TcpStream, state: &AppState) {
                             | RouteKind::UiToolMoveoutCostPost
                             | RouteKind::UiToolLoanFinderPost
                             | RouteKind::UiToolTakeHomePost
+                            | RouteKind::UiToolFurusatoPost
                             | RouteKind::UiToolMoveinCostPost
                             | RouteKind::UiToolFormHelperPost
                             | RouteKind::UiRequestsPost
@@ -2953,6 +2986,7 @@ fn handle_connection(mut stream: TcpStream, state: &AppState) {
                     body_val = Some(match route.kind {
                         RouteKind::UiScamCheckPost => web_ui::parse_scam_form_to_json(&pairs),
                         RouteKind::UiToolTakeHomePost
+                        | RouteKind::UiToolFurusatoPost
                         | RouteKind::UiToolMoveinCostPost
                         | RouteKind::UiToolFormHelperPost
                         | RouteKind::UiAccountApiKeyCreate => {
@@ -3593,6 +3627,51 @@ fn dispatch(
             run_ssr_calculator(Some(body_or_empty), salary_tax::calculate_take_home, |p, r, e| {
                 web_ui_extras::render_take_home_page(p, r, e, viewer_ref)
             })
+        }
+        RouteKind::UiToolFurusatoGet => {
+            let prefill = (!query.is_empty()).then(|| web_ui::parse_multi_form_to_json(query));
+            let has_calc_params = query.iter().any(|(k, v)| {
+                if k == "mode" {
+                    let m = v.trim().to_ascii_lowercase();
+                    !m.is_empty()
+                        && !matches!(
+                            m.as_str(),
+                            "quick"
+                                | "salary"
+                                | "estimate"
+                                | "gensen"
+                                | "slip"
+                                | "gensen_choshuhyo"
+                                | "exact"
+                        )
+                } else {
+                    !matches!(
+                        k.as_str(),
+                        "lang" | "city" | "utm_source" | "utm_medium" | "utm_campaign" | "gclid" | "fbclid"
+                    )
+                }
+            });
+            if has_calc_params {
+                run_ssr_calculator(
+                    prefill.as_ref(),
+                    furusato::calculate_furusato_limit,
+                    |p, r, e| web_ui_extras::render_furusato_page(p, r, e, viewer_ref),
+                )
+            } else {
+                Ok(html_ok(web_ui_extras::render_furusato_page(
+                    prefill.as_ref(),
+                    None,
+                    None,
+                    viewer_ref,
+                )?))
+            }
+        }
+        RouteKind::UiToolFurusatoPost => {
+            run_ssr_calculator(
+                Some(body_or_empty),
+                furusato::calculate_furusato_limit,
+                |p, r, e| web_ui_extras::render_furusato_page(p, r, e, viewer_ref),
+            )
         }
         RouteKind::UiToolMoveinCostGet => {
             let prefill = (!query.is_empty()).then(|| web_ui::parse_multi_form_to_json(query));
@@ -4505,6 +4584,10 @@ fn dispatch(
         }
         RouteKind::ToolTakeHomeApi => {
             let result = salary_tax::calculate_take_home(body_or_empty)?;
+            Ok(HttpResponse::json(200, &result))
+        }
+        RouteKind::ToolFurusatoApi => {
+            let result = furusato::calculate_furusato_limit(body_or_empty)?;
             Ok(HttpResponse::json(200, &result))
         }
         RouteKind::ToolMoveinCostApi => {

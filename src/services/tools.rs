@@ -55,6 +55,15 @@ pub fn list_tools() -> Value {
                 "keywords": ["salary", "take-home", "take home", "net pay", "income tax", "resident tax", "juminzei", "furusato", "furusato nozei", "shakai hoken", "kenpo", "nenkin", "ideco", "freelance", "手取り", "住民税", "ふるさと納税", "社会保険"]
             },
             {
+                "slug": "furusato",
+                "path": "/tools/furusato",
+                "api_path": "/api/v1/tools/furusato",
+                "title": "Furusato Nozei Limit & Remaining Room Calculator",
+                "japanese_title": "ふるさと納税 控除上限額・残り枠・確定申告シミュレーター",
+                "summary": "Calculate your exact FY2025/FY2026 Furusato Nozei ceiling in Quick Estimate or 4-box Gensen Slip (源泉徴収票) mode with mortgage spillover, medical expenses, iDeCo, RSUs, already-donated room tracking, and One-Stop vs. Kakutei Shinkoku eligibility (including the ¥20M salary cutoff).",
+                "keywords": ["furusato", "nozei", "furusato nozei", "hometown tax", "donation limit", "furusato limit", "furusato cap", "gensen choshuhyo", "gensen", "withholding slip", "one-stop", "one stop", "kakutei shinkoku", "mortgage spillover", "jutaku kojo", "ふるさと納税", "控除上限額", "ふるさと納税 上限", "源泉徴収票", "ワンストップ特例", "確定申告", "故乡纳税", "家乡税"]
+            },
+            {
                 "slug": "movein-cost",
                 "path": "/tools/movein-cost",
                 "api_path": "/api/v1/tools/movein-cost",

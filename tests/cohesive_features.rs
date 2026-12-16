@@ -1364,11 +1364,12 @@ fn medicine_checker_and_form_helper_e2e_ssr_api_cli_validation_and_guard() {
 
     // 2. Tools index, /llms.txt, /openapi.json, and guide right-rail cross-links
     let tools_html = srv.get("/tools").text();
+    assert!(tools_html.contains("/tools/furusato"));
     assert!(tools_html.contains("/tools/medicine-checker"));
     assert!(tools_html.contains("/tools/form-helper"));
 
     let tools_api = srv.get("/api/v1/tools").json().unwrap();
-    assert_eq!(tools_api["tools"].as_array().unwrap().len(), 9);
+    assert_eq!(tools_api["tools"].as_array().unwrap().len(), 10);
 
     let llms = srv.get("/llms.txt").text();
     assert!(llms.contains("/api/v1/tools/medicine-checker"));
