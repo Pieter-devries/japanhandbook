@@ -721,7 +721,7 @@ pub fn assert_request_headers_no_my_number(headers: &HashMap<String, String>) ->
                 return Err(ApiError::my_number_prohibited());
             }
             assert_strict_text(k_t)?;
-            if !k_t.eq_ignore_ascii_case("jp_session") {
+            if k_t != "jp_session" && k_t != "__Host-jp_session" {
                 assert_strict_text(&percent_decode_lossy(v))?;
             }
         }

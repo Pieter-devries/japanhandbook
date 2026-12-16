@@ -23,7 +23,7 @@ pub struct ViewerSession {
     pub csrf_token: String,
 }
 
-pub const STRICT_ZERO_JS_CSP: &str = "default-src 'self'; script-src 'none'; style-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'";
+pub const STRICT_ZERO_JS_CSP: &str = "default-src 'self'; script-src 'none'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'";
 pub const CANONICAL_ORIGIN: &str = "https://japanhandbook.jp";
 
 thread_local! {

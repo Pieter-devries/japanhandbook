@@ -301,6 +301,8 @@ impl HttpResponse {
                         k.eq_ignore_ascii_case("content-security-policy")
                             || k.eq_ignore_ascii_case("content-language")
                             || k.eq_ignore_ascii_case("vary")
+                            || k.eq_ignore_ascii_case("cross-origin-opener-policy")
+                            || k.eq_ignore_ascii_case("cross-origin-resource-policy")
                     })
                     .collect();
                 return Self::not_modified(&weak, cache_control, preserved);
@@ -337,6 +339,7 @@ enum RouteKind {
     StaticCss(&'static str),
     StaticAsset(&'static str),
     SpeculationRules,
+    SecurityTxt,
     UiHome,
     UiGuidesIndex,
     UiTopicHub(String),
@@ -1017,6 +1020,15 @@ fn match_route(method: &str, pathname: &str, cfg: &Config) -> Option<MatchedRout
         }),
         ("GET", ["speculation-rules.json"]) => Some(MatchedRoute {
             kind: RouteKind::SpeculationRules,
+            bucket: RateBucket::None,
+            auth: AuthPolicy::None,
+            roles: &[],
+            scopes: &[],
+            max_body_bytes: 0,
+            allow_empty_body: true,
+        }),
+        ("GET", [".well-known", "security.txt"]) => Some(MatchedRoute {
+            kind: RouteKind::SecurityTxt,
             bucket: RateBucket::None,
             auth: AuthPolicy::None,
             roles: &[],
@@ -1906,8 +1918,13 @@ fn html_ok_negotiated(html: String, alt_md: &str) -> HttpResponse {
 
 fn markdown_agent_response(md: String, inm: Option<&str>) -> HttpResponse {
     let est_tokens = (md.len() / 4).max(1);
-    let mut resp = HttpResponse::text(200, "text/markdown; charset=utf-8", md)
-        .with_public_etag_cc(inm, "public, max-age=300, stale-while-revalidate=3600");
+    let mut base = HttpResponse::text(200, "text/markdown; charset=utf-8", md);
+    base.headers.push((
+        "Cross-Origin-Resource-Policy".to_string(),
+        "cross-origin".to_string(),
+    ));
+    let mut resp =
+        base.with_public_etag_cc(inm, "public, max-age=300, stale-while-revalidate=3600");
     resp.headers
         .push(("X-JapanHandbook-Tokens-Est".to_string(), est_tokens.to_string()));
     resp.headers.push((
@@ -1933,7 +1950,17 @@ fn extract_cookie(headers: &HashMap<String, String>, cookie_name: &str) -> Optio
 }
 
 fn extract_session_cookie(headers: &HashMap<String, String>) -> Option<String> {
-    extract_cookie(headers, "jp_session")
+    extract_cookie(headers, "__Host-jp_session")
+        .or_else(|| extract_cookie(headers, "jp_session"))
+}
+
+fn revoke_request_session_cookies(db: &Db, headers: &HashMap<String, String>) {
+    if let Some(tok) = extract_cookie(headers, "__Host-jp_session") {
+        auth::revoke_session_by_raw_token(db, &tok);
+    }
+    if let Some(tok) = extract_cookie(headers, "jp_session") {
+        auth::revoke_session_by_raw_token(db, &tok);
+    }
 }
 
 fn resolve_request_lang(
@@ -2102,12 +2129,13 @@ fn build_session_cookie(
     headers: &HashMap<String, String>,
     cfg: &Config,
 ) -> String {
-    let secure = if is_forwarded_https(headers, cfg) {
-        "; Secure"
+    if is_forwarded_https(headers, cfg) {
+        format!(
+            "__Host-jp_session={token}; HttpOnly; SameSite=Lax; Path=/; Max-Age={max_age_secs}; Secure"
+        )
     } else {
-        ""
-    };
-    format!("jp_session={token}; HttpOnly; SameSite=Lax; Path=/; Max-Age={max_age_secs}{secure}")
+        format!("jp_session={token}; HttpOnly; SameSite=Lax; Path=/; Max-Age={max_age_secs}")
+    }
 }
 
 fn build_city_cookie(
@@ -2184,6 +2212,10 @@ fn html_ok(html: String) -> HttpResponse {
     let (tv, hv) = web_ui::css_version_hashes();
     resp.headers
         .push(("Content-Security-Policy".to_string(), STRICT_ZERO_JS_CSP.to_string()));
+    resp.headers.push((
+        "Cross-Origin-Opener-Policy".to_string(),
+        "same-origin".to_string(),
+    ));
     resp.headers.push((
         "Content-Language".to_string(),
         crate::i18n::current_reader_lang().code().to_string(),
@@ -2913,6 +2945,10 @@ fn handle_connection(mut stream: TcpStream, state: &AppState) {
                         "Content-Security-Policy".to_string(),
                         STRICT_ZERO_JS_CSP.to_string(),
                     ));
+                    resp.headers.push((
+                        "Cross-Origin-Opener-Policy".to_string(),
+                        "same-origin".to_string(),
+                    ));
                     resp.headers
                         .push(("Content-Language".to_string(), err_lang.code().to_string()));
                     resp.headers
@@ -3083,7 +3119,13 @@ fn dispatch(
                     return Ok(HttpResponse::not_modified(
                         &tag,
                         cc,
-                        vec![("Vary".to_string(), "Accept-Encoding".to_string())],
+                        vec![
+                            ("Vary".to_string(), "Accept-Encoding".to_string()),
+                            (
+                                "Cross-Origin-Resource-Policy".to_string(),
+                                "cross-origin".to_string(),
+                            ),
+                        ],
                     ));
                 }
             }
@@ -3102,6 +3144,10 @@ fn dispatch(
             resp.headers.push(("Cache-Control".to_string(), cc.to_string()));
             resp.headers
                 .push(("Vary".to_string(), "Accept-Encoding".to_string()));
+            resp.headers.push((
+                "Cross-Origin-Resource-Policy".to_string(),
+                "cross-origin".to_string(),
+            ));
             if use_gz {
                 resp.headers
                     .push(("Content-Encoding".to_string(), "gzip".to_string()));
@@ -3121,7 +3167,10 @@ fn dispatch(
                 status: 200,
                 content_type: Some(content_type.to_string()),
                 body: bytes,
-                headers: Vec::new(),
+                headers: vec![(
+                    "Cross-Origin-Resource-Policy".to_string(),
+                    "cross-origin".to_string(),
+                )],
             };
             if filename == "favicon.svg" {
                 resp.headers.push((
@@ -3170,6 +3219,7 @@ fn dispatch(
                                 { "not": { "href_matches": "/robots.txt" } },
                                 { "not": { "href_matches": "/*.md" } },
                                 { "not": { "href_matches": "/*.ics" } },
+                                { "not": { "href_matches": "/.well-known/*" } },
                                 { "not": { "href_matches": "/api/*" } },
                                 { "not": { "selector_matches": "[rel~=nofollow]" } }
                             ]
@@ -3183,9 +3233,25 @@ fn dispatch(
                 status: 200,
                 content_type: Some("application/speculationrules+json; charset=utf-8".to_string()),
                 body,
-                headers: Vec::new(),
+                headers: vec![(
+                    "Cross-Origin-Resource-Policy".to_string(),
+                    "cross-origin".to_string(),
+                )],
             };
             Ok(resp.with_public_etag_cc(inm, "public, max-age=3600, stale-while-revalidate=86400"))
+        }
+        RouteKind::SecurityTxt => {
+            let body = "Contact: https://github.com/Pieter-devries/japanhandbook/security/advisories/new\n\
+                        Expires: 2027-12-15T23:59:59Z\n\
+                        Preferred-Languages: en, ja\n\
+                        Canonical: https://japanhandbook.jp/.well-known/security.txt\n\
+                        Policy: https://github.com/Pieter-devries/japanhandbook/blob/main/SECURITY.md\n";
+            let mut resp = HttpResponse::text(200, "text/plain; charset=utf-8", body.to_string());
+            resp.headers.push((
+                "Cross-Origin-Resource-Policy".to_string(),
+                "cross-origin".to_string(),
+            ));
+            Ok(resp.with_public_etag_cc(inm, "public, max-age=86400"))
         }
         RouteKind::UiHome => {
             if prefers_markdown_over_html(query, accept) {
@@ -3642,9 +3708,7 @@ fn dispatch(
                 .map(|_| next_target.as_str());
             match auth::login_user(&state.db, &state.config, body_or_empty) {
                 Ok((_, token)) => {
-                    if let Some(old_tok) = extract_session_cookie(headers) {
-                        auth::revoke_session_by_raw_token(&state.db, &old_tok);
-                    }
+                    revoke_request_session_cookies(&state.db, headers);
                     let mut resp = HttpResponse::redirect(&next_target);
                     let max_age = state.config.session_ttl_hours.saturating_mul(3600);
                     resp.headers.push((
@@ -3695,9 +3759,7 @@ fn dispatch(
                 .map(|_| next_target.as_str());
             match auth::register_user(&state.db, &state.config, body_or_empty) {
                 Ok((_, token)) => {
-                    if let Some(old_tok) = extract_session_cookie(headers) {
-                        auth::revoke_session_by_raw_token(&state.db, &old_tok);
-                    }
+                    revoke_request_session_cookies(&state.db, headers);
                     let mut resp = HttpResponse::redirect(&next_target);
                     let max_age = state.config.session_ttl_hours.saturating_mul(3600);
                     resp.headers.push((
@@ -3720,10 +3782,21 @@ fn dispatch(
                 if let Some(sid) = &v.auth.session_id {
                     let _ = auth::logout_session(&state.db, sid);
                 }
+                revoke_request_session_cookies(&state.db, headers);
             } else {
                 verify_same_origin_browser_request(headers)?;
             }
             let mut resp = HttpResponse::redirect("/");
+            resp.headers.push((
+                "Clear-Site-Data".to_string(),
+                "\"cookies\", \"storage\", \"cache\"".to_string(),
+            ));
+            if is_forwarded_https(headers, &state.config) {
+                resp.headers.push((
+                    "Set-Cookie".to_string(),
+                    "jp_session=; HttpOnly; SameSite=Lax; Path=/; Max-Age=0; Secure".to_string(),
+                ));
+            }
             resp.headers.push((
                 "Set-Cookie".to_string(),
                 build_session_cookie("", 0, headers, &state.config),
@@ -3867,8 +3940,12 @@ fn dispatch(
         RouteKind::RobotsTxt => {
             let origin = public_request_origin(headers, &state.config);
             let txt = guides::render_robots_txt(&origin);
-            let mut resp = HttpResponse::text(200, "text/plain; charset=utf-8", txt)
-                .with_public_etag_cc(inm, "public, max-age=3600");
+            let mut base = HttpResponse::text(200, "text/plain; charset=utf-8", txt);
+            base.headers.push((
+                "Cross-Origin-Resource-Policy".to_string(),
+                "cross-origin".to_string(),
+            ));
+            let mut resp = base.with_public_etag_cc(inm, "public, max-age=3600");
             resp.headers
                 .push(("Vary".to_string(), "Host, X-Forwarded-Proto".to_string()));
             Ok(resp)
@@ -3876,8 +3953,13 @@ fn dispatch(
         RouteKind::SitemapXml => {
             let origin = public_request_origin(headers, &state.config);
             let xml = guides::render_sitemap_xml(&state.db, &origin)?;
-            let mut resp = HttpResponse::text(200, "application/xml; charset=utf-8", xml)
-                .with_public_etag_cc(inm, "public, max-age=300, stale-while-revalidate=3600");
+            let mut base = HttpResponse::text(200, "application/xml; charset=utf-8", xml);
+            base.headers.push((
+                "Cross-Origin-Resource-Policy".to_string(),
+                "cross-origin".to_string(),
+            ));
+            let mut resp =
+                base.with_public_etag_cc(inm, "public, max-age=300, stale-while-revalidate=3600");
             resp.headers
                 .push(("Vary".to_string(), "Host, X-Forwarded-Proto".to_string()));
             Ok(resp)
@@ -3923,7 +4005,13 @@ fn dispatch(
                     return Ok(HttpResponse::not_modified(
                         &tag,
                         cc,
-                        vec![("Vary".to_string(), "Accept-Encoding".to_string())],
+                        vec![
+                            ("Vary".to_string(), "Accept-Encoding".to_string()),
+                            (
+                                "Cross-Origin-Resource-Policy".to_string(),
+                                "cross-origin".to_string(),
+                            ),
+                        ],
                     ));
                 }
             }
@@ -3942,6 +4030,10 @@ fn dispatch(
             resp.headers.push(("Cache-Control".to_string(), cc.to_string()));
             resp.headers
                 .push(("Vary".to_string(), "Accept-Encoding".to_string()));
+            resp.headers.push((
+                "Cross-Origin-Resource-Policy".to_string(),
+                "cross-origin".to_string(),
+            ));
             if use_gz {
                 resp.headers
                     .push(("Content-Encoding".to_string(), "gzip".to_string()));
@@ -3954,8 +4046,12 @@ fn dispatch(
         }
         RouteKind::OpenApi => {
             let spec = guides::render_openapi_spec();
-            Ok(HttpResponse::json(200, &spec)
-                .with_public_etag_cc(inm, "public, max-age=300, stale-while-revalidate=3600"))
+            let mut base = HttpResponse::json(200, &spec);
+            base.headers.push((
+                "Cross-Origin-Resource-Policy".to_string(),
+                "cross-origin".to_string(),
+            ));
+            Ok(base.with_public_etag_cc(inm, "public, max-age=300, stale-while-revalidate=3600"))
         }
         RouteKind::AgentFactApi => {
             let q = query_get(query, "q").unwrap_or("");
@@ -4218,7 +4314,12 @@ fn dispatch(
             if let Some(sid) = &a.session_id {
                 auth::logout_session(&state.db, sid)?;
             }
-            Ok(HttpResponse::no_content())
+            let mut resp = HttpResponse::no_content();
+            resp.headers.push((
+                "Clear-Site-Data".to_string(),
+                "\"cookies\", \"storage\", \"cache\"".to_string(),
+            ));
+            Ok(resp)
         }
         RouteKind::AuthMe => {
             let a = auth_ctx.unwrap();
@@ -4523,8 +4624,17 @@ fn write_response(
     } else {
         "Connection: close\r\n"
     };
+    let has_corp = resp
+        .headers
+        .iter()
+        .any(|(k, _)| k.eq_ignore_ascii_case("cross-origin-resource-policy"));
+    let default_corp = if has_corp {
+        ""
+    } else {
+        "Cross-Origin-Resource-Policy: same-origin\r\n"
+    };
     let mut head = format!(
-        "HTTP/1.1 {} {}\r\nX-Content-Type-Options: nosniff\r\nX-Frame-Options: DENY\r\nReferrer-Policy: strict-origin-when-cross-origin\r\nX-My-Number-Policy: prohibited\r\nX-Request-Id: {}\r\n{conn_hdr}",
+        "HTTP/1.1 {} {}\r\nX-Content-Type-Options: nosniff\r\nX-Frame-Options: DENY\r\nReferrer-Policy: strict-origin-when-cross-origin\r\nPermissions-Policy: camera=(), geolocation=(), microphone=(), payment=(), usb=()\r\n{default_corp}X-My-Number-Policy: prohibited\r\nX-Request-Id: {}\r\n{conn_hdr}",
         resp.status,
         status_reason(resp.status),
         request_id
