@@ -3,6 +3,7 @@ pub mod calendar;
 pub mod checklist;
 pub mod email;
 pub mod form_helper;
+pub mod furusato;
 pub mod guides;
 pub mod mail_decoder;
 pub mod medicine_checker;

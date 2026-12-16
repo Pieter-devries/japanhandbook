@@ -9,7 +9,7 @@ const MAX_IDECO_MONTHLY_YEN: u64 = 68_000;
 const MAX_DEPENDENTS: u32 = 15;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-enum Prefecture {
+pub(crate) enum Prefecture {
     Tokyo,
     Kanagawa,
     Saitama,
@@ -20,7 +20,7 @@ enum Prefecture {
 }
 
 impl Prefecture {
-    fn parse(raw: &str) -> ApiResult<Self> {
+    pub(crate) fn parse(raw: &str) -> ApiResult<Self> {
         match raw.to_ascii_lowercase().as_str() {
             "tokyo" => Ok(Self::Tokyo),
             "kanagawa" => Ok(Self::Kanagawa),
@@ -35,7 +35,7 @@ impl Prefecture {
         }
     }
 
-    fn as_str(self) -> &'static str {
+    pub(crate) fn as_str(self) -> &'static str {
         match self {
             Self::Tokyo => "tokyo",
             Self::Kanagawa => "kanagawa",
@@ -47,7 +47,8 @@ impl Prefecture {
         }
     }
 
-    fn display_name(self) -> &'static str {
+    #[allow(dead_code)]
+    pub(crate) fn display_name(self) -> &'static str {
         match self {
             Self::Tokyo => "Tokyo",
             Self::Kanagawa => "Kanagawa",
@@ -59,7 +60,7 @@ impl Prefecture {
         }
     }
 
-    fn kyokai_kenpo_employee_rate(self, tax_year: u32) -> f64 {
+    pub(crate) fn kyokai_kenpo_employee_rate(self, tax_year: u32) -> f64 {
         match (tax_year, self) {
             (2026, Self::Tokyo) => 0.04925,
             (2026, Self::Kanagawa) => 0.04960,
@@ -80,13 +81,13 @@ impl Prefecture {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-enum EmploymentMode {
+pub(crate) enum EmploymentMode {
     Employee,
     Freelancer,
 }
 
 impl EmploymentMode {
-    fn parse(raw: &str) -> ApiResult<Self> {
+    pub(crate) fn parse(raw: &str) -> ApiResult<Self> {
         match raw.to_ascii_lowercase().as_str() {
             "employee" => Ok(Self::Employee),
             "freelancer" => Ok(Self::Freelancer),
@@ -96,7 +97,7 @@ impl EmploymentMode {
         }
     }
 
-    fn as_str(self) -> &'static str {
+    pub(crate) fn as_str(self) -> &'static str {
         match self {
             Self::Employee => "employee",
             Self::Freelancer => "freelancer",
@@ -152,7 +153,7 @@ struct TaxResult {
     furusato_net_cost_yen: u64,
 }
 
-fn is_present_non_empty(body: &Value, key: &str) -> bool {
+pub(crate) fn is_present_non_empty(body: &Value, key: &str) -> bool {
     match body.get(key) {
         None | Some(Value::Null) => false,
         Some(Value::String(s)) => !s.trim().is_empty(),
@@ -168,7 +169,7 @@ fn has_negative_sign(body: &Value, key: &str) -> bool {
     }
 }
 
-fn parse_strict_nonneg_u64(body: &Value, key: &str) -> Option<u64> {
+pub(crate) fn parse_strict_nonneg_u64(body: &Value, key: &str) -> Option<u64> {
     match body.get(key) {
         Some(Value::Number(n)) => n.as_u64(),
         Some(Value::String(s)) => {
@@ -200,7 +201,7 @@ fn parse_strict_nonneg_u64(body: &Value, key: &str) -> Option<u64> {
     }
 }
 
-fn parse_validated_u64(
+pub(crate) fn parse_validated_u64(
     body: &Value,
     key: &str,
     default: u64,
@@ -226,7 +227,7 @@ fn parse_validated_u64(
     Ok(val)
 }
 
-fn parse_tax_year(body: &Value) -> ApiResult<u32> {
+pub(crate) fn parse_tax_year(body: &Value) -> ApiResult<u32> {
     if !is_present_non_empty(body, "tax_year") {
         return Ok(2026);
     }
@@ -458,7 +459,43 @@ fn compute_freelancer_social(
     }
 }
 
-fn employment_income_deduction(salary: u64, tax_year: u32) -> u64 {
+pub(crate) fn estimate_social_insurance_yen(
+    annual_gross_yen: u64,
+    bonus_annual_yen: u64,
+    prefecture: Prefecture,
+    employment_mode: EmploymentMode,
+    age_40_to_64: bool,
+    blue_return_650k: bool,
+    tax_year: u32,
+) -> u64 {
+    let synthetic = TakeHomeInput {
+        annual_gross_yen,
+        bonus_annual_yen,
+        prefecture,
+        employment_mode,
+        age_40_to_64,
+        dependents: 0,
+        has_spouse: false,
+        ideco_monthly_yen: 0,
+        blue_return_650k,
+        first_year_in_japan: false,
+        tax_year,
+    };
+    match employment_mode {
+        EmploymentMode::Employee => compute_employee_social(&synthetic).total_yen,
+        EmploymentMode::Freelancer => {
+            let earned_ded = if blue_return_650k {
+                650_000u64.min(annual_gross_yen)
+            } else {
+                0
+            };
+            let biz = annual_gross_yen.saturating_sub(earned_ded);
+            compute_freelancer_social(&synthetic, biz).total_yen
+        }
+    }
+}
+
+pub(crate) fn employment_income_deduction(salary: u64, tax_year: u32) -> u64 {
     let (min_ded, min_cutoff) = if tax_year == 2026 {
         (740_000, 2_200_000)
     } else {
@@ -477,7 +514,7 @@ fn employment_income_deduction(salary: u64, tax_year: u32) -> u64 {
     }
 }
 
-fn basic_deduction_income_tax(total_income: u64, tax_year: u32) -> u64 {
+pub(crate) fn basic_deduction_income_tax(total_income: u64, tax_year: u32) -> u64 {
     const FY2026_TIERS: &[(u64, u64)] = &[
         (4_890_000, 1_040_000),
         (6_550_000, 670_000),
@@ -507,7 +544,7 @@ fn basic_deduction_income_tax(total_income: u64, tax_year: u32) -> u64 {
         .map_or(0, |&(_, ded)| ded)
 }
 
-fn basic_deduction_resident_tax(total_income: u64) -> u64 {
+pub(crate) fn basic_deduction_resident_tax(total_income: u64) -> u64 {
     if total_income <= 24_000_000 {
         430_000
     } else if total_income <= 24_500_000 {
@@ -519,7 +556,7 @@ fn basic_deduction_resident_tax(total_income: u64) -> u64 {
     }
 }
 
-fn spouse_deduction(has_spouse: bool, total_income: u64) -> (u64, u64) {
+pub(crate) fn spouse_deduction(has_spouse: bool, total_income: u64) -> (u64, u64) {
     if !has_spouse || total_income > 10_000_000 {
         return (0, 0);
     }
@@ -566,7 +603,7 @@ fn compute_deductions(input: &TakeHomeInput) -> TaxDeductions {
     }
 }
 
-fn income_tax_bracket(taxable_yen: u64) -> (f64, u64) {
+pub(crate) fn income_tax_bracket(taxable_yen: u64) -> (f64, u64) {
     match taxable_yen {
         0 => (0.0, 0),
         1..=1_949_999 => (0.05, 0),
@@ -579,7 +616,10 @@ fn income_tax_bracket(taxable_yen: u64) -> (f64, u64) {
     }
 }
 
-fn compute_furusato_caps(resident_income_levy_yen: u64, marginal_rate: f64) -> (u64, u64, u64) {
+pub(crate) fn compute_furusato_caps(
+    resident_income_levy_yen: u64,
+    marginal_rate: f64,
+) -> (u64, u64, u64) {
     if resident_income_levy_yen == 0 {
         return (0, 0, 0);
     }

@@ -8555,7 +8555,7 @@ pub fn render_developers_page(viewer: Option<&ViewerSession>) -> ApiResult<Strin
         </div>
         <div class="source-item">
           <a class="source-link" href="/api/v1/tools">GET /api/v1/tools &amp; POST /api/v1/tools/*</a>
-          <div class="source-meta">9 civic calculators &amp; checkers: POST /api/v1/tools/pr-points, /api/v1/tools/tax-residency, /api/v1/tools/moveout-cost, /api/v1/tools/loan-finder, /api/v1/tools/take-home, /api/v1/tools/movein-cost, and GET|POST /api/v1/tools/mail-decoder, /api/v1/tools/medicine-checker, /api/v1/tools/form-helper</div>
+          <div class="source-meta">10 civic calculators &amp; checkers: POST /api/v1/tools/pr-points, /api/v1/tools/tax-residency, /api/v1/tools/moveout-cost, /api/v1/tools/loan-finder, /api/v1/tools/take-home, /api/v1/tools/furusato, /api/v1/tools/movein-cost, and GET|POST /api/v1/tools/mail-decoder, /api/v1/tools/medicine-checker, /api/v1/tools/form-helper</div>
         </div>
         <div class="source-item">
           <a class="source-link" href="/api/v1/tools/mail-decoder?q=fuzaihyo">GET|POST /api/v1/tools/mail-decoder</a>
@@ -8611,6 +8611,7 @@ japanhandbook tools tax-residency --payload-json '{"years_in_japan_last_10_years
 japanhandbook tools moveout-cost --payload-json '{"years_lived":5,"claimed_wallpaper_jpy":120000,"wallpaper_damage_cause":"normal_wear"}'
 japanhandbook tools loan-finder --payload-json '{"purpose":"house_buy","visa_status":"work_visa_3plus","japanese_ability":"english_needed","loan_amount_jpy":50000000,"term_years":35,"quoted_apr_pct":2.8}'
 japanhandbook tools take-home --payload-json '{"annual_gross_yen":6000000,"prefecture":"tokyo","employment_mode":"employee"}'
+japanhandbook tools furusato --payload-json '{"mode":"quick","annual_salary_yen":7500000,"bonus_annual_yen":2000000,"already_donated_yen":50000,"municipalities_count":3}'
 japanhandbook tools movein-cost --payload-json '{"monthly_rent_yen":120000,"management_fee_yen":8000,"lease_type":"standard"}'
 japanhandbook tools mail-decoder --q "red envelope" --category tax-city-hall
 japanhandbook tools medicine-checker --q "Concerta"
@@ -9332,6 +9333,12 @@ pub fn render_tools_index_page(viewer: Option<&ViewerSession>) -> ApiResult<Stri
     };
 
     let money_cards = [
+        tool_card(
+            "/tools/furusato",
+            "furusato",
+            "Furusato Nozei limit & remaining room calculator",
+            "Calculate your 2026/2025 safe donation limit, remaining room after donations made, and One-Stop eligibility using salary or Gensen slip boxes.",
+        ),
         tool_card(
             "/tools/take-home",
             "take-home",

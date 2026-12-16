@@ -651,6 +651,10 @@ const INTENT_RULES: &[(&[&str], &[&str])] = &[
         &["take-home", "taxes", "furusato-nozei", "health-insurance", "pension"],
     ),
     (
+        &["furusato-nozei", "furusato", "hometown-tax", "gensen", "withholding-slip", "故乡纳税", "家乡税", "ふるさと納税", "源泉徴収票", "ワンストップ特例"],
+        &["furusato", "furusato-nozei", "taxes", "deductions"],
+    ),
+    (
         &["move-in", "movein", "initial-cost", "upfront-cost", "shoki-hiyo", "初期费用", "初期費用"],
         &["movein-cost", "renting", "broker-fees", "key-money", "ur"],
     ),
@@ -872,7 +876,7 @@ fn build_vocabulary(guides: &[Guide]) -> HashMap<String, u32> {
         "mediation", "stalking", "shelter", "subscription", "chargeback", "defamation",
         "funeral", "cremation", "repatriation", "calculator", "checklist", "packet",
         "prestia", "shinsei", "zankure", "revolving", "ribo", "mycar", "financing", "borrow",
-        "furusato", "tedori", "take-home", "movein", "fuzaihyo", "tokusokujo", "hagaki",
+        "furusato", "gensen", "tedori", "take-home", "movein", "fuzaihyo", "tokusokujo", "hagaki",
         "nofusho", "phrasebook", "calendar", "deadlines", "compare", "decoder", "decode",
         "wareki", "reiwa", "heisei", "showa", "taisho", "meiji", "gannen",
         "zolpidem", "ambien", "xanax", "alprazolam", "valium", "diazepam", "sudafed",
@@ -2161,11 +2165,14 @@ pub fn search_related_entities(
                         }
                     }
                 }
-                for intent in expanded_intents {
-                    if slug == *intent {
-                        score += 34;
-                    }
+            }
+            for intent in expanded_intents {
+                if slug == *intent {
+                    score += 36;
                 }
+            }
+            if core_terms.iter().any(|ct| ct == slug) {
+                score += 40;
             }
             if core_terms
                 .iter()

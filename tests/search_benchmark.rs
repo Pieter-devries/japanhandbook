@@ -643,7 +643,7 @@ fn scam_check_11_situations_and_copyable_japanese_notice_templates() {
 fn loan_finder_verified_lenders_amortization_and_traps() {
     let list = tools::list_tools();
     let tool_arr = list["tools"].as_array().unwrap();
-    assert_eq!(tool_arr.len(), 9);
+    assert_eq!(tool_arr.len(), 10);
     let tool_slugs: Vec<&str> = tool_arr
         .iter()
         .filter_map(|t| t["slug"].as_str())
@@ -654,6 +654,7 @@ fn loan_finder_verified_lenders_amortization_and_traps() {
         "moveout-cost",
         "loan-finder",
         "take-home",
+        "furusato",
         "movein-cost",
         "mail-decoder",
         "medicine-checker",
