@@ -7,11 +7,15 @@ use std::sync::OnceLock;
 use crate::config::Config;
 use crate::crypto::{
     base64_decode_strict, base64_encode, base64url_encode, constant_time_eq, now_iso8601,
-    now_plus_hours_iso8601, random_bytes, scrypt_derive, sha256_hex, uuid_v4,
+    now_minus_minutes_iso8601, now_plus_hours_iso8601, now_plus_minutes_iso8601, random_bytes,
+    scrypt_derive, sha256_hex, uuid_v4,
 };
 use crate::db::Db;
 use crate::error::{ApiError, ApiResult};
+use crate::i18n::ReaderLang;
+use crate::logger::Logger;
 use crate::models::{ApiKeyMeta, AuthContext, UserPublic};
+use crate::services::email;
 
 pub const ALLOWED_API_KEY_SCOPES: &[&str] = &[
     "public:read",
@@ -189,6 +193,10 @@ fn validate_email(raw: Option<&Value>) -> ApiResult<String> {
         .filter(|s| !s.is_empty() && s.len() <= 254 && email_regex().is_match(s))
         .ok_or_else(|| ApiError::validation("A valid email address is required", "email"))?;
     Ok(s.to_lowercase())
+}
+
+pub fn validate_email_input(raw: Option<&Value>) -> ApiResult<String> {
+    validate_email(raw)
 }
 
 fn validate_password(raw: Option<&Value>) -> ApiResult<String> {
@@ -686,4 +694,333 @@ pub fn resolve_token(db: &Db, token: &str) -> Option<AuthContext> {
         api_key_id: None,
         scopes: vec!["*".to_string()],
     })
+}
+
+const PASSWORD_RESET_CAP_PER_WINDOW: i64 = 3;
+const PASSWORD_RESET_CAP_WINDOW_MINUTES: u64 = 15;
+
+#[derive(Debug, Clone)]
+pub struct PasswordResetDispatch {
+    pub token_id: String,
+    pub to_email: String,
+    pub reset_url: String,
+    pub lang: ReaderLang,
+}
+
+fn is_non_resettable_account(user_id: &str, email: &str, role: &str, password_hash: &str) -> bool {
+    role.eq_ignore_ascii_case("guest")
+        || user_id.eq_ignore_ascii_case("guest")
+        || user_id.starts_with("guest-")
+        || email.eq_ignore_ascii_case("guest@japanhandbook.local")
+        || email.eq_ignore_ascii_case("guest@japanhandbook.jp")
+        || email.eq_ignore_ascii_case("guest@jlg.local")
+        || email.eq_ignore_ascii_case("community-guest@japanhandbook.local")
+        || email.eq_ignore_ascii_case("community-guest@japanpass.local")
+        || password_hash.trim().is_empty()
+        || password_hash.starts_with('!')
+        || password_hash == "*"
+        || password_hash.eq_ignore_ascii_case("disabled")
+}
+
+fn build_password_reset_url(config: &Config, raw_token: &str, lang: ReaderLang) -> String {
+    let base = config.public_base_url.trim_end_matches('/');
+    let mut url = format!("{base}/reset-password?token={raw_token}");
+    if lang != ReaderLang::En {
+        url.push_str("&lang=");
+        url.push_str(lang.code());
+    }
+    url
+}
+
+pub fn prepare_password_reset(
+    db: &Db,
+    config: &Config,
+    raw_email: &str,
+    lang: ReaderLang,
+) -> ApiResult<Option<PasswordResetDispatch>> {
+    let norm_email = raw_email.trim().to_ascii_lowercase();
+    if norm_email.is_empty() {
+        return Ok(None);
+    }
+
+    let raw_bytes = random_bytes(32).map_err(|e| ApiError::internal(&e))?;
+    let raw_token = base64url_encode(&raw_bytes);
+    let token_hash = hash_token(&raw_token);
+    let token_id = uuid_v4();
+    let now = now_iso8601();
+    let expires_at = now_plus_minutes_iso8601(config.password_reset_ttl_minutes);
+    let window_start = now_minus_minutes_iso8601(PASSWORD_RESET_CAP_WINDOW_MINUTES);
+
+    let mut conn = db.lock();
+    let issued_to: Option<String> = {
+        let tx = conn.transaction_with_behavior(rusqlite::TransactionBehavior::Immediate)?;
+        let mut stmt = tx.prepare(
+            "SELECT id, email, role, password_hash FROM users WHERE lower(email) = lower(?1) LIMIT 1",
+        )?;
+        let user_row = match stmt.query_row(params![&norm_email], |row| {
+            Ok((
+                row.get::<_, String>(0)?,
+                row.get::<_, String>(1)?,
+                row.get::<_, String>(2)?,
+                row.get::<_, String>(3)?,
+            ))
+        }) {
+            Ok(row) => Some(row),
+            Err(rusqlite::Error::QueryReturnedNoRows) => None,
+            Err(err) => return Err(err.into()),
+        };
+        drop(stmt);
+
+        if let Some((user_id, email, role, password_hash)) = user_row {
+            if is_non_resettable_account(&user_id, &email, &role, &password_hash) {
+                None
+            } else {
+                tx.execute(
+                    "DELETE FROM password_reset_tokens WHERE expires_at <= ?1 AND created_at < ?1",
+                    params![&window_start],
+                )?;
+
+                let recent_count: i64 = tx.query_row(
+                    "SELECT COUNT(*) FROM password_reset_tokens WHERE user_id = ?1 AND created_at >= ?2",
+                    params![&user_id, &window_start],
+                    |row| row.get(0),
+                )?;
+                if recent_count >= PASSWORD_RESET_CAP_PER_WINDOW {
+                    None
+                } else {
+                    tx.execute(
+                        "UPDATE password_reset_tokens SET used_at = ?1 WHERE user_id = ?2 AND used_at IS NULL",
+                        params![&now, &user_id],
+                    )?;
+
+                    tx.execute(
+                        "INSERT INTO password_reset_tokens (id, user_id, token_hash, expires_at, used_at, created_at)
+                         VALUES (?1, ?2, ?3, ?4, NULL, ?5)",
+                        params![&token_id, &user_id, &token_hash, &expires_at, &now],
+                    )?;
+
+                    tx.commit()?;
+                    Some(email)
+                }
+            }
+        } else {
+            None
+        }
+    };
+
+    Ok(issued_to.map(|to_email| PasswordResetDispatch {
+        token_id,
+        to_email,
+        reset_url: build_password_reset_url(config, &raw_token, lang),
+        lang,
+    }))
+}
+
+pub fn revoke_password_reset_token(db: &Db, token_id: &str) -> ApiResult<()> {
+    let conn = db.lock();
+    conn.execute(
+        "DELETE FROM password_reset_tokens WHERE id = ?1 AND used_at IS NULL",
+        params![token_id],
+    )?;
+    Ok(())
+}
+
+pub fn dispatch_password_reset_email(
+    db: &Db,
+    config: &Config,
+    logger: &Logger,
+    dispatch: &PasswordResetDispatch,
+) {
+    match email::send_password_reset_email(
+        config,
+        &dispatch.to_email,
+        &dispatch.reset_url,
+        &dispatch.token_id,
+        dispatch.lang,
+    ) {
+        Ok(email_id) => {
+            logger.log_password_reset_dispatched(&dispatch.token_id, &email_id);
+        }
+        Err(reason) => {
+            let _ = revoke_password_reset_token(db, &dispatch.token_id);
+            logger.log_password_reset_failed(&dispatch.token_id, &reason);
+        }
+    }
+}
+
+pub fn request_password_reset(
+    db: &Db,
+    config: &Config,
+    logger: &Logger,
+    body: &Value,
+    lang: ReaderLang,
+) -> ApiResult<()> {
+    if !config.email_enabled() {
+        return Err(ApiError::new(
+            503,
+            "EMAIL_NOT_CONFIGURED",
+            format!(
+                "Password reset email is not configured on this server. Contact {} for assistance.",
+                config.email_reply_to
+            ),
+        ));
+    }
+
+    let email = validate_email(body.get("email"))?;
+    let Some(dispatch) = prepare_password_reset(db, config, &email, lang)? else {
+        return Ok(());
+    };
+
+    dispatch_password_reset_email(db, config, logger, &dispatch);
+    Ok(())
+}
+
+pub fn verify_password_reset_token(db: &Db, raw_token: &str) -> bool {
+    let trimmed = raw_token.trim();
+    if trimmed.is_empty() || trimmed.len() > 256 {
+        return false;
+    }
+
+    let token_hash = hash_token(trimmed);
+    let now = now_iso8601();
+    let conn = db.lock();
+
+    let mut stmt = match conn.prepare(
+        "SELECT u.id, u.email, u.role, u.password_hash
+         FROM password_reset_tokens t
+         JOIN users u ON u.id = t.user_id
+         WHERE t.token_hash = ?1 AND t.used_at IS NULL AND t.expires_at > ?2
+         LIMIT 1",
+    ) {
+        Ok(s) => s,
+        Err(_) => return false,
+    };
+
+    let row = stmt.query_row(params![&token_hash, &now], |r| {
+        Ok((
+            r.get::<_, String>(0)?,
+            r.get::<_, String>(1)?,
+            r.get::<_, String>(2)?,
+            r.get::<_, String>(3)?,
+        ))
+    });
+
+    match row {
+        Ok((uid, email, role, password_hash)) => {
+            !is_non_resettable_account(&uid, &email, &role, &password_hash)
+        }
+        Err(_) => false,
+    }
+}
+
+pub fn complete_password_reset(db: &Db, body: &Value) -> ApiResult<()> {
+    let raw_token = body
+        .get("token")
+        .and_then(Value::as_str)
+        .map(str::trim)
+        .unwrap_or("");
+    if raw_token.is_empty() || raw_token.len() > 256 {
+        return Err(ApiError::new(
+            400,
+            "INVALID_RESET_TOKEN",
+            "This password reset link is invalid or has expired.",
+        ));
+    }
+
+    let password = validate_password(body.get("password"))?;
+    if let Some(confirm_val) = body.get("password_confirm") {
+        let confirm = confirm_val.as_str().unwrap_or("");
+        if confirm != password {
+            return Err(ApiError::validation(
+                "Passwords do not match",
+                "password_confirm",
+            ));
+        }
+    }
+
+    // Reject unknown/expired/used reset tokens before acquiring an expensive scrypt permit.
+    if !verify_password_reset_token(db, raw_token) {
+        return Err(ApiError::new(
+            400,
+            "INVALID_RESET_TOKEN",
+            "This password reset link is invalid or has expired.",
+        ));
+    }
+
+    let new_hash = hash_password(&password)?;
+    let token_hash = hash_token(raw_token);
+    let now = now_iso8601();
+
+    let mut conn = db.lock();
+    let tx = conn.transaction_with_behavior(rusqlite::TransactionBehavior::Immediate)?;
+    let row = {
+        let mut stmt = tx.prepare(
+            "SELECT t.id, u.id, u.email, u.role, u.password_hash
+             FROM password_reset_tokens t
+             JOIN users u ON u.id = t.user_id
+             WHERE t.token_hash = ?1 AND t.used_at IS NULL AND t.expires_at > ?2
+             LIMIT 1",
+        )?;
+        match stmt.query_row(params![&token_hash, &now], |r| {
+            Ok((
+                r.get::<_, String>(0)?,
+                r.get::<_, String>(1)?,
+                r.get::<_, String>(2)?,
+                r.get::<_, String>(3)?,
+                r.get::<_, String>(4)?,
+            ))
+        }) {
+            Ok(v) => Some(v),
+            Err(rusqlite::Error::QueryReturnedNoRows) => None,
+            Err(e) => return Err(e.into()),
+        }
+    };
+
+    let Some((token_id, user_id, email, role, password_hash)) = row else {
+        return Err(ApiError::new(
+            400,
+            "INVALID_RESET_TOKEN",
+            "This password reset link is invalid or has expired.",
+        ));
+    };
+
+    if is_non_resettable_account(&user_id, &email, &role, &password_hash) {
+        return Err(ApiError::new(
+            400,
+            "INVALID_RESET_TOKEN",
+            "This password reset link is invalid or has expired.",
+        ));
+    }
+
+    let changed = tx.execute(
+        "UPDATE password_reset_tokens
+         SET used_at = ?1
+         WHERE id = ?2 AND used_at IS NULL AND expires_at > ?1",
+        params![&now, &token_id],
+    )?;
+    if changed != 1 {
+        return Err(ApiError::new(
+            400,
+            "INVALID_RESET_TOKEN",
+            "This password reset link is invalid or has expired.",
+        ));
+    }
+
+    tx.execute(
+        "UPDATE users SET password_hash = ?1, updated_at = ?2 WHERE id = ?3",
+        params![&new_hash, &now, &user_id],
+    )?;
+
+    tx.execute(
+        "UPDATE password_reset_tokens SET used_at = ?1 WHERE user_id = ?2 AND used_at IS NULL",
+        params![&now, &user_id],
+    )?;
+
+    tx.execute(
+        "UPDATE sessions SET revoked_at = ?1 WHERE user_id = ?2 AND revoked_at IS NULL",
+        params![&now, &user_id],
+    )?;
+
+    tx.commit()?;
+    Ok(())
 }

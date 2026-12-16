@@ -130,6 +130,30 @@ impl Logger {
             }),
         );
     }
+
+    pub fn log_password_reset_dispatched(&self, token_id: &str, email_id: &str) {
+        self.emit(
+            Level::Info,
+            "info",
+            json!({
+                "event": "password_reset_dispatched",
+                "token_id": sanitize_log_field(token_id),
+                "email_id": sanitize_log_field(email_id),
+            }),
+        );
+    }
+
+    pub fn log_password_reset_failed(&self, token_id: &str, reason: &str) {
+        self.emit(
+            Level::Warn,
+            "warn",
+            json!({
+                "event": "password_reset_send_failed",
+                "token_id": sanitize_log_field(token_id),
+                "reason": sanitize_log_field(reason),
+            }),
+        );
+    }
 }
 
 fn sanitize_log_field(raw: &str) -> String {

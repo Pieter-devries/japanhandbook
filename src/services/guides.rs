@@ -870,6 +870,8 @@ pub fn render_openapi_spec() -> Value {
         ("/api/v1/auth/register", "Register a new member account"),
         ("/api/v1/auth/login", "Log in and create a session token"),
         ("/api/v1/auth/logout", "Revoke active session token (session_only)"),
+        ("/api/v1/auth/forgot-password", "Request a single-use password reset email"),
+        ("/api/v1/auth/reset-password", "Complete password reset using a single-use token"),
     ];
     for (path, summary) in post_only {
         paths.insert((*path).to_string(), json!({ "post": { "summary": summary } }));
@@ -998,6 +1000,8 @@ pub fn render_robots_txt(origin: &str) -> String {
          Disallow: /vault\n\
          Disallow: /login\n\
          Disallow: /register\n\
+         Disallow: /forgot-password\n\
+         Disallow: /reset-password\n\
          Disallow: /account\n\
          Disallow: /contribute\n\
          Disallow: /review\n\

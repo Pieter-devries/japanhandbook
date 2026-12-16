@@ -2506,7 +2506,15 @@ pub(crate) fn layout(
     let clean_path = cur_path.split('?').next().unwrap_or(&cur_path);
     let is_private_page = matches!(
         clean_path,
-        "/vault" | "/login" | "/register" | "/account" | "/contribute" | "/review" | "/_error"
+        "/vault"
+            | "/login"
+            | "/register"
+            | "/forgot-password"
+            | "/reset-password"
+            | "/account"
+            | "/contribute"
+            | "/review"
+            | "/_error"
     );
     let robots_meta = if is_private_page {
         "noindex, nofollow"
@@ -7405,15 +7413,30 @@ pub fn render_login_page(
     prev_email: &str,
     next: Option<&str>,
 ) -> ApiResult<String> {
+    render_login_page_with_notice(error, None, prev_email, next)
+}
+
+pub fn render_login_page_with_notice(
+    error: Option<&str>,
+    notice: Option<&str>,
+    prev_email: &str,
+    next: Option<&str>,
+) -> ApiResult<String> {
     let lang = i18n::current_reader_lang();
     let ui = i18n::ui(lang);
-    let err_html = match error {
+    let mut err_html = match notice {
         Some(msg) => format!(
-            r#"<div class="notice notice-vermilion" role="alert">{}</div>"#,
+            r#"<div class="notice notice-sage" role="status">{}</div>"#,
             esc(msg)
         ),
         None => String::new(),
     };
+    if let Some(msg) = error {
+        err_html.push_str(&format!(
+            r#"<div class="notice notice-vermilion" role="alert">{}</div>"#,
+            esc(msg)
+        ));
+    }
     let next_hidden = match next.map(str::trim).filter(|s| !s.is_empty()) {
         Some(n) => format!(r#"<input type="hidden" name="next" value="{}" />"#, esc(n)),
         None => String::new(),
@@ -7421,6 +7444,11 @@ pub fn render_login_page(
     let reg_href = match next.map(str::trim).filter(|s| !s.is_empty()) {
         Some(n) => format!("/register?next={}", url_enc(n)),
         None => "/register".to_string(),
+    };
+    let forgot_lbl = match lang {
+        ReaderLang::Ja => "パスワードをお忘れですか？",
+        ReaderLang::ZhHans => "忘记密码？",
+        ReaderLang::En => "Forgot password?",
     };
     let new_to_prompt = match lang {
         ReaderLang::Ja => "アカウントをお持ちでないですか？",
@@ -7447,6 +7475,7 @@ pub fn render_login_page(
           </div>
           <button type="submit" class="btn btn-primary btn-block btn-lg">{sign_in_btn}</button>
         </form>
+        <p class="auth-aux"><a href="/forgot-password">{forgot_lbl}</a></p>
         <p class="auth-switch">{new_to_prompt} <a href="{reg_href}">{create_lbl}</a></p>
       </div>
     </div>"#,
@@ -7458,11 +7487,249 @@ pub fn render_login_page(
         email = esc(prev_email),
         pw_lbl = esc(ui.auth_password_label),
         sign_in_btn = esc(ui.auth_sign_in_btn),
+        forgot_lbl = esc(forgot_lbl),
         new_to_prompt = esc(new_to_prompt),
         reg_href = esc(&reg_href),
         create_lbl = esc(ui.auth_register_title),
     );
     Ok(layout(ui.auth_sign_in_title, "account", "", "", None, &body))
+}
+
+pub fn render_forgot_password_page(
+    email_enabled: bool,
+    reply_to: &str,
+    error: Option<&str>,
+    notice: Option<&str>,
+    prev_email: &str,
+) -> ApiResult<String> {
+    let lang = i18n::current_reader_lang();
+    let ui = i18n::ui(lang);
+    let esc_reply_to = esc(reply_to);
+    let (title, lead, submit_lbl, hint_lbl, unavailable_msg, back_lbl) = match lang {
+        ReaderLang::Ja => (
+            "パスワードの再設定".to_string(),
+            "登録済みのメールアドレスを入力すると、1回限りの再設定リンクをお送りします。"
+                .to_string(),
+            "再設定リンクを送信".to_string(),
+            "セキュリティのため、有効期限が切れる前にお早めにご利用ください。".to_string(),
+            format!(
+                "現在このサーバーでは自動パスワード再設定メールが利用できません。{esc_reply_to} までお問い合わせください。"
+            ),
+            "サインインに戻る".to_string(),
+        ),
+        ReaderLang::ZhHans => (
+            "重置密码".to_string(),
+            "输入您注册的电子邮箱，我们将向您发送一次性密码重置链接。".to_string(),
+            "发送重置链接".to_string(),
+            "出于安全考虑，重置链接仅在有限时间内有效且仅限使用一次。".to_string(),
+            format!("当前服务器尚未配置密码重置邮件服务。如需帮助，请联系 {esc_reply_to}。"),
+            "返回登录".to_string(),
+        ),
+        ReaderLang::En => (
+            "Reset your password".to_string(),
+            "Enter the email address on your account and we will send a single-use reset link."
+                .to_string(),
+            "Send reset link".to_string(),
+            "Reset links expire automatically and can only be used once.".to_string(),
+            format!(
+                "Self-serve password reset email is not configured on this server. Please email {esc_reply_to} for help."
+            ),
+            "Back to sign in".to_string(),
+        ),
+    };
+
+    let notice_html = match notice {
+        Some(msg) => format!(
+            r#"<div class="notice notice-sage" role="status">{}</div>"#,
+            esc(msg)
+        ),
+        None => String::new(),
+    };
+    let err_html = match error {
+        Some(msg) => format!(
+            r#"<div class="notice notice-vermilion" role="alert">{}</div>"#,
+            esc(msg)
+        ),
+        None => String::new(),
+    };
+    let form_action = if lang == ReaderLang::En {
+        "/forgot-password".to_string()
+    } else {
+        format!("/forgot-password?lang={}", url_enc(lang.code()))
+    };
+
+    let main_html = if email_enabled {
+        format!(
+            r#"<form method="POST" action="{form_action}" class="flow-form">
+          <div class="field">
+            <label for="forgot-email">{email_lbl}</label>
+            <input id="forgot-email" name="email" type="email" autocomplete="email" required value="{email}" />
+            <p class="field-hint">{hint_lbl}</p>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block btn-lg">{submit_lbl}</button>
+        </form>"#,
+            form_action = esc(&form_action),
+            email_lbl = esc(ui.auth_email_label),
+            email = esc(prev_email),
+            hint_lbl = esc(&hint_lbl),
+            submit_lbl = esc(&submit_lbl),
+        )
+    } else {
+        format!(
+            r#"<div class="notice notice-amber" role="status">{}</div>"#,
+            unavailable_msg
+        )
+    };
+
+    let body = format!(
+        r#"<div class="auth-shell">
+      <div class="panel">
+        <div class="page-header">
+          <h1>{title}</h1>
+          <p class="lead">{lead}</p>
+        </div>
+        {notice_html}
+        {err_html}
+        {main_html}
+        <p class="auth-switch"><a href="/login">{back_lbl}</a></p>
+      </div>
+    </div>"#,
+        title = esc(&title),
+        lead = esc(&lead),
+        notice_html = notice_html,
+        err_html = err_html,
+        main_html = main_html,
+        back_lbl = esc(&back_lbl),
+    );
+
+    Ok(layout(&title, "account", "", "", None, &body))
+}
+
+pub fn render_reset_password_page(
+    token: Option<&str>,
+    token_valid: bool,
+    error: Option<&str>,
+) -> ApiResult<String> {
+    let lang = i18n::current_reader_lang();
+    let (title, lead, pw_lbl, pw_hint, confirm_lbl, submit_lbl, invalid_default, request_new_lbl, back_lbl) =
+        match lang {
+            ReaderLang::Ja => (
+                "新しいパスワードの設定",
+                "アカウント用の新しいパスワードを入力してください。",
+                "新しいパスワード",
+                "8文字以上で入力してください。",
+                "新しいパスワード（確認）",
+                "パスワードを更新",
+                "このパスワード再設定リンクは無効か、すでに使用済みまたは期限切れです。",
+                "新しい再設定リンクを請求する",
+                "サインインに戻る",
+            ),
+            ReaderLang::ZhHans => (
+                "设置新密码",
+                "请为您的账户设置一个新密码。",
+                "新密码",
+                "密码长度至少需要 8 个字符。",
+                "确认新密码",
+                "更新密码",
+                "此密码重置链接无效、已过期或已被使用。",
+                "重新申请重置链接",
+                "返回登录",
+            ),
+            ReaderLang::En => (
+                "Choose a new password",
+                "Enter a new password for your JapanHandbook account.",
+                "New password",
+                "Use at least 8 characters.",
+                "Confirm new password",
+                "Update password",
+                "This password reset link is invalid, expired, or has already been used.",
+                "Request a new reset link",
+                "Back to sign in",
+            ),
+        };
+
+    let clean_token = token.map(str::trim).filter(|s| !s.is_empty());
+    let form_action = if lang == ReaderLang::En {
+        "/reset-password".to_string()
+    } else {
+        format!("/reset-password?lang={}", url_enc(lang.code()))
+    };
+    let forgot_href = if lang == ReaderLang::En {
+        "/forgot-password".to_string()
+    } else {
+        format!("/forgot-password?lang={}", url_enc(lang.code()))
+    };
+    let main_html = if token_valid {
+        if let Some(tok) = clean_token {
+            let err_html = match error {
+                Some(msg) => format!(
+                    r#"<div class="notice notice-vermilion" role="alert">{}</div>"#,
+                    esc(msg)
+                ),
+                None => String::new(),
+            };
+            format!(
+                r#"{err_html}
+        <form method="POST" action="{form_action}" class="flow-form">
+          <input type="hidden" name="token" value="{tok}" />
+          <div class="field">
+            <label for="reset-password">{pw_lbl}</label>
+            <input id="reset-password" name="password" type="password" autocomplete="new-password" minlength="8" maxlength="128" required />
+            <p class="field-hint">{pw_hint}</p>
+          </div>
+          <div class="field">
+            <label for="reset-password-confirm">{confirm_lbl}</label>
+            <input id="reset-password-confirm" name="password_confirm" type="password" autocomplete="new-password" minlength="8" maxlength="128" required />
+          </div>
+          <button type="submit" class="btn btn-primary btn-block btn-lg">{submit_lbl}</button>
+        </form>"#,
+                err_html = err_html,
+                form_action = esc(&form_action),
+                tok = esc(tok),
+                pw_lbl = esc(pw_lbl),
+                pw_hint = esc(pw_hint),
+                confirm_lbl = esc(confirm_lbl),
+                submit_lbl = esc(submit_lbl),
+            )
+        } else {
+            let msg = error.unwrap_or(invalid_default);
+            format!(
+                r#"<div class="notice notice-vermilion" role="alert">{msg}</div>
+        <p class="auth-aux"><a href="{forgot_href}">{request_new_lbl}</a></p>"#,
+                msg = esc(msg),
+                forgot_href = esc(&forgot_href),
+                request_new_lbl = esc(request_new_lbl),
+            )
+        }
+    } else {
+        let msg = error.unwrap_or(invalid_default);
+        format!(
+            r#"<div class="notice notice-vermilion" role="alert">{msg}</div>
+        <p class="auth-aux"><a href="{forgot_href}">{request_new_lbl}</a></p>"#,
+            msg = esc(msg),
+            forgot_href = esc(&forgot_href),
+            request_new_lbl = esc(request_new_lbl),
+        )
+    };
+
+    let body = format!(
+        r#"<div class="auth-shell">
+      <div class="panel">
+        <div class="page-header">
+          <h1>{title}</h1>
+          <p class="lead">{lead}</p>
+        </div>
+        {main_html}
+        <p class="auth-switch"><a href="/login">{back_lbl}</a></p>
+      </div>
+    </div>"#,
+        title = esc(title),
+        lead = esc(lead),
+        main_html = main_html,
+        back_lbl = esc(back_lbl),
+    );
+
+    Ok(layout(title, "account", "", "", None, &body))
 }
 
 pub fn render_register_page(

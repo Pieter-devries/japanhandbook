@@ -1,4 +1,8 @@
-use std::ffi::{c_char, c_int, c_uint, c_void};
+use std::ffi::{c_char, c_int, c_long, c_uint, c_void, CString};
+use std::io::{self, Read, Write};
+use std::net::TcpStream;
+#[cfg(unix)]
+use std::os::fd::AsRawFd;
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
 #[repr(C)]
@@ -16,9 +20,40 @@ struct EvpCipherCtx {
     _private: [u8; 0],
 }
 
+#[repr(C)]
+struct SslMethod {
+    _private: [u8; 0],
+}
+
+#[repr(C)]
+struct SslCtx {
+    _private: [u8; 0],
+}
+
+#[repr(C)]
+struct Ssl {
+    _private: [u8; 0],
+}
+
+#[repr(C)]
+struct X509VerifyParam {
+    _private: [u8; 0],
+}
+
 const EVP_CTRL_AEAD_SET_IVLEN: c_int = 0x9;
 const EVP_CTRL_AEAD_GET_TAG: c_int = 0x10;
 const EVP_CTRL_AEAD_SET_TAG: c_int = 0x11;
+
+const SSL_VERIFY_PEER: c_int = 1;
+const SSL_CTRL_SET_TLSEXT_HOSTNAME: c_int = 55;
+const TLSEXT_NAMETYPE_HOST_NAME: c_long = 0;
+const SSL_CTRL_SET_MIN_PROTO_VERSION: c_int = 123;
+const TLS1_2_VERSION: c_long = 0x0303;
+const SSL_ERROR_WANT_READ: c_int = 2;
+const SSL_ERROR_WANT_WRITE: c_int = 3;
+const SSL_ERROR_SYSCALL: c_int = 5;
+const SSL_ERROR_ZERO_RETURN: c_int = 6;
+const X509_V_OK: c_long = 0;
 
 extern "C" {
     fn RAND_bytes(buf: *mut u8, num: c_int) -> c_int;
@@ -101,6 +136,32 @@ extern "C" {
         ptr: *mut c_void,
     ) -> c_int;
     fn CRYPTO_memcmp(a: *const c_void, b: *const c_void, len: usize) -> c_int;
+
+    fn ERR_clear_error();
+    fn TLS_client_method() -> *const SslMethod;
+    fn SSL_CTX_new(meth: *const SslMethod) -> *mut SslCtx;
+    fn SSL_CTX_free(ctx: *mut SslCtx);
+    fn SSL_CTX_set_default_verify_paths(ctx: *mut SslCtx) -> c_int;
+    fn SSL_CTX_set_verify(ctx: *mut SslCtx, mode: c_int, callback: *const c_void);
+    fn SSL_CTX_ctrl(
+        ctx: *mut SslCtx,
+        cmd: c_int,
+        larg: c_long,
+        parg: *mut c_void,
+    ) -> c_long;
+    fn SSL_new(ctx: *mut SslCtx) -> *mut Ssl;
+    fn SSL_free(ssl: *mut Ssl);
+    fn SSL_set_fd(ssl: *mut Ssl, fd: c_int) -> c_int;
+    fn SSL_ctrl(ssl: *mut Ssl, cmd: c_int, larg: c_long, parg: *mut c_void) -> c_long;
+    fn SSL_set1_host(ssl: *mut Ssl, hostname: *const c_char) -> c_int;
+    fn SSL_get0_param(ssl: *const Ssl) -> *mut X509VerifyParam;
+    fn X509_VERIFY_PARAM_set1_ip_asc(param: *mut X509VerifyParam, ipasc: *const c_char) -> c_int;
+    fn SSL_connect(ssl: *mut Ssl) -> c_int;
+    fn SSL_get_verify_result(ssl: *mut Ssl) -> c_long;
+    fn SSL_read(ssl: *mut Ssl, buf: *mut c_void, num: c_int) -> c_int;
+    fn SSL_write(ssl: *mut Ssl, buf: *const c_void, num: c_int) -> c_int;
+    fn SSL_shutdown(ssl: *mut Ssl) -> c_int;
+    fn SSL_get_error(ssl: *const Ssl, ret_code: c_int) -> c_int;
 }
 
 struct CipherCtxGuard(*mut EvpCipherCtx);
@@ -121,6 +182,229 @@ impl Drop for CipherCtxGuard {
         if !self.0.is_null() {
             unsafe { EVP_CIPHER_CTX_free(self.0) };
         }
+    }
+}
+
+struct SslCtxGuard(*mut SslCtx);
+
+impl SslCtxGuard {
+    fn new_tls_client() -> Result<Self, String> {
+        let meth = unsafe { TLS_client_method() };
+        if meth.is_null() {
+            return Err("OpenSSL TLS_client_method failed".to_string());
+        }
+        let ctx = unsafe { SSL_CTX_new(meth) };
+        if ctx.is_null() {
+            return Err("OpenSSL SSL_CTX_new failed".to_string());
+        }
+        let guard = Self(ctx);
+        let min_rc = unsafe {
+            SSL_CTX_ctrl(
+                guard.0,
+                SSL_CTRL_SET_MIN_PROTO_VERSION,
+                TLS1_2_VERSION,
+                std::ptr::null_mut(),
+            )
+        };
+        if min_rc != 1 {
+            return Err("OpenSSL failed to enforce minimum TLS 1.2".to_string());
+        }
+        if unsafe { SSL_CTX_set_default_verify_paths(guard.0) } != 1 {
+            return Err("OpenSSL failed to load default CA verify paths".to_string());
+        }
+        unsafe { SSL_CTX_set_verify(guard.0, SSL_VERIFY_PEER, std::ptr::null()) };
+        Ok(guard)
+    }
+}
+
+impl Drop for SslCtxGuard {
+    fn drop(&mut self) {
+        if !self.0.is_null() {
+            unsafe { SSL_CTX_free(self.0) };
+        }
+    }
+}
+
+struct SslGuard {
+    ptr: *mut Ssl,
+    can_shutdown: bool,
+}
+
+impl SslGuard {
+    fn new(ctx: &SslCtxGuard) -> Result<Self, String> {
+        let ptr = unsafe { SSL_new(ctx.0) };
+        if ptr.is_null() {
+            Err("OpenSSL SSL_new failed".to_string())
+        } else {
+            Ok(Self {
+                ptr,
+                can_shutdown: false,
+            })
+        }
+    }
+}
+
+impl Drop for SslGuard {
+    fn drop(&mut self) {
+        if !self.ptr.is_null() {
+            unsafe {
+                if self.can_shutdown {
+                    let _ = SSL_shutdown(self.ptr);
+                }
+                SSL_free(self.ptr);
+            }
+        }
+    }
+}
+
+/// Safe OpenSSL 3 TLS client wrapper over an active TCP socket.
+/// Field declaration order is significant: `ssl` drops (shutdown + free)
+/// before `_ctx` and `_tcp` so the underlying fd remains open during TLS teardown.
+pub struct TlsStream {
+    ssl: SslGuard,
+    _ctx: SslCtxGuard,
+    _tcp: TcpStream,
+}
+
+impl TlsStream {
+    #[cfg(unix)]
+    pub fn connect(host: &str, tcp: TcpStream) -> Result<Self, String> {
+        let trimmed_host = host.trim().trim_start_matches('[').trim_end_matches(']');
+        if trimmed_host.is_empty() {
+            return Err("TLS target host must not be empty".to_string());
+        }
+        let c_host =
+            CString::new(trimmed_host).map_err(|_| "TLS host contains NUL byte".to_string())?;
+        let ctx = SslCtxGuard::new_tls_client()?;
+        let mut ssl = SslGuard::new(&ctx)?;
+
+        if trimmed_host.parse::<std::net::IpAddr>().is_ok() {
+            let param = unsafe { SSL_get0_param(ssl.ptr) };
+            if param.is_null() {
+                return Err("OpenSSL SSL_get0_param returned null".to_string());
+            }
+            if unsafe { X509_VERIFY_PARAM_set1_ip_asc(param, c_host.as_ptr()) } != 1 {
+                return Err("OpenSSL failed to set certificate verification IP".to_string());
+            }
+        } else {
+            let sni_rc = unsafe {
+                SSL_ctrl(
+                    ssl.ptr,
+                    SSL_CTRL_SET_TLSEXT_HOSTNAME,
+                    TLSEXT_NAMETYPE_HOST_NAME,
+                    c_host.as_ptr() as *mut c_void,
+                )
+            };
+            if sni_rc != 1 {
+                return Err("OpenSSL failed to set TLS SNI hostname".to_string());
+            }
+            if unsafe { SSL_set1_host(ssl.ptr, c_host.as_ptr()) } != 1 {
+                return Err("OpenSSL failed to set certificate verification hostname".to_string());
+            }
+        }
+
+        if unsafe { SSL_set_fd(ssl.ptr, tcp.as_raw_fd()) } != 1 {
+            return Err("OpenSSL SSL_set_fd failed".to_string());
+        }
+        unsafe { ERR_clear_error() };
+        if unsafe { SSL_connect(ssl.ptr) } != 1 {
+            let verify_rc = unsafe { SSL_get_verify_result(ssl.ptr) };
+            if verify_rc != X509_V_OK {
+                return Err(format!(
+                    "TLS certificate verification failed (code {verify_rc})"
+                ));
+            }
+            return Err("TLS handshake failed".to_string());
+        }
+        let verify_rc = unsafe { SSL_get_verify_result(ssl.ptr) };
+        if verify_rc != X509_V_OK {
+            return Err(format!(
+                "TLS certificate verification failed (code {verify_rc})"
+            ));
+        }
+        ssl.can_shutdown = true;
+
+        Ok(Self {
+            ssl,
+            _ctx: ctx,
+            _tcp: tcp,
+        })
+    }
+
+    #[cfg(not(unix))]
+    pub fn connect(_host: &str, _tcp: TcpStream) -> Result<Self, String> {
+        Err("Built-in OpenSSL TLS client requires a Unix target".to_string())
+    }
+}
+
+impl Read for TlsStream {
+    fn read(&mut self, buf: &mut [u8]) -> io::Result<usize> {
+        if buf.is_empty() {
+            return Ok(0);
+        }
+        let len = buf.len().min(c_int::MAX as usize) as c_int;
+        unsafe { ERR_clear_error() };
+        let rc = unsafe { SSL_read(self.ssl.ptr, buf.as_mut_ptr() as *mut c_void, len) };
+        if rc > 0 {
+            return Ok(rc as usize);
+        }
+        let err = unsafe { SSL_get_error(self.ssl.ptr, rc) };
+        if !matches!(err, SSL_ERROR_WANT_READ | SSL_ERROR_WANT_WRITE) {
+            self.ssl.can_shutdown = false;
+        }
+        match err {
+            SSL_ERROR_ZERO_RETURN => Ok(0),
+            SSL_ERROR_WANT_READ | SSL_ERROR_WANT_WRITE => Err(io::Error::new(
+                io::ErrorKind::WouldBlock,
+                "TLS read timed out or would block",
+            )),
+            SSL_ERROR_SYSCALL => {
+                let os_err = io::Error::last_os_error();
+                if os_err.raw_os_error() == Some(0) {
+                    Err(io::Error::new(
+                        io::ErrorKind::UnexpectedEof,
+                        "TLS connection terminated without close_notify",
+                    ))
+                } else {
+                    Err(os_err)
+                }
+            }
+            _ => Err(io::Error::other(format!("OpenSSL SSL_read error ({err})"))),
+        }
+    }
+}
+
+impl Write for TlsStream {
+    fn write(&mut self, buf: &[u8]) -> io::Result<usize> {
+        if buf.is_empty() {
+            return Ok(0);
+        }
+        let len = buf.len().min(c_int::MAX as usize) as c_int;
+        unsafe { ERR_clear_error() };
+        let rc = unsafe { SSL_write(self.ssl.ptr, buf.as_ptr() as *const c_void, len) };
+        if rc > 0 {
+            return Ok(rc as usize);
+        }
+        let err = unsafe { SSL_get_error(self.ssl.ptr, rc) };
+        if !matches!(err, SSL_ERROR_WANT_READ | SSL_ERROR_WANT_WRITE) {
+            self.ssl.can_shutdown = false;
+        }
+        match err {
+            SSL_ERROR_WANT_READ | SSL_ERROR_WANT_WRITE => Err(io::Error::new(
+                io::ErrorKind::WouldBlock,
+                "TLS write timed out or would block",
+            )),
+            SSL_ERROR_ZERO_RETURN => Err(io::Error::new(
+                io::ErrorKind::BrokenPipe,
+                "TLS connection closed by peer",
+            )),
+            SSL_ERROR_SYSCALL => Err(io::Error::last_os_error()),
+            _ => Err(io::Error::other(format!("OpenSSL SSL_write error ({err})"))),
+        }
+    }
+
+    fn flush(&mut self) -> io::Result<()> {
+        Ok(())
     }
 }
 
@@ -622,6 +906,17 @@ pub fn now_iso8601() -> String {
 
 pub fn now_plus_hours_iso8601(hours: u64) -> String {
     let target = SystemTime::now() + Duration::from_secs(hours.saturating_mul(3600));
+    format_iso8601(target)
+}
+
+pub fn now_plus_minutes_iso8601(minutes: u64) -> String {
+    let target = SystemTime::now() + Duration::from_secs(minutes.saturating_mul(60));
+    format_iso8601(target)
+}
+
+pub fn now_minus_minutes_iso8601(minutes: u64) -> String {
+    let dur = Duration::from_secs(minutes.saturating_mul(60));
+    let target = SystemTime::now().checked_sub(dur).unwrap_or(UNIX_EPOCH);
     format_iso8601(target)
 }
 

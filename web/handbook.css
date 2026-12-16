@@ -6138,6 +6138,13 @@ section:has(> .packet-sheet) > .no-print,
   color: var(--ink-secondary);
 }
 
+.auth-aux {
+  margin: var(--space-3) 0 0;
+  text-align: center;
+  font-size: var(--text-sm);
+  color: var(--ink-secondary);
+}
+
 .vote-btn {
   display: inline-flex;
   flex-direction: column;
