@@ -4018,8 +4018,11 @@ fn dispatch(
             let token = query_get(query, "token");
             let valid = token.is_some_and(|t| auth::verify_password_reset_token(&state.db, t));
             let mut resp = html_ok(web_ui::render_reset_password_page(token, valid, None)?);
+            // Use `same-origin` rather than `no-referrer`: it still prevents `?token=` from leaking
+            // to any third-party origin in Referer, while preserving the real `Origin` header on
+            // same-origin form POSTs (browsers send `Origin: null` under `no-referrer`).
             resp.headers
-                .push(("Referrer-Policy".to_string(), "no-referrer".to_string()));
+                .push(("Referrer-Policy".to_string(), "same-origin".to_string()));
             Ok(resp)
         }
         RouteKind::UiResetPasswordPost => {
@@ -4065,7 +4068,7 @@ fn dispatch(
                         build_session_cookie("", 0, headers, &state.config),
                     ));
                     resp.headers
-                        .push(("Referrer-Policy".to_string(), "no-referrer".to_string()));
+                        .push(("Referrer-Policy".to_string(), "same-origin".to_string()));
                     Ok(resp)
                 }
                 Err(err) => {
@@ -4077,7 +4080,7 @@ fn dispatch(
                         Some(&err.message),
                     )?);
                     resp.headers
-                        .push(("Referrer-Policy".to_string(), "no-referrer".to_string()));
+                        .push(("Referrer-Policy".to_string(), "same-origin".to_string()));
                     Ok(resp)
                 }
             }

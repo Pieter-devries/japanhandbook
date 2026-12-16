@@ -479,7 +479,8 @@ fn full_ssr_password_reset_flow_and_security_headers() {
     );
     let tok = extract_reset_token(&reset_url);
 
-    // 5. GET /reset-password?token=... sets Referrer-Policy: no-referrer (no duplicate header), no-store, noindex
+    // 5. GET /reset-password?token=... sets Referrer-Policy: same-origin (no duplicate header), no-store, noindex.
+    // `same-origin` prevents cross-origin `?token=` Referer leaks without causing browsers to send `Origin: null` on POST.
     let reset_get = send_raw_request(
         &srv.base_url,
         "GET",
@@ -488,7 +489,7 @@ fn full_ssr_password_reset_flow_and_security_headers() {
         b"",
     );
     assert_eq!(reset_get.status, 200);
-    assert_eq!(reset_get.header_values("referrer-policy"), vec!["no-referrer"]);
+    assert_eq!(reset_get.header_values("referrer-policy"), vec!["same-origin"]);
     assert!(reset_get.header("cache-control").unwrap().contains("no-store"));
     assert!(reset_get.body.contains(r#"content="noindex, nofollow""#));
     assert!(reset_get.body.contains(r#"name="token""#));
@@ -514,7 +515,7 @@ fn full_ssr_password_reset_flow_and_security_headers() {
     assert_eq!(mismatch_resp.status, 200);
     assert_eq!(
         mismatch_resp.header_values("referrer-policy"),
-        vec!["no-referrer"]
+        vec!["same-origin"]
     );
     assert!(mismatch_resp.body.contains("Passwords do not match"));
     assert!(mismatch_resp.body.contains(r#"content="noindex, nofollow""#));
@@ -583,7 +584,7 @@ fn full_ssr_password_reset_flow_and_security_headers() {
     );
     assert_eq!(
         reset_post.header_values("referrer-policy"),
-        vec!["no-referrer"]
+        vec!["same-origin"]
     );
     let set_cookie = reset_post.header("set-cookie").expect("clear cookie");
     assert!(set_cookie.contains("jp_session=") && set_cookie.contains("Max-Age=0"));
