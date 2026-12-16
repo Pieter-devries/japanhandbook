@@ -1,0 +1,34 @@
+[package]
+name = "japanhandbook"
+version = "1.0.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "JapanHandbook — evidence-backed Japan living guide, civic tools, pull-request editorial workflow, and local-encryption personal vault in pure Rust"
+
+[lib]
+name = "japanhandbook"
+path = "src/lib.rs"
+
+[[bin]]
+name = "japanhandbook-server"
+path = "src/main.rs"
+
+[[bin]]
+name = "japanhandbook"
+path = "src/bin/japanhandbook.rs"
+
+[dependencies]
+clap = { version = "4", features = ["derive", "env"] }
+regex = "1"
+rusqlite = "0.44"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+
+[build-dependencies]
+pkg-config = "0.3"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = "symbols"

@@ -1,0 +1,112 @@
+{
+  "slug": "invoice-system-consumption-tax-freelancers-kanto",
+  "title": "Japan's Qualified Invoice System (Inboisu Seido) & Consumption Tax for Freelancers in Kanto",
+  "summary": "Understanding Japan's ¥10 million consumption tax threshold, when freelancers should register for the Qualified Invoice System, how the 20% special rule transitions to the 30% rule for sole proprietors, and Simplified Taxation.",
+  "category": "finance",
+  "region": "kanto",
+  "scope": {
+    "country": "JP",
+    "regions": ["kanto"],
+    "prefectures": ["tokyo", "kanagawa", "saitama", "chiba"],
+    "municipalities": ["tokyo-metro", "shibuya-ku", "minato-ku", "yokohama-shi"],
+    "resident_types": ["long_term_resident", "permanent_resident", "work_visa", "spouse_visa"],
+    "life_stages": ["year_2_to_20", "employment", "finance"]
+  },
+  "topics": ["invoice-system", "inboisu", "consumption-tax", "freelancing", "sole-proprietor", "simplified-taxation", "taxes"],
+  "japanese_terms": [
+    {
+      "kanji": "適格請求書等保存方式（インボイス制度）",
+      "reading": "てきかくせいきゅうしょとうほぞんほうしき（いんぼいすせいど）",
+      "romaji": "tekikaku seikyusho to hozon hoshiki (inboisu seido)",
+      "english": "Qualified Invoice System",
+      "search_query": "国税庁 インボイス制度 適格請求書発行事業者 登録 申請",
+      "counter_phrase": "インボイス発行事業者の登録申請と、登録番号の記載ルールを確認したいです。",
+      "counter_phrase_english": "I would like to confirm how to apply as a Qualified Invoice Issuer and the rules for displaying the registration number."
+    },
+    {
+      "kanji": "免税事業者（基準期間1,000万円以下）",
+      "reading": "めんぜいじぎょうしゃ（きじゅんきかんいっせんまんえんいか）",
+      "romaji": "menzei jigyosha (kijun kikan 1,000-man-en ika)",
+      "english": "Tax-exempt business (sales up to 10M yen)",
+      "search_query": "国税庁 消費税 納税義務の免除 6501 1000万円 基準期間",
+      "counter_phrase": "基準期間の課税売上高が1,000万円以下の免税事業者に該当するか確認したいです。",
+      "counter_phrase_english": "I would like to confirm whether I qualify as a tax-exempt business with taxable sales of 10 million yen or less in the base period."
+    },
+    {
+      "kanji": "2割特例・3割特例（小規模事業者の負担軽減措置）",
+      "reading": "にわりとくれい・さんわりとくれい",
+      "romaji": "niwari tokurei / sanwari tokurei",
+      "english": "20% and 30% special consumption tax relief",
+      "search_query": "国税庁 インボイス 2割特例 3割特例 個人事業者 経過措置",
+      "counter_phrase": "免税事業者からインボイス登録した場合の2割特例・3割特例の適用条件を確認したいです。",
+      "counter_phrase_english": "I would like to confirm the eligibility rules for the 20% and 30% special tax relief measures after switching from tax-exempt status to invoice registration."
+    },
+    {
+      "kanji": "簡易課税制度",
+      "reading": "かんいかぜいせいど",
+      "romaji": "kan'i kazei seido",
+      "english": "Simplified consumption tax system",
+      "search_query": "国税庁 消費税 簡易課税制度 6505 みなし仕入率 届出",
+      "counter_phrase": "基準期間の課税売上が5,000万円以下のため、簡易課税制度の選択届出について確認したいです。",
+      "counter_phrase_english": "Because my base-period taxable sales are 50 million yen or less, I would like to confirm how to submit the election notice for the simplified taxation system."
+    },
+    {
+      "kanji": "輸出免税（海外クライアント向け）",
+      "reading": "ゆしゅつめんぜい",
+      "romaji": "yushutsu menzei",
+      "english": "Export tax exemption for overseas clients",
+      "search_query": "国税庁 消費税 輸出免税 海外企業 役務提供 フリーランス",
+      "counter_phrase": "海外の法人クライアントへの業務委託が消費税の輸出免税に該当するか確認したいです。",
+      "counter_phrase_english": "I would like to confirm whether contract services provided to an overseas corporate client qualify for the consumption tax export exemption."
+    }
+  ],
+  "sections": {
+    "national_framework": "Japan's consumption tax (Shohizei, generally 10% standard and 8% reduced for food) affects freelancers and small businesses under four interconnected National Tax Agency (NTA) rules: (1) The ¥10 Million Exemption Threshold (NTA Tax Answer No. 6501): Traditionally, sole proprietors and small companies whose taxable sales in the base period (two calendar years earlier for individuals, or two fiscal years earlier for corporations) were ¥10 million or less are Tax-Exempt Businesses (Menzei Jigyosha) that do not have to file or remit consumption tax—unless they exceed ¥10 million in the first half of the prior year or voluntarily register for the Qualified Invoice System; (2) The Qualified Invoice System (Inboisu Seido): Japanese corporate clients can only claim full input consumption-tax credits on invoices issued by a registered Qualified Invoice Issuer bearing a T-prefixed registration number. Purchases from non-registered exempt freelancers receive a shrinking transitional deduction (80% through September 30, 2026, stepping down to 70% from October 1, 2026). Freelancers serving Japanese business-to-business clients are therefore often asked to register—whereas freelancers billing ONLY overseas clients (which are generally export-exempt at 0% consumption tax) or individual consumers rarely need to register below ¥10 million; (3) Special Transitional Relief (20% Rule to 30% Rule): Small businesses that became consumption-tax filers solely because they registered for the Invoice System qualify for the 20% Special Measure (Niwari Tokurei)—paying only 20% of the consumption tax collected on sales (effectively 2% of revenue on 10% services) with no advance form required—through the taxable period containing September 30, 2026 (meaning the 2026 tax year filed by March 31, 2027 is the final year for individual freelancers, and corporations receive no extension). Under Japan's FY2026 tax reform, eligible individual sole proprietors gain a follow-on 30% Special Measure (Sanwari Tokurei) for tax years 2027 and 2028, paying 30% of output consumption tax; and (4) Simplified Taxation (Kan'i Kazei, NTA Tax Answer No. 6505): Businesses with base-period taxable sales of ¥50 million or less can elect Simplified Taxation, which deducts a fixed deemed purchase ratio by industry (50% for IT, consulting, design, and most service freelancers—meaning you remit 50% of collected consumption tax, or 5% of taxable sales—without tracking every single vendor invoice). Filing deadlines for individual consumption tax returns fall on March 31 each year.",
+    "local_lookup_playbook": "Before registering on e-Tax, check how much of your revenue comes from Japanese corporate clients versus overseas clients or individual consumers. Call the National Tax Agency's Invoice Consultation Center or book a free tax consultation at your local Kanto National Tax Office (Zeimusho) in Tokyo, Yokohama, Saitama, or Chiba to compare General Taxation (actual input credits), the 20%/30% Special Measure, and Simplified Taxation (Kan'i Kazei) before submitting your registration form.",
+    "worked_examples": [
+      {
+        "municipality": "Tokyo Freelance Software Consultant Serving Japanese Clients",
+        "details": "A sole proprietor in Shibuya-ku earning ¥6.6 million (¥6 million plus ¥600,000 consumption tax) from Japanese startups registers for the Invoice System so clients keep full tax credits. For the 2026 tax year (filed by March 31, 2027), they tick the 20% Special Measure (Niwari Tokurei) box on their consumption tax return and remit just ¥120,000 (20% of ¥600,000). For 2027 and 2028, they can use the individual 30% Special Measure (remitting ¥180,000) before switching to Simplified Taxation (50% deemed deduction for services) once transitional relief expires."
+      },
+      {
+        "municipality": "Kanagawa Freelancer Billing Overseas Clients Exclusively",
+        "details": "A freelance translator in Yokohama-shi earning ¥7 million entirely from US and European agencies checks NTA export-exemption rules and realizes services consumed outside Japan are generally 0% export-exempt transactions. Because overseas clients do not claim Japanese consumption tax credits, staying an unregistered Tax-Exempt Business below ¥10 million avoids unnecessary consumption tax filings—and if they ever surpass ¥10 million, registering under General Taxation could even allow refunds of consumption tax paid on Japanese laptops and office rent."
+      }
+    ],
+    "common_traps": [
+      "Registering for the Invoice System when you only bill overseas clients or consumers: Registering automatically cancels your ¥10 million tax-exempt status and forces annual consumption-tax returns even if your Japanese domestic clients never asked for a qualified invoice.",
+      "Forgetting that consumption tax has a separate March 31 deadline from income tax: While individual income tax (Kakutei Shinkoku) is due March 15, individual consumption tax returns and payments are due March 31—and require keeping collected tax cash set aside all year.",
+      "Assuming the 20% Special Measure applies after surpassing ¥10 million: The 20% (and follow-on 30% for individuals) transitional rules apply ONLY to years where you would otherwise have been exempt—once base-period taxable sales exceed ¥10 million, you must use General or Simplified Taxation.",
+      "Missing the Simplified Taxation election deadline: Normally you must file the Simplified Taxation Election Form before the start of the tax year, though transitional rules allow switching right after the 20%/30% special period up to that next year's filing deadline—always check deadlines with your tax office.",
+      "Failing to save vendor invoices with valid registration numbers under General Taxation: If you use General Taxation rather than the 20%/30% special measure or Simplified Taxation, claiming full input-tax credits on Japanese business expenses requires storing compliant qualified invoices showing each supplier's T-number and tax-rate breakdown."
+    ],
+    "body_markdown": "### Freelancer Invoice System & Consumption Tax Checklist\n- **Audit your client mix before registering**: Only register below ¥10 million in annual sales if Japanese business clients require qualified invoices—skip registration if you serve only consumers or overseas clients.\n- **Check your base-period sales every January**: Review your taxable domestic sales from two years earlier (and the first six months of last year) to see whether you cross the ¥10 million mandatory threshold.\n- **Apply transitional relief when eligible**: Use the 20% Special Measure through your 2026 filing (due March 31, 2027) and, if you are an individual sole proprietor, evaluate the 30% Special Measure for 2027–2028 before moving to Simplified Taxation.\n- **Update your invoice template**: Once registered, display your T-prefixed registration number, invoice date, itemized tax rates (10% vs. 8%), and total tax amount per rate on every Japanese invoice.\n- **Set aside consumption tax in a separate account**: Park your estimated consumption tax remittance monthly so you are never caught short before the March 31 payment deadline."
+  },
+  "citations": [
+    {
+      "url": "https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/invoice.htm",
+      "title": "National Tax Agency: Qualified Invoice System (Inboisu Seido) Official Portal",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/invoice_2wari.htm",
+      "title": "National Tax Agency: 20% Special Transitional Measure (Niwari Tokurei) for Small Businesses",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6501.htm",
+      "title": "National Tax Agency: Consumption Tax Exemption & ¥10 Million Base-Period Threshold (No. 6501)",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6505.htm",
+      "title": "National Tax Agency: Simplified Taxation System (Kan'i Kazei — No. 6505)",
+      "authority_type": "national_gov",
+      "language": "ja"
+    }
+  ],
+  "last_verified_at": "2026-12-10"
+}

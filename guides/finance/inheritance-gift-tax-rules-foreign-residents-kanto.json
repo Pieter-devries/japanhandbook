@@ -1,0 +1,112 @@
+{
+  "slug": "inheritance-gift-tax-rules-foreign-residents-kanto",
+  "title": "Inheritance & Gift Tax Rules for Foreign Residents in Japan (Table 1 vs. Table 2 Visas)",
+  "summary": "How Japan's ¥1.1 million annual gift tax exemption, inheritance tax basic deduction (¥30M + ¥6M per statutory heir), Table 1 vs. Table 2 visa overseas-asset rules, and strict 10-month filing deadline apply to foreign residents.",
+  "category": "finance",
+  "region": "kanto",
+  "scope": {
+    "country": "JP",
+    "regions": ["kanto"],
+    "prefectures": ["tokyo", "kanagawa", "saitama", "chiba"],
+    "municipalities": ["tokyo-metro", "minato-ku", "setagaya-ku", "yokohama-shi"],
+    "resident_types": ["long_term_resident", "permanent_resident", "work_visa", "spouse_visa"],
+    "life_stages": ["year_2_to_20", "finance", "family", "retirement"]
+  },
+  "topics": ["inheritance-tax", "gift-tax", "overseas-assets", "table-1-visa", "table-2-visa", "estate-planning", "taxes"],
+  "japanese_terms": [
+    {
+      "kanji": "相続税の基礎控除",
+      "reading": "そうぞくぜいのきそこうじょ",
+      "romaji": "sozokuzei no kiso kojo",
+      "english": "Inheritance tax basic exemption",
+      "search_query": "国税庁 相続税 基礎控除 3000万円 600万円 法定相続人 4152",
+      "counter_phrase": "法定相続人の数に応じた相続税の基礎控除額と申告義務を確認したいです。",
+      "counter_phrase_english": "I would like to confirm the inheritance tax basic exemption amount based on the number of statutory heirs and whether I need to file."
+    },
+    {
+      "kanji": "暦年課税（年間110万円の基礎控除）",
+      "reading": "れきねんかぜい（ねんかんひゃくじゅうまんえんのきそこうじょ）",
+      "romaji": "rekinen kazei (nenkan 110-man-en no kiso kojo)",
+      "english": "Calendar-year gift taxation (1.1M yen exemption)",
+      "search_query": "国税庁 贈与税 暦年課税 110万円 基礎控除 4402",
+      "counter_phrase": "年間110万円の基礎控除を超える贈与を受けた場合の贈与税申告手続きを確認したいです。",
+      "counter_phrase_english": "I would like to confirm the gift tax filing procedure when receiving gifts exceeding the 1.1 million yen annual basic exemption."
+    },
+    {
+      "kanji": "居住無制限納税義務者・一時居住者",
+      "reading": "きょじゅうむせいげんのうぜいぎむしゃ・いちじきょじゅうしゃ",
+      "romaji": "kyoju museigen nozei gimusha / ichiji kyojusha",
+      "english": "Unlimited resident taxpayer and temporary resident",
+      "search_query": "国税庁 相続税 外国人 一時居住者 別表第一 別表第二 国外財産 4138",
+      "counter_phrase": "在留資格と日本での居住期間に基づき、海外財産が相続税・贈与税の対象になるか確認したいです。",
+      "counter_phrase_english": "I would like to confirm whether overseas assets are subject to inheritance or gift tax based on my visa status and length of stay in Japan."
+    },
+    {
+      "kanji": "相続税の申告期限（10か月以内）",
+      "reading": "そうぞくぜいのしんこくきげん（じゅっかげついない）",
+      "romaji": "sozokuzei no shinkoku kigen (jukkagetsu inai)",
+      "english": "Inheritance tax filing deadline (within 10 months)",
+      "search_query": "国税庁 相続税 申告期限 10か月 延滞税 4205",
+      "counter_phrase": "被相続人の死亡を知った日の翌日から10か月以内の相続税申告と納税方法を確認したいです。",
+      "counter_phrase_english": "I would like to confirm how to file and pay inheritance tax within 10 months from the day after learning of the decedent's death."
+    },
+    {
+      "kanji": "配偶者の税額軽減",
+      "reading": "はいぐうしゃのぜいがくけいげん",
+      "romaji": "haigusha no zeigaku keigen",
+      "english": "Spousal inheritance tax reduction",
+      "search_query": "国税庁 相続税 配偶者の税額軽減 1億6千万円 申告必要",
+      "counter_phrase": "配偶者の税額軽減を適用するために必要な相続税申告書の提出手順を教えてください。",
+      "counter_phrase_english": "Could you explain the inheritance tax return filing steps required to apply the spousal tax reduction?"
+    }
+  ],
+  "sections": {
+    "national_framework": "Unlike countries that tax the deceased person's estate directly, Japan's National Tax Agency (NTA) levies inheritance tax (Sozokuzei) and gift tax (Zoyozei) on the recipient—and visa status dramatically changes whether overseas family assets are exposed. Four core rules govern foreign residents: (1) Annual Gift Tax Exemption (NTA Tax Answer No. 4402): Under Calendar-Year Taxation (Rekinen Kazei), each recipient can receive up to ¥1.1 million per calendar year (January 1 to December 31) in total gifts from all donors combined completely tax-free; gifts above ¥1.1 million are taxed at progressive rates up to 55% and must be reported between February 1 and March 15 the following year; (2) Inheritance Tax Basic Deduction (NTA Tax Answer No. 4152): No inheritance tax is owed if the total taxable estate is at or below ¥30 million plus ¥6 million multiplied by the number of statutory heirs (for example, ¥42 million for a spouse and one child, or ¥48 million for a spouse and two children). Spouses also benefit from a major Spousal Tax Reduction shielding up to ¥160 million or their statutory share—but you MUST file an inheritance tax return to claim it; (3) Table 1 vs. Table 2 Visa Exposure to Overseas Assets (NTA Tax Answer No. 4138): Foreign residents living in Japan on a Table 1 visa (standard work visas such as Engineer/Specialist in Humanities, Highly Skilled Professional, Business Manager, or Student) who have lived in Japan for 10 years or less within the past 15 years qualify as Temporary Residents (Ichiji Kyojusha). When inheriting or receiving a gift from a foreign donor living outside Japan, Temporary Residents are taxed ONLY on Japan-located assets—overseas homes, accounts, and estates remain exempt. However, the moment you either switch to a Table 2 visa (Spouse of Japanese National, Spouse of Permanent Resident, Long-Term Resident, or Permanent Resident) OR surpass 10 cumulative years in Japan within the last 15 years, you become an Unlimited Taxpayer subject to Japanese inheritance and gift tax on worldwide assets—even if your parents have never set foot in Japan; and (4) Strict 10-Month Inheritance Filing Deadline (NTA Tax Answer No. 4205): Inheritance tax returns and cash tax payments are both due within 10 months from the day after you learn of the decedent's death, with steep penalties for missing the deadline.",
+    "local_lookup_playbook": "Before applying for Permanent Residency or a Spouse Visa, map out your cumulative days of Japanese residency over the past 15 years and consult a bilingual licensed tax accountant (Zeirishi) experienced in international inheritance tax (Kokusai Sozoku) in Tokyo or Kanagawa. If an inheritance occurs, contact the National Tax Office (Zeimusho) with jurisdiction over the deceased's last Japanese address—or your own Japanese address if the deceased lived abroad—early in the 10-month window so overseas appraisals and translations are ready in time.",
+    "worked_examples": [
+      {
+        "municipality": "Tokyo Work-Visa Holder vs. Permanent Resident Inheriting an Overseas Home",
+        "details": "A foreign engineer in Setagaya-ku on a Table 1 work visa for six years inherits a ¥60 million family house in their home country from their non-resident parent. Because they are a Temporary Resident on a Table 1 visa with under 10 years of residency in the past 15 years, the overseas house is exempt from Japanese inheritance tax. By contrast, their neighbor in Minato-ku who switched to Permanent Residency (a Table 2 visa) three years ago faces worldwide Japanese inheritance tax on that same overseas house and must file within 10 months."
+      },
+      {
+        "municipality": "Yokohama Couple Receiving Parental Help for a Down Payment",
+        "details": "A resident in Yokohama-shi on a Spouse Visa (Table 2) receives a ¥5 million bank transfer from their parents abroad to help buy a house in Kanto. Because Table 2 visa holders are taxed on worldwide gifts, the ¥5 million transfer exceeds the ¥1.1 million annual gift-tax exemption and triggers a Japanese gift-tax return due by March 15 the next year—unless structured properly under Japan's separate qualified housing-fund gift rules or spread within ¥1.1 million per recipient per year."
+      }
+    ],
+    "common_traps": [
+      "Assuming overseas parents' estates are outside Japan's tax reach: Holding Permanent Residency, a Spouse Visa, or over 10 years of Japanese residency in the past 15 years makes you liable for Japanese inheritance and gift tax on overseas assets inherited from parents who never lived in Japan.",
+      "Thinking the ¥1.1 million gift tax exemption applies per donor: The ¥1.1 million annual exemption applies to the total value a single recipient receives from ALL donors combined in one calendar year, not ¥1.1 million per parent.",
+      "Skipping the inheritance tax return because of the Spousal Tax Reduction: Even when a spouse's ¥160 million tax reduction brings the final tax owed to ¥0, you legally forfeit that exemption unless you submit a formal inheritance tax return within the 10-month deadline.",
+      "Waiting for overseas probate to finish before calling a Japanese tax accountant: Foreign probate frequently takes over a year, but Japan's National Tax Agency still enforces the strict 10-month filing and payment deadline—requiring a provisional statutory-share filing if asset division is still pending.",
+      "Switching to a Table 2 visa right before a foreseeable family inheritance: Moving from a Table 1 work visa to a Spouse Visa or Permanent Residency immediately removes Temporary Resident protection on overseas assets, so families expecting a major overseas transfer should review timing with a cross-border tax specialist first."
+    ],
+    "body_markdown": "### Foreign Resident Inheritance & Gift Tax Checklist\n- **Check your visa table and 15-year residency count**: Confirm whether you hold a Table 1 work visa with 10 or fewer years in Japan over the past 15 years (Temporary Resident) or a Table 2 visa / 10+ years (worldwide asset exposure).\n- **Track all annual gifts per recipient**: Keep total cash, stock, and property transfers received in one calendar year within ¥1.1 million per recipient—or plan a gift-tax filing between February 1 and March 15.\n- **Calculate the inheritance basic deduction early**: Add ¥30 million plus ¥6 million per statutory heir to see whether an estate exceeds the Japanese filing threshold.\n- **Start valuations immediately upon a family passing**: Gather overseas bank balances, property appraisals, and certified family records right away to beat Japan's strict 10-month filing and payment deadline.\n- **File on time to lock in exemptions**: Always submit the inheritance tax return before month 10 if claiming the Spousal Tax Reduction or residential land valuation discounts, even when tax due is ¥0."
+  },
+  "citations": [
+    {
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4138.htm",
+      "title": "National Tax Agency: Inheritance Tax Scope for Foreign Nationals & Overseas Assets (No. 4138)",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4152.htm",
+      "title": "National Tax Agency: Inheritance Tax Basic Deduction & Calculation (No. 4152)",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm",
+      "title": "National Tax Agency: Inheritance Tax 10-Month Filing & Payment Rules (No. 4205)",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/zoyo/4402.htm",
+      "title": "National Tax Agency: Gift Tax Basics & Annual ¥1.1 Million Exemption (No. 4402)",
+      "authority_type": "national_gov",
+      "language": "ja"
+    }
+  ],
+  "last_verified_at": "2026-12-10"
+}

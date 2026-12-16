@@ -1,0 +1,84 @@
+{
+  "slug": "maina-card-renewal",
+  "title": "Renewing your My Number Card or extending its visa expiry",
+  "japanese_title": "マイナンバーカードの有効期間延長・更新手続き",
+  "where_to_go": "Your ward or city hall — Individual Number Card / Resident Affairs Counter (マイナンバーカード窓口 / 市民課)",
+  "deadline": "STRICT: Must be completed ON OR BEFORE the current expiration date printed on the card (for non-PR foreign residents, this matches your old Residence Card expiry date!)",
+  "typical_fee": "Free when extending validity or renewing electronic certificates BEFORE expiry (reissuance after letting a card expire costs ¥1,000 total — ¥800 card + ¥200 electronic certificate)",
+  "estimated_time": "20–45 minutes (check if your ward requires online booking for card counters)",
+  "what_to_bring": [
+    "Your current My Number Card (マイナンバーカード)",
+    "Your NEW Residence Card (在留カード) showing the extended Period of Stay — OR your current Residence Card stamped 'Application in Progress' (在留期間更新許可申請中) / online ISA filing confirmation email if your renewal is still pending",
+    "Your 4-digit PIN (利用者証明用電子証明書 / 住民基本台帳用暗証番号) AND 6–16-character alphanumeric password (署名用電子証明書) — if forgotten, staff can reset them on the spot with your Residence Card",
+    "Renewal Notice Letter (有効期限通知書) if you received one for a 5-year electronic certificate renewal or 10-year card renewal (PR holders)",
+    "Cash (¥1,000) ONLY if your card has already expired and requires paid reissuance"
+  ],
+  "steps": [
+    "Check the expiration date printed on the front of your My Number Card right after submitting a visa renewal — do NOT wait until after the expiry date passes.",
+    "Scenario A (Visa renewal already approved): Bring your new Residence Card and My Number Card to Ward Office BEFORE the card's printed expiry date to extend the card's validity and renew its IC electronic certificates for free.",
+    "Scenario B (Visa renewal still pending near expiry): Bring your Residence Card (with the ISA 'Application in Progress' stamp or online application confirmation) to Ward Office BEFORE the card expires and request a 2-month Special Extension (特例期間延長) matching your immigration grace period — then return a second time once your new Residence Card arrives.",
+    "At the counter, fill out the Validity Period Extension Form (有効期間変更申請書) and enter your 4-digit PIN (and 6–16-character password if updating your Digital Signature certificate) on the keypad.",
+    "Wait while staff update the IC chip and print the new expiration date in the front-bottom addendum box (追記欄) — verify your Maina Health Insurance link (マイナ保険証) remains active.",
+    "If you already let the card expire by even 1 day, apply for a paid reissue (再交付 — ¥1,000; takes ~1 month to arrive) and check whether you need a temporary Eligibility Confirmation Certificate (資格確認書) from your health insurer in the meantime."
+  ],
+  "counter_phrases": [
+    {
+      "situation": "Extending card validity after receiving a new Residence Card",
+      "japanese": "在留期間を更新したので、マイナンバーカードの有効期限を延長したいです。",
+      "reading": "ざいりゅうきかんをこうしんしたので、まいなんばーかーどのゆうこうきげんをえんちょうしたいです。",
+      "romaji": "Zairyu kikan wo koshin shita node, mainamba kado no yuko kigen wo encho shitai desu."
+    },
+    {
+      "situation": "Requesting the 2-month grace extension while your visa renewal is still being processed",
+      "japanese": "ビザ更新の審査中ですが、カードの期限が近いため特例期間の延長をお願いします。",
+      "reading": "びざこうしんのしんさちゅうですが、かーどのきげんがちかいためとくれいきかんのえんちょうをおねがいします。",
+      "romaji": "Biza koshin no shinsachu desu ga, kado no kigen ga chikai tame tokurei kikan no encho wo onegai shimasu."
+    },
+    {
+      "situation": "Resetting a forgotten 4-digit PIN or 6–16-character signature password",
+      "japanese": "暗証番号を忘れてしまったので、窓口で再設定（初期化）もお願いします。",
+      "reading": "あんしょうばんごうをわすれてしまったので、まどぐちでさいせってい（しょきか）もおねがいします。",
+      "romaji": "Ansho bango wo wasurete shimatta node, madoguchi de saisettei (shokika) mo onegai shimasu."
+    },
+    {
+      "situation": "Confirming your linked health insurance card function still works after renewal",
+      "japanese": "更新後もマイナ保険証としてそのまま病院で使えますか。",
+      "reading": "こうしんごもまいなほけんしょうとしてそのままびょういんでつかえますか。",
+      "romaji": "Koshin-go mo maina hokensho to shite sono mama byoin de tsukaemasu ka."
+    }
+  ],
+  "watch_out": [
+    "No automatic sync between Immigration and Ward Office: Renewing your visa at Shinagawa Immigration (or online) NEVER updates your My Number Card automatically — you must always visit Ward Office separately.",
+    "One day late equals permanent expiration: If your card passes its printed expiration date without an extension or 2-month special extension, the card is permanently deactivated, you lose Maina Health Insurance and e-Tax access immediately, and reissuance costs ¥1,000 plus a ~1-month wait.",
+    "Remember the 2-step visit during pending visa renewals: If you use the 2-month Special Extension while waiting for ISA approval, you MUST return to Ward Office a second time after receiving your new Residence Card before that 2-month extension ends.",
+    "Permanent Residents still have a 5-year electronic certificate renewal: Even though a PR holder's card lasts 10 years, the embedded electronic certificates (needed for e-Tax, Mynaportal, and convenience-store printing) expire every 5th birthday and need a free 15-minute counter refresh."
+  ],
+  "related_guide_slug": "maina-card-mynaportal-health-insurance-kanto",
+  "citations": [
+    {
+      "url": "https://www.kojinbango-card.go.jp/",
+      "title": "J-LIS Official Individual Number Card Portal: Renewal, Validity & PIN Reset Guide",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.digital.go.jp/policies/mynumber",
+      "title": "Digital Agency: Individual Number System & National IC Card Policy Portal",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://myna.go.jp/",
+      "title": "Digital Agency: Mynaportal Official Online Government Services Portal",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/stf/newpage_08277.html",
+      "title": "Ministry of Health, Labour and Welfare: Maina Health Insurance Card & Eligibility Confirmation Certificate",
+      "authority_type": "national_gov",
+      "language": "ja"
+    }
+  ],
+  "last_verified_at": "2026-12-10"
+}

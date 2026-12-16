@@ -1,0 +1,94 @@
+{
+  "slug": "kamakura-shi",
+  "name": "Kamakura City",
+  "japanese_name": "鎌倉市",
+  "prefecture": "Kanagawa",
+  "summary": "A historic coastal city in Kanagawa popular with remote workers and families, offering the English LIFE IN KAMAKURA living guide, 2nd and 4th Saturday main-hall counters, and periodic multilingual consultation days.",
+  "city_hall": {
+    "name": "Kamakura City Hall",
+    "address": "18-10 Onarimachi, Kamakura, Kanagawa 248-8686",
+    "hours": "Weekdays 8:30–17:00; Main Hall 1F Citizen's Division open 2nd and 4th Saturdays 9:00–17:00 (12:00–13:00 certificates only)",
+    "phone": "0467-23-3000"
+  },
+  "english_support": {
+    "name": "Kamakura Citizen Consultation Section & Multilingual Consultation Days",
+    "details": "Publishes the English and Easy Japanese LIFE IN KAMAKURA living guide and hosts walk-in multilingual consultation sessions at City Hall and regional centers with English and translation-display support.",
+    "phone": "0467-61-3864"
+  },
+  "highlights": [
+    {
+      "topic": "Daycare & Babysitters",
+      "summary": "Kamakura handles licensed hoikuen, certified childcare, and after-school care applications through City Hall; consult the Childcare Division early as central Kamakura and Ofuna facilities fill quickly.",
+      "guide_slug": "daycare-hoikuen-kanto"
+    },
+    {
+      "topic": "Solar & Eco Subsidies",
+      "summary": "Kamakura offers municipal subsidies for residential solar panels, stationary storage batteries, and V2H chargers alongside Kanagawa Prefecture incentives; apply and receive approval before starting installation work.",
+      "guide_slug": "solar-panels-subsidies-kanto"
+    },
+    {
+      "topic": "Garbage & Oversized Trash",
+      "summary": "Kamakura enforces strict recycling separation and designated paid garbage bags for burnable and non-burnable trash; consult the English waste sorting pamphlet and book oversized trash (sodai gomi) in advance.",
+      "guide_slug": "utilities-garbage-sodai-gomi-disaster-prep-kanto"
+    },
+    {
+      "topic": "Moving & Ward Office",
+      "summary": "File moving-in notices within 14 days at Main City Hall near Kamakura Station or weekday branch offices (Ofuna, Koshigoe, Fukasawa, Tamanawa); Saturday counters do not cover overseas arrivals.",
+      "guide_slug": "ward-office-juminhyo-inkan-moving-kanto"
+    },
+    {
+      "topic": "Disaster & Evacuation",
+      "summary": "Because Kamakura combines Sagami Bay coastline with steep wooded hills, both tsunami and landslide hazard maps are essential; check your evacuation route to high ground as soon as you move in.",
+      "guide_slug": "neighborhood-disputes-noise-earthquakes-evacuation-kanto"
+    }
+  ],
+  "citations": [
+    {
+      "url": "https://www.city.kamakura.kanagawa.jp/",
+      "title": "Kamakura City Official Website",
+      "authority_type": "municipal_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.city.kamakura.kanagawa.jp/soudan/joho/lifeinkamakura.html",
+      "title": "Kamakura City: Living Guide for Foreign Residents (LIFE IN KAMAKURA)",
+      "authority_type": "municipal_gov",
+      "language": "bilingual"
+    },
+    {
+      "url": "https://www.pref.kanagawa.jp/",
+      "title": "Kanagawa Prefectural Government Official Website",
+      "authority_type": "prefectural_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.clair.or.jp/tabunka/portal/",
+      "title": "CLAIR Multilingual Living Information Portal",
+      "authority_type": "quasi_gov_primary",
+      "language": "bilingual"
+    }
+  ],
+  "last_verified_at": "2026-12-10",
+  "compare_facts": {
+    "structure": "Main Hall + 4 branches",
+    "registration_office": "Main Hall or weekday branches (Ofuna, etc.)",
+    "weekday_hours": "08:30–17:00",
+    "extra_hours": "2nd & 4th Sat 9:00–17:00 (no overseas moves)",
+    "english_tier": "Periodic walk-in",
+    "english_schedule": "Consultation days + LIFE IN KAMAKURA guide",
+    "daycare_tags": [
+      "Hoikuen",
+      "After-school"
+    ],
+    "daycare_note": "Central Kamakura & Ofuna fill early",
+    "solar_stacking": "City + Kanagawa",
+    "solar_items": "Solar · Battery · V2H",
+    "trash_bags": "Paid designated bags",
+    "trash_note": "Strict sorting · Advance Sodai Gomi",
+    "hazards": [
+      "Tsunami",
+      "Landslide"
+    ],
+    "hazard_note": "Sagami Bay coast & wooded hills"
+  }
+}

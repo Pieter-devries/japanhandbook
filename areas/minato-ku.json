@@ -1,0 +1,101 @@
+{
+  "slug": "minato-ku",
+  "name": "Minato Ward",
+  "japanese_name": "港区",
+  "prefecture": "Tokyo",
+  "summary": "Central Tokyo's most international ward—home to Azabu, Roppongi, Aoyama, and Odaiba—with strong English administrative guidance, a dedicated English Living Guide, and Wednesday evening counter hours.",
+  "city_hall": {
+    "name": "Minato City Office (Minato Ward Hall)",
+    "address": "1-5-25 Shibakoen, Minato-ku, Tokyo 105-8511",
+    "hours": "Weekdays 8:30–17:00; selected counters open Wednesdays until 19:00 at the Main Office (closed weekends and holidays)",
+    "phone": "03-3578-2111"
+  },
+  "english_support": {
+    "name": "Minato City Consultation Services for Foreign Residents",
+    "details": "Walk-in and phone consultations in English and multiple other languages via staff and tablet interpretation, weekdays 9:00–12:00 and 13:00–17:00, with no reservation needed.",
+    "phone": "03-3578-2046"
+  },
+  "highlights": [
+    {
+      "topic": "Daycare & Babysitters",
+      "summary": "Minato pairs municipal licensed hoikuen and private nurseries with Tokyo's babysitter fee subsidy and generous ward-level childcare allowances; check the English Living Guide before the annual admission window.",
+      "guide_slug": "daycare-hoikuen-kanto"
+    },
+    {
+      "topic": "Solar & Eco Subsidies",
+      "summary": "Eligible Minato homeowners and condo associations can stack ward energy-saving equipment subsidies with Tokyo Metropolitan Cool Net Tokyo grants for solar panels, batteries, and insulation retrofits.",
+      "guide_slug": "solar-panels-subsidies-kanto"
+    },
+    {
+      "topic": "Garbage & Oversized Trash",
+      "summary": "Minato enforces strict separation of burnable, non-burnable, and recyclable plastics/paper; oversized items (sodai gomi) must be booked in advance online or by phone with Minato disposal tickets attached.",
+      "guide_slug": "utilities-garbage-sodai-gomi-disaster-prep-kanto"
+    },
+    {
+      "topic": "Moving & Ward Office",
+      "summary": "File moving-in notices within 14 days at the Main Office or one of five Regional City Offices (Shiba, Azabu, Akasaka, Takanawa, Shibaura-Konan); overseas arrivals should visit during weekday daytime hours.",
+      "guide_slug": "ward-office-juminhyo-inkan-moving-kanto"
+    },
+    {
+      "topic": "Disaster & Evacuation",
+      "summary": "Bayfront districts such as Shibaura and Odaiba carry storm-surge and liquefaction risks; download the Minato Disaster Prevention app and review Tokyo's English hazard guidance to plan your evacuation route.",
+      "guide_slug": "neighborhood-disputes-noise-earthquakes-evacuation-kanto"
+    }
+  ],
+  "citations": [
+    {
+      "url": "https://www.city.minato.tokyo.jp/",
+      "title": "Minato City Official Website",
+      "authority_type": "municipal_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.city.minato.tokyo.jp/easyjp/en/life/",
+      "title": "Minato City Living Guide (English Portal)",
+      "authority_type": "municipal_gov",
+      "language": "en"
+    },
+    {
+      "url": "https://www.fukushi.metro.tokyo.lg.jp/kodomo/hoiku/bs/bsitijiazukari",
+      "title": "Tokyo Metropolitan Government: Babysitter Utilization Support Program",
+      "authority_type": "prefectural_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.tokyo-co2down.jp/subsidy",
+      "title": "Cool Net Tokyo: Residential Solar & Storage Battery Subsidies",
+      "authority_type": "quasi_gov_primary",
+      "language": "ja"
+    },
+    {
+      "url": "https://tabunka.tokyo-tsunagari.or.jp/guide_eng/",
+      "title": "Tokyo Intercultural Portal Site: Living Information in English",
+      "authority_type": "quasi_gov_primary",
+      "language": "en"
+    }
+  ],
+  "last_verified_at": "2026-12-10",
+  "compare_facts": {
+    "structure": "Main + 5 regional offices",
+    "registration_office": "Shiba, Azabu, Akasaka, Takanawa, Shibaura-Konan",
+    "weekday_hours": "08:30–17:00",
+    "extra_hours": "Wednesdays until 19:00 (closed weekends)",
+    "english_tier": "Walk-in + tablet",
+    "english_schedule": "Weekdays 9:00–12:00 & 13:00–17:00 (no appt)",
+    "daycare_tags": [
+      "Hoikuen",
+      "Tokyo babysitter",
+      "Ward grants"
+    ],
+    "daycare_note": "Ward childcare allowances + English guide",
+    "solar_stacking": "Ward + Cool Net Tokyo",
+    "solar_items": "Solar · Battery · Insulation (incl. condos)",
+    "trash_bags": "Strict plastic/paper sort",
+    "trash_note": "Online/phone booking · Minato Sodai Gomi tickets",
+    "hazards": [
+      "Storm surge",
+      "Liquefaction"
+    ],
+    "hazard_note": "Shibaura & Odaiba bayfront"
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "slug": "labor-law-employment-contracts-disputes-kanto",
+  "title": "Labor Law, Employment Contracts, Paid Leave, Dismissal Protection & Disputes in Kanto",
+  "summary": "Reviewing written employment terms, statutory paid leave, strong protections against unfair dismissal or pressured resignation, unpaid overtime remedies, and free labor dispute help in Kanto.",
+  "category": "work",
+  "region": "kanto",
+  "scope": {
+    "country": "JP",
+    "regions": ["kanto"],
+    "prefectures": ["tokyo", "kanagawa", "saitama", "chiba"],
+    "municipalities": ["tokyo-metro", "shinjuku-ku", "yokohama-shi"],
+    "resident_types": ["long_term_resident", "permanent_resident", "work_visa", "spouse_visa"],
+    "life_stages": ["arrival", "year_2_to_20", "employment", "life_transition"]
+  },
+  "topics": ["labor-law", "employment", "contracts", "unemployment", "hello-work", "disputes"],
+  "japanese_terms": [
+    {
+      "kanji": "労働条件通知書",
+      "reading": "ろうどうじょうけんつうちしょ",
+      "romaji": "rodo joken tsuchisho",
+      "english": "Written notice of employment terms",
+      "search_query": "厚生労働省 労働条件通知書 明示義務 2024改正",
+      "counter_phrase": "法定記載事項を満たした労働条件通知書を書面でください。",
+      "counter_phrase_english": "Please provide a written notice of employment terms that includes all legally required details."
+    },
+    {
+      "kanji": "年次有給休暇",
+      "reading": "ねんじゆうきゅうきゅうか",
+      "romaji": "nenji yukyu kyuka",
+      "english": "Annual paid leave",
+      "search_query": "厚生労働省 年次有給休暇 付与日数 5日取得義務",
+      "counter_phrase": "法定の年次有給休暇の残日数を確認したいです。",
+      "counter_phrase_english": "I would like to check my remaining balance of statutory annual paid leave."
+    },
+    {
+      "kanji": "退職勧奨・解雇予告手当",
+      "reading": "たいしょくかんしょう・かいこよこくてあて",
+      "romaji": "taishoku kansho / kaiko yokoku teate",
+      "english": "Resignation encouragement and dismissal notice allowance",
+      "search_query": "厚生労働省 解雇 客観的に合理的な理由 労働基準監督署",
+      "counter_phrase": "退職勧奨と解雇の違い、離職票の離職理由について相談したいです。",
+      "counter_phrase_english": "I would like advice on the difference between encouraged resignation and dismissal, as well as the reason for leaving listed on the separation notice."
+    },
+    {
+      "kanji": "離職票・失業給付（基本手当）",
+      "reading": "りしょくひょう・しつぎょうきゅうふ",
+      "romaji": "rishokuhyo / shitsugyo kyufu (kihon teate)",
+      "english": "Separation notice and unemployment Basic Allowance",
+      "search_query": "ハローワーク 失業給付 自己都合 会社都合 給付制限",
+      "counter_phrase": "離職票を持参しました。雇用保険の基本手当の受給手続きをお願いします。",
+      "counter_phrase_english": "I brought my separation notice and would like to apply for the Employment Insurance Basic Allowance."
+    },
+    {
+      "kanji": "労働基準監督署（外国人労働者相談コーナー）",
+      "reading": "ろうどうきじゅんかんとくしょ",
+      "romaji": "rodo kijun kantokusho",
+      "english": "Labor Standards Office (Foreign Workers Desk)",
+      "search_query": "厚生労働省 外国人労働者向け相談ダイヤル 労働基準監督署",
+      "counter_phrase": "未払い残業代や労働条件違反について外国人相談コーナーで相談したいです。",
+      "counter_phrase_english": "I would like to consult the Foreign Workers Consultation Desk about unpaid overtime and labor standard violations."
+    }
+  ],
+  "sections": {
+    "national_framework": "Japan's Labor Standards Act (Rodo Kijun-ho) and Labor Contract Act protect all workers in Japan equally regardless of nationality or visa type: (1) Employers must provide written employment terms (Rodo Joken Tsuchisho) spelling out wages, any fixed-overtime (Minashi Zangyo) hours and amounts, the scope of potential workplace or role transfers, and fixed-term contract renewal caps; (2) Full-time employees earn 10 statutory paid leave days after six months with 80% attendance—rising to 20 days at 6.5 years—and employers must ensure workers actually take at least five paid days per year; (3) Overtime beyond 8 hours a day or 40 hours a week requires a filed labor-management overtime pact (36 Agreement / Saburoku Kyotei) plus statutory pay premiums of at least 25% for overtime, 35% for statutory holidays, and an extra 25% for late-night hours (22:00 to 05:00); (4) Unilateral dismissal (Kaiko) of permanent (Seishain) employees is tightly restricted under Article 16 of the Labor Contract Act—companies must prove objectively reasonable grounds and social appropriateness, which is why employers often try to persuade staff into signing a voluntary resignation (Taishoku Kansho); and (5) Workers enrolled in Employment Insurance (Koyo Hoken) can claim Hello Work unemployment benefits (Kihon Teate), where company-initiated separation (Kaisha Tsugo) waives the standard waiting restriction (one month for voluntary resignations from April 2025) and typically pays for more days.",
+    "local_lookup_playbook": "For unpaid wages, pressured resignation, harassment, or illegal paycheck deductions, call the Ministry of Health, Labour and Welfare (MHLW) Foreign Workers Consultation Dial or visit the Tokyo Labor Bureau desk inside the Foreign Residents Support Center (FRESC) in Yotsuya. For unemployment benefits, bring your Separation Notice (Rishokuhyo) and Residence Card to the Hello Work office assigned to your home address (search \"ハローワーク 管轄 [市区町村名]\").",
+    "worked_examples": [
+      {
+        "municipality": "Tokyo (FRESC Yotsuya & Tokyo Employment Service Center for Foreigners in Shinjuku)",
+        "details": "The Foreign Residents Support Center (FRESC) houses both Tokyo Labor Bureau advisers for multilingual labor-standards and dispute help and Hello Work specialists, alongside the Japan Legal Support Center (Houterasu). Shinjuku's Tokyo Employment Service Center for Foreigners also helps work-visa holders with job searches and Employment Insurance orientation."
+      },
+      {
+        "municipality": "Yokohama-shi / Kanagawa / Saitama / Chiba Labor Bureaus",
+        "details": "Every prefectural Labor Bureau runs Comprehensive Labor Consultation Corners (Sogo Rodo Sodan Corner) providing free, confidential advice and government-led dispute conciliation (Assen) between employee and employer without court costs, and designated Labor Standards Inspection Offices staff multilingual Advisers for Foreign Workers."
+      }
+    ],
+    "common_traps": [
+      "Signing a resignation letter on the spot under pressure: You are never legally required to sign a voluntary resignation form (Taishoku Todoke) during a surprise Human Resources meeting; signing weakens wrongful-dismissal leverage and switches your Hello Work record from company-initiated to voluntary resignation.",
+      "Overlooking fixed-overtime clauses in offer letters: Check how many deemed overtime hours (Minashi Zangyo, such as 30 or 45 hours) are included in your base salary, and remember that any hours worked beyond that stated allowance must still be paid separately.",
+      "Accepting illegal paycheck deductions or resignation penalties: Article 16 of the Labor Standards Act strictly forbids employers from putting predetermined financial penalties in contracts for early resignation or deducting visa sponsorship costs from wages.",
+      "Keeping work records only on a company laptop: Store personal copies of signed contracts, payslips, timecards, and key written communications outside company devices so you do not lose essential evidence if your access is revoked suddenly."
+    ],
+    "body_markdown": "### Employment & Dispute Protection Checklist\n- **Review written terms before signing**: Check your *Rodo Joken Tsuchisho* for fixed-overtime (*Minashi Zangyo*) hours, probation terms, and whether the contract is permanent (*Seishain*) or fixed-term (*Keiyaku Shain*, eligible for indefinite conversion after five years).\n- **Maintain personal records**: Save copies of your employment contract, payslips, and annual withholding slips (*Gensen Choshuhyo*) in your own secure storage.\n- **Pause if pressured to resign**: Ask to review any separation proposal in writing, do not sign *Taishoku Todoke* on the spot, and consult the MHLW Foreign Workers Consultation desk or Houterasu first.\n- **Complete post-separation steps promptly**: Submit your 14-day Immigration Services Agency (ISA) job-change notice, bring your Separation Notice (*Rishokuhyo*) to Hello Work, and arrange health insurance and pension continuity."
+  },
+  "citations": [
+    {
+      "url": "https://www.check-roudou.mhlw.go.jp/soudan/foreigner.html",
+      "title": "MHLW: Multilingual Consultation Service & Advisers for Foreign Workers",
+      "authority_type": "national_gov",
+      "language": "bilingual"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/roudouzikan/index.html",
+      "title": "MHLW: Labor Standards Act — Working Hours, Overtime & Statutory Paid Leave",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.hellowork.mhlw.go.jp/insurance/insurance_basicbenefit.html",
+      "title": "Hello Work (MHLW): Employment Insurance Basic Unemployment Allowance (Kihon Teate)",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.moj.go.jp/isa/support/fresc/fresc01.html",
+      "title": "FRESC (Yotsuya, Tokyo): Tokyo Labor Bureau & Employment Support Counters",
+      "authority_type": "national_gov",
+      "language": "bilingual"
+    }
+  ],
+  "last_verified_at": "2026-12-10"
+}

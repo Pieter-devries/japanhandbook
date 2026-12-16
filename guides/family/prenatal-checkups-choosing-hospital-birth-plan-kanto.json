@@ -1,0 +1,140 @@
+{
+  "slug": "prenatal-checkups-choosing-hospital-birth-plan-kanto",
+  "title": "Prenatal Checkup Vouchers, Choosing a Hospital & Epidural Birth Plans in Kanto",
+  "summary": "How expecting parents in Tokyo and Kanto use municipal prenatal checkup vouchers (ninpu kenko shinsa), choose between an OB-GYN hospital and local birth clinic, reserve an epidural (mutsu bunben) early, and claim Tokyo's painless-delivery subsidy.",
+  "category": "family",
+  "region": "kanto",
+  "scope": {
+    "country": "JP",
+    "regions": [
+      "kanto"
+    ],
+    "prefectures": [
+      "tokyo",
+      "kanagawa",
+      "saitama",
+      "chiba"
+    ],
+    "municipalities": [
+      "minato-ku",
+      "setagaya-ku",
+      "shibuya-ku",
+      "yokohama-shi"
+    ],
+    "resident_types": [
+      "work_visa",
+      "spouse_visa",
+      "permanent_resident",
+      "dependent_visa",
+      "long_term_resident"
+    ],
+    "life_stages": [
+      "expecting_parents",
+      "family",
+      "year_2_to_20"
+    ]
+  },
+  "topics": [
+    "pregnancy",
+    "prenatal-checkups",
+    "epidural",
+    "maternity-hospital",
+    "birth-plan",
+    "family"
+  ],
+  "japanese_terms": [
+    {
+      "kanji": "妊婦健康診査受診票",
+      "reading": "にんぷけんこうしんさじゅしんひょう",
+      "romaji": "ninpu kenko shinsa jushinhyo",
+      "english": "Prenatal health checkup subsidy vouchers",
+      "search_query": "市区町村 妊婦健康診査 受診票 補助券 14回",
+      "counter_phrase": "妊娠届を出して、母子健康手帳と妊婦健診の受診票を受け取りたいです。",
+      "counter_phrase_english": "I would like to file my pregnancy notification and pick up the Maternal and Child Health Handbook and prenatal checkup vouchers."
+    },
+    {
+      "kanji": "分娩予約",
+      "reading": "ぶんべんよやく",
+      "romaji": "bunben yoyaku",
+      "english": "Hospital delivery reservation",
+      "search_query": "東京 産婦人科 分娩予約 いつまで 妊娠初期",
+      "counter_phrase": "出産予定日が決まったので、分娩予約の空き状況を確認したいです。",
+      "counter_phrase_english": "My due date has been confirmed, so I would like to check availability for a delivery reservation."
+    },
+    {
+      "kanji": "無痛分娩（24時間対応・計画無痛）",
+      "reading": "むつうぶんべん",
+      "romaji": "mutsu bunben",
+      "english": "Epidural birth (24-hour vs. scheduled)",
+      "search_query": "東京都 無痛分娩 費用助成 対象医療機関",
+      "counter_phrase": "無痛分娩は24時間オンデマンド対応ですか、それとも計画無痛分娩ですか。",
+      "counter_phrase_english": "Do you offer 24-hour on-demand epidural delivery, or only scheduled epidural births?"
+    },
+    {
+      "kanji": "里帰り出産・償還払い",
+      "reading": "さとがえりしゅっさん・しょうかんばらい",
+      "romaji": "satogaeri shussan / shokanbarai",
+      "english": "Out-of-area birth and voucher reimbursement",
+      "search_query": "市区町村 妊婦健診 受診票 都外 償還払い",
+      "counter_phrase": "他県の病院で妊婦健診を受けた場合、受診票の費用を後から償還払いできますか。",
+      "counter_phrase_english": "If I have prenatal checkups at a hospital in another prefecture, can I get reimbursed for the voucher amounts afterward?"
+    },
+    {
+      "kanji": "セミオープンシステム",
+      "reading": "せみおーぷんしすてむ",
+      "romaji": "semi-open system",
+      "english": "Semi-open prenatal and delivery care system",
+      "search_query": "東京 産科 セミオープンシステム 連携クリニック",
+      "counter_phrase": "妊婦健診は近くの連携クリニックで受け、出産はこちらの病院にするセミオープンシステムは利用できますか。",
+      "counter_phrase_english": "Can I use the semi-open system to get prenatal checkups at a nearby partner clinic and deliver at this hospital?"
+    }
+  ],
+  "sections": {
+    "national_framework": "Normal pregnancy and childbirth are not classified as illnesses under Japan's health insurance, so routine prenatal checkups are paid out of pocket—offset heavily by municipal Prenatal Checkup Vouchers (ninpu kenko shinsa jushinhyo). Once a clinic confirms your pregnancy (typically around Weeks 6 to 10), you file a Pregnancy Notification (ninshin todoke) at your city or ward office and receive your Maternal and Child Health Handbook (Boshi Techo) along with a booklet of 14 subsidized checkup vouchers plus ultrasound and blood-test vouchers. In Kanto, delivery beds—especially at English-friendly hospitals and facilities offering 24-hour on-demand epidurals (mutsu bunben)—book out extraordinarily fast, often by Weeks 8 to 12. Facilities split into two main models: large general or university hospitals (byoin), which have emergency operating rooms, NICUs, and specialist backup for high-risk deliveries, and private OB-GYN birth clinics (sanfujinka kurinikku), which offer private suites and gourmet meals but often provide only daytime scheduled induction epidurals (keikaku mutsu) rather than 24/7 on-demand anesthesia. For Tokyo residents, the Tokyo Metropolitan Government launched a dedicated Painless Delivery (Epidural) Subsidy covering up to ¥100,000 for deliveries at approved Tokyo facilities, stacking on top of Japan's ¥500,000 Childbirth Lump-Sum Allowance and municipal pregnancy support grants.",
+    "local_lookup_playbook": "Right after a positive home test, schedule a confirmation scan at a nearby OB-GYN clinic so you can immediately submit your Pregnancy Notification at your ward or city office—search \"[市区町村名] 妊婦健康診査 受診票\" to verify whether vouchers are accepted across prefectural borders (for instance, living in Kanagawa while delivering in Tokyo requires checking reimbursement rules). If you live in Tokyo and want an epidural, search \"東京都 無痛分娩 費用助成 対象医療機関\" to confirm your chosen hospital or clinic is on Tokyo Metro Gov's registered list before paying a delivery deposit.",
+    "worked_examples": [
+      {
+        "municipality": "Tokyo (Minato-ku / Setagaya-ku — Hospitals & Tokyo Epidural Subsidy)",
+        "details": "Major central Tokyo hospitals with strong English support and 24-hour epidural capability—such as St. Luke's International Hospital, Aiiku Hospital, Sanno Hospital, or university hospitals using a semi-open network of neighborhood clinics—often fill their due-month quotas by Week 8 to 10. Confirm whether the facility is registered for Tokyo's up-to-¥100,000 epidural subsidy (mutsu bunben josei) and ask clearly about partner attendance in the delivery room and overnight rooming-in rules."
+      },
+      {
+        "municipality": "Yokohama-shi (Kanagawa)",
+        "details": "Yokohama issues 14 prenatal checkup vouchers plus separate dental and postpartum checkup vouchers when you register your pregnancy at your ward office's Health and Welfare Center. If you commute into Tokyo and choose a Tokyo hospital for delivery, save every itemized clinic receipt and unused Yokohama voucher so you can claim cash reimbursement (shokanbarai) from Yokohama City after delivery."
+      }
+    ],
+    "common_traps": [
+      "Waiting until the second trimester to reserve a delivery bed: Popular Tokyo and Yokohama hospitals and 24-hour epidural clinics routinely close bookings by Weeks 8 to 12—call to secure your bunben yoyaku immediately after your first heartbeat scan.",
+      "Assuming 'epidural available' means 24/7 on-demand pain relief: Many Kanto clinics only administer epidurals during weekday business hours via scheduled induction (keikaku mutsu); if labor starts on a Sunday night, you may deliver without anesthesia unless your hospital explicitly staffs 24-hour anesthesiologists.",
+      "Moving wards or delivering across prefectural lines without checking voucher rules: Municipal prenatal checkup vouchers only work directly at contracted facilities in your prefecture—if you deliver in another prefecture, confirm reimbursement paperwork (shokanbarai) in advance and keep every receipt.",
+      "Assuming medical interpretation is automatically provided in the delivery room: Even at international-friendly Tokyo hospitals, overnight labor nurses may speak limited English—prepare a simple bilingual birth-plan sheet covering pain relief, partner presence, feeding preferences, and allergies."
+    ],
+    "body_markdown": "### Prenatal & Birth-Plan Action Checklist (Kanto)\n1. **Weeks 5 to 8**: Visit an OB-GYN clinic to confirm the pregnancy and expected due date, and immediately research whether you prefer a major hospital (NICU / 24-hour epidural) or a local birth clinic.\n2. **Weeks 7 to 10 (Ward / City Office)**: File your Pregnancy Notification (ninshin todoke) to receive your Boshi Techo, 14 prenatal checkup vouchers (ninpu kenko shinsa jushinhyo), and municipal pregnancy support grants.\n3. **Weeks 8 to 12 (Lock in your delivery bed)**: Book your delivery reservation (bunben yoyaku) and pay any required deposit; ask specifically whether epidurals are 24/7 on-demand or weekday scheduled induction, and verify eligibility for Tokyo's up-to-¥100,000 epidural subsidy if living in Tokyo.\n4. **Mid-pregnancy (Weeks 20 to 30)**: Confirm whether you can use a semi-open clinic network for closer routine checkups, verify partner delivery-room and visitor rules, and draft a concise bilingual birth plan.\n5. **Third trimester (Weeks 32 to 36)**: Confirm hospital Direct Payment (chokusetsu shiharai seido) for the ¥500,000 national Childbirth Allowance, verify any cross-prefecture voucher reimbursement steps, and pack your Boshi Techo, health insurance proof, and hospital pre-registration forms."
+  },
+  "citations": [
+    {
+      "url": "https://www.cfa.go.jp/policies/shussan-kosodate/",
+      "title": "Children and Families Agency: National Pregnancy & Childbirth Support Program",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.fukushi.metro.tokyo.lg.jp/kodomo/shussan/mutsubunben/",
+      "title": "Tokyo Metropolitan Government: Painless Delivery (Epidural) Subsidy & Participating Facilities",
+      "authority_type": "prefectural_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.fukushi.metro.tokyo.lg.jp/kodomo/shussan/tokyo-mamapapa",
+      "title": "Tokyo Metropolitan Government: Pregnancy, Prenatal Checkup & Childbirth Support Guide",
+      "authority_type": "prefectural_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.city.yokohama.lg.jp/kosodate-kyoiku/oyakokenko/shido/kenshin/ninpukenshin.html",
+      "title": "Yokohama City: Prenatal Checkup Vouchers & Reimbursement Guide",
+      "authority_type": "municipal_gov",
+      "language": "ja"
+    }
+  ],
+  "last_verified_at": "2026-12-10"
+}

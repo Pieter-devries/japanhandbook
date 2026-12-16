@@ -1,0 +1,112 @@
+{
+  "slug": "workplace-injury-workers-comp-rosai-kanto",
+  "title": "Workplace & Commuting Injuries: Workers' Compensation (Rosai Hoken) in Kanto",
+  "summary": "How Japan's Workers' Accident Compensation Insurance (Rosai Hoken) covers 100% of medical care and 80% of lost wages for work and commuting injuries, why you must not use regular health insurance, and how to file if your employer refuses.",
+  "category": "work",
+  "region": "kanto",
+  "scope": {
+    "country": "JP",
+    "regions": ["kanto"],
+    "prefectures": ["tokyo", "kanagawa", "saitama", "chiba"],
+    "municipalities": ["tokyo-metro", "shinjuku-ku", "yokohama-shi", "saitama-shi"],
+    "resident_types": ["new_arrival", "long_term_resident", "permanent_resident", "work_visa", "student_visa", "spouse_visa"],
+    "life_stages": ["first_year", "year_2_to_20", "employment", "health"]
+  },
+  "topics": ["workers-comp", "rosai", "workplace-injury", "commuting-accident", "labor-law", "medical-coverage", "wage-replacement"],
+  "japanese_terms": [
+    {
+      "kanji": "労災保険（労働者災害補償保険）",
+      "reading": "ろうさいほけん（ろうどうしゃさいがいほしょうほけん）",
+      "romaji": "rosai hoken (rodosha saigai hosho hoken)",
+      "english": "Workers' Compensation Insurance (Rosai)",
+      "search_query": "厚生労働省 労災保険 給付 療養補償 休業補償 外国人",
+      "counter_phrase": "仕事中（または通勤中）にけがをしたため、労災保険で受診したいです。",
+      "counter_phrase_english": "I was injured at work (or while commuting) and would like to receive medical treatment under Workers' Compensation Insurance."
+    },
+    {
+      "kanji": "通勤災害",
+      "reading": "つうきんさいがい",
+      "romaji": "tsukin saigai",
+      "english": "Commuting accident injury",
+      "search_query": "厚生労働省 労災保険 通勤災害 合理的経路 逸脱 中断",
+      "counter_phrase": "通勤途中の事故によるけがのため、通勤災害として労災申請の手続きを確認したいです。",
+      "counter_phrase_english": "I was injured in an accident on my commute, so I would like to confirm how to file a Workers' Compensation claim for a commuting injury."
+    },
+    {
+      "kanji": "休業（補償）給付・休業特別支給金（合計80%）",
+      "reading": "きゅうぎょうほしょうきゅうふ・きゅうぎょうとくべつしきゅうきん",
+      "romaji": "kyugyo (hosho) kyufu / kyugyo tokubetsu shikyukin",
+      "english": "Temporary disability compensation and supplement (80% total)",
+      "search_query": "厚生労働省 労災 休業補償給付 4日目 60% 20% 80%",
+      "counter_phrase": "労災による休業が4日以上続いているため、休業補償給付（80%）の請求手続きを教えてください。",
+      "counter_phrase_english": "I have been unable to work for four or more days due to a work injury. Could you explain how to claim the 80% wage-loss compensation benefits?"
+    },
+    {
+      "kanji": "労働基準監督署",
+      "reading": "ろうどうきじゅんかんとくしょ",
+      "romaji": "rodo kijun kantokusho",
+      "english": "Labor Standards Inspection Office",
+      "search_query": "厚生労働省 労働基準監督署 管轄 労災 会社が協力しない",
+      "counter_phrase": "会社が労災の事業主証明に協力してくれないため、本人から直接労災請求をしたいです。",
+      "counter_phrase_english": "My employer will not cooperate with the employer certification, so I would like to file my Workers' Compensation claim directly myself."
+    },
+    {
+      "kanji": "労災隠し（違法）",
+      "reading": "ろうさいかくし",
+      "romaji": "rosai kakushi",
+      "english": "Illegal hiding of workplace injuries",
+      "search_query": "厚生労働省 労災隠し 違法 健康保険 切り替え 労働基準監督署",
+      "counter_phrase": "仕事中のけがなのに健康保険を使うよう指示されたため、労災への切り替えを相談したいです。",
+      "counter_phrase_english": "I was told to use regular health insurance for a workplace injury, so I would like advice on switching the claim to Workers' Compensation."
+    }
+  ],
+  "sections": {
+    "national_framework": "Japan's Workers' Accident Compensation Insurance (Rosai Hoken), administered by the Ministry of Health, Labour and Welfare (MHLW) through local Labor Standards Inspection Offices (Rodo Kijun Kantokusho), automatically covers EVERY employee in Japan—full-time, part-time, arubaito, contract, and foreign workers regardless of nationality or visa status—paid 100% by employers with zero worker deduction. Four critical rights protect injured workers: (1) Work Injuries & Commuting Accidents (Gyomu Saigai & Tsukin Saigai): Coverage applies both to injuries or illnesses caused by work duties (including work-induced mental health conditions recognized under MHLW guidelines) AND to accidents on a reasonable, direct commuting route between home and work (brief everyday stops such as picking up groceries or dropping a child at daycare generally preserve commuting coverage once you return to your route); (2) 100% Medical Coverage at Rosai-Designated Clinics: Unlike regular health insurance where you pay 30%, Rosai covers 100% of medical treatment, hospital stays, prescriptions, and rehabilitation at Rosai-designated hospitals (a nominal ¥200 initial fee applies only to commuting injuries). You MUST tell the hospital reception desk it is a Rosai case and NEVER use your regular Employee or National Health Insurance card—if you accidentally used regular health insurance, you must switch the billing to Rosai; (3) 80% Tax-Free Wage Replacement from Day 4: If your injury forces you off work without pay, Rosai pays 80% of your basic daily wage starting on Day 4 of missed work (60% Leave Compensation Benefit plus 20% Special Supplement—and Rosai benefits are exempt from Japanese income tax). For work-related injuries (not commuting injuries), the employer is legally required to pay 60% of average wages for Days 1 to 3; and (4) Right to File Without Employer Cooperation: Employers sometimes pressure workers to use regular health insurance to hide an accident (Rosai Kakushi)—which is a criminal offense in Japan. Workers have the absolute right to file Rosai forms directly with the Labor Standards Inspection Office covering their workplace even if the employer refuses to stamp or sign the employer verification section, simply by attaching a written note explaining that the employer declined to cooperate.",
+    "local_lookup_playbook": "If injured at work or while commuting in Tokyo, Kanagawa, Saitama, or Chiba, first check MHLW's online directory (search \"労災保険指定医療機関検索 [市区町村名]\") to visit a Rosai-designated hospital so you pay ¥0 out of pocket. If your employer hesitates, asks you to use your regular health insurance card, or refuses to sign Form 5 (medical) or Form 8 (leave pay), contact the Labor Standards Inspection Office (Rodo Kijun Kantokusho) covering your workplace address or call MHLW's multilingual Foreign Workers Consultation Hotline right away.",
+    "worked_examples": [
+      {
+        "municipality": "Tokyo Commuter Injured Cycling to the Station (Tsukin Saigai)",
+        "details": "An office worker in Shinjuku-ku breaks their wrist falling off a bicycle along their normal morning commute to the train station. At the orthopedic clinic, they state \"Tsukin saigai de rosai o tsukaitai desu\" (I want to use Workers' Comp for a commuting accident), submit Commuting Medical Form 16-3 through their HR team, pay only the ¥200 initial commuting fee instead of 30% hospital bills, and receive 80% of their daily wage tax-free from Day 4 while unable to work."
+      },
+      {
+        "municipality": "Saitama Part-Time Worker Filing Directly When Employer Refuses",
+        "details": "A foreign student working part-time in a warehouse in Saitama-shi injures their back lifting stock, and the store manager illegally tells them to use their National Health Insurance card instead of Rosai. The worker visits the Saitama Labor Standards Inspection Office with their hospital receipts, shift schedule, and incident photos, submits the Rosai claim forms directly with a brief statement that the employer refused to sign, and receives full medical reimbursement and 80% wage replacement."
+      }
+    ],
+    "common_traps": [
+      "Presenting your regular Health Insurance card for a work or commuting injury: Regular National or Employee Health Insurance does not cover work-related injuries—using it creates billing reversals and reimbursement headaches, so always declare Rosai at reception.",
+      "Letting your employer convince you to hide the injury (Rosai Kakushi): Covering up a workplace injury is illegal in Japan and robs you of 100% medical care, 80% tax-free wage replacement, and protection against firing while recovering.",
+      "Assuming part-time workers, international students, or new hires are excluded: Every employee in Japan is automatically covered by Rosai from their very first hour on the job, even if the employer failed to file enrollment paperwork.",
+      "Taking a major non-essential detour on your commute home: Stopping briefly at a grocery store, clinic, or daycare usually keeps commuting coverage active once you return to your route, but taking a long detour to a bar or movie theater breaks commuting eligibility.",
+      "Missing the strict two-year or five-year claim deadlines: Claims for medical reimbursement and 80% wage replacement expire two years from the day expenses were incurred or wages were missed (five years for disability and survivor benefits), so file promptly."
+    ],
+    "body_markdown": "### Workplace & Commuting Injury (Rosai) Action Checklist\n- **Report and document the incident immediately**: Write down the exact time, location, cause, and witnesses, and keep any workplace messages, shift logs, or commute route details.\n- **Tell the hospital it is a Rosai injury at reception**: Visit a Rosai-designated hospital whenever possible and do NOT hand over your regular Employee or National Health Insurance card.\n- **Confirm work injury vs. commuting injury forms**: Use Form 5 (medical) and Form 8 (leave pay) for workplace injuries, or Form 16-3 (medical) and Form 16-6 (leave pay) for commuting accidents.\n- **Claim 80% wage replacement from Day 4**: If a doctor certifies you cannot work and you are unpaid, submit leave-benefit forms to receive 60% leave benefit plus 20% special supplement tax-free.\n- **File directly at the Labor Standards Inspection Office if blocked**: If your employer refuses to sign or pushes you to use regular health insurance, submit your claim directly to the workplace's Labor Standards Inspection Office with a short explanation note."
+  },
+  "citations": [
+    {
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/rousai/index.html",
+      "title": "MHLW: Workers' Accident Compensation Insurance (Rosai Hoken) System & Claim Forms",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/gyousei/rousai/gaikoku-pamphlet.html",
+      "title": "MHLW: Workers' Accident Compensation Insurance Claim Guide for Foreign Workers (English & Multilingual)",
+      "authority_type": "national_gov",
+      "language": "bilingual"
+    },
+    {
+      "url": "https://www.check-roudou.mhlw.go.jp/soudan/foreigner.html",
+      "title": "MHLW: Multilingual Telephone Consultation Service for Foreign Workers",
+      "authority_type": "national_gov",
+      "language": "bilingual"
+    },
+    {
+      "url": "https://www.hataraku.metro.tokyo.lg.jp/soudan-c/",
+      "title": "Tokyo Metropolitan Government: Tokyo Labor Consultation Information Center",
+      "authority_type": "prefectural_gov",
+      "language": "bilingual"
+    }
+  ],
+  "last_verified_at": "2026-12-10"
+}

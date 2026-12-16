@@ -1,0 +1,111 @@
+{
+  "slug": "student-visa-working-graduating-job-hunting-kanto",
+  "title": "Student Visa Part-Time Work, Graduation & Job Hunting in Kanto",
+  "summary": "How international students in Kanto legally work up to 28 hours per week, switch to the Designated Activities job-hunting visa (tokutei katsudo) after graduation, and transition to an Engineer or Humanities work visa.",
+  "category": "immigration",
+  "region": "kanto",
+  "scope": {
+    "country": "JP",
+    "regions": ["kanto"],
+    "prefectures": ["tokyo", "kanagawa", "saitama", "chiba"],
+    "municipalities": ["shinjuku-ku", "bunkyo-ku", "yokohama-shi", "saitama-shi"],
+    "resident_types": ["student_visa", "work_visa"],
+    "life_stages": ["arrival", "student", "employment", "life_transition"]
+  },
+  "topics": ["student-visa", "part-time-work", "job-hunting", "designated-activities", "work-visa", "immigration"],
+  "japanese_terms": [
+    {
+      "kanji": "資格外活動許可",
+      "reading": "しかくがいかつどうきょか",
+      "romaji": "shikakugai katsudo kyoka",
+      "english": "Permission for part-time work outside status",
+      "search_query": "出入国在留管理庁 資格外活動許可 留学生 28時間 16-8",
+      "counter_phrase": "留学生の資格外活動許可（週28時間以内）を申請したいです。",
+      "counter_phrase_english": "I would like to apply for student permission to work part-time up to 28 hours per week."
+    },
+    {
+      "kanji": "継続就職活動（特定活動）",
+      "reading": "けいぞくしゅうしょくかつどう（とくていかつどう）",
+      "romaji": "keizoku shushoku katsudo (tokutei katsudo)",
+      "english": "Designated Activities visa for post-graduation job hunting",
+      "search_query": "出入国在留管理庁 継続就職活動 特定活動 卒業後",
+      "counter_phrase": "大学卒業後の継続就職活動のため、特定活動へ在留資格を変更したいです。",
+      "counter_phrase_english": "I would like to change my status to Designated Activities to continue job hunting after university graduation."
+    },
+    {
+      "kanji": "技術・人文知識・国際業務",
+      "reading": "ぎじゅつ・じんぶんちしき・こくさいぎょうむ",
+      "romaji": "gijutsu / jinbun chishiki / kokusai gyomu",
+      "english": "Engineer/Specialist in Humanities/International Services visa",
+      "search_query": "出入国在留管理庁 技術・人文知識・国際業務 留学生 変更",
+      "counter_phrase": "就職が決まったので、技術・人文知識・国際業務への変更申請をしたいです。",
+      "counter_phrase_english": "I have received a job offer, so I would like to apply to change to an Engineer/Specialist in Humanities/International Services visa."
+    },
+    {
+      "kanji": "内定待機（特定活動）",
+      "reading": "ないていたいき（とくていかつどう）",
+      "romaji": "naitei taiki (tokutei katsudo)",
+      "english": "Designated Activities visa awaiting job start",
+      "search_query": "出入国在留管理庁 内定者 特定活動 入社まで",
+      "counter_phrase": "卒業後から入社日までの期間について、内定者向けの特定活動を申請したいです。",
+      "counter_phrase_english": "I would like to apply for the job-offer holder Designated Activities visa covering the gap between graduation and my start date."
+    },
+    {
+      "kanji": "推薦状",
+      "reading": "すいせんじょう",
+      "romaji": "suisenjo",
+      "english": "University letter of recommendation",
+      "search_query": "大学 キャリアセンター 継続就職活動 推薦状",
+      "counter_phrase": "卒業後の特定活動ビザ申請に必要な大学の推薦状を発行してもらえますか。",
+      "counter_phrase_english": "Could you issue the university recommendation letter needed for my post-graduation Designated Activities visa application?"
+    }
+  ],
+  "sections": {
+    "national_framework": "International students on a Student (ryugaku) visa cannot work at all until they receive Permission to Engage in Activity Other Than That Permitted under the Status of Residence Previously Granted (shikakugai katsudo kyoka, Procedure 16-8)—either at the airport on first arrival or at a Regional Immigration Bureau. Once approved, students may work up to 28 hours per week across ALL jobs combined (and up to 8 hours per day during official school-declared long holidays), strictly excluding adult entertainment, pachinko parlors, and hostess or host bars. Your right to work under a Student visa ends immediately upon graduation or withdrawal, even if months remain on your Residence Card. Graduates of Japanese universities, graduate schools, junior colleges, and eligible vocational schools who have not yet secured a job offer can switch to a Designated Activities (tokutei katsudo) job-hunting visa for 6 months—renewable once for up to 1 year total—with a formal recommendation letter from their school. Once you receive a job offer matching your academic major, you apply for a Change of Status to a work visa such as Engineer / Specialist in Humanities / International Services (gijutsu / jinbun chishiki / kokusai gyomu) before starting full-time employment.",
+    "local_lookup_playbook": "Visit your university or vocational school's international student office (ryugakusei-ka) and career center at least 3 months before graduation to request the mandatory school recommendation letter (suisenjo) for a Designated Activities job-hunting visa. In Kanto, also register with the Tokyo Employment Service Center for Foreigners (located in Shinjuku) for free bilingual resume checks, interview practice, and employer matching alongside your school's career support.",
+    "worked_examples": [
+      {
+        "municipality": "Tokyo (Shinjuku-ku & Bunkyo-ku Universities + Shinagawa Immigration)",
+        "details": "Students graduating in March with an April 1 company start date typically submit their Change of Status to a work visa in December or January at the Shinagawa bureau (or via their future employer's online filing) so their new work Residence Card is ready before April orientation. If you graduate in September with an April start date next year, ask your employer to sponsor a Designated Activities job-offer waiting visa (naitei taiki) to bridge the gap."
+      },
+      {
+        "municipality": "Yokohama-shi (Kanagawa) & Saitama-shi (Saitama)",
+        "details": "Graduates switching to the 6-month Designated Activities job-hunting visa at Yokohama or Saitama Immigration must attach proof of ongoing job hunting (such as interview emails or career-center logs), bank balance proof showing you can cover living costs, and a fresh part-time work permit application if you plan to continue working up to 28 hours per week after graduation."
+      }
+    ],
+    "common_traps": [
+      "Counting the 28-hour limit per job instead of across all jobs: The 28-hour weekly ceiling combines every part-time job, freelance gig, and paid internship—even going a few hours over on a rolling 7-day check can trigger rejection when you later apply for a full-time work visa.",
+      "Working after graduation on an unexpired Student Residence Card: Your Student work permit stops the day you graduate or drop out, so you must stop working until your Designated Activities visa and a fresh part-time work permit are approved.",
+      "Assuming long-holiday 40-hour weeks apply on the job-hunting visa: Once you switch from Student to Designated Activities for job hunting, you are no longer enrolled in school, so the 8-hour daily holiday exception disappears and you are capped strictly at 28 hours per week year-round.",
+      "Accepting a job offer unrelated to your degree or vocational diploma: For Engineer / Humanities work visas, Immigration checks that your actual daily duties align with your university degree (or strictly match your vocational school major for senmongakko graduates)—purely manual retail or kitchen shifts are generally refused."
+    ],
+    "body_markdown": "### Student-to-Work Visa Transition Checklist (Kanto)\n1. **Before starting any part-time job**: Confirm the back of your Residence Card carries the official shikakugai katsudo kyoka stamp, and track total weekly hours across all employers so you stay strictly under 28 hours per week.\n2. **6 to 9 months before graduation**: Match job roles to your academic background (especially strict for vocational school graduates) and keep written records of applications and interviews.\n3. **If you have a job offer (naitei)**: Submit your Change of Status application (Procedure 16-2) to Engineer / Specialist in Humanities / International Services 2 to 3 months before your start date.\n4. **If you are still job hunting at graduation**: Request your school's official recommendation letter (suisenjo) and apply to switch to Designated Activities (Continuing Job Hunting) BEFORE your Student status ends, together with a new 28-hour part-time work permit if needed.\n5. **If you graduate months before your April start date**: Ask your hiring company to support a Designated Activities waiting-for-employment visa (naitei taiki) so you stay legally in Japan until onboarding."
+  },
+  "citations": [
+    {
+      "url": "https://www.moj.go.jp/isa/applications/procedures/16-8.html",
+      "title": "Immigration Services Agency: Permission to Engage in Activity Other Than That Permitted (Procedure 16-8)",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities14.html",
+      "title": "Immigration Services Agency: Designated Activities for Continuing Job Hunting After Graduation",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.moj.go.jp/isa/applications/status/gijinkoku.html",
+      "title": "Immigration Services Agency: Engineer / Specialist in Humanities / International Services Status",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.moj.go.jp/isa/applications/procedures/16-2.html",
+      "title": "Immigration Services Agency: Application for Change of Status of Residence (Procedure 16-2)",
+      "authority_type": "national_gov",
+      "language": "ja"
+    }
+  ],
+  "last_verified_at": "2026-12-10"
+}

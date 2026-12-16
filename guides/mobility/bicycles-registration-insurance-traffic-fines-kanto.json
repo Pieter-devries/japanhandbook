@@ -1,0 +1,118 @@
+{
+  "slug": "bicycles-registration-insurance-traffic-fines-kanto",
+  "title": "Bicycles in Kanto: 2026 Blue-Ticket Fines, Mandatory Insurance & Registration",
+  "summary": "Staying legal on a bike in Tokyo, Kanagawa, Saitama, and Chiba: the April 2026 traffic fine (Blue Ticket) rules, mandatory liability insurance ordinances, anti-theft registration, child seats, and station parking rules.",
+  "category": "mobility",
+  "region": "kanto",
+  "scope": {
+    "country": "JP",
+    "regions": ["kanto"],
+    "prefectures": ["tokyo", "kanagawa", "saitama", "chiba"],
+    "municipalities": ["tokyo-metro", "yokohama-shi", "saitama-shi", "chiba-shi"],
+    "resident_types": ["long_term_resident", "permanent_resident", "work_visa", "spouse_visa", "student_visa"],
+    "life_stages": ["arrival", "year_2_to_20", "mobility", "daily_life", "family"]
+  },
+  "topics": ["bicycles", "traffic-fines", "blue-ticket", "bicycle-insurance", "bohan-toroku", "child-seats", "mobility"],
+  "japanese_terms": [
+    {
+      "kanji": "自転車の青切符（交通反則通告制度）",
+      "reading": "じてんしゃのあおきっぷ（こうつうはんそくつうこくせいど）",
+      "romaji": "jitensha no ao kippu (kotsu hansoku tsukoku seido)",
+      "english": "Bicycle blue traffic ticket fine system",
+      "search_query": "警察庁 自転車 ポータルサイト 青切符 反則金",
+      "counter_phrase": "自転車の交通反則金（青切符）の納付方法と期限を確認したいです。",
+      "counter_phrase_english": "I would like to confirm the payment method and deadline for a bicycle traffic fine (blue ticket)."
+    },
+    {
+      "kanji": "自転車防犯登録・譲渡証明書",
+      "reading": "じてんしゃぼうはんとうろく・じょうとしょうめいしょ",
+      "romaji": "jitensha bohan toroku / joto shomeisho",
+      "english": "Bicycle anti-theft registration and transfer certificate",
+      "search_query": "警視庁 自転車 防犯登録 中古 譲渡証明書 手続き",
+      "counter_phrase": "この自転車の防犯登録（または名義変更）をお願いしたいです。",
+      "counter_phrase_english": "I would like to register this bicycle for anti-theft protection (or transfer its registration)."
+    },
+    {
+      "kanji": "自転車損害賠償責任保険（個人賠償責任特約）",
+      "reading": "じてんしゃそんがいばいしょうせきにんほけん",
+      "romaji": "jitensha songai baisho sekinin hoken",
+      "english": "Bicycle liability insurance (personal liability rider)",
+      "search_query": "東京都 自転車 保険 加入義務 個人賠償責任",
+      "counter_phrase": "今の火災保険や自動車保険に自転車事故を補償する個人賠償責任特約がついていますか。",
+      "counter_phrase_english": "Does my current fire or auto insurance include a personal liability rider that covers bicycle accidents?"
+    },
+    {
+      "kanji": "幼児二人同乗用自転車（3人乗り基準）",
+      "reading": "ようじふたりどうじょうようじてんしゃ",
+      "romaji": "yoji futari dojo-yo jitensha",
+      "english": "Two-child-seat certified bicycle",
+      "search_query": "警視庁 自転車 幼児二人同乗 チャイルドシート 6歳未満",
+      "counter_phrase": "6歳未満の子どもを2人乗せられる安全基準適合（BAA等）の電動自転車ですか。",
+      "counter_phrase_english": "Is this an electric-assist bicycle certified (such as BAA) to safely carry two children under age six?"
+    },
+    {
+      "kanji": "放置自転車撤去・保管場所",
+      "reading": "ほうちじてんしゃてっきょ・ほかんばしょ",
+      "romaji": "hochi jitensha tekkyo / hokan basho",
+      "english": "Impounded bicycle removal and storage lot",
+      "search_query": "市区町村 放置自転車 撤去 保管場所 返還 手数料",
+      "counter_phrase": "駅前で撤去された自転車の保管場所と引き取りに必要な持ち物を教えてください。",
+      "counter_phrase_english": "Could you tell me the impound lot location for my bicycle removed near the station and what I need to bring to claim it?"
+    }
+  ],
+  "sections": {
+    "national_framework": "Under Japan's revised Road Traffic Act administered by the National Police Agency (NPA), bicycles are legally classified as vehicles—and starting April 1, 2026, police enforce a formal 'Blue Ticket' traffic fine system (Kotsu Hansoku Tsukoku Seido) for riders aged 16 and older. Common on-the-spot Blue Ticket fines include ¥12,000 for holding or looking at a smartphone while riding (nagara sumaho), ¥7,000 for entering a lowered railroad crossing, ¥6,000 for running a red light or riding on the wrong side of the road (right-hand side) or illegally on sidewalks, and ¥5,000 to ¥6,000 for ignoring a stop sign (tomare) or riding with faulty brakes. More severe offenses—such as drunk cycling (even a small amount of alcohol), causing an injury accident, or reckless obstruction—still draw a criminal 'Red Ticket' (Aka Kippu) with potential criminal records and heavy court fines. Nationally, riders of all ages have a legal effort duty to wear helmets, and Bicycle Anti-Theft Registration (Bohan Toroku) is mandatory by law for every bike (new or secondhand). In addition, prefectural ordinances across Tokyo, Kanagawa, Saitama, and Chiba legally require all cyclists (and parents of minor riders) to carry third-party bicycle liability insurance.",
+    "local_lookup_playbook": "Before buying a separate bicycle insurance plan, check your existing renter's fire insurance (Kasai Hoken), homeowner's policy, car insurance, or credit card benefits—many already include a Personal Liability Rider (Kojin Baisho Sekinin Tokuyaku) covering your entire household for ¥100 million or more in bike accidents for a fraction of a standalone policy. For station commuting, search \"[駅名] 駐輪場 定期\" to apply for a municipal or private monthly bike parking permit (waitlists near major Tokyo and Yokohama stations can take months). If your bike vanishes near a station, search \"[市区町村名] 放置自転車 保管場所\" before reporting it stolen—it may have been impounded by the ward.",
+    "worked_examples": [
+      {
+        "municipality": "Tokyo Metropolis (Keishicho & Tokyo Safety Ordinance)",
+        "details": "Tokyo enforces mandatory liability insurance under the Tokyo Bicycle Safety Ordinance and operates a 10-year Anti-Theft Registration period (available at any bike shop displaying the yellow registration sign for roughly ¥600 to ¥800). Tokyo police frequently run street checks for night lights, one-way riding, smartphone use, and anti-theft sticker ownership—carry your Residence Card and make sure secondhand bikes are properly re-registered in your name."
+      },
+      {
+        "municipality": "Kanagawa, Saitama & Chiba (Mandatory Insurance & Family Electric Bikes)",
+        "details": "Kanagawa Prefecture, Saitama Prefecture, and Chiba Prefecture all enforce mandatory bicycle liability insurance ordinances. Parents carrying two children under age 6 on an electric-assist bicycle (Mamachari) must use a bicycle specifically certified for two child seats (Yoji Futari Dojo-yo)—standard single-seat bikes cannot legally carry two children even if you bolt on extra seats—and riders may never hold an umbrella or ride with earbuds blocking traffic sounds."
+      }
+    ],
+    "common_traps": [
+      "Holding a phone, riding with an umbrella, or wearing noise-canceling earphones: Under the April 2026 Blue Ticket rules, holding or staring at a smartphone while pedaling triggers a ¥12,000 fine on the spot—and Tokyo/Kanto prefectural rules also penalize riding while holding an umbrella or wearing earphones that block traffic sounds.",
+      "Riding on the right side of the road or speeding on sidewalks: Bicycles must ride on the LEFT edge of the roadway. Sidewalk riding is allowed only where explicitly marked, for children under 13, seniors 70+, or when roadway hazards force it—and even then you must ride slowly on the road-side edge and yield to pedestrians.",
+      "Buying a secondhand bike without a Transfer Certificate (Joto Shomeisho): Police regularly stop cyclists to check the Bohan Toroku sticker number against your ID. If you bought a used bike from a friend or online marketplace without a signed Transfer Certificate and prior deregistration, you cannot register it in your name and risk being detained as a suspected bike thief.",
+      "Cycling after drinking even one beer: Zero-tolerance drunk-riding rules apply strictly to bicycles—riding under the influence carries criminal Red Ticket prosecution (up to 3 years' imprisonment or a ¥500,000 fine) and can even jeopardize your driver's license or visa renewal.",
+      "Parking outside stations in 'No Parking' zones: Kanto municipalities sweep illegally parked bikes (Hochi Jitensha) daily—cutting locks if necessary—and charge ¥3,000 to ¥5,000 in impound fees plus a trip to a distant recovery yard."
+    ],
+    "body_markdown": "### Kanto Cyclist Compliance Checklist\n- **Register every bike immediately (`防犯登録`)**: Register new bikes at the bike shop on purchase day; for secondhand bikes, obtain a signed Transfer Certificate (*Joto Shomeisho*) and original registration cancellation before re-registering.\n- **Confirm mandatory liability insurance**: Check whether your apartment fire insurance, car policy, or credit card already includes a household Personal Liability rider (*Kojin Baisho Sekinin*, ¥100 million+); if not, buy a low-cost annual bicycle liability policy before riding.\n- **Follow the 2026 Blue-Ticket road rules**: Ride on the left side of the road, stop completely at red lights and red triangular *Tomare* stop signs, turn on your front light at night, never hold a phone or umbrella while riding, and never cycle after drinking.\n- **Use certified seats and helmets for kids**: Put helmets on children (and wear one yourself), and carry two children under age 6 only on a certified 3-seater bike (*Yoji Futari Dojo-yo*).\n- **Use legal bike parking**: Lock your bike only in paid station racks (*Churinjo*) or designated building spaces to avoid municipal towing."
+  },
+  "citations": [
+    {
+      "url": "https://www.npa.go.jp/bureau/traffic/bicycle/portal/index.html",
+      "title": "National Police Agency (NPA): Official Bicycle Traffic Rules & Blue-Ticket Portal",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.npa.go.jp/bureau/traffic/bicycle/portal/system.html",
+      "title": "National Police Agency (NPA): Bicycle Traffic Infraction System (2026 Blue-Ticket Fines)",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.keishicho.metro.tokyo.lg.jp/kotsu/jikoboshi/bicycle/index.html",
+      "title": "Tokyo Metropolitan Police Department (Keishicho): Bicycle Safety, Registration & Enforcement",
+      "authority_type": "prefectural_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.tomin-anzen.metro.tokyo.lg.jp/",
+      "title": "Tokyo Metropolitan Government: Mandatory Bicycle Liability Insurance Ordinance & Safety Portal",
+      "authority_type": "prefectural_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.pref.kanagawa.jp/docs/f5g/310322.html",
+      "title": "Kanagawa Prefectural Government: Bicycle Safety & Mandatory Liability Insurance Ordinance",
+      "authority_type": "prefectural_gov",
+      "language": "ja"
+    }
+  ],
+  "last_verified_at": "2026-12-10"
+}

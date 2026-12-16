@@ -1,0 +1,151 @@
+{
+  "slug": "short-term-furnished-housing-sharehouses-ur-kanto",
+  "title": "UR Apartments, Monthly Mansions, Sharehouses & Legal Minpaku in Kanto",
+  "summary": "How to rent no-key-money, no-guarantor UR (Urban Renaissance) apartments across Kanto, compare furnished monthly mansions and sharehouses for smooth arrivals, and understand Japan's 180-day Minpaku law and ward-level short-stay rules.",
+  "category": "housing",
+  "region": "kanto",
+  "scope": {
+    "country": "JP",
+    "regions": [
+      "kanto"
+    ],
+    "prefectures": [
+      "tokyo",
+      "kanagawa",
+      "saitama",
+      "chiba"
+    ],
+    "municipalities": [
+      "tokyo-metro",
+      "shibuya-ku",
+      "shinjuku-ku",
+      "chuo-ku",
+      "yokohama-shi",
+      "saitama-shi",
+      "chiba-shi"
+    ],
+    "resident_types": [
+      "long_term_resident",
+      "permanent_resident",
+      "work_visa",
+      "spouse_visa",
+      "student_visa"
+    ],
+    "life_stages": [
+      "arrival",
+      "year_2_to_20",
+      "renter"
+    ]
+  },
+  "topics": [
+    "ur-housing",
+    "monthly-mansion",
+    "sharehouse",
+    "minpaku",
+    "short-term-housing",
+    "no-guarantor",
+    "housing"
+  ],
+  "japanese_terms": [
+    {
+      "kanji": "UR賃貸住宅（都市再生機構）",
+      "reading": "ゆーあーるちんたいじゅうたく",
+      "romaji": "UR chintai jutaku",
+      "english": "UR public rental housing (Urban Renaissance)",
+      "search_query": "UR賃貸住宅 礼金なし 保証人不要 仲介手数料なし 関東",
+      "counter_phrase": "礼金・仲介手数料・更新料・保証人が不要なUR賃貸住宅の申込要件を確認したいです。",
+      "counter_phrase_english": "I would like to check the application requirements for UR rental housing, which requires no key money, brokerage fee, renewal fee, or guarantor."
+    },
+    {
+      "kanji": "マンスリーマンション・定期借家",
+      "reading": "まんすりーまんしょん・ていきしゃっか",
+      "romaji": "monthly mansion / teiki shakka",
+      "english": "Monthly furnished apartment and fixed-term lease",
+      "search_query": "マンスリーマンション 住民票 登録 定期借家 契約",
+      "counter_phrase": "このマンスリーマンションやシェアハウスは、市区町村役場で住民票の登録ができますか。",
+      "counter_phrase_english": "Can I register this monthly apartment or sharehouse as my official address (juminhyo) at the municipal office?"
+    },
+    {
+      "kanji": "住宅宿泊事業法（民泊新法・180日上限）",
+      "reading": "じゅうたくしゅくはくじぎょうほう（みんぱくしんぽう）",
+      "romaji": "jutaku shukuhaku jigyoho (minpaku shinpo)",
+      "english": "Private Lodging Act (Minpaku, 180-day cap)",
+      "search_query": "観光庁 民泊制度ポータルサイト 住宅宿泊事業法 180日",
+      "counter_phrase": "この物件は住宅宿泊事業法の届出番号を取得している合法な民泊ですか。",
+      "counter_phrase_english": "Is this property a legal short-term rental with a registration number under the Private Lodging Business Act?"
+    },
+    {
+      "kanji": "家賃一時払い制度（貯蓄基準）",
+      "reading": "やちんいちじばらいせいど",
+      "romaji": "yachin ichijibarai seido",
+      "english": "Upfront rent prepayment or savings eligibility",
+      "search_query": "UR賃貸住宅 貯蓄基準 家賃一時払い 外国人",
+      "counter_phrase": "日本での収入証明がまだないため、URの貯蓄基準または家賃一時払い制度で申し込めますか。",
+      "counter_phrase_english": "Since I do not yet have proof of income in Japan, can I apply using UR's savings criteria or the upfront rent prepayment option?"
+    },
+    {
+      "kanji": "届出住宅・旅館業許可",
+      "reading": "とどけでじゅうたく・りょかんぎょうきょか",
+      "romaji": "todokede jutaku / ryokangyo kyoka",
+      "english": "Registered private lodging vs. hotel license",
+      "search_query": "渋谷区 新宿区 中央区 民泊 条例 制限",
+      "counter_phrase": "マンション管理規約と区の条例で民泊や短期転貸が禁止されていないか確認したいです。",
+      "counter_phrase_english": "I would like to check whether the building management bylaws or ward ordinances prohibit minpaku or short-term subletting."
+    }
+  ],
+  "sections": {
+    "national_framework": "For newcomers and long-term residents looking to bypass Japan's steep private-rental upfront fees and guarantor screening, UR Rental Housing (Urban Renaissance Agency)—a quasi-governmental housing agency under MLIT oversight—offers one of the cleanest pathways in Kanto. UR apartments charge zero key money (Reikin), zero brokerage fee, zero renewal fee, and require no guarantor or guarantor company; tenants pay only a 2-month refundable security deposit and prorated rent, with straightforward income or savings criteria (including a savings-balance option or 1-year prepaid rent option for new arrivals without Japanese tax records yet). Short-term furnished alternatives fall into three distinct legal buckets: (1) Monthly Mansions and Sharehouses, typically signed as 1-to-12-month Fixed-Term Residential Leases (Teiki Shakka) that include furniture and utilities and allow ward-office address registration (Juminhyo) when used as your primary residence; (2) Licensed Hotels / Ryokan under the Hotel Business Act (Ryokangyo-ho); and (3) Minpaku (Private Lodging) regulated by the Residential Lodging Business Act (Jutaku Shukuhaku Jigyoho) overseen by the Japan Tourism Agency (MLIT), which caps short-term stays at 180 days per year nationwide, mandates a visible government registration number (Todokede Bango), and empowers local wards and cities to enact stricter operating bans.",
+    "local_lookup_playbook": "For UR apartments, browse official listings and eligibility guides directly at ur-net.go.jp/chintai/ (or visit a UR Leasing Center in Shinjuku, Shibuya, Yokohama, Omiya, or Chiba; first-come-first-served holds apply to vacant rooms). If you are booking a short-term stay or considering hosting on a short-stay platform, always check local ward Minpaku ordinances by searching \"[区市町村名] 住宅宿泊事業 条例\"—Central Tokyo wards enforce far tighter limits than the 180-day national ceiling. Before signing a monthly mansion or sharehouse contract as a new resident, confirm in writing that you can register your Residence Card address (Juminhyo) at city hall and check whether the unit requires a separate end-of-stay cleaning fee.",
+    "worked_examples": [
+      {
+        "municipality": "UR Estates Across Tokyo, Yokohama, Kawasaki, Saitama & Chiba",
+        "details": "UR manages tens of thousands of family-sized and renovated apartments across Kanto (including central Tokyo bayfront towers, Tama New Town, Kohoku New Town in Yokohama, and Chiba/Saitama commuter hubs). Foreign residents with a valid medium-to-long-term Residence Card qualify on the same rules as Japanese nationals—typically showing monthly income of roughly 4x rent (or a Japanese bank balance of 100x monthly rent, or 1-year advance rent payment)."
+      },
+      {
+        "municipality": "Shinjuku-ku, Shibuya-ku & Chuo-ku (Strict Local Minpaku Caps)",
+        "details": "While national Minpaku law sets a 180-day annual limit, local Tokyo wards restrict operating days heavily: Chuo Ward restricts Minpaku across the entire ward to weekends (Saturday noon to Monday noon), Shinjuku Ward restricts residential zones to weekends (banning Monday noon to Friday noon), and Shibuya Ward enforces tight residential-zone restrictions and advance neighbor notification rules. Operating or subletting a normal rental apartment as an unregistered Minpaku is illegal and grounds for immediate eviction."
+      }
+    ],
+    "common_traps": [
+      "Assuming you can register your Residence Card address at a Minpaku or hotel: Mid-to-long-term visa holders must register a residential address within 14 days of arrival. Tourist Minpaku stays and short-stay hotels generally do not permit Juminhyo registration—confirm registration eligibility in writing before booking a monthly mansion or sharehouse.",
+      "Subletting your leased apartment on a short-stay platform: Standard Japanese leases and condo management bylaws almost universally prohibit subletting (Matagashi) and Minpaku hosting without explicit landlord and condo-board written approval.",
+      "Waiting too long to reserve a UR unit: UR apartments operate strictly first-come, first-served rather than by landlord auction, so newly listed renovated units in central Tokyo or Yokohama disappear within hours of posting.",
+      "Missing hidden cleaning and utility caps in monthly mansions: Many furnished monthly apartments advertise an attractive base monthly rate but add ¥25,000–¥50,000 mandatory exit cleaning fees, bedding rental fees, and daily utility surcharges if you exceed a set electricity limit.",
+      "Confusing sharehouse 'house rules' with standard tenant rights: Some shared-living operators bundle non-refundable initial administrative fees or strict guest/noise rules under fixed-term contracts; read the termination notice period and refund terms carefully."
+    ],
+    "body_markdown": "### Choosing Between UR, Monthly Mansions, Sharehouses & Minpaku\n- **UR Apartments (best for 1+ year stays without upfront fee shock)**: Zero key money, zero brokerage fee, zero renewal fee, and no guarantor. Ideal for families and newcomers who meet income, savings (100x rent), or 1-year prepayment criteria—bring your Residence Card and income/bank proof to a UR counter.\n- **Monthly Mansions & Sharehouses (best for Months 1–6 landing pads)**: Furnished, quick move-in, utilities included. Before paying, confirm **Juminhyo address registration**, total exit cleaning/bedding fees, and exact cancellation notice rules.\n- **Legal Minpaku (short visits only)**: Must display a government registration number, observe the **180-day national cap**, and follow stricter Kanto ward ordinances (such as weekend-only rules in Chuo and residential Shinjuku). Never use a tourist Minpaku as your long-term visa address."
+  },
+  "citations": [
+    {
+      "url": "https://www.ur-net.go.jp/chintai/whats/",
+      "title": "Urban Renaissance Agency (UR): Four Advantages of UR Rental Housing (No Key Money, Broker Fee, Renewal Fee, or Guarantor)",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.ur-net.go.jp/chintai/sp/nonjapanese/",
+      "title": "Urban Renaissance Agency (UR): Guide for Non-Japanese Residents",
+      "authority_type": "national_gov",
+      "language": "bilingual"
+    },
+    {
+      "url": "https://www.mlit.go.jp/kankocho/minpaku/",
+      "title": "Japan Tourism Agency (MLIT): Official Minpaku Portal (Residential Lodging Business Act & 180-Day Cap)",
+      "authority_type": "national_gov",
+      "language": "bilingual"
+    },
+    {
+      "url": "https://www.city.shinjuku.lg.jp/kenkou/eisei03_002086.html",
+      "title": "Shinjuku City: Local Rules & Weekday Restrictions on Residential Lodging (Minpaku)",
+      "authority_type": "municipal_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.city.chuo.lg.jp/a0030/kenkouiryou/eisei/seikatsueisei/minpaku/jyutakujyukuhakujigyojyorei.html",
+      "title": "Chuo City: Ward-Wide Weekend Restriction Rules on Minpaku Operations",
+      "authority_type": "municipal_gov",
+      "language": "ja"
+    }
+  ],
+  "last_verified_at": "2026-12-10"
+}

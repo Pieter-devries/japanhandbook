@@ -1,0 +1,117 @@
+{
+  "slug": "mortgages-home-loans-buying-property-kanto",
+  "title": "Mortgages, Flat 35 & Buying a Home as a Foreigner in Kanto",
+  "summary": "Plain-English guide to Permanent Resident vs. work-visa home loans, Flat 35 eligibility, Japan's 0.7% Housing Loan Tax Deduction, mandatory credit life insurance (Danshin), closing costs, and post-purchase filings.",
+  "category": "housing",
+  "region": "kanto",
+  "scope": {
+    "country": "JP",
+    "regions": ["kanto"],
+    "prefectures": ["tokyo", "kanagawa", "saitama", "chiba"],
+    "municipalities": ["tokyo-metro", "yokohama-shi", "saitama-shi"],
+    "resident_types": ["long_term_resident", "permanent_resident", "work_visa", "spouse_visa"],
+    "life_stages": ["year_2_to_20", "homeowner", "finance"]
+  },
+  "topics": ["mortgages", "loans", "real-estate", "homeowner", "flat-35", "taxes"],
+  "japanese_terms": [
+    {
+      "kanji": "住宅ローン控除（住宅借入金等特別控除）",
+      "reading": "じゅうたくろーんこうじょ",
+      "romaji": "jutaku loan kojo",
+      "english": "Mortgage interest income tax credit",
+      "search_query": "国土交通省 住宅ローン減税 0.7パーセント 省エネ基準",
+      "counter_phrase": "住宅ローン控除を受けるために必要な省エネ基準適合証明書を確認したいです。",
+      "counter_phrase_english": "I would like to check the energy-efficiency compliance certificate required to claim the mortgage tax credit."
+    },
+    {
+      "kanji": "団体信用生命保険（団信）",
+      "reading": "だんたいしんようせいめいほけん（だんしん）",
+      "romaji": "dantai shinyo seimei hoken (danshin)",
+      "english": "Group credit life insurance (mortgage insurance)",
+      "search_query": "住宅ローン 団信 告知義務 ワイド団信",
+      "counter_phrase": "住宅ローンの団体信用生命保険の加入条件を教えてください。",
+      "counter_phrase_english": "Please tell me the eligibility requirements for the mortgage group credit life insurance."
+    },
+    {
+      "kanji": "重要事項説明書",
+      "reading": "じゅうようじこうせつめいしょ",
+      "romaji": "juyo jiko setsumeisho",
+      "english": "Explanation of Important Matters document",
+      "search_query": "宅地建物取引業法 重要事項説明書 チェックポイント",
+      "counter_phrase": "契約前に重要事項説明書の写しを事前に確認させてください。",
+      "counter_phrase_english": "Please let me review a copy of the Explanation of Important Matters in advance before signing the contract."
+    },
+    {
+      "kanji": "不動産取得税・固定資産税",
+      "reading": "ふどうさんしゅとくぜい・こていしさんぜい",
+      "romaji": "fudosan shutokuzei / kotei shisanzei",
+      "english": "Real estate acquisition and fixed asset taxes",
+      "search_query": "東京都主税局 不動産取得税 軽減措置 申告",
+      "counter_phrase": "住宅購入後の不動産取得税の軽減申告手続きを教えてください。",
+      "counter_phrase_english": "Please explain the filing procedure for the real estate acquisition tax reduction after buying a home."
+    },
+    {
+      "kanji": "所有権移転登記（司法書士）",
+      "reading": "しょゆうけんいてんとうき",
+      "romaji": "shoyuken iten toki",
+      "english": "Property ownership transfer registration (judicial scrivener)",
+      "search_query": "法務局 不動産登記 登録免許税 軽減",
+      "counter_phrase": "登記に必要な住民票と印鑑証明書の通数を確認したいです。",
+      "counter_phrase_english": "I would like to confirm how many copies of my residence certificate and seal registration certificate are needed for property registration."
+    }
+  ],
+  "sections": {
+    "national_framework": "Foreign nationals have full legal rights to buy freehold land and homes in Japan regardless of visa status, but getting a mortgage depends heavily on residency. First, the Japan Housing Finance Agency's (JHF) government-backed fixed-rate Flat 35 loan strictly requires Permanent Resident (Eijusha) or Special Permanent Resident status—misstating your status can trigger immediate full loan recall. Second, major banks and online banks generally require Permanent Residency or a Japanese-citizen spouse co-signer, though some commercial banks lend to work-visa holders with 1 to 3 years of Japan-taxed yen income and a 10% to 30% down payment. Third, nearly all residential mortgages require passing a health check for Group Credit Life Insurance (Danshin), which pays off the loan if the borrower passes away or becomes severely disabled. Fourth, the Housing Loan Tax Deduction (Jutaku Loan Kojo), overseen by the Ministry of Land, Infrastructure, Transport and Tourism (MLIT) and the National Tax Agency (NTA), lets eligible buyers deduct 0.7% of their year-end loan balance from income and resident taxes for 10 to 13 years—provided the home meets energy-efficiency certification standards (such as Net Zero Energy House, Long-Term Quality Housing, or Energy-Saving Compliance) and floor-area rules.",
+    "local_lookup_playbook": "Before making a binding offer, verify three local items: (1) your prefecture's Real Estate Acquisition Tax (Fudosan Shutokuzei) reduction filing deadline—for example, the Tokyo Metropolitan Government Bureau of Taxation expects a reduction form within 60 days so you are not billed the full unreduced tax; (2) national and municipal flood, landslide, and liquefaction maps on MLIT's Hazard Map Portal (disaportal.gsi.go.jp); and (3) for condominiums, the Long-Term Repair Plan (Choki Shuzen Keikaku) and current repair reserve balance.",
+    "worked_examples": [
+      {
+        "municipality": "Tokyo Metropolis (Bureau of Taxation & Legal Affairs Bureau)",
+        "details": "After closing with a judicial scrivener (Shihoshoshi) who registers your title at the Tokyo Legal Affairs Bureau, file Tokyo's Real Estate Acquisition Tax reduction declaration at your local Tokyo Metropolitan Tax Office (Tozei Jimusho) so residential exemptions apply. Annual Fixed Asset Tax (Kotei Shisanzei) and City Planning Tax (Toshi Keikakuzei) are billed each spring based on who owned the property on January 1."
+      },
+      {
+        "municipality": "Yokohama-shi & Kanagawa Prefecture",
+        "details": "Kanagawa Prefecture administers the one-time Real Estate Acquisition Tax while Yokohama City bills annual Fixed Asset Tax. On Yokohama's many hillside lots, check municipal steep-slope and landslide hazard overlays carefully before signing the Statement of Important Matters (Juyo Jiko Setsumeisho)."
+      }
+    ],
+    "common_traps": [
+      "Assuming work-visa holders qualify for Flat 35: The Japan Housing Finance Agency explicitly limits Flat 35 to Permanent Residents and Special Permanent Residents. Verify eligibility before paying any application fees.",
+      "Underestimating cash closing costs: On top of your down payment, budget roughly 6% to 9% of the purchase price in cash for brokerage fees (up to 3% plus ¥60,000 plus tax), registration and stamp taxes, judicial scrivener fees, fire and earthquake insurance, and bank origination fees.",
+      "Buying a new home without an energy certificate: New homes that lack an official Energy-Saving Compliance Certificate (Shoene Kijun Tekigo Shomeisho) generally lose access to the 0.7% Housing Loan Tax Deduction.",
+      "Forgetting your Year-1 individual tax return: Even salaried employees whose employer handles year-end tax adjustment (Nenmatsu Chosei) must file an individual tax return (Kakutei Shinkoku) between February 16 and March 15 of the year after move-in to activate the mortgage tax deduction. Your employer can only handle it from Year 2 onward."
+    ],
+    "body_markdown": "### Step-by-Step Kanto Home Purchase Checklist\n- **Get pre-approved first (`事前審査`)**: Check Permanent Resident vs. work-visa bank options and confirm Group Credit Life Insurance (*Danshin*) health requirements before touring properties.\n- **Review the Important Matters Statement (`重要事項説明書`)**: Request a copy at least 48 hours before signing. Check hazard maps, condo repair reserves (*shuzen tsumitatekin*), and whether the lot can legally be rebuilt (*saikenchiku fuka*).\n- **Prepare closing documents (`決済`)**: Bring your Residence Certificate (*Juminhyo*), Registered Seal Certificate (*Inkan Shomeisho*), and registered personal seal (*Jitsuin*—re-registered if you changed municipalities) for title transfer.\n- **Complete post-closing tax filings**: Submit your prefectural Real Estate Acquisition Tax (*Fudosan Shutokuzei*) reduction form promptly, and file your Year-1 *Kakutei Shinkoku* tax return the following spring to claim the 0.7% mortgage tax deduction."
+  },
+  "citations": [
+    {
+      "url": "https://www.jhf.go.jp/loan/yushi/info/flat35.html",
+      "title": "Japan Housing Finance Agency (JHF): Flat 35 Official Loan Guidelines",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.mlit.go.jp/jutakukentiku/house/jutakukentiku_house_tk2_000017.html",
+      "title": "MLIT: Housing Loan Tax Deduction (Jutaku Loan Kojo) Rules & Energy Standards",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1211-1.htm",
+      "title": "National Tax Agency: Special Deduction for Housing Loans (No. 1211-1)",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.tax.metro.tokyo.lg.jp/shisan/fudosan.html",
+      "title": "Tokyo Metropolitan Government Bureau of Taxation: Real Estate Acquisition Tax & Reductions",
+      "authority_type": "prefectural_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://disaportal.gsi.go.jp/",
+      "title": "MLIT / Geospatial Information Authority of Japan: National Hazard Map Portal",
+      "authority_type": "national_gov",
+      "language": "ja"
+    }
+  ],
+  "last_verified_at": "2026-12-10"
+}

@@ -1,0 +1,136 @@
+{
+  "slug": "medications-prescriptions-adhd-controlled-drugs-kanto",
+  "title": "Medications, Prescriptions & ADHD Treatment in Japan (Kanto)",
+  "summary": "How Japanese prescriptions, 4-day pharmacy cutoffs, refill limits, and the October 2024 brand-name surcharge work—plus the exact Concerta Patient Card registry, Vyvanse and Adderall border traps, and non-stimulant ADHD options in Kanto.",
+  "category": "healthcare",
+  "region": "kanto",
+  "scope": {
+    "country": "JP",
+    "regions": ["kanto"],
+    "prefectures": ["tokyo", "kanagawa", "saitama", "chiba"],
+    "municipalities": ["tokyo-metro", "yokohama-shi", "saitama-shi", "chiba-shi"],
+    "resident_types": ["long_term_resident", "permanent_resident", "work_visa", "spouse_visa", "student_visa"],
+    "life_stages": ["arrival", "year_2_to_20", "healthcare", "family"]
+  },
+  "topics": [
+    "healthcare",
+    "medications",
+    "prescriptions",
+    "adhd",
+    "concerta",
+    "vyvanse",
+    "strattera",
+    "intuniv",
+    "controlled-drugs",
+    "pharmacy",
+    "yunyu-kakuninsho"
+  ],
+  "japanese_terms": [
+    {
+      "kanji": "ADHD適正流通管理システム・患者カード",
+      "reading": "えーでぃーえいちでぃーてきせいりゅうつうかんりしすてむ・かんじゃかーど",
+      "romaji": "ADHD tekisei ryutsu kanri shisutemu / kanja kado",
+      "english": "ADHD proper distribution registry & Concerta/Vyvanse patient card",
+      "search_query": "ADHD適正流通管理システム コンサータ 登録医師 患者カード",
+      "counter_phrase": "コンサータの処方が可能なADHD適正流通管理システムの登録医師がいらっしゃいますか。",
+      "counter_phrase_english": "Do you have a physician registered in the ADHD Proper Distribution Management System who can prescribe Concerta?"
+    },
+    {
+      "kanji": "リフィル処方箋",
+      "reading": "りふぃるしょほうせん",
+      "romaji": "rifiru shohosen",
+      "english": "Reusable refill prescription (up to 3 fills; excludes controlled drugs)",
+      "search_query": "厚生労働省 リフィル処方箋 対象外 向精神薬",
+      "counter_phrase": "症状が安定しているお薬について、リフィル処方箋や長期処方は可能ですか。",
+      "counter_phrase_english": "For my stable medication, is a refill prescription or a longer supply possible?"
+    },
+    {
+      "kanji": "長期収載品の選定療養",
+      "reading": "ちょうきしゅうさいひんのせんていりょうよう",
+      "romaji": "choki shusaihin no sentei ryoyo",
+      "english": "Brand-name drug extra charge when a generic exists (since Oct 2024)",
+      "search_query": "厚生労働省 長期収載品 選定療養 ジェネリック 特別の料金",
+      "counter_phrase": "ジェネリック医薬品（後発医薬品）への変更を希望します。先発品との差額も教えてください。",
+      "counter_phrase_english": "I prefer switching to the generic version. Please also tell me if there is any extra charge for the brand-name drug."
+    },
+    {
+      "kanji": "第一種向精神薬・覚醒剤原料",
+      "reading": "だいいっしゅこうせいしんやく・かくせいざいげんりょう",
+      "romaji": "dai-isshu koseishinyaku / kakuseizai genryo",
+      "english": "Class 1 psychotropic (e.g., Concerta) vs. stimulant raw material (e.g., Vyvanse)",
+      "search_query": "厚生労働省 麻薬取締部 向精神薬 覚醒剤原料 持ち込み",
+      "counter_phrase": "海外渡航のため、処方薬の英語の診断書と携帯輸出入の証明書類を作成していただけますか。",
+      "counter_phrase_english": "For overseas travel, could you prepare an English medical certificate and documentation for carrying my prescription medication across borders?"
+    },
+    {
+      "kanji": "処方日数制限（30日上限）",
+      "reading": "しょほうにっすうせいげん",
+      "romaji": "shoho nissu seigen (30-day cap)",
+      "english": "Prescription day-supply limit (30-day maximum for many psychotropics)",
+      "search_query": "向精神薬 投薬期間制限 30日 コンサータ 処方日数",
+      "counter_phrase": "このお薬は1回に最大何日分まで処方できますか。",
+      "counter_phrase_english": "What is the maximum number of days you can prescribe this medication at one visit?"
+    }
+  ],
+  "sections": {
+    "national_framework": "Getting ongoing medications in Japan—especially ADHD stimulants, sleep aids, painkillers, and psychiatric prescriptions—operates under much tighter pharmacy and legal controls than in North America or Europe. Five core frameworks govern how prescriptions and ADHD medications work in Japan: (1) Everyday Prescriptions, 4-Day Expiry & No Casual Refills: Clinics usually issue a paper prescription (Shohosen) that you must bring to an external dispensing pharmacy (Chozai Yakkyoku) within 4 calendar days including the visit day, weekends, and holidays. Japan introduced Refill Prescriptions (Rifiru Shohosen, up to 3 fills within ±7 days of the scheduled refill date) for stable routine conditions, but narcotics, psychotropics, and newly approved drugs are strictly excluded—meaning controlled medications require an in-person doctor visit every 14 to 30 days. (2) Generics & the October 2024 Brand-Name Surcharge (Choki Shusaihin no Sentei Ryoyo): Since October 2024, if you ask for an original brand-name drug when an approved generic exists and your doctor does not mark it medically necessary, you must pay an extra out-of-pocket surcharge equal to 25% of the price gap between the brand and highest-priced generic (plus consumption tax) on top of your normal copay. Always tell the pharmacist you accept generics unless your physician specifically requires the brand. (3) ADHD Medications Available in Japan—and What Is Strictly Banned: Plain amphetamines such as Adderall and Dexedrine are completely illegal under Japan's Stimulants Control Act (Kakuseizai Torishimari-ho)—bringing them into Japan even with a valid foreign prescription risks arrest and deportation. Approved Japanese ADHD options are Concerta (extended-release methylphenidate, adults and children), Strattera / generic atomoxetine (non-stimulant, adults and children), Intuniv / guanfacine (non-stimulant, adults and children), and Vyvanse / lisdexamfetamine (generally restricted to pediatric/adolescent initiation under age 18, with continuation rules for patients started before 18; confirm eligibility directly with a registered specialist). Immediate-release Ritalin is NOT approved for ADHD in Japan (restricted to narcolepsy only). (4) The Concerta & Vyvanse Rigmarole (ADHD Proper Distribution Management System): You cannot get Concerta or Vyvanse from an ordinary clinic or pharmacy. Your psychiatrist MUST be a registered prescribing doctor (Toroku Ishi) and your pharmacy MUST be a registered pharmacy (Toroku Yakkyoku) in the national ADHD Proper Distribution Management System. After completing a Japanese diagnostic intake—often requiring questionnaires, developmental history, and 1 to 3 appointments even if you already have a foreign diagnosis—your doctor registers you and issues a physical Patient Card (Kanja Kado). Every single month, you must present your prescription, Patient Card, and photo ID (Residence Card) at a registered pharmacy, capped at a maximum 30-day supply with zero refills. Non-stimulants (atomoxetine / guanfacine) skip the Patient Card registry and can often be prescribed for 60 to 90 days once stable. (5) Border & International Travel Rules (Never Mail Controlled Drugs): For non-controlled general prescriptions, up to a 1-month supply needs no advance certificate; larger supplies require a Yunyu Kakunin-sho at impconf.mhlw.go.jp. Methylphenidate (Concerta) is a Class 1 Psychotropic: travelers may carry up to 2.16 grams total (typically ≤1 month) in hand luggage without an advance narcotics permit (carry a doctor's letter; verify current NCD thresholds before flying). Lisdexamfetamine (Vyvanse) is classified as a Stimulant Raw Material—ANY quantity requires an advance import/export permit from the Narcotics Control Department (ncd.mhlw.go.jp) submitted at least 14 days before every flight in or out of Japan. Mailing psychotropics or stimulant raw materials internationally is strictly illegal.",
+    "local_lookup_playbook": "Before booking an expensive psychiatric intake in Kanto for Concerta, confirm in advance that the clinic has a registered prescriber (コンサータ登録医) and ask which nearby registered pharmacy stocks your exact milligram strength (18mg, 27mg, 36mg). Search \"コンサータ 登録医師 クリニック\" with your Tokyo ward or Kanagawa/Saitama/Chiba city, or check multilingual psychiatric clinics on MHLW's Medical Information Net (iryou.teikyouseido.mhlw.go.jp). If you are bringing medication into Haneda or Narita, check exact active-ingredient rules on the MHLW Narcotics Control Department English page (ncd.mhlw.go.jp/en/application2.html) and apply at least 2 to 3 weeks early on impconf.mhlw.go.jp when an Import Confirmation certificate is required. Pair ongoing psychiatric care with the 10% copay program (Jiritsu Shien Iryo) immediately—see our dedicated Mental Health Disability Certificate & 10% Copay guide.",
+    "worked_examples": [
+      {
+        "municipality": "Tokyo / Yokohama Adult Transferring an Overseas ADHD Diagnosis",
+        "details": "A resident moving from the US or UK on Adderall cannot bring Adderall into Japan and must switch medications with their home doctor before flying (or start fresh in Japan). At a Kanto psychiatric clinic (Seishinka or Shinryo Naika), bringing an English diagnostic summary, past prescriptions, and childhood school/parent notes speeds up assessment, but Concerta-registered doctors still require formal Japanese intake screening and Patient Card registration before issuing the first 14-to-30-day prescription."
+      },
+      {
+        "municipality": "Monthly Concerta Pickup at a Kanto Registered Pharmacy",
+        "details": "Because Concerta requires both a registered doctor and a registered pharmacy, patients usually pair their clinic with one designated dispensing pharmacy right next door—especially when also using the 10% Self-Support Medical Care copay (Jiritsu Shien Iryo), which locks you to one named clinic and one named pharmacy. Always bring three items on pickup day: your Residence Card, your Concerta Patient Card, and your Okusuri Techo (medication notebook)."
+      }
+    ],
+    "common_traps": [
+      "Assuming Adderall or Vyvanse can be carried like regular prescriptions: Adderall (amphetamines) is completely banned under the Stimulants Control Act, and Vyvanse (lisdexamfetamine) requires an advance Narcotics Control Department permit for even a single capsule—never fly into Japan with either without verifying ncd.mhlw.go.jp first.",
+      "Booking any psychiatrist without checking Concerta registration: Many Kanto psychiatric clinics are NOT registered in the ADHD Proper Distribution Management System and can only prescribe non-stimulants (atomoxetine or guanfacine)—always confirm Concerta registration before paying for an initial consultation.",
+      "Forgetting your Patient Card or photo ID at the pharmacy: Under the ADHD Proper Distribution Management System, registered pharmacies are legally prohibited from dispensing Concerta without verifying BOTH your physical Patient Card and your photo ID (Residence Card), and your prescription still expires after 4 calendar days.",
+      "Getting hit by the October 2024 brand-name surcharge: Requesting original brand-name Strattera or other off-patent drugs instead of the generic triggers an extra 25%-of-price-gap surcharge plus tax unless your doctor marks medical necessity.",
+      "Waiting until you run out before holiday weeks (Golden Week / Obon / New Year): Because psychotropics cap at 30 days with zero refills and clinics close for 5–9 days during major Japanese holidays, schedule your monthly visit 1–2 weeks early before Golden Week and year-end."
+    ],
+    "body_markdown": "### Medication & ADHD Treatment Action Checklist in Kanto\n1. **Before moving or flying into Japan**:\n   - Check every active ingredient (not just the brand name) at `ncd.mhlw.go.jp/en/application2.html`.\n   - **Never pack Adderall / amphetamines** and **never mail controlled prescriptions** to Japan.\n   - For >1-month general prescriptions, apply for a *Yunyu Kakunin-sho* at `impconf.mhlw.go.jp` 2–3 weeks ahead; for Vyvanse or narcotics, obtain advance NCD import permission at least 14 days before flying.\n2. **Starting or continuing ADHD care in Kanto**:\n   - Bring translated or English records of your prior diagnosis, medication history, and childhood symptom notes.\n   - Confirm upfront whether the clinic has a **Concerta-registered physician** (`コンサータ登録医師`) if you need stimulant treatment, or discuss non-stimulant options (**atomoxetine** / **guanfacine**) which skip the Patient Card registry.\n   - Ask the clinic which nearby **registered pharmacy** (`登録薬局`) reliably stocks your exact dose.\n3. **Every monthly pharmacy run**:\n   - Fill prescriptions within **4 calendar days** (including visit day, weekends, and holidays).\n   - Bring your **Health Insurance Card / Maina Card**, **Okusuri Techo**, **Residence Card**, and **Concerta Patient Card** (if prescribed Concerta).\n   - Ask for generic substitution (`ジェネリック希望`) to avoid the October 2024 brand-name surcharge.\n4. **Lower your monthly clinic & medication bills from 30% to 10%**:\n   - Ask your psychiatrist on Visit 1 or 2 about **Self-Support Medical Care (`自立支援医療`)**—there is NO 6-month wait for the 10% copay program."
+  },
+  "citations": [
+    {
+      "url": "https://www.ncd.mhlw.go.jp/en/application2.html",
+      "title": "MHLW Narcotics Control Department: Importing/Exporting Controlled Medications (English)",
+      "authority_type": "national_gov",
+      "language": "en"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/kojinyunyu/topics/tp010401-1_00001.html",
+      "title": "MHLW: Bringing Medicines for Personal Use into Japan (Yunyu Kakunin-sho)",
+      "authority_type": "national_gov",
+      "language": "en"
+    },
+    {
+      "url": "https://impconf.mhlw.go.jp/aicpte/page/login.jsp?lang=en",
+      "title": "MHLW: Online Application Portal for Medicine Import Confirmation",
+      "authority_type": "national_gov",
+      "language": "en"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/stf/newpage_39830.html",
+      "title": "MHLW: October 2024 Brand-Name Drug Surcharge (Choki Shusaihin Sentei Ryoyo)",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.pmda.go.jp/",
+      "title": "PMDA: Pharmaceuticals and Medical Devices Agency (Approved Drug Safety & Distribution Rules)",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/e-okusuritecho.html",
+      "title": "MHLW: Electronic Medication Notebook (Okusuri Techo) Guidance",
+      "authority_type": "national_gov",
+      "language": "ja"
+    }
+  ],
+  "last_verified_at": "2026-12-11"
+}

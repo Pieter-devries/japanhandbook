@@ -1,0 +1,84 @@
+{
+  "slug": "getting-tax-certificates",
+  "title": "Getting Tax & Income Certificates for visas or mortgages",
+  "japanese_title": "課税証明書・納税証明書の取得手続き",
+  "where_to_go": "Municipal Resident Tax certificates: Ward/City Hall Tax Counter (税務課 / 課税課) or convenience store kiosk. National Tax Certificate (No. 3 for PR): Local National Tax Office (税務署) or e-Tax",
+  "deadline": "Certificates must usually be issued within 3 months of submission to Immigration or a mortgage bank (new fiscal-year municipal certificates become available in early June each year)",
+  "typical_fee": "Municipal Kazei/Nozei Shomeisho: ¥200–¥300 per year/copy (often ¥200 at convenience stores). National Tax Office Nozei Shomeisho (No. 1/2/3): ¥400 per copy at counter (¥370 via e-Tax)",
+  "estimated_time": "15–30 minutes at Ward Office or Tax Office (5 minutes at a convenience store kiosk for the latest municipal year)",
+  "what_to_bring": [
+    "Residence Card (在留カード) or My Number Card (マイナンバーカード) with your 4-digit PIN (needed for convenience store printing or e-Tax)",
+    "Exact list of which tax years (年度) you need — Immigration asks for 1 year (work visa renewal), 3 years (HSP 70-point PR), or 5 years (standard PR)",
+    "Cash (¥300–¥3,000 in coins/small bills) or revenue stamps (収入印紙 — available inside the Tax Office) for fees",
+    "Your previous municipality's name and address if you lived in a different city on January 1 of any requested year (you must request that year's municipal certificate from that city by mail or in person)",
+    "Exact National Tax certificate type if visiting the Tax Office (税務署): ask for Nozei Shomeisho Sono-San (納税証明書 その3) for Permanent Residency, or Sono-Ichi / Sono-Ni (その1・その2) for mortgages and loans"
+  ],
+  "steps": [
+    "Confirm whether you need municipal Resident Tax certificates (住民税の課税証明書・納税証明書 — from Ward Office) or National Tax certificates (国税の納税証明書 その1/2/3 — from the Tax Office 税務署), or BOTH (Permanent Residency requires both!).",
+    "For the latest single fiscal year of municipal Resident Tax, you can skip Ward Office and print both Kazei and Nozei Shomeisho at a 7-Eleven, Lawson, or FamilyMart multi-copy machine using your My Number Card.",
+    "For multiple past years (e.g., 3–5 years for Permanent Residency), visit the Ward Office Tax Counter (税務課) — or mail a postal request to any previous ward where you lived on January 1 of an earlier year.",
+    "Fill out the Tax Certificate Request Form (税務証明交付申請書), checking both Taxation/Income Certificate (課税・非課税証明書) and Tax Payment Certificate (納税証明書) for every required fiscal year.",
+    "Make sure the boxes for total income (総所得金額) and deductions (控除内訳) are NOT hidden — Immigration rejects abridged certificates.",
+    "If you also need National Tax Certificate No. 3 (納税証明書 その3 — proving zero unpaid national taxes for PR), visit your local National Tax Office (税務署) or request a PDF/counter pickup online via e-Tax (¥370 instead of ¥400) covering all 5 required tax types."
+  ],
+  "counter_phrases": [
+    {
+      "situation": "At Ward Office requesting Resident Tax certificates for Immigration",
+      "japanese": "ビザ申請のため、直近五年分の住民税の課税証明書と納税証明書をお願いします。",
+      "reading": "びざしんせいのため、ちょっきんごねんぶんのじゅうみんぜいのかぜいしょうめいしょとのうぜいしょうめいしょをおねがいします。",
+      "romaji": "Biza shinsei no tame, chokkin gonen-bun no juminzei no kazei shomeisho to nozei shomeisho wo onegai shimasu."
+    },
+    {
+      "situation": "Making sure income and deduction details are printed on the certificate",
+      "japanese": "総所得金額と控除の内訳が省略されていないものを発行してください。",
+      "reading": "そうしょとくきんがくとこうじょのうちわけがしょうりゃくされていないものをはっこうしてください。",
+      "romaji": "So-shotoku kingaku to kojo no uchiwake ga shoryaku sarete inai mono wo hakko shite kudasai."
+    },
+    {
+      "situation": "At the National Tax Office (Zeimusho) requesting Certificate No. 3 for PR",
+      "japanese": "永住許可申請のため、納税証明書「その3」をお願いします。",
+      "reading": "えいじゅうきょかしんせいのため、のうぜいしょうめいしょ「そのさん」をおねがいします。",
+      "romaji": "Eiju kyoka shinsei no tame, nozei shomeisho sono-san wo onegai shimasu."
+    },
+    {
+      "situation": "Confirming the 5 tax categories needed on Certificate No. 3 for PR",
+      "japanese": "源泉所得税、申告所得税、消費税、相続税、贈与税の五税目でお願いします。",
+      "reading": "げんせんしょとくぜい、しんこくしょとくぜい、しょうひぜい、そうぞくぜい、ぞうよぜいのごぜいもくでおねがいします。",
+      "romaji": "Gensen shotokuzei, shinkoku shotokuzei, shohizei, sozokuzei, zoyozei no go-zeimoku de onegai shimasu."
+    }
+  ],
+  "watch_out": [
+    "Two different offices issue 'Nozei Shomeisho': Ward Office issues municipal Resident Tax certificates; the National Tax Office (税務署) issues National Tax certificates (その1・その2・その3). Permanent Residency requires both.",
+    "Previous cities hold earlier years: Each fiscal year's Resident Tax certificate is only held by the municipality where you lived on January 1 of that year — if you moved within the past 5 years, plan 1–2 weeks to request old years by mail.",
+    "Convenience store kiosks only print the latest year: Multi-copy kiosks generally cannot issue 3- or 5-year bundles, and they do not print certificates for previous municipalities.",
+    "Unpaid tax shows immediately: If you switched jobs and missed a self-paid Resident Tax slip (普通徴収), pay it first and bring the stamped receipt — unpaid tax on a certificate can trigger an automatic visa or PR denial."
+  ],
+  "related_guide_slug": "taxes-kakutei-shinkoku-banking-kanto",
+  "citations": [
+    {
+      "url": "https://www.nta.go.jp/taxes/nozei/nozei-shomei/",
+      "title": "National Tax Agency (NTA): Procedures for Requesting National Tax Payment Certificates",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/czaisei_seido/150790_06.html",
+      "title": "Ministry of Internal Affairs and Communications: Individual Resident Tax (Juminzei)",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.city.kawasaki.jp/230/page/0000168288.html",
+      "title": "Kawasaki City: Individual Resident Tax and Tax Certificates",
+      "authority_type": "municipal_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.moj.go.jp/isa/applications/procedures/16-4.html",
+      "title": "Immigration Services Agency: Permanent Residence Tax Certificate Requirements",
+      "authority_type": "national_gov",
+      "language": "ja"
+    }
+  ],
+  "last_verified_at": "2026-12-10"
+}

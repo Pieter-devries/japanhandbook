@@ -1,0 +1,112 @@
+{
+  "slug": "retiring-in-japan-pension-claims-senior-benefits-kanto",
+  "title": "Retiring in Japan: 10-Year Pension Eligibility, Claiming at 60–75, Nenkin Net & Senior Benefits",
+  "summary": "How Japan's 10-year minimum pension eligibility works, comparing claiming at age 65 against early (age 60) or deferred (up to age 75) payouts, verifying your record on Nenkin Net, and unlocking Kanto senior transit and municipal benefits.",
+  "category": "work",
+  "region": "kanto",
+  "scope": {
+    "country": "JP",
+    "regions": ["kanto"],
+    "prefectures": ["tokyo", "kanagawa", "saitama", "chiba"],
+    "municipalities": ["tokyo-metro", "setagaya-ku", "yokohama-shi", "kawasaki-shi"],
+    "resident_types": ["long_term_resident", "permanent_resident", "spouse_visa", "work_visa"],
+    "life_stages": ["year_2_to_20", "retirement", "finance"]
+  },
+  "topics": ["retirement", "pension", "old-age-pension", "nenkin-net", "deferred-pension", "silver-pass", "senior-benefits"],
+  "japanese_terms": [
+    {
+      "kanji": "受給資格期間（10年・120か月）",
+      "reading": "じゅきゅうしかくきかん",
+      "romaji": "jukyu shikaku kikan (10-nen / 120-kagetsu)",
+      "english": "Pension vesting period (10 years / 120 months)",
+      "search_query": "日本年金機構 老齢年金 受給資格期間 10年 合算対象期間 社会保障協定",
+      "counter_phrase": "老齢年金の受給資格期間（10年以上）を満たしているか、加入記録を確認したいです。",
+      "counter_phrase_english": "I would like to check my contribution record to see if I meet the 10-year minimum qualifying period for the old-age pension."
+    },
+    {
+      "kanji": "繰上げ受給・繰下げ受給（60歳〜75歳）",
+      "reading": "くりあげじゅきゅう・くりさげじゅきゅう",
+      "romaji": "kuriage jukyu / kurisage jukyu",
+      "english": "Early or delayed pension claiming (ages 60–75)",
+      "search_query": "日本年金機構 繰上げ 0.4% 繰下げ 0.7% 75歳 84% 増額",
+      "counter_phrase": "65歳以降の繰下げ受給（最大75歳）を選んだ場合の年金見込額を試算したいです。",
+      "counter_phrase_english": "I would like an estimate of my expected pension if I delay claiming past age 65, up to age 75."
+    },
+    {
+      "kanji": "ねんきんネット・ねんきん定期便",
+      "reading": "ねんきんねっと・ねんきんていきびん",
+      "romaji": "nenkin netto / nenkin teikibin",
+      "english": "Nenkin Net portal and annual pension statement",
+      "search_query": "日本年金機構 ねんきんネット マイナポータル 連携 見込額試算",
+      "counter_phrase": "ねんきんネットで過去の加入履歴に漏れがないか確認したいです。",
+      "counter_phrase_english": "I would like to check Nenkin Net to make sure there are no gaps in my past pension contribution history."
+    },
+    {
+      "kanji": "任意加入制度（60歳〜65歳）",
+      "reading": "にんいかにゅうせいど",
+      "romaji": "nin'i kanyu seido",
+      "english": "Voluntary pension enrollment (ages 60–65)",
+      "search_query": "日本年金機構 国民年金 任意加入 60歳から65歳 満額 受給資格",
+      "counter_phrase": "60歳以降も国民年金に任意加入して、受給資格期間や年金額を増やす手続きを確認したいです。",
+      "counter_phrase_english": "I would like to confirm how to voluntarily enroll in the National Pension after age 60 to increase my qualifying period or benefit amount."
+    },
+    {
+      "kanji": "東京都シルバーパス・高齢者優待乗車証",
+      "reading": "とうきょうとしるばーぱす・こうれいしゃゆうたいじょうしゃしょう",
+      "romaji": "tokyo-to shiruba pasu / koreisha yutai joshasho",
+      "english": "Tokyo Silver Pass and senior transit pass",
+      "search_query": "東京都福祉局 シルバーパス 70歳 住民税非課税 発行窓口 横浜市 敬老特別乗車証",
+      "counter_phrase": "70歳以上の高齢者向け交通パス（シルバーパス等）の申込方法と必要書類を確認したいです。",
+      "counter_phrase_english": "I would like to confirm how to apply for a senior transit pass such as the Silver Pass for residents aged 70 and over, and what documents are needed."
+    }
+  ],
+  "sections": {
+    "national_framework": "Long-term foreign residents planning to retire in Japan—or collect Japanese public pensions from abroad—should master four Japan Pension Service (JPS) and Kanto municipal rules: (1) The 10-Year Minimum Eligibility Rule (Jukyu Shikaku Kikan): To qualify for Japan's lifetime Old-Age Basic Pension (Rorei Kiso Nenkin) and Old-Age Employees' Pension (Rorei Kosei Nenkin), you need at least 10 cumulative years (120 months) of combined paid months, formally approved exemption months, or totalized credits from a country with a Japan Social Security Totalization Agreement. Note that Japan's full National Pension requires 40 years (480 months) of contributions, so 10–25 years of contributions pays a proportional lifetime monthly pension—and residents aged 60 to 65 who fall short of 10 years (or want to boost their payout) can enroll in Voluntary National Pension Continuation (Nin'i Kanyu); (2) Claiming at 65 vs. Early (60–64) vs. Deferred (66–75): Standard payouts start at age 65 (you must submit a claim form—Japan NEVER starts paying automatically). Claiming early between age 60 and 64 permanently reduces your monthly pension by 0.4% for every month early (up to -24% at age 60) and forces you to claim both Basic and Employees' pensions early together. Deferring between age 66 and 75 permanently increases your monthly pension by 0.7% for every month delayed—up to +42% at age 70 and +84% at age 75—and you can defer Basic and Employees' pensions separately; (3) Auditing Your Record on Nenkin Net: Every year in your birth month, JPS mails a Nenkin Teikibin statement, and Nenkin Net (accessible via Mynaportal or user ID) lets you inspect every insured month, spot missing employer records caused by katakana name variations, and simulate claiming at ages 60 through 75; and (4) Kanto Senior Municipal Benefits & Healthcare Transitions: Residents aged 70+ in Tokyo qualify for the Tokyo Silver Pass (unlimited rides on Toei subways, Toei buses, and participating Tokyo private buses for ¥1,000/year if resident-tax exempt, or a flat annual fee for taxpayers; Yokohama offers a similar income-tiered Keiro Tokubetsu Joshaken pass). At age 75, every resident in Japan automatically shifts into the Late-Stage Elderly Medical System (Koki Koreisha Iryo Seido), where standard hospital copays drop to 10% (or 20%/30% for higher earners) alongside municipal discounts for public gardens, museums, health screenings, and dental checkups.",
+    "local_lookup_playbook": "At least three to five years before turning 60, log into Nenkin Net via Mynaportal—or book an appointment at a Kanto Japan Pension Service branch (Nenkin Jimusho) in Tokyo, Yokohama, Saitama, or Chiba—to check for duplicate Basic Pension Numbers or missing employment months under alternate katakana spellings. Three months before your 65th birthday, watch your mailbox for the official JPS Pension Claim Form (Nenkin Seikyusho); if you plan to defer past 65, do NOT mail back the standard claim form—simply wait until your chosen claiming age between 66 and 75. For local senior passes, search \"東京都福祉局 シルバーパス\" (Tokyo) or \"[市区町村名] 高齢者 乗車証 優待\" (Kanagawa, Saitama, Chiba).",
+    "worked_examples": [
+      {
+        "municipality": "Tokyo Resident Combining 18 Years of Contributions & Deferring to Age 70",
+        "details": "A Permanent Resident in Setagaya-ku with 18 years in Japan's Employees' Pension audits their Nenkin Net account at age 61, spots six missing months from an early employer that used a shortened katakana name, and gets the record merged at Setagaya Nenkin Office. Because they plan to keep consulting part-time until 68, they defer claiming their Japanese pensions until age 70—permanently boosting their monthly pension by 42% (60 months × 0.7%)—and purchase a Tokyo Silver Pass upon turning 70 to cut local transit costs."
+      },
+      {
+        "municipality": "Yokohama Resident Using Voluntary Continuation (Age 60–65) to Clear 10 Years",
+        "details": "A long-term resident in Yokohama-shi who moved to Japan at age 52 has only eight years of National Pension contributions when mandatory enrollment ends at age 60, and their home country has no totalization agreement with Japan. Rather than forfeiting all eight years, they enroll in Voluntary National Pension Continuation (Nin'i Kanyu) at Yokohama city office for two extra years from age 60 to 62, crossing the 10-year (120-month) threshold and securing a lifetime Japanese pension starting at age 65."
+      }
+    ],
+    "common_traps": [
+      "Expecting Japanese pension payments to start automatically at age 65: Japan Pension Service never sends payouts automatically—you must file the official Pension Claim Form (Nenkin Seikyusho) sent three months before your 65th birthday, and unclaimed back payments expire after five years.",
+      "Overlooking missing pension months from katakana name changes: Foreign residents who worked at multiple employers sometimes end up with two separate pension records; auditing Nenkin Net before age 60 lets you merge records while old pay stubs or company records still exist.",
+      "Deferring your pension without checking Spousal Additional Pension (Kakyu Nenkin) impact: If you have a younger spouse and qualify for Japan's Employees' Pension Spousal Addition (around ¥400,000+ per year), deferring your Employees' Pension also suspends that spousal bonus during the deferral years—always run the math at a Nenkin Office first.",
+      "Ignoring the working-senior pension earnings cut (Zaishoku Rorei Nenkin): If you claim Employees' Pension while still drawing a high corporate salary after age 65, part of your Employees' Pension can be temporarily suspended once combined monthly salary plus Employees' Pension crosses Japan's statutory threshold.",
+      "Assuming a deferred higher pension will not raise health and nursing-care premiums: Increasing your pension by up to +84% by waiting until age 75 raises taxable pension income, which can push you into higher National Health Insurance, Late-Stage Elderly Medical copay (20%/30%), and Nursing Care Insurance brackets."
+    ],
+    "body_markdown": "### Retiring in Japan & Pension Claiming Action Checklist\n- **Audit your Nenkin Net record by age 60**: Check every insured month for katakana-name mismatches and verify whether you have reached at least 10 cumulative years (120 months), including totalized overseas years if eligible.\n- **Use Voluntary Continuation if short of 10 years**: If you turn 60 with fewer than 10 years and no totalization treaty, apply for Nin'i Kanyu at city hall to pay until you cross 120 months.\n- **Compare claiming at 65 vs. deferring up to 75**: Simulate early (-0.4%/month from 60) vs. deferred (+0.7%/month up to +84% at 75) payouts on Nenkin Net, factoring in health-insurance brackets, spousal additions, and whether you will keep working.\n- **Watch for the Pension Claim packet three months before age 65**: Submit the form promptly if claiming at 65, or leave it unsubmitted if intentionally deferring to a later age.\n- **Apply for Kanto municipal senior benefits at 70 and 75**: Check Tokyo Silver Pass (or your Kanto city's senior transit pass) at age 70, and review your Late-Stage Elderly Medical card and municipal senior screenings at age 75."
+  },
+  "citations": [
+    {
+      "url": "https://www.nenkin.go.jp/service/jukyu/seido/roureinenkin/jukyu-yoken/index.html",
+      "title": "Japan Pension Service: 10-Year Minimum Eligibility Requirement (Jukyu Shikaku Kikan) for Old-Age Pensions",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.nenkin.go.jp/service/jukyu/seido/roureinenkin/kuriage-kurisage/index.html",
+      "title": "Japan Pension Service: Early Claiming (Age 60) vs. Deferred Claiming (Up to Age 75)",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.nenkin.go.jp/n_net/index.html",
+      "title": "Japan Pension Service: Nenkin Net Online Pension Record Verification & Payout Simulator",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.fukushi.metro.tokyo.lg.jp/kourei/shakai_shien/s_pass/hakkou.html",
+      "title": "Tokyo Metropolitan Government Bureau of Social Welfare: Tokyo Silver Pass for Residents Aged 70+",
+      "authority_type": "prefectural_gov",
+      "language": "ja"
+    }
+  ],
+  "last_verified_at": "2026-12-10"
+}

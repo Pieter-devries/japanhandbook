@@ -1,0 +1,112 @@
+{
+  "slug": "eye-care-glasses-contact-lenses-hearing-aids-kanto",
+  "title": "Eye Care, Prescription Glasses, Contact Lenses & Hearing Aid Subsidies in Kanto",
+  "summary": "How ophthalmology clinics (Ganka) differ from Japanese optical chains, when eye exams and contact lens fittings are covered by insurance, which vision and hearing expenses qualify for tax deductions, and how Kanto hearing aid subsidies work.",
+  "category": "healthcare",
+  "region": "kanto",
+  "scope": {
+    "country": "JP",
+    "regions": ["kanto"],
+    "prefectures": ["tokyo", "kanagawa", "saitama", "chiba"],
+    "municipalities": ["tokyo-metro", "yokohama-shi", "saitama-shi", "chiba-shi"],
+    "resident_types": ["long_term_resident", "permanent_resident", "work_visa", "spouse_visa", "student_visa"],
+    "life_stages": ["arrival", "year_2_to_20", "healthcare", "family", "retirement"]
+  },
+  "topics": ["healthcare", "eye-care", "ophthalmology", "glasses", "contact-lenses", "lasik", "hearing-aids", "medical-deduction"],
+  "japanese_terms": [
+    {
+      "kanji": "眼科（眼鏡処方箋）",
+      "reading": "がんか（めがねしょほうせん）",
+      "romaji": "ganka (megane shohosen)",
+      "english": "Ophthalmology clinic (eyeglass prescription)",
+      "search_query": "眼科 眼鏡処方箋 保険適用 費用",
+      "counter_phrase": "メガネを作るための検査と眼鏡処方箋の発行をお願いできますか。",
+      "counter_phrase_english": "Could I get an eye exam and an eyeglass prescription for making glasses?"
+    },
+    {
+      "kanji": "コンタクトレンズ検査料",
+      "reading": "こんたくとれんずけんさりょう",
+      "romaji": "kontakuto renzu kensaryo",
+      "english": "Contact lens eye examination fee",
+      "search_query": "眼科 コンタクトレンズ 処方箋 保険適用",
+      "counter_phrase": "コンタクトレンズの処方と目の定期検査を受けたいです。",
+      "counter_phrase_english": "I would like to get a contact lens prescription and a routine eye exam."
+    },
+    {
+      "kanji": "補聴器相談医・診療情報提供書",
+      "reading": "ほちょうきそうだんい・しんりょうじょうほうていきょうしょ",
+      "romaji": "hochoki sodan-i / shinryo joho teikyosho",
+      "english": "Hearing aid specialist doctor and referral letter",
+      "search_query": "国税庁 補聴器 医療費控除 補聴器相談医 診療情報提供書",
+      "counter_phrase": "補聴器の医療費控除を受けるために、補聴器適合に関する診療情報提供書を発行していただけますか。",
+      "counter_phrase_english": "Could you issue a medical information form for hearing aid fitting so I can claim the medical expense tax deduction?"
+    },
+    {
+      "kanji": "補装具費支給制度",
+      "reading": "ほそうぐひしきゅうせいど",
+      "romaji": "hosoguhi shikyu seido",
+      "english": "Assistive device expense subsidy program",
+      "search_query": "厚生労働省 補装具費支給制度 補聴器 身体障害者手帳",
+      "counter_phrase": "補装具費支給制度または自治体の補聴器購入費助成の対象になるか確認したいです。",
+      "counter_phrase_english": "I would like to check whether I qualify for the assistive device subsidy program or a municipal hearing aid purchase subsidy."
+    },
+    {
+      "kanji": "医療費控除（レーシック・治療用眼鏡）",
+      "reading": "いりょうひこうじょ（れーしっく・ちりょうようめがね）",
+      "romaji": "iryohi kojo (reshikku / chiryoyo megane)",
+      "english": "Medical expense deduction (LASIK, therapeutic glasses)",
+      "search_query": "国税庁 No.1122 レーシック 眼鏡 医療費控除",
+      "counter_phrase": "確定申告の医療費控除に使うため、治療目的であることが分かる領収書と指示書を保管したいです。",
+      "counter_phrase_english": "I want to keep the receipt and doctor's order showing the treatment purpose for the medical expense deduction on my tax return."
+    }
+  ],
+  "sections": {
+    "national_framework": "In Japan, medical eye care and retail eyewear are cleanly separated. Optical chains (such as JINS, Zoff, and Megane Ichiba) perform free vision refraction tests and make same-day glasses for simple nearsightedness or astigmatism, but they are not medical clinics and cannot diagnose eye disease or prescribe medicated drops. For red eyes, dry eye, glaucoma or cataract checks, sudden floaters, children's vision checks, or contact lens prescriptions, visit a licensed ophthalmology clinic (Ganka). Public health insurance covers 70% of ophthalmology medical exams, disease treatment, and basic contact lens eye health checks, leaving a modest 30% copay (typically ¥1,000 to ¥3,000), while the physical glasses frames, lenses, and contact lenses themselves are out-of-pocket. Under National Tax Agency rules (Tax Answer No. 1122), everyday glasses and contact lenses are NOT eligible for the Medical Expense Tax Deduction (Iryohi Kojo). However, medical vision treatments—including LASIK laser eye surgery, orthokeratology, cataract surgery, and doctor-prescribed therapeutic glasses for children's amblyopia (weak vision under age 9, which also qualifies for a partial health insurance reimbursement) or post-surgery recovery—ARE tax-deductible. Hearing aids are also tax-deductible ONLY if you first visit an ENT specialist certified as a Hearing Aid Consultation Doctor (Hochoki Sodan-i) and obtain an official Medical Information Form (Hochoki Tekigo ni Kansuru Shinryo Joho Teikyosho) before purchasing the device.",
+    "local_lookup_playbook": "To find an English-speaking ophthalmologist (Ganka) or ENT clinic (Jibi-inkoka) in Kanto, search the MHLW Medical Information Net by specialty and English language support. If you buy contact lenses in Japan, note that many brick-and-mortar contact shops sit right next to a partnering Ganka clinic that issues a same-day prescription after an insured 10-minute eye health exam. For hearing aid subsidies, check two tiers at your municipal welfare counter: (1) nationwide disability-grade coverage under the Prosthetic and Assistive Device Benefit (Hosoguhi Shikyu Seido, typically a 10% copay up to income-capped limits for holders of a Physical Disability Certificate), and (2) local municipal subsidies for residents who do NOT qualify for a disability certificate—many Tokyo 23 wards and Kanto cities offer senior hearing aid purchase grants (age 65+) and pediatric mild-to-moderate hearing loss subsidies (under age 18). Search your city name plus 高齢者 補聴器 助成 before buying a hearing aid, because almost all municipal grants require approval BEFORE purchase.",
+    "worked_examples": [
+      {
+        "municipality": "Tokyo 23 Wards (Example: Shinjuku City Senior Hearing Aid Subsidy)",
+        "details": "Many Tokyo wards subsidize hearing aids for residents aged 65 and older whose hearing loss is below the Physical Disability Certificate threshold. In Shinjuku City, eligible seniors can receive either a provided hearing aid or a purchase subsidy up to ¥72,450 after an ENT evaluation and prior municipal application. Ward limits and income rules vary widely across Tokyo, so always check your own ward office before visiting a hearing aid shop."
+      },
+      {
+        "municipality": "Kanto Residents Filing Tax Deductions for LASIK or Hearing Aids",
+        "details": "A Tokyo or Yokohama resident who pays ¥300,000 out-of-pocket for LASIK surgery (or ICL/orthokeratology prescribed by an ophthalmologist) can include the full medical fee and clinic transit costs on their Kakutei Shinkoku tax return for the Medical Expense Deduction. Similarly, a resident who pays ¥250,000 for hearing aids can deduct the cost on their tax return if they kept both the receipt and the copy of the Hearing Aid Consultation Doctor's certificate."
+      }
+    ],
+    "common_traps": [
+      "Deducting regular glasses or contact lenses on taxes: Everyday nearsightedness glasses, reading glasses, and routine contact lenses are explicitly excluded from Japan's Medical Expense Tax Deduction; claiming them can trigger a tax office correction.",
+      "Buying a hearing aid before seeing a certified ENT doctor: Purchasing a hearing aid directly from a retail shop or online disqualifies you from both the National Tax Agency medical deduction and municipal purchase subsidies, which require pre-purchase ENT documentation.",
+      "Relying only on optical shop vision checks: Retail optical staff check lens power but cannot screen for glaucoma, retinal tears, or dry-eye damage; wearers of daily or monthly contact lenses should get an annual insured Ganka checkup.",
+      "Expecting every Ganka clinic to hand out a portable contact prescription: Some clinics affiliated with adjacent contact lens shops will only verify your fit for purchases made at that shop—confirm beforehand if you want a written prescription (Shohosen) to buy elsewhere.",
+      "Missing child therapeutic glasses reimbursement: For children under age 9 diagnosed with amblyopia or strabismus, public health insurance reimburses a substantial portion of doctor-prescribed therapeutic glasses (Chiryoyo Megane), but you must submit the doctor's certificate and itemized receipt to your insurer."
+    ],
+    "body_markdown": "### Eye Care & Hearing Aid Checklist for Kanto Residents\n1. **Choose the right provider for your eye need**: Go to an optical shop for simple replacement glasses, or book a licensed Ganka clinic (covered by insurance) for eye symptoms, first-time prescriptions, children's vision, or contact lens checkups.\n2. **Keep tax-deductible receipts separate**: Save receipts for LASIK, cataract or glaucoma care, doctor-ordered therapeutic glasses, and public transit to the clinic for your annual Kakutei Shinkoku medical deduction.\n3. **Follow the ENT-first sequence for hearing aids**: Book an appointment with an ENT certified as a Hearing Aid Consultation Doctor (Hochoki Sodan-i) BEFORE shopping so you can obtain the required tax and subsidy paperwork.\n4. **Check municipal subsidies prior to purchase**: Ask your city or ward welfare desk about senior hearing aid subsidies (65+), pediatric hearing aid support (under 18), or national Hosoguhi disability benefits before paying for any device.\n5. **Confirm prescription portability upfront**: If you want to order contact lenses or specialized glasses elsewhere, ask the clinic reception at check-in whether they issue an external written prescription (Shohosen)."
+  },
+  "citations": [
+    {
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1122.htm",
+      "title": "National Tax Agency (NTA): Tax Answer No. 1122 — Eligible Medical Expenses (Ophthalmology, LASIK & Glasses)",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.nta.go.jp/law/joho-zeikaishaku/shotoku/shinkoku/180416/index.htm",
+      "title": "National Tax Agency (NTA): Official Guidance on Medical Expense Deductions for Hearing Aids",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/hukushi_kaigo/shougaishahukushi/yogu/hosouguhisikyuuseido.html",
+      "title": "MHLW: Prosthetic and Assistive Device Benefit System (Hosoguhi Shikyu Seido)",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.city.shinjuku.lg.jp/fukushi/file05_02_00009.html",
+      "title": "Shinjuku City: Senior Hearing Aid Provision and Purchase Subsidy Program",
+      "authority_type": "municipal_gov",
+      "language": "ja"
+    }
+  ],
+  "last_verified_at": "2026-12-10"
+}

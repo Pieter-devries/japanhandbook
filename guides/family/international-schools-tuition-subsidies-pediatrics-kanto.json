@@ -1,0 +1,145 @@
+{
+  "slug": "international-schools-tuition-subsidies-pediatrics-kanto",
+  "title": "International Schools, Tuition Subsidies, Free Child Medical Cards & Vaccines in Kanto",
+  "summary": "How national and Tokyo tuition subsidies treat international schools vs. Japanese accredited schools, how free child medical cards (kodomo iryohi josei) work across Kanto, and how to stay on track with routine childhood vaccinations.",
+  "category": "family",
+  "region": "kanto",
+  "scope": {
+    "country": "JP",
+    "regions": [
+      "kanto"
+    ],
+    "prefectures": [
+      "tokyo",
+      "kanagawa",
+      "saitama",
+      "chiba"
+    ],
+    "municipalities": [
+      "tokyo-metro",
+      "minato-ku",
+      "setagaya-ku",
+      "yokohama-shi"
+    ],
+    "resident_types": [
+      "long_term_resident",
+      "permanent_resident",
+      "work_visa",
+      "spouse_visa"
+    ],
+    "life_stages": [
+      "family",
+      "school_age",
+      "year_2_to_20"
+    ]
+  },
+  "topics": [
+    "international-schools",
+    "tuition-subsidies",
+    "pediatrics",
+    "child-medical-card",
+    "vaccinations",
+    "family"
+  ],
+  "japanese_terms": [
+    {
+      "kanji": "一条校・各種学校",
+      "reading": "いちじょうこう・かくしゅがっこう",
+      "romaji": "ichijo-ko / kakushu gakko",
+      "english": "Article 1 accredited vs. miscellaneous schools",
+      "search_query": "文部科学省 一条校 各種学校 インターナショナルスクール 違い",
+      "counter_phrase": "この学校は一条校か各種学校か、授業料補助の対象か確認したいです。",
+      "counter_phrase_english": "I would like to confirm whether this school is an Article 1 school or a miscellaneous school and if it qualifies for tuition subsidies."
+    },
+    {
+      "kanji": "高等学校等就学支援金",
+      "reading": "こうとうがっこうとうしゅうがくしえんきん",
+      "romaji": "kotogakko-to shugaku shienkin",
+      "english": "National high school tuition support fund",
+      "search_query": "文部科学省 高等学校等就学支援金 私立高校 助成",
+      "counter_phrase": "高等学校等就学支援金と都の授業料軽減助成金の対象条件を教えてください。",
+      "counter_phrase_english": "Could you explain the eligibility criteria for the national high school tuition support fund and Tokyo's tuition reduction grant?"
+    },
+    {
+      "kanji": "子ども医療費助成（マル乳・マル子・マル青）",
+      "reading": "こどもいりょうひじょせい（まるにゅう・まるこ・まるあお）",
+      "romaji": "kodomo iryohi josei (maru-nyu / maru-ko / maru-ao)",
+      "english": "Child medical expense subsidy cards",
+      "search_query": "東京都 子ども医療費助成 マル乳 マル子 マル青 申請",
+      "counter_phrase": "子どもの医療証（マル乳・マル子・マル青）の申請と更新手続きを教えてください。",
+      "counter_phrase_english": "Could you explain how to apply for and renew our child's medical expense subsidy card?"
+    },
+    {
+      "kanji": "定期予防接種",
+      "reading": "ていきよぼうせっしゅ",
+      "romaji": "teiki yobou sesshu",
+      "english": "Routine childhood vaccinations",
+      "search_query": "厚生労働省 定期予防接種 スケジュール 予診票",
+      "counter_phrase": "海外から転入した子どもの定期予防接種の予診票を発行してほしいです。",
+      "counter_phrase_english": "Please issue routine vaccination screening vouchers for my child who recently moved here from abroad."
+    },
+    {
+      "kanji": "予診票",
+      "reading": "よしんひょう",
+      "romaji": "yoshinhyo",
+      "english": "Pre-vaccination medical screening voucher",
+      "search_query": "市区町村 予防接種 予診票 再発行 転入",
+      "counter_phrase": "引っ越し前の自治体と異なるため、こちらの予診票に切り替えてください。",
+      "counter_phrase_english": "Since we moved from another municipality, please reissue our vaccination vouchers for this city."
+    }
+  ],
+  "sections": {
+    "national_framework": "Three major support systems shape school costs and pediatric care for families raising children in Kanto: (1) Tuition subsidies depend strictly on a school's legal status under Japan's School Education Act. The Ministry of Education (MEXT) High School Tuition Support Fund and Tokyo Metropolitan Government's income-cap-free Private High School Tuition Reduction Subsidy apply to Japanese Article 1 schools (ichijo-ko), whereas most international schools are registered as Miscellaneous Schools (kakushu gakko) or unaccredited private schools and are generally excluded from standard national high school subsidies. Similarly, national Free Preschool and Childcare (youho mushoka, up to ¥37,000/month for ages 3 to 5 for working parents) applies to an international preschool ONLY if the facility is confirmed by your municipality as meeting unlicensed childcare (ninkagai) safety standards; (2) Child Medical Fee Subsidies (kodomo iryohi josei) run by prefectures and municipalities cover insured clinic visits and prescriptions—now through age 18 (high school fiscal year-end) across Tokyo (Maru-Nyu, Maru-Ko, and Maru-Ao cards) and Yokohama; and (3) Routine Childhood Vaccinations (teiki yobou sesshu) designated by the Ministry of Health, Labour and Welfare—including 5-in-1 (pentavalent), pneumococcal, rotavirus, Hepatitis B, BCG, measles-rubella (MR), chickenpox, Japanese encephalitis, and HPV—are provided free at designated clinics using municipal voucher packets (yoshinhyo) mailed to registered residents.",
+    "local_lookup_playbook": "Before signing an international school contract, ask admissions directly in writing: (a) whether the school is an Article 1 school (ichijo-ko) or Miscellaneous School (kakushu gakko), and (b) whether its preschool division is a municipality-confirmed youho mushoka facility—then cross-check on your city or ward's website. For pediatric care and vaccines, search \"[市区町村名] 子ども医療費助成\" and \"[市区町村名] 予防接種 転入 予診票\" right after moving in, because vaccine vouchers from another city cannot be used after you change municipalities.",
+    "worked_examples": [
+      {
+        "municipality": "Tokyo Metropolis (Tuition & Maru-Nyu / Maru-Ko / Maru-Ao Cards)",
+        "details": "Tokyo offers one of Japan's most generous family packages: no income cap on Tokyo's Private High School Tuition Reduction Subsidy for Tokyo-resident students attending accredited Article 1 private high schools, plus child medical cards covering insured outpatient and inpatient copays through March 31 after age 18 (cards renew every October 1, and some wards waive the ¥200 outpatient copay entirely)."
+      },
+      {
+        "municipality": "Yokohama-shi (Kanagawa) & Saitama-shi / Chiba-shi",
+        "details": "Yokohama provides citywide Child Medical Subsidy Cards (shoni iryosho) covering insured medical costs for children aged 0 through the end of the fiscal year they turn 18, with online application via the city's Pamatoko portal. Families relocating from abroad should bring translated overseas immunization records to their ward health center (hokenjo) so public health nurses can issue matching Japanese yoshinhyo catch-up vouchers."
+      }
+    ],
+    "common_traps": [
+      "Assuming international school tuition qualifies for Japanese high school subsidies: Because most international schools are Miscellaneous Schools (kakushu gakko) rather than Japanese Article 1 schools (ichijo-ko), they usually do not qualify for MEXT or Tokyo private high school tuition subsidies—always verify legal classification before budgeting.",
+      "Paying preschool tuition without checking municipality-confirmed free-childcare status: An international preschool only qualifies for national monthly free-childcare reimbursement (youho mushoka) if the parents hold Childcare Need Certification AND the school appears on your ward's confirmed safety-compliant list.",
+      "Using an old municipality's vaccine vouchers or child medical card after moving: Both child medical subsidy cards and vaccination vouchers (yoshinhyo) are strictly city-specific—using an old ward's card after moving triggers a reimbursement clawback bill, so re-register at your new city office right away.",
+      "Expecting the free child medical card to cover non-insured extras: Maru-Nyu, Maru-Ko, Maru-Ao, and Yokohama shoni iryosho cards cover health-insurance-approved treatments and prescriptions, but non-insured items—such as optional vaccines (like mumps or seasonal flu unless locally subsidized), hospital private-room fees, and English school health certificates—are paid out of pocket."
+    ],
+    "body_markdown": "### Kanto School Subsidy & Pediatric Care Checklist\n1. **Verify school accreditation before enrolling**: Ask every international school whether it is an *ichijo-ko* or *kakushu gakko*, and whether its preschool holds municipal *youho mushoka* confirmation.\n2. **Keep your child's medical card current**: Present both your child's health insurance proof (Maina Health Insurance Card or Eligibility Certificate) and municipal Child Medical Card (*maru-nyu* / *maru-ko* / *maru-ao* / *shoni iryosho*) at every clinic visit, and check for annual October renewals.\n3. **Sync vaccination records after any move**: Bring your *Boshi Techo* (or overseas vaccine record) to your new ward health center (*hokenjo*) to receive valid local *yoshinhyo* vouchers for routine free vaccines.\n4. **Re-apply promptly when changing cities**: Never use a prior municipality's child medical card or vaccine vouchers after filing Move-In registration (*tennyu todoke*) in a new city.\n5. **Budget separately for non-insured pediatric items**: Set aside funds for optional vaccines, English doctor forms, and private hospital rooms not covered by public insurance."
+  },
+  "citations": [
+    {
+      "url": "https://www.mext.go.jp/a_menu/shotou/mushouka/index.htm",
+      "title": "Ministry of Education (MEXT): High School Tuition Support Fund",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.seikatubunka.metro.tokyo.lg.jp/shigaku/hogosha/seido/highschool/0000000055",
+      "title": "Tokyo Metropolitan Government: Private High School Tuition Reduction Subsidy",
+      "authority_type": "prefectural_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.cfa.go.jp/policies/kokoseido/mushouka",
+      "title": "Children and Families Agency: Free Preschool & Childcare (Youho Mushoka) Facility Eligibility",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/kenkou/kekkaku-kansenshou/yobou-sesshu/",
+      "title": "Ministry of Health, Labour and Welfare: Routine Childhood Vaccination & Immunization Information",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.fukushi.metro.tokyo.lg.jp/",
+      "title": "Tokyo Metropolitan Government Bureau of Social Welfare: Child Medical Fee Subsidies (Maru-Nyu, Maru-Ko, Maru-Ao)",
+      "authority_type": "prefectural_gov",
+      "language": "ja"
+    }
+  ],
+  "last_verified_at": "2026-12-10"
+}

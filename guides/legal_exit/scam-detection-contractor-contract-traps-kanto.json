@@ -1,0 +1,222 @@
+{
+  "slug": "scam-detection-contractor-contract-traps-kanto",
+  "title": "Spotting Scams, Contractor Traps & Unfair Contracts in Kanto",
+  "summary": "A plain-English red-flag checklist for spotting unlicensed contractors, illegal contract splitting, solar and home-reform cooling-off defects, provisional-contract invoice traps, and fake tax messages, plus how to freeze work and cancel safely.",
+  "category": "legal-exit",
+  "region": "kanto",
+  "scope": {
+    "country": "JP",
+    "regions": [
+      "kanto"
+    ],
+    "prefectures": [
+      "tokyo",
+      "kanagawa",
+      "saitama",
+      "chiba"
+    ],
+    "municipalities": [
+      "tokyo-metro",
+      "yokohama-shi",
+      "saitama-shi"
+    ],
+    "resident_types": [
+      "long_term_resident",
+      "permanent_resident",
+      "work_visa",
+      "spouse_visa",
+      "student_visa"
+    ],
+    "life_stages": [
+      "year_1_arrival",
+      "year_2_to_20",
+      "homeowner",
+      "legal_protection"
+    ]
+  },
+  "topics": [
+    "scam-check",
+    "scam",
+    "fraud",
+    "contractor-traps",
+    "cooling-off",
+    "consumer-rights",
+    "subsidy-clawback",
+    "gaiko",
+    "solar",
+    "home-reform",
+    "statutory-defects",
+    "provisional-contract",
+    "civil-code"
+  ],
+  "japanese_terms": [
+    {
+      "kanji": "消費者契約法（不利益事実の不告知・不実告知）",
+      "reading": "しょうひしゃけいやくほう（ふりえきじじつのふこくち）",
+      "romaji": "shohisha keiyaku-ho (furieki jijitsu no fukokuchi)",
+      "english": "Consumer Contract Act (misrepresentation or omission)",
+      "search_query": "消費者契約法 不利益事実の不告知 取消し 違約金 無効",
+      "counter_phrase": "重要な不利益事実の説明がなかったため、消費者契約法に基づく取消しや合意解除を相談したいです。",
+      "counter_phrase_english": "Because important disadvantageous facts were not disclosed, I want to consult about rescinding or mutually canceling the contract under the Consumer Contract Act."
+    },
+    {
+      "kanji": "法定書面不備（特定商取引法）",
+      "reading": "ほうていしょめんふび（とくていしょうとりひきほう）",
+      "romaji": "hotei shomen fubi (tokutei shotorihiki-ho)",
+      "english": "Statutory contract defect keeping cooling-off open",
+      "search_query": "特定商取引法 5条 9条 法定書面不備 クーリング・オフ 起算日",
+      "counter_phrase": "契約書に支払時期や機器型番などの法定記載事項の不備があるため、クーリング・オフ期間が進行していないと認識しています。",
+      "counter_phrase_english": "Because the contract omits legally required details such as payment timing and equipment model numbers, I understand that the cooling-off period has not started running."
+    },
+    {
+      "kanji": "仮契約・交付決定前着手禁止",
+      "reading": "かりけいやく・こうふけっていまえちゃくしゅきんし",
+      "romaji": "kari keiyaku / kofu kettei mae chakushu kinshi",
+      "english": "Provisional contract and pre-approval start ban",
+      "search_query": "補助金 交付決定前着手禁止 仮契約 先行手配 キャンセル料",
+      "counter_phrase": "補助金の交付決定前に拘束力のある契約や先行手配を行うことは規則に反する懸念があり、高額な機器費請求には応じられません。",
+      "counter_phrase_english": "Making a binding contract or pre-ordering equipment before subsidy approval conflicts with grant rules, so I cannot accept a full equipment cancellation invoice."
+    },
+    {
+      "kanji": "平均的損害・全部免除条項無効",
+      "reading": "へいきんてきそんがい・ぜんぶめんじょじょうこうむこう",
+      "romaji": "heikinteki songai / zenbu menjo joko muko",
+      "english": "Average actual loss cap and void waivers",
+      "search_query": "消費者契約法 8条 9条 平均的損害 違約金 全部免除 無効",
+      "counter_phrase": "定価全額のキャンセル料は消費者契約法9条の平均的損害を超え、代理申請の一切免責条項も同法8条により無効と考えます。",
+      "counter_phrase_english": "A cancellation fee equal to the full retail price exceeds average actual loss under Consumer Contract Act Article 9, and blanket subsidy-application liability waivers are void under Article 8."
+    },
+    {
+      "kanji": "表示された動機の錯誤（民法95条）",
+      "reading": "ひょうじされたどうきのさくご（みんぽう95じょう）",
+      "romaji": "hyoji sareta doki no sakugo (minpo 95-jo)",
+      "english": "Mistake of disclosed motive (Civil Code 95)",
+      "search_query": "民法 95条 動機の錯誤 取消し 民法 641条 注文者解除",
+      "counter_phrase": "補助金条件や居住予定を事前に伝えて契約したため、民法95条の錯誤取消しや641条に基づく解除も含めて相談しています。",
+      "counter_phrase_english": "Because I disclosed my subsidy requirements and residency plans before signing, I am consulting on rescission for mistake under Civil Code Article 95 as well as termination under Article 641."
+    },
+    {
+      "kanji": "点検商法（屋根・太陽光・外壁）",
+      "reading": "てんけんしょうほう",
+      "romaji": "tenken shoho",
+      "english": "Free-inspection home repair sales scam",
+      "search_query": "国民生活センター 点検商法 屋根 無料点検 クーリング・オフ",
+      "counter_phrase": "突然の無料点検から高額な工事契約を勧められました。クーリング・オフできますか。",
+      "counter_phrase_english": "After an unannounced free inspection, I was pressured into an expensive repair contract. Can I use cooling-off to cancel it?"
+    },
+    {
+      "kanji": "無償合意解除",
+      "reading": "むしょうごういかいじょ",
+      "romaji": "musho goi kaijo",
+      "english": "Mutual contract cancellation without penalty",
+      "search_query": "請負契約 無償合意解除 着工前 キャンセル料 消費者契約法",
+      "counter_phrase": "着工前かつ説明不備・許可確認上の懸念があるため、無償での合意解除をお願いしたいです。",
+      "counter_phrase_english": "Since work has not started and there are disclosure and permit concerns, I am requesting a mutual cancellation at no cost."
+    },
+    {
+      "kanji": "財産処分制限（補助金返還）",
+      "reading": "ざいさんしょぶんせいげん",
+      "romaji": "zaisan shobun seigen",
+      "english": "Asset disposal restriction (subsidy clawback)",
+      "search_query": "補助金 財産処分承認申請 太陽光 17年 蓄電池 6年 返還",
+      "counter_phrase": "法定耐用年数内に売却や移設をする場合、補助金の返還（納付金）が発生するか確認したいです。",
+      "counter_phrase_english": "I want to check whether selling or relocating the equipment within its statutory useful life triggers a subsidy repayment."
+    },
+    {
+      "kanji": "消費者ホットライン 188",
+      "reading": "しょうひしゃほっとらいん いやや",
+      "romaji": "shohisha hotline 188",
+      "english": "Consumer Hotline 188",
+      "search_query": "消費者庁 188 消費生活センター 相談",
+      "counter_phrase": "契約内容と支払条件に強い不安があり、消費生活センターへ相談しています。",
+      "counter_phrase_english": "I have serious concerns about the contract terms and payment conditions, and I am consulting the Consumer Affairs Center."
+    },
+    {
+      "kanji": "住まいるダイヤル（住宅リフォーム相談）",
+      "reading": "すまいるだいやる",
+      "romaji": "sumairu daiyaru",
+      "english": "Sumairu Dial housing reform dispute helpline",
+      "search_query": "住まいるダイヤル リフォーム 太陽光 契約トラブル 専門家相談",
+      "counter_phrase": "住宅リフォームや太陽光工事の契約解除について、専門家相談の予約方法を確認したいです。",
+      "counter_phrase_english": "I want to check how to book a specialist consultation regarding canceling a home-reform or solar installation contract."
+    }
+  ],
+  "sections": {
+    "national_framework": "Four national legal pillars protect residents in Japan from predatory sales and unfair home-reform or solar contracts. First, under the Act on Specified Commercial Transactions (Articles 5 and 9), door-to-door sales, unsolicited free-inspection offers (Tenken Shoho), in-home solar or reform contracts, and telemarketing carry an unconditional 8-day Cooling-Off right—and the 8-day clock does not legally start until you receive a legally complete statutory contract document (Hotei Shomen). Second, the Consumer Contract Act lets you rescind a contract for misrepresentation or intentional or grossly negligent omission of major drawbacks (Article 4, such as failing to warn a relocating homeowner about 17-year solar or 6-year battery subsidy payback rules), voids blanket disclaimers that waive all liability for proxy subsidy filings (Article 8), and voids cancellation penalties exceeding the business's average actual loss (Article 9, Heikinteki Songai). Third, the Civil Code provides backup remedies even when proving intentional omission is difficult: Article 95(1)(ii) allows rescission for a material mistake of a disclosed motive (Hyoji Sareta Doki no Sakugo) if you told the installer your subsidy or residency conditions before signing, and Article 641 lets a homeowner terminate a work contract at any time before completion by paying only actual proven damages rather than an inflated catalog penalty. Fourth, the Construction Business Act requires a government construction license for jobs totaling ¥5 million or more (including tax) and bans splitting one job into smaller contracts to dodge licensing, while national rental restoration guidelines protect departing tenants from being billed for normal wear and tear.",
+    "local_lookup_playbook": "Before wiring a deposit or allowing irreversible work like roof drilling or demolition, pause and run four fast checks. First, inspect your signed contract line by line for statutory cooling-off defects: check whether payment method and payment due date are filled in, whether hardware model numbers (such as inverter, transfer switch, and monitor) and itemized pricing are listed, whether attachment checkboxes match the cancellation clause, and whether the cooling-off notice correctly counts 8 days from document receipt rather than contract date. Second, call Consumer Hotline 188 to reach your local Kanto Consumer Affairs Center for free, confidential advice and help with Japanese cancellation wording; for home-reform or solar construction disputes, also contact Sumairu Dial (the MLIT-designated housing dispute center) for free phone guidance and low-cost joint lawyer-architect consultations (verify current hours and fees directly with the center). Third, for any construction or exterior quote totaling ¥5 million or more, ask the contractor to list their Construction Business License number on the written quote and double-check their legal name on MLIT's free license portal (etsuran2.mlit.go.jp/TAKKEN/). Fourth, for any grant or subsidy, call your city hall's environment or housing division directly to verify pre-approval start bans (Kofu Kettei Mae Chakushu Kinshi) and payback rules. Keep all emails, PDF estimates, invoices, and back-page contract terms saved in writing.",
+    "worked_examples": [
+      {
+        "municipality": "Solar or Home-Reform Cooling-Off Defect Audit (Past Day 8)",
+        "details": "Even if more than 8 days have passed since signing an in-home solar, battery, or renovation contract, do not assume Cooling-Off is closed. Check the paper or PDF contract for statutory defects under Specified Commercial Transactions Act Articles 5 and 9: an uncircled payment method (cash vs. credit) or blank payment due date; missing itemized labor and hardware pricing or omitted model numbers (inverter/PCS, transfer switch/ATS, monitoring panel); circling 'no attached breakdown' while the penalty clause refers to an attached estimate; a cooling-off box referencing a nonexistent postcard diagram; or wording that counts 8 days from the contract date instead of the date you received the complete statutory document. Photograph or scan every page and review the defects with Consumer Hotline 188 or a lawyer before sending a written Cooling-Off notice."
+      },
+      {
+        "municipality": "Provisional Contract (Kari Keiyaku) & 100% Equipment Invoice Trap",
+        "details": "Some solar installers have homeowners sign an early provisional contract (Kari Keiyaku) before municipal or national subsidies open, then claim equipment was pre-ordered (Senko Tehai) and mail a cancellation invoice demanding 100% of retail catalog price if you try to cancel—even though they plan to sign a fresh main construction contract after grant approval (Kofu Kettei). Do not pay under pressure. Under Consumer Contract Act Article 9, a flat fee equal to 100% of retail catalog equipment price is generally void to the extent it exceeds actual average loss; under Article 8, red-text estimate disclaimers claiming zero liability for proxy subsidy filings are generally void; and claiming binding pre-approval procurement contradicts municipal and national rules banning work or binding orders before grant approval (Kofu Kettei Mae Chakushu Kinshi). Preserve the invoice and escalate to Consumer Hotline 188, Sumairu Dial, or a Bar Association lawyer to negotiate a fee-free mutual cancellation."
+      },
+      {
+        "municipality": "High-Risk Construction or Exterior (Gaiko) Quote Red Flags",
+        "details": "Pause payments immediately if you see any of these signs: a tax-included job of ¥5 million or more from a company without a government construction license (or an offer to split the work into two contracts under ¥5 million); a demand for 50% or more upfront months before work begins with less than 10% held back until completion; a single lump-sum quote (Isshiki) with no itemized materials or measurements; or back-page fine print waiving a completion walkthrough or charging flat 20% to 50% cancellation fees. Raising these concerns calmly in writing before sending a deposit often secures a fee-free mutual cancellation (Musho Goi Kaijo)."
+      },
+      {
+        "municipality": "Solar, Battery Subsidy & High-Interest Loan Red Flags",
+        "details": "Stop before installation day if an installer pushes solar panels or a home battery on a house you may sell or leave within a few years without explaining mandatory government holding periods (typically 17 years for solar panels and 6 years for batteries) and prorated subsidy payback; if they steer you toward a dealer-arranged consumer finance loan around 5% or higher variable interest with early-payoff fees when bank renovation loans cost much less; or if they refuse to pause work while you verify grant rules directly with city hall. If you disclosed your planned move or subsidy requirements in writing before signing, note Civil Code Article 95(1)(ii) (mistake of disclosed motive) and Article 641 (pre-completion termination) when consulting counsel."
+      }
+    ],
+    "common_traps": [
+      "Assuming Cooling-Off expired after 8 calendar days: For in-home solar, battery, and home-reform contracts, the 8-day clock under the Specified Commercial Transactions Act does not start until you receive a legally complete statutory document. Missing payment dates, omitted equipment model numbers, contradictory attachment checkboxes, or wrong start-date wording can keep Cooling-Off legally open.",
+      "Paying a provisional-contract equipment invoice out of fear: Installers sometimes mail a 100% retail-price cancellation bill claiming equipment was pre-ordered before subsidy approval. Flat retail-price penalties generally exceed average actual loss under Consumer Contract Act Article 9 and conflict with grant rules prohibiting binding orders before approval.",
+      "Believing red-text subsidy disclaimers waive all installer responsibility: Blanket estimate clauses stating the company takes zero responsibility for proxy subsidy applications are generally void under Consumer Contract Act Article 8, and do not erase your rescission rights.",
+      "Trusting quote-matching websites as a safety check: Free Japanese referral portals for solar, exterior work, and renovations advertise 'vetted partners,' but they earn referral commissions (often 5% to 15%) and do not verify ¥5 million construction licenses, fair contract terms, or city subsidy rules. Check every matched contractor independently before signing.",
+      "Wiring a deposit before reading the back of the contract: Once a bank transfer (Furikomi) is sent, getting your money back may require mediation or court action. Stop any transfer if you see missing licenses, vague lump-sum pricing, or steep cancellation clauses.",
+      "Relying on a salesperson's spoken promise about subsidies: Commissioned salespeople focus on closing the deal. Confirm grant eligibility, pre-approval start bans, and payback rules directly with your city or ward office, not just the installer.",
+      "Thinking you cannot stop once scaffolding is up: Resolving temporary scaffolding costs is far cheaper than allowing irreversible roof drilling or triggering a government subsidy repayment of several hundred thousand yen.",
+      "Falling for fake tax or utility payment texts: Legitimate government portals link directly to approved payment pages from official .go.jp websites. Unsolicited SMS messages or emails demanding urgent payment via links or gift cards are scams."
+    ],
+    "body_markdown": "### 6-Step Action Plan If You Suspect a Scam or Unfair Contract\n1. **Freeze payments and physical work**: Do **not** send a bank transfer (Furikomi) or pay a surprise cancellation invoice, and email the vendor right away to place any scheduled installation, procurement, or demolition on formal hold (Koji Ichiji Horyu).\n2. **Audit your contract for statutory Cooling-Off defects**: Before assuming 8 days have passed on an in-home solar, battery, or reform contract, inspect every page for missing statutory items under Specified Commercial Transactions Act Articles 5 and 9—uncircled payment method, blank payment due date, missing equipment model numbers (PCS, ATS, monitor), contradictory attachment checkboxes, or a notice counting 8 days from the signing date instead of receipt of a complete document.\n3. **Verify licenses and subsidy rules yourself**: Look up ¥5 million+ contractors on the national MLIT license database (`etsuran2.mlit.go.jp/TAKKEN/`), call city hall directly to confirm subsidy conditions and pre-approval start bans (Kofu Kettei Mae Chakushu Kinshi), and open official `.go.jp` sites yourself instead of clicking links in texts or emails.\n4. **Assert your statutory cancellation rights in writing**:\n   - **Door-to-door, in-home, phone, or free-inspection sales (Tenken Shoho)**: Send a Cooling-Off notice by email or web form (save screenshots) or by tracked/registered mail—including when statutory document defects kept the 8-day clock from starting.\n   - **Hidden drawbacks, void waivers, or inflated cancellation bills**: Cite the **Consumer Contract Act** (Article 4 for omitted drawbacks, Article 8 against blanket proxy-application liability waivers, and Article 9 against penalties exceeding average actual loss) and request a fee-free mutual cancellation (Musho Goi Kaijo).\n   - **Backup Civil Code remedies**: When proving intentional omission is contested, preserve written proof of your disclosed residency or subsidy goals for **Civil Code Article 95(1)(ii)** (mistake of disclosed motive) and note **Civil Code Article 641** (your right to terminate a work contract before completion by paying only proven actual damages).\n5. **Call Consumer Hotline `188` and Sumairu Dial**: Speak with your local Kanto Consumer Affairs Center (Shohi Seikatsu Center) via `188` before negotiating further on your own. For residential renovation, roof, or solar contract disputes, also consult **Sumairu Dial** (MLIT-designated housing dispute center) for free phone advice and low-cost specialist sessions with a lawyer and architect (verify current fees and eligibility directly with the center).\n6. **Escalate high-value disputes with legal counsel**: If the dispute involves more than ¥600,000, a provisional-contract equipment invoice, or an uncooperative contractor, book a consultation through your prefectural Bar Association or the Japan Legal Support Center (Houterasu) and ask whether to send formal content-certified mail (Naiyo Shomei Yubin)."
+  },
+  "citations": [
+    {
+      "url": "https://www.caa.go.jp/policies/policy/consumer_system/consumer_contract_act/",
+      "title": "Consumer Affairs Agency (CAA): Consumer Contract Act Official Portal",
+      "authority_type": "national_gov",
+      "language": "ja",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "url": "https://www.no-trouble.caa.go.jp/",
+      "title": "Consumer Affairs Agency (CAA): Specified Commercial Transactions Act Guide (Cooling-Off & Door-to-Door Rules)",
+      "authority_type": "national_gov",
+      "language": "ja",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "url": "https://www.kokusen.go.jp/soudan_now/data/coolingoff.html",
+      "title": "National Consumer Affairs Center (NCAC / Kokusen): Cooling-Off Procedure & Hotline 188",
+      "authority_type": "national_gov",
+      "language": "ja",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "url": "https://laws.e-gov.go.jp/",
+      "title": "e-Gov Law Search (Digital Agency): Civil Code, Consumer Contract Act & Specified Commercial Transactions Act Official Texts",
+      "authority_type": "national_gov",
+      "language": "ja",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "url": "https://etsuran2.mlit.go.jp/TAKKEN/",
+      "title": "MLIT ETSURAN2: Construction Business License Verification System",
+      "authority_type": "national_gov",
+      "language": "ja",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "url": "https://www.houterasu.or.jp/site/english/",
+      "title": "Houterasu (Japan Legal Support Center): Multilingual Legal Consultation",
+      "authority_type": "quasi_gov_primary",
+      "language": "en",
+      "verified_at": "2026-12-14"
+    }
+  ],
+  "last_verified_at": "2026-12-14"
+}

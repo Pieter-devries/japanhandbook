@@ -1,0 +1,102 @@
+{
+  "slug": "home-renovations-eco-subsidies-kanto",
+  "title": "Home Renovations, Window Insulation & Earthquake Upgrade Subsidies in Kanto",
+  "summary": "How to combine national Housing Energy-Saving grants (inner windows, efficient water heaters, accessibility upgrades) with Cool Net Tokyo and local Kanto earthquake-retrofitting subsidies.",
+  "category": "housing",
+  "region": "kanto",
+  "scope": {
+    "country": "JP",
+    "regions": ["kanto"],
+    "prefectures": ["tokyo", "kanagawa", "saitama", "chiba"],
+    "municipalities": ["tokyo-metro", "setagaya-ku", "yokohama-shi"],
+    "resident_types": ["long_term_resident", "permanent_resident", "work_visa", "spouse_visa"],
+    "life_stages": ["year_2_to_20", "homeowner"]
+  },
+  "topics": ["renovations", "insulation", "subsidies", "seismic", "homeowner", "energy"],
+  "japanese_terms": [
+    {
+      "kanji": "住宅省エネキャンペーン（先進的窓リノベ・給湯省エネ）",
+      "reading": "じゅうたくしょうえねきゃんぺーん",
+      "romaji": "jutaku shoene campaign",
+      "english": "National home energy-efficiency renovation subsidies",
+      "search_query": "国土交通省 住宅省エネキャンペーン 窓 断熱 補助金",
+      "counter_phrase": "国の住宅省エネ補助金に登録している事業者ですか。",
+      "counter_phrase_english": "Are you a registered contractor for the national home energy-efficiency subsidy program?"
+    },
+    {
+      "kanji": "内窓設置・断熱改修",
+      "reading": "うちまどせっち・だんねつかいしゅう",
+      "romaji": "uchimado secchi / dannetsu kaishu",
+      "english": "Interior secondary windows and insulation upgrades",
+      "search_query": "クールネット東京 高断熱窓 ドア 助成金 併用",
+      "counter_phrase": "内窓の断熱改修で国と東京都・区の助成金は併用できますか。",
+      "counter_phrase_english": "Can national, Tokyo Metropolitan, and ward subsidies be combined for interior-window insulation upgrades?"
+    },
+    {
+      "kanji": "耐震診断・耐震改修助成",
+      "reading": "たいしんしんだん・たいしんかいしゅうじょせい",
+      "romaji": "taishin shindan / taishin kaishu josei",
+      "english": "Seismic inspection and earthquake retrofitting subsidies",
+      "search_query": "市区町村 木造住宅 耐震診断 耐震改修 補助金 1981年",
+      "counter_phrase": "旧耐震基準住宅の耐震診断と改修助成の申請手順を教えてください。",
+      "counter_phrase_english": "Please explain the application steps for a seismic inspection and retrofitting grant for a home built under the old seismic standards."
+    },
+    {
+      "kanji": "リフォーム減税（住宅特定改修特別税額控除）",
+      "reading": "りふぉーむげんぜい",
+      "romaji": "reform genzei",
+      "english": "Home renovation income tax credit",
+      "search_query": "国税庁 省エネ改修 リフォーム 税額控除",
+      "counter_phrase": "省エネ・耐震リフォームの増改築等工事証明書を発行できますか。",
+      "counter_phrase_english": "Can you issue a Certificate of Renovation Work for energy-efficiency or seismic retrofitting tax credits?"
+    }
+  ],
+  "sections": {
+    "national_framework": "Three national agencies—the Ministry of Land, Infrastructure, Transport and Tourism (MLIT), the Ministry of Economy, Trade and Industry (METI), and the Ministry of the Environment (MOE)—run coordinated annual Housing Energy-Saving Campaigns (Jutaku Shoene Campaigns). These grants help pay for high-insulation inner windows (uchimado) and glass replacements, high-efficiency water heaters (EcoCute heat-pump units, hybrid heaters, and fuel-cell systems), wall or floor insulation, and accessibility upgrades. Importantly, homeowners cannot submit national renovation grant claims directly: your contractor must be officially registered (Touroku Jigyosha) for that fiscal year's program. Separately, older homes built before June 1981 under Japan's Old Seismic Standard (Kyu-Taishin) qualify for municipal earthquake inspections and strengthening grants. Qualifying energy, seismic, and accessibility upgrades also unlock National Tax Agency (NTA) income tax credits (Reform Genzei) and temporary reductions on annual Fixed Asset Tax.",
+    "local_lookup_playbook": "Search \"[市区町村名] 断熱改修 窓 補助金\" (window and insulation subsidies) and \"[市区町村名] 耐震改修 助成\" (earthquake retrofit grants) before signing with any builder. Confirm three essentials upfront: (1) whether your contractor is registered for the current year's national Jutaku Shoene program, (2) whether Tokyo's Cool Net Tokyo high-insulation window and door grant can be stacked with the national grant for your home, and (3) if you own a condominium, your management association's (Kanri Kumiai) approval rules—because exterior window frames are shared building property, even inner windows require prior board permission.",
+    "worked_examples": [
+      {
+        "municipality": "Tokyo Metropolis (Cool Net Tokyo) + Setagaya-ku",
+        "details": "Cool Net Tokyo provides generous grants for high-insulation windows and doors in existing Tokyo houses and condominiums, and these can often be combined with national window-retrofit subsidies when pre-application rules are followed strictly. Wards such as Setagaya-ku also run municipal earthquake-inspection, seismic retrofitting, and eco-housing grants until each year's budget runs out."
+      },
+      {
+        "municipality": "Yokohama-shi (Kanagawa)",
+        "details": "Yokohama offers dedicated subsidies for wooden-house earthquake reinforcement (Mokuzo Jutaku Taishin Kaishu Sokushin Jigyo) and energy-saving renovations. Homeowners must finish the city-recognized seismic inspection before signing a construction contract."
+      }
+    ],
+    "common_traps": [
+      "Hiring an unregistered contractor: National Housing Energy-Saving grants can only be filed by a registered contractor (Touroku Jigyosha). If your builder is not registered for the current fiscal year, you lose the national grant completely.",
+      "Starting work before grant approval arrives: Signing a binding contract or starting installation before Cool Net Tokyo or your city's seismic subsidy approval is issued usually disqualifies the entire application.",
+      "Skipping condo board permission: Exterior windows, balconies, and floor soundproofing standards are regulated by your condominium management association (Kanri Kumiai). Installing inner windows or changing flooring without written board approval can force costly removal.",
+      "Falling for high-pressure door-to-door roof and paint inspectors: Unsolicited visitors claiming your roof tiles are loose or siding is cracked are a frequent scam. Remember that Japan's Cooling-Off law (Kuringu Ofu) gives you 8 days to cancel door-to-door contracts in writing without penalty."
+    ],
+    "body_markdown": "### Renovation Subsidy Action Checklist\n- **Check your building rules and build year**: Confirm condominium board (*Kanri Kumiai*) approval rules if you live in a mansion, and check whether a detached house was built before June 1981 (eligible for seismic grants).\n- **Verify contractor registration**: Confirm your contractor is listed in the current fiscal year's national *Jutaku Shoene* directory (and Cool Net Tokyo if you live in Tokyo) before signing.\n- **Follow the approval order**: Confirm how national, prefectural, and city grants combine, and wait for every required written pre-approval before work begins.\n- **Collect tax certificates at handover**: Ask your contractor for a Construction Certificate (*Zokaichiku-to Koji Shomeisho*) so you can claim National Tax Agency renovation credits (*Reform Genzei*) and local Fixed Asset Tax reductions."
+  },
+  "citations": [
+    {
+      "url": "https://www.mlit.go.jp/jutakukentiku/house/jutakukentiku_house_tk4_000243.html",
+      "title": "MLIT: Housing Energy-Saving Renovation Support & Policies",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.tokyo-co2down.jp/subsidy",
+      "title": "Cool Net Tokyo: High-Insulation Window, Door & Eco-Renovation Subsidies",
+      "authority_type": "quasi_gov_primary",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1219.htm",
+      "title": "National Tax Agency: Income Tax Credit for Energy-Saving Home Renovations",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.city.yokohama.lg.jp/business/bunyabetsu/kenchiku/bosai/taishin/",
+      "title": "Yokohama City: Seismic Diagnosis and Retrofitting Subsidies",
+      "authority_type": "municipal_gov",
+      "language": "ja"
+    }
+  ],
+  "last_verified_at": "2026-12-10"
+}

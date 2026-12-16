@@ -1,0 +1,137 @@
+{
+  "slug": "solar-panels-subsidies-kanto",
+  "title": "Solar Panels, Home Batteries & Subsidy Stacking in Kanto",
+  "summary": "Navigating national electricity sell-back rules, stacking Cool Net Tokyo and local city subsidies, avoiding the pre-approval trap, and understanding 6-to-17-year subsidy repayment rules if you move.",
+  "category": "housing",
+  "region": "kanto",
+  "scope": {
+    "country": "JP",
+    "regions": ["kanto"],
+    "prefectures": ["tokyo", "kanagawa", "saitama", "chiba"],
+    "municipalities": ["tokyo-metro", "setagaya-ku", "saitama-shi"],
+    "resident_types": ["long_term_resident", "permanent_resident", "work_visa", "spouse_visa"],
+    "life_stages": ["year_2_to_20", "homeowner"]
+  },
+  "topics": ["solar", "solar-panels", "batteries", "subsidies", "energy", "homeowner"],
+  "japanese_terms": [
+    {
+      "kanji": "太陽光発電システム",
+      "reading": "たいようこうはつでんしすてむ",
+      "romaji": "taiyoko hatsuden shisutemu",
+      "english": "Residential solar power generation system",
+      "search_query": "住宅用 太陽光発電 補助金",
+      "counter_phrase": "住宅用太陽光発電と蓄電池の補助金要綱を確認したいです。",
+      "counter_phrase_english": "I would like to check the subsidy guidelines for residential solar panels and home storage batteries."
+    },
+    {
+      "kanji": "蓄電池",
+      "reading": "ちくでんち",
+      "romaji": "chikudenchi",
+      "english": "Home energy storage battery",
+      "search_query": "家庭用 蓄電池 補助金 併用",
+      "counter_phrase": "国・都県と市区町村の補助金は併用できますか。",
+      "counter_phrase_english": "Can national, prefectural, and municipal subsidies be combined?"
+    },
+    {
+      "kanji": "交付決定前着工",
+      "reading": "こうふけっていまえちゃっこう",
+      "romaji": "kofu kettei mae chakko",
+      "english": "Starting work before subsidy approval notice",
+      "search_query": "太陽光 補助金 交付決定前着工 不可",
+      "counter_phrase": "交付決定前に契約や着工をしてよいか確認したいです。",
+      "counter_phrase_english": "I would like to confirm whether signing a contract or starting installation before receiving the subsidy approval notice is allowed."
+    },
+    {
+      "kanji": "固定価格買取制度（FIT・FIP）",
+      "reading": "こていかかくかいとりせいど",
+      "romaji": "kotei kakaku kaitori seido",
+      "english": "Feed-in tariff and feed-in premium schemes",
+      "search_query": "資源エネルギー庁 FIT 住宅用太陽光",
+      "counter_phrase": "FIT認定と電力会社の系統連系の流れを教えてください。",
+      "counter_phrase_english": "Please explain the process for FIT certification and connecting to the power company's grid."
+    },
+    {
+      "kanji": "実績報告書",
+      "reading": "じっせきほこくしょ",
+      "romaji": "jisseki hokokusho",
+      "english": "Post-installation completion and performance report",
+      "search_query": "太陽光 補助金 実績報告書 期限",
+      "counter_phrase": "設置完了後の実績報告書の提出期限はいつですか。",
+      "counter_phrase_english": "What is the deadline for submitting the completion report after installation is finished?"
+    },
+    {
+      "kanji": "財産処分承認申請（法定耐用年数）",
+      "reading": "ざいさんしょぶんしょうにんしんせい",
+      "romaji": "zaisan shobun shonin shinsei",
+      "english": "Asset disposal approval (statutory useful life)",
+      "search_query": "環境省 太陽光 17年 蓄電池 6年 財産処分 補助金返還",
+      "counter_phrase": "法定耐用年数内に移設・売却する場合、財産処分承認申請で補助金の返還（納付金）が発生しますか。",
+      "counter_phrase_english": "If I relocate or sell the system within its statutory useful life, will an asset disposal approval require repaying part of the subsidy?"
+    },
+    {
+      "kanji": "供給地点特定番号・託送登録住所",
+      "reading": "きょうきゅうちてんとくていばんごう",
+      "romaji": "kyokyu chiten tokutei bango",
+      "english": "Supply point ID and grid-operator registered address",
+      "search_query": "新電力 東京電力パワーグリッド 登録住所 不一致 系統連系",
+      "counter_phrase": "小売電力側だけでなく、送配電事業者側の登録住所も一致しているか確認してください。",
+      "counter_phrase_english": "Please confirm that the registered address matches not only with the retail electricity provider, but also with the transmission and distribution utility."
+    }
+  ],
+  "sections": {
+    "national_framework": "Home solar power in Japan operates under the Feed-in Tariff and Feed-in Premium (FIT/FIP) sell-back rules overseen by the Ministry of Economy, Trade and Industry (METI) Agency for Natural Resources and Energy, alongside local grid interconnection managed by TEPCO Power Grid across Kanto. National decarbonization subsidies from the Ministry of the Environment (MOE)—often distributed through city halls—can be combined (heiyo) with prefectural and municipal grants only when both sets of rules allow stacking. However, publicly funded systems carry strict statutory property-disposal limits (Zaisan Shobun Seigen): typically 17 years for solar panels and 6 years for home batteries. Selling your home or moving subsidized equipment before that period ends requires advance government approval (Zaisan Shobun Shonin Shinsei) and often requires paying back a prorated share of the grant.",
+    "local_lookup_playbook": "Search \"[市区町村名] 太陽光発電 蓄電池 補助金 交付決定前着工\" and check your prefecture's environment portal each April when new fiscal-year budgets open. Confirm four rules directly with your municipal environment office—not just through a salesperson: (1) whether pre-application (jizen shinsei) or written grant approval (kofu kettei) must come before signing a contract or starting roof work, (2) eligible kilowatt (kW) and kilowatt-hour (kWh) caps and certified equipment lists, (3) grant repayment rules if you sell or relocate within 6 to 17 years, and (4) the post-install completion report (jisseki hokoku) deadline.",
+    "worked_examples": [
+      {
+        "municipality": "Tokyo Metropolis (Cool Net Tokyo) + Setagaya-ku",
+        "details": "Tokyo's Bureau of Environment and Cool Net Tokyo offer substantial per-kilowatt solar and per-kilowatt-hour battery grants, including higher rates for existing homes and paired solar-plus-battery setups. You or your authorized installer must file pre-application paperwork and wait for approval before work begins. Wards like Setagaya-ku offer additional municipal energy grants that can often stack while annual funds remain."
+      },
+      {
+        "municipality": "Kanagawa / Saitama Municipal Grants & Financing Choices",
+        "details": "Cities such as Saitama City and Kanagawa municipalities administering MOE-funded green grants strictly enforce the 17-year solar and 6-year battery disposal rules and completion deadlines. Compare financing carefully: installer-partnered consumer credit loans (shinpan) often charge around 5% or higher variable annual interest plus early-repayment fees, whereas regional bank renovation loans or bundling into a new-build mortgage usually cost less. Always get written clearance from your mortgage bank before adding a separate loan during a split-draw house build."
+      }
+    ],
+    "common_traps": [
+      "Signing or starting work before approval (Kofu Kettei Mae Chakko): Signing a binding installation contract or starting roof work before your subsidy pre-application or grant approval is issued permanently disqualifies almost every Kanto grant.",
+      "Subsidy repayment clawbacks when moving (17-year solar / 6-year battery rule): Installing subsidized equipment on a house you plan to sell within a few years—even if a salesperson claims you can easily move it later—can trigger ¥800,000 or more in prorated grant repayment, plus ¥500,000 to ¥800,000 in uninstall and reinstall labor and voided warranties. Ask city hall directly whether relocation or sale carries a repayment obligation.",
+      "High-interest installer loans & mortgage conflicts: Installer-affiliated credit loans (shinpan) often carry variable annual interest rates of 5% or higher and early-payoff penalties. If you are building a house with a split-draw mortgage, confirm in writing with your mortgage bank before taking out a separate solar loan.",
+      "Electricity retailer vs. grid operator address mismatch: If you switched to an alternative electricity retailer (shin-denryoku), your retailer's account may show your updated address while the physical grid operator (TEPCO Power Grid) still holds an old string—delaying grid connection until your retailer updates the grid record using your Supply Point ID (Kyokyu Chiten Tokutei Bango).",
+      "Commission-driven quote portals (Ikkatsu Mitsumori): Solar matching websites collect referral commissions from installers, which can inflate quotes and bring high-pressure salespeople. Never assume a portal-matched company checked your city's subsidy clawback rules—verify independently and get at least one non-portal local quote.",
+      "Door-to-door sales pressure & 'provisional contracts': Never rely on a salesperson's verbal subsidy guarantee or sign a 'provisional contract' (kari-keiyaku) without itemized per-kilowatt and per-kilowatt-hour pricing compared against METI's published residential cost averages."
+    ],
+    "body_markdown": "### Safe Solar & Battery Installation Checklist\n- **Check stacking and repayment rules with city hall**: Confirm national, prefectural (such as Cool Net Tokyo), and city stacking rules—plus 17-year solar and 6-year battery repayment rules—directly with your local environment office.\n- **Compare itemized quotes and loan rates**: Compare price per kilowatt (solar) and per kilowatt-hour (battery) across 2 to 3 installers. Compare installer credit loans against bank renovation loans or mortgage bundling, and check for early-repayment fees.\n- **Wait for written approval and align your grid address**: Do not sign a binding contract or start installation before *kofu kettei* approval arrives. Ask your electricity retailer to verify your address matches TEPCO Power Grid's record via your Supply Point ID (*Kyokyu Chiten Tokutei Bango*).\n- **Submit your completion report on time**: After installation and grid hookup, file your *jisseki hokoku* package (completion photos, receipts, and equipment serial numbers) well before the fiscal-year deadline."
+  },
+  "citations": [
+    {
+      "url": "https://www.enecho.meti.go.jp/category/saving_and_new/saiene/kaitori/index.html",
+      "title": "METI Agency for Natural Resources and Energy: FIT/FIP Renewable Energy Portal",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.env.go.jp/earth/ondankabiz_localzaisansyobun.html",
+      "title": "Ministry of the Environment (MOE): Subsidy Administration & Property Disposal Rules",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.kankyo.metro.tokyo.lg.jp/climate/solar_portal/",
+      "title": "Tokyo Metropolitan Government Bureau of Environment: Solar Energy Portal",
+      "authority_type": "prefectural_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.tokyo-co2down.jp/subsidy",
+      "title": "Cool Net Tokyo: Residential Solar & Battery Subsidy Programs",
+      "authority_type": "quasi_gov_primary",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.city.saitama.lg.jp/001/009/015/010/0001/p067866.html",
+      "title": "Saitama City: Residential Solar Power Installation & Support Information",
+      "authority_type": "municipal_gov",
+      "language": "ja"
+    }
+  ],
+  "last_verified_at": "2026-12-10"
+}

@@ -1,0 +1,102 @@
+{
+  "slug": "currency-exchange-overseas-remittances-kanto",
+  "title": "Currency Exchange, Overseas Transfers, Bank Compliance Checks & Customs Cash Rules in Japan",
+  "summary": "How licensed remittance apps, traditional international bank wires, National Tax Agency reporting above ¥1 million, airport cash declarations, and first-five-year tax remittance traps work.",
+  "category": "finance",
+  "region": "kanto",
+  "scope": {
+    "country": "JP",
+    "regions": ["kanto"],
+    "prefectures": ["tokyo", "kanagawa", "saitama", "chiba"],
+    "municipalities": ["tokyo-metro", "yokohama-shi"],
+    "resident_types": ["long_term_resident", "permanent_resident", "work_visa", "spouse_visa", "student_visa"],
+    "life_stages": ["arrival", "year_2_to_20", "finance", "homeowner"]
+  },
+  "topics": ["currency-exchange", "remittances", "banking", "customs", "anti-money-laundering", "finance"],
+  "japanese_terms": [
+    {
+      "kanji": "資金移動業者登録一覧",
+      "reading": "しきんいどうぎょうしゃとうろくいちらん",
+      "romaji": "shikin ido gyosha toroku ichiran",
+      "english": "Registered funds transfer service providers list",
+      "search_query": "金融庁 資金移動業者 登録一覧 第一種 第二種",
+      "counter_phrase": "金融庁登録の資金移動業者かどうか確認したいです。",
+      "counter_phrase_english": "I would like to verify whether this provider is registered with the Financial Services Agency as a funds transfer service provider."
+    },
+    {
+      "kanji": "国外送金等調書",
+      "reading": "こくがいそうきんとうちょうしょ",
+      "romaji": "kokugai sokin-to chosho",
+      "english": "Overseas remittance statutory report",
+      "search_query": "国税庁 国外送金等調書 100万円超 提出",
+      "counter_phrase": "100万円を超える海外送金に必要な資金原資の証明書類を教えてください。",
+      "counter_phrase_english": "Could you tell me what source-of-funds documents are required for an overseas remittance exceeding 1 million yen?"
+    },
+    {
+      "kanji": "支払手段等の携帯輸出・輸入申告書",
+      "reading": "しはらいしゅだんとうのけいたいゆしゅつ・ゆにゅうしんこくしょ",
+      "romaji": "shiharai shudan-to no keitai yushutsu yunyu shinkokusho",
+      "english": "Customs declaration for carrying cash",
+      "search_query": "税関 100万円相当額 現金 申告 空港",
+      "counter_phrase": "100万円相当額を超える現金を持ち込むため税関申告を行います。",
+      "counter_phrase_english": "I am filing a customs declaration because I am bringing in cash equivalent to more than 1 million yen."
+    },
+    {
+      "kanji": "被仕向送金（海外からの受取）",
+      "reading": "ひしむけそうきん",
+      "romaji": "hishimuke sokin",
+      "english": "Incoming international wire transfer",
+      "search_query": "銀行 被仕向送金 手数料 本人確認 資金使途",
+      "counter_phrase": "海外からの被仕向送金を受け取る際の手続きと手数料を教えてください。",
+      "counter_phrase_english": "Could you tell me the procedure and fees for receiving an incoming international wire transfer from overseas?"
+    }
+  ],
+  "sections": {
+    "national_framework": "Cross-border money movement in Japan is overseen by four national authorities: (1) The Financial Services Agency (FSA) licenses non-bank remittance providers as Funds Transfer Service Providers (Shikin Ido Gyosha)—Type II providers are capped at ¥1 million per transfer, while Type I providers may handle transfers over ¥1 million without holding idle customer balances; (2) Under the Foreign Exchange and Foreign Trade Act (Gaitame-ho) and the Act on Prevention of Transfer of Criminal Proceeds, Japanese banks enforce strict anti-money-laundering (AML) and identity verification (know-your-customer) checks on incoming and outgoing international wire transfers (SWIFT wires), requiring exact account-holder name matching and source-of-funds documents for large amounts such as home down payments; (3) Financial institutions automatically report any international remittance exceeding ¥1 million to the National Tax Agency (NTA) via a statutory cross-border transfer report (Kokugai Sokin-to Chosho); and (4) Japan Customs requires a written declaration whenever you physically carry cash, checks, or securities worth more than ¥1 million equivalent—or more than 1 kilogram of gold bullion at 90% purity or higher—across the border.",
+    "local_lookup_playbook": "Always check the Financial Services Agency official registry before using any non-bank remittance or foreign exchange (FX) service (search \"金融庁 資金移動業者 登録一覧\"). Before sending a large incoming wire—such as wiring a home down payment to a Tokyo or Kanagawa bank—contact your receiving Japanese bank branch in advance to confirm its international routing code (SWIFT/BIC code), intermediary bank fees, exact katakana or alphabet account name format, and which proof-of-funds documents (purchase contract, payslips, or tax returns) the bank will request.",
+    "worked_examples": [
+      {
+        "municipality": "Tokyo & Yokohama Banks (Large Incoming Wires for Real Estate)",
+        "details": "When transferring multi-million-yen down payments into a Tokyo or Yokohama bank account, expect an anti-money-laundering (AML) confirmation call or document upload request asking for your real estate purchase agreement, an originating bank statement, and proof that the money is yours rather than an undeclared taxable gift. Keep clean digital copies ready before initiating the wire."
+      },
+      {
+        "municipality": "Haneda & Narita Airports (Japan Customs Cash Declaration)",
+        "details": "If entering or departing via Haneda or Narita carrying more than ¥1,000,000 equivalent in cash or traveler's checks, walk through the Customs red channel and submit the Declaration of Carrying of Means of Payment form. Declaring cash is free and completely legal, whereas failing to declare risks seizure and penalties."
+      }
+    ],
+    "common_traps": [
+      "Name mismatches between overseas and Japanese accounts: Sending an international wire from an overseas account whose middle name or spelling differs from your Japanese bank account can trigger automatic wire rejection and expensive return fees.",
+      "Year 1–5 tax remittance trap: As a Non-Permanent Tax Resident (hieijusha) during your first five years in Japan, remitting money to Japan—or even paying Japan expenses with a foreign credit card—in the same calendar year you earn foreign-source income can make that overseas income taxable in Japan because tax rules treat money as fungible.",
+      "Splitting transfers under ¥1 million: Trying to avoid reporting thresholds by sending multiple smaller transfers back-to-back can trigger bank compliance freezes and account investigations.",
+      "First-six-month non-resident wire limits: Opening a Japanese bank account during your first six months often comes with Foreign Exchange Act limits on overseas transfers, which typically lift after six months of residency or once you present a full-time Japanese employment contract."
+    ],
+    "body_markdown": "### Safe Cross-Border Transfer Checklist\n- **Check licensing first**: Verify any non-bank remittance app on the Financial Services Agency *Shikin Ido Gyosha* registry and confirm whether it has a Type II (¥1 million cap) or Type I license.\n- **Confirm exact account names**: Match your alphabet and katakana spelling—including middle names—with your receiving Japanese bank before sending a wire.\n- **Prepare source-of-funds proof**: For transfers over ¥1 million, keep originating bank statements, property sale contracts, or payslips ready for bank compliance questions.\n- **Review tax and customs rules**: Declare physical cash exceeding ¥1 million at Japan Customs, and verify first-five-year remittance tax rules if you earned foreign income in the same calendar year."
+  },
+  "citations": [
+    {
+      "url": "https://www.fsa.go.jp/menkyo/menkyoj/shikin_idou.pdf",
+      "title": "Financial Services Agency (FSA): Official Registry of Licensed Funds Transfer Service Providers",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.customs.go.jp/english/summary/passenger.htm",
+      "title": "Japan Customs: Declaration of Carrying Means of Payment (Over ¥1,000,000 Cash & Gold Rules)",
+      "authority_type": "national_gov",
+      "language": "en"
+    },
+    {
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hotei/7451.htm",
+      "title": "National Tax Agency: Statutory Reporting of Overseas Remittances Exceeding ¥1 Million",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.fsa.go.jp/en/",
+      "title": "Financial Services Agency (FSA) Official English Portal",
+      "authority_type": "national_gov",
+      "language": "en"
+    }
+  ],
+  "last_verified_at": "2026-12-10"
+}

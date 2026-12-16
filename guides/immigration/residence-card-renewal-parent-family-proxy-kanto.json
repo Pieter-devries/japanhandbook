@@ -1,0 +1,154 @@
+{
+  "slug": "residence-card-renewal-parent-family-proxy-kanto",
+  "title": "Renewing a Parent's Residence Card & Family Proxy Rules (Shinagawa / Kanto)",
+  "summary": "Step-by-step workflow and legal proxy rules for renewing a parent's Residence Card (Zairyu Card) in Shinagawa-ku and across Kanto: when a cohabiting child can apply by Power of Attorney (Ininjo) for Permanent Residents versus medical-only proxy rules for non-PR Period of Stay extensions.",
+  "category": "immigration",
+  "region": "kanto",
+  "scope": {
+    "country": "JP",
+    "regions": [
+      "kanto"
+    ],
+    "prefectures": [
+      "tokyo",
+      "kanagawa",
+      "saitama",
+      "chiba"
+    ],
+    "municipalities": [
+      "shinagawa-ku",
+      "minato-ku",
+      "tokyo-metro",
+      "yokohama-shi"
+    ],
+    "resident_types": [
+      "permanent_resident",
+      "long_term_resident",
+      "work_visa",
+      "spouse_visa",
+      "hsp_visa"
+    ],
+    "life_stages": [
+      "year_2_to_20",
+      "family",
+      "elderly_care",
+      "life_transition"
+    ]
+  },
+  "topics": [
+    "visas",
+    "residence-card",
+    "zairyu-card",
+    "family-proxy",
+    "parent-renewal",
+    "immigration",
+    "shinagawa"
+  ],
+  "japanese_terms": [
+    {
+      "kanji": "在留カードの有効期間の更新申請",
+      "reading": "ざいりゅうかーどのゆうこうきかんのこうしんしんせい",
+      "romaji": "zairyu card no yuko kikan no koshin shinsei",
+      "english": "Residence Card validity renewal (PR/HSP-ii)",
+      "search_query": "出入国在留管理庁 在留カード 有効期間 更新 代理人 委任状",
+      "counter_phrase": "同居している親の永住者用在留カードの有効期間更新を代理申請したいです。",
+      "counter_phrase_english": "I would like to apply as a proxy to renew the Residence Card validity period for my cohabiting Permanent Resident parent."
+    },
+    {
+      "kanji": "在留期間更新許可申請",
+      "reading": "ざいりゅうきかんこうしんきょかしんせい",
+      "romaji": "zairyu kikan koshin kyoka shinsei",
+      "english": "Extension of Period of Stay (non-PR visas)",
+      "search_query": "出入国在留管理庁 在留期間更新許可申請 親族 取次",
+      "counter_phrase": "親が病気で出頭できないため、診断書と理由書を添えて在留期間更新を取り次ぎたいです。",
+      "counter_phrase_english": "Because my parent cannot appear in person due to illness, I would like to submit their visa extension with a medical note and reason statement."
+    },
+    {
+      "kanji": "同居の親族（16歳以上）による代理申請",
+      "reading": "どうきょのしんぞく（じゅうろくさいいじょう）によるだいりしんせい",
+      "romaji": "dokyo no shinzoku ni yoru dairi shinsei",
+      "english": "Proxy filing by cohabiting relative aged 16+",
+      "search_query": "出入国在留管理庁 同居 親族 代理申請 住民票",
+      "counter_phrase": "親と同居している親族であることを示す住民票と私の本人確認書類を持参しました。",
+      "counter_phrase_english": "I brought our Residence Certificate showing cohabitation and family relationship along with my own photo ID."
+    },
+    {
+      "kanji": "委任状・診断書・理由書",
+      "reading": "いにんじょう・しんだんしょ・りゆうしょ",
+      "romaji": "ininjo / shindansho / riyusho",
+      "english": "Power of attorney, medical note, and reason statement",
+      "search_query": "出入国在留管理庁 在留カード 更新 委任状 理由書",
+      "counter_phrase": "本人の依頼による代理申請用の委任状（または疾病時の診断書と理由書）を確認してください。",
+      "counter_phrase_english": "Please check the signed Power of Attorney for a requested proxy filing (or the medical certificate and reason statement for illness)."
+    },
+    {
+      "kanji": "マイナンバーカード有効期限延長",
+      "reading": "まいなんばーかーどゆうこうきげんえんちょう",
+      "romaji": "maina card yuko kigen encho",
+      "english": "My Number Card expiry extension after renewal",
+      "search_query": "品川区 住民票 続柄 マイナンバーカード 有効期限延長",
+      "counter_phrase": "親の在留期間を更新したので、区役所でマイナンバーカードの有効期限延長手続きをしたいです。",
+      "counter_phrase_english": "My parent's period of stay has been renewed, so we would like to extend their My Number Card expiration date at the ward office."
+    }
+  ],
+  "sections": {
+    "national_framework": "When helping a parent renew their Residence Card (Zairyu Card) in Japan, the Immigration Services Agency (ISA) enforces two completely different legal tracks—and two very different family proxy rules—depending on your parent's visa status. Track A (Card Validity Renewal / Zairyu Card no Yuko Kikan no Koshin Shinsei) applies to Permanent Residents (aged 16+) and Highly Skilled Professional (ii) holders whose visa never expires, only the physical card (every 7 years): applications open 3 months before card expiration, carry zero fee (¥0), and a cohabiting relative aged 16 or older CAN file by proxy either due to illness/unavoidable reasons (with medical note) OR simply at the parent's request (Honnin no Irai) using a signed Power of Attorney (Ininjo). Track B (Extension of Period of Stay / Procedure 16-3) applies to all non-PR visas (Long-Term Resident, Dependent, Elderly Parent Specified Activities, Spouse, or Work visas): applications open 3 months before expiry (for stays of 6 months or longer), and family proxy rules are far stricter—a relative or cohabitant CANNOT submit Procedure 16-3 merely by Power of Attorney or work/schedule convenience. Unless you are a court-appointed legal guardian (Hotei Dairinin) or hire a registered immigration administrative scrivener (Shinsei Toritsugi Gyoseishoshi) or lawyer, a relative can act as intermediary (Toritsugisha) ONLY if the parent cannot physically attend due to illness or unavoidable hardship (backed by a doctor's medical certificate Shindansho, written statement of reasons Riyusho, and Juminhyo). Also note that ISA revised Procedure 16-3 renewal fees effective October 1, 2026 (tiered by granted stay length)—verify current fees directly on moj.go.jp.",
+    "local_lookup_playbook": "For Shinagawa-ku residents, first obtain a household Residence Certificate (Juminhyo) listing family relationship (tsuzukigara) and cohabitation (omit My Number) from Shinagawa-ku Ward Office, a local Community Center (Chiiki Center), or a convenience store multi-copy terminal using a My Number Card. Then submit the application at the Tokyo Regional Immigration Services Bureau in Konan, Minato-ku (accessible via Toei Bus Shin-99 from Shinagawa Station Konan Exit), or via the ISA Online Residence Application System for eligible 16-3 extensions. Search \"出入国在留管理庁 在留カード 有効期間 更新 代理人 委任状\" for official ISA proxy checklists and PDF templates, and search \"品川区 住民票 続柄 マイナンバーカード 有効期限延長\" before visiting your ward counter.",
+    "worked_examples": [
+      {
+        "municipality": "Shinagawa-ku: Renewing a Permanent Resident Parent's Card via Cohabiting Child",
+        "details": "An adult child living in the same Shinagawa-ku household as their Permanent Resident parent checks the card 3 months before expiry, obtains a Juminhyo showing cohabitation and relationship (omitting My Number), prepares a compliant 4cm x 3cm photo (no hat/background, taken within 6 months), and has the parent sign the ISA Power of Attorney (Ininjo) template and application form. On the visit to Tokyo Regional Immigration Bureau (Konan), the child brings their own photo ID, the parent's passport and original Residence Card—leaving a photocopy of the card with the parent to carry while the original is presented—and receives the new card free of charge (¥0)."
+      },
+      {
+        "municipality": "Shinagawa-ku: Non-PR Parent's Visa Extension (Illness Proxy vs. Gyoseishoshi vs. Online)",
+        "details": "When a non-PR parent holds a Dependent, Long-Term Resident, or Specified Activities visa, the child cannot file Procedure 16-3 by simple Power of Attorney. If the parent is hospitalized or medically unable to travel, the child brings a hospital medical certificate (Shindansho), ISA's written Reason Statement (Riyusho), Juminhyo proving relationship, photo, tax/support records, passport, and original card to Tokyo Immigration (leaving a card copy with the parent). If the parent is simply busy or lives separately, either the parent attends in person, files online (eligible statuses), or engages a registered Gyoseishoshi. Once approved, they visit Shinagawa-ku Ward Office promptly to extend the parent's My Number Card expiry date."
+      }
+    ],
+    "common_traps": [
+      "Confusing Permanent Resident card renewal with non-PR visa extension: Only Permanent Residents and HSP(ii) holders can use a simple Power of Attorney (Ininjo) for a cohabiting relative aged 16+ to file by request; non-PR Period of Stay extensions (16-3) strictly reject convenience/work-busy proxies.",
+      "Applying as a non-cohabiting child without legal authority: For PR card validity renewal, the family proxy MUST live in the same household (shown on Juminhyo) and be aged 16 or older; children living at a different address cannot use the cohabiting-relative track.",
+      "Letting a parent walk around without any Residence Card proof during proxy submission: Japanese law requires foreign residents aged 16+ to carry their Residence Card; when a proxy takes the physical card to Immigration, ISA guidance explicitly instructs leaving a photocopy of the card with the parent until the card returns.",
+      "Forgetting to extend the parent's My Number Card after a non-PR visa renewal: A My Number Card expires on the same day as the underlying period of stay; if you miss updating it at Shinagawa-ku Ward Office before that date, the card permanently expires and requires paid reissuance (even with the automatic 2-month tokurei kikan grace period, extend the My Number Card at the ward office first using your acceptance stamp or online receipt).",
+      "Submitting outdated photos or missing Juminhyo relationship details: Ensure the 4cm x 3cm photo meets ISA lighting/background specs (not cut from an expired ID) and request a Juminhyo showing household relationship (tsuzukigara) without My Number."
+    ],
+    "body_markdown": "### Parent Residence Card Renewal Flow & Proxy Checklist (Shinagawa / Kanto)\n1. **Confirm which procedure applies 3 months ahead**: Check your parent's card type. Permanent Residents (`永住者`) and HSP(ii) use free (`¥0`) Card Validity Renewal (`在留カードの有効期間の更新申請`). All other visas use Period of Stay Extension (`在留期間更新許可申請`, Procedure `16-3`; verify current tiered fees revised Oct 2026 directly on `moj.go.jp`).\n2. **Verify whether a family proxy is legally allowed**:\n   - **PR / HSP(ii) card renewal**: A cohabiting relative aged 16+ can file with a signed ISA `委任状` (by request) or `診断書` (illness).\n   - **Non-PR visa extension (`16-3`)**: Family convenience/`依頼` is NOT accepted. Proxy filing by a relative requires documented illness/unavoidable inability (`診断書` + `理由書` + `住民票`), court guardianship (`法定代理人`), or an accredited `申請取次行政書士` / lawyer.\n3. **Gather Shinagawa-ku & ISA documents**: Obtain a `住民票` showing relationship (`続柄`, no My Number) at Shinagawa-ku Ward Office or a kiosk; prepare a 4cm x 3cm photo (within 6 months), application form, parent's passport + original Residence Card (leave a photocopy with the parent), and the proxy's photo ID.\n4. **Submit at Tokyo Regional Immigration Bureau (Konan) or online**: Take Toei Bus `品99` from Shinagawa Station Konan Exit to Tokyo Immigration (arrive early or check reservation guidance), or check `moj.go.jp` for online filing eligibility.\n5. **Update the My Number Card at Shinagawa-ku Ward Office afterward**: For non-PR renewals, bring the new Residence Card (or tokurei kikan proof before old expiry) to Shinagawa-ku Ward Office so the parent's My Number Card does not expire."
+  },
+  "citations": [
+    {
+      "url": "https://www.moj.go.jp/isa/applications/procedures/nyuukokukanri10_00011.html",
+      "title": "Immigration Services Agency (ISA): Application for Extension of Validity Period of Residence Card (PR / HSP-ii)",
+      "authority_type": "national_gov",
+      "language": "ja",
+      "verified_at": "2026-12-16"
+    },
+    {
+      "url": "https://www.moj.go.jp/isa/applications/procedures/16-3.html",
+      "title": "Immigration Services Agency (ISA): Application for Extension of Period of Stay (Procedure 16-3)",
+      "authority_type": "national_gov",
+      "language": "ja",
+      "verified_at": "2026-12-16"
+    },
+    {
+      "url": "https://www.moj.go.jp/isa/applications/online/onlineshinsei.html",
+      "title": "Immigration Services Agency (ISA): Online Residence Application System",
+      "authority_type": "national_gov",
+      "language": "ja",
+      "verified_at": "2026-12-16"
+    },
+    {
+      "url": "https://www.moj.go.jp/isa/about/region/tokyo/index.html",
+      "title": "Immigration Services Agency (ISA): Tokyo Regional Immigration Services Bureau (Konan / Shinagawa)",
+      "authority_type": "national_gov",
+      "language": "ja",
+      "verified_at": "2026-12-16"
+    },
+    {
+      "url": "https://www.city.shinagawa.tokyo.jp/",
+      "title": "Shinagawa City Official Website: Resident Certificates (Juminhyo) & My Number Card Counters",
+      "authority_type": "municipal_gov",
+      "language": "ja",
+      "verified_at": "2026-12-16"
+    }
+  ],
+  "last_verified_at": "2026-12-16"
+}

@@ -1,0 +1,141 @@
+{
+  "slug": "co-buying-pair-loans-joint-ownership-kanto",
+  "title": "Co-Buying a Home in Kanto: Pair Loans, Joint Liability & Ownership Ratio Rules",
+  "summary": "How pair loans (Pea Loan) differ from joint-liability loans (Rentai Saimu) and income-combined loans, why your registered ownership ratio (Mochibun) must match your exact financial contribution to avoid gift tax, and how both spouses can claim Japan's mortgage tax credit.",
+  "category": "housing",
+  "region": "kanto",
+  "scope": {
+    "country": "JP",
+    "regions": [
+      "kanto"
+    ],
+    "prefectures": [
+      "tokyo",
+      "kanagawa",
+      "saitama",
+      "chiba"
+    ],
+    "municipalities": [
+      "tokyo-metro",
+      "yokohama-shi",
+      "kawasaki-shi",
+      "saitama-shi"
+    ],
+    "resident_types": [
+      "long_term_resident",
+      "permanent_resident",
+      "work_visa",
+      "spouse_visa"
+    ],
+    "life_stages": [
+      "year_2_to_20",
+      "homeowner",
+      "family"
+    ]
+  },
+  "topics": [
+    "pair-loans",
+    "joint-ownership",
+    "mortgages",
+    "gift-tax",
+    "mortgage-tax-credit",
+    "co-buying",
+    "housing"
+  ],
+  "japanese_terms": [
+    {
+      "kanji": "ペアローン",
+      "reading": "ぺあろーん",
+      "romaji": "pea loan",
+      "english": "Pair mortgage (two separate co-buyer loans)",
+      "search_query": "ペアローン 連帯債務 違い 住宅ローン控除 団信",
+      "counter_phrase": "夫婦それぞれが住宅ローン控除を受けられるペアローンと連帯債務の条件と諸費用を比較したいです。",
+      "counter_phrase_english": "I would like to compare the terms and fees of a pair loan and a joint-liability loan, where both spouses can claim the mortgage tax credit."
+    },
+    {
+      "kanji": "連帯債務・連帯保証",
+      "reading": "れんたいさいむ・れんたいほしょう",
+      "romaji": "rentai saimu / rentai hosho",
+      "english": "Joint liability vs. joint guarantee",
+      "search_query": "国税庁 連帯債務 持分 住宅借入金等特別控除",
+      "counter_phrase": "連帯債務型（フラット35等）にする場合、夫婦の団体信用生命保険と負担割合の決め方を教えてください。",
+      "counter_phrase_english": "If we choose a joint-liability loan such as Flat 35, please explain how group credit life insurance and each spouse's repayment share are determined."
+    },
+    {
+      "kanji": "共有持分割合",
+      "reading": "きょうゆうもちぶんわりあい",
+      "romaji": "kyoyu mochibun wariai",
+      "english": "Joint property ownership share ratio",
+      "search_query": "国税庁 4411 共働き 夫婦 住宅 持分 贈与税",
+      "counter_phrase": "頭金とローン借入額の合計に合わせて、贈与税がかからない共有持分割合を登記したいです。",
+      "counter_phrase_english": "I want to register our ownership share ratio to match each person's combined down payment and loan amount so that no gift tax is triggered."
+    },
+    {
+      "kanji": "住宅借入金等特別控除（住宅ローン控除）",
+      "reading": "じゅうたくしゃくにゅうきんとうとくべつこうじょ",
+      "romaji": "jutaku shakunyuukin-to tokubetsu kojo",
+      "english": "Mortgage interest income tax credit",
+      "search_query": "国税庁 住宅借入金等特別控除 共働き ペアローン 確定申告",
+      "counter_phrase": "初年度の確定申告で、夫婦それぞれの持分と年末残高に応じた住宅ローン控除を申請します。",
+      "counter_phrase_english": "On our first-year tax return, we will apply for the mortgage tax credit based on each spouse's ownership share and year-end loan balance."
+    },
+    {
+      "kanji": "団体信用生命保険（団信）",
+      "reading": "だんたいしんようせいめいほけん（だんしん）",
+      "romaji": "dantai shinyo seimei hoken (danshin)",
+      "english": "Group credit life insurance (mortgage insurance)",
+      "search_query": "ペアローン 連生団信 団体信用生命保険 死亡 残債",
+      "counter_phrase": "ペアローンの場合、片方に万一のことがあった際に残るローンの保障（連生団信など）があるか確認したいです。",
+      "counter_phrase_english": "With a pair loan, I would like to check if joint life coverage is available to cover the remaining balance if something happens to either spouse."
+    }
+  ],
+  "sections": {
+    "national_framework": "When dual-income couples buy a home together in Japan, banks generally offer three structures: (1) a Pair Loan (Pea Loan), where each spouse signs a separate mortgage contract on the same property and acts as the other's guarantor; (2) a Joint Liability Loan (Rentai Saimu), such as Flat 35 or certain megabank plans, where both spouses share a single loan contract as co-debtors; or (3) a Joint Guarantor Income-Combined Loan (Rentai Hosho), where only the primary borrower holds the mortgage and only that person can claim the housing loan tax credit. Under National Tax Agency (NTA) rules (Tax Answer No. 4411 and No. 1211-1), both partners can claim Japan's 0.7% annual Mortgage Tax Credit (Jutaku Loan Kojo) only under a Pair Loan or Joint Liability Loan—and each person's tax credit is limited by their actual loan share and ownership share. Crucially, the registered ownership ratio (Mochibun) filed at the Legal Affairs Bureau must match the exact ratio of money each partner actually puts in (down payment + mortgage loan amount). If one spouse pays 80% of the purchase price but you register the deed 50/50, the NTA treats the extra 30% share as a taxable gift from one spouse to the other, triggering steep progressive Gift Tax (Zoyozei) above the ¥1.1 million annual exemption.",
+    "local_lookup_playbook": "Before signing final loan documents or meeting the judicial scrivener (Shiho Shoshi) who registers your deed, write down a single math sheet showing each partner's exact cash down payment plus individual loan principal, divide by the total purchase price, and confirm that fraction becomes your registered ownership ratio (Mochibun). Check NTA Tax Answer No. 4411 (nta.go.jp) for worked gift-tax examples and MLIT's Mortgage Tax Credit page for current borrowing ceilings (which differ for eco-certified ZEH/Long-Life homes versus standard used homes and offer higher caps for households raising children under 19 or spouses under age 40). For the first year after moving in, both spouses must file separate tax returns (Kakutei Shinkoku) at their local Kanto Tax Office or via e-Tax to activate both credits.",
+    "worked_examples": [
+      {
+        "municipality": "Tokyo & Yokohama Dual-Income Homebuyers (Pair Loan Math Example)",
+        "details": "Suppose a couple buys a ¥70 million condo in Yokohama: Partner A puts in ¥5 million cash plus a ¥37 million loan (¥42 million total = 60%), and Partner B puts in ¥3 million cash plus a ¥25 million loan (¥28 million total = 40%). Registering the title 60/40 avoids gift tax completely, and both spouses can independently claim the mortgage tax credit on their own loan balance—even choosing different interest types (for example, one variable rate and one fixed rate)."
+      },
+      {
+        "municipality": "Foreign Resident & Japanese Spouse Co-Buying in Kanto",
+        "details": "When one spouse holds Permanent Residency or Japanese citizenship and the other holds a work or spouse visa, banks vary widely on Pair Loan eligibility. Some Kanto megabanks and internet banks allow a Pair Loan only if both spouses hold Permanent Residency or meet strict employment tenure rules, while others accept a non-PR spouse as a co-borrower if paired with a Japanese or PR spouse. Confirm visa eligibility before signing a purchase contract."
+      }
+    ],
+    "common_traps": [
+      "Registering a 50/50 deed when contributions are unequal: If one partner supplies more down payment or a larger mortgage but you split ownership 50/50 'to be fair', the National Tax Agency can assess heavy Gift Tax on the mismatch—even between legally married spouses.",
+      "Forgetting that standard Pair Loan life insurance (Danshin) only cancels one loan: Under a regular Pair Loan, if one spouse passes away, only their half of the mortgage is paid off—the surviving spouse must keep paying their own loan. Ask your bank about joint 'Pair Danshin' (Rensei Danshin) riders that clear both loans.",
+      "Paying double upfront banking and scrivener fees: Because a Pair Loan consists of two separate mortgage contracts, you pay two sets of bank administrative fees, stamp duties, and mortgage registration fees—typically ¥100,000 to ¥200,000 more upfront than a single Joint Liability loan.",
+      "Losing part of the mortgage tax credit during parental leave or job loss: The mortgage tax credit offsets your own income tax and resident tax. If one co-borrower takes unpaid leave or stops working, their unused tax credit cannot be transferred to the other spouse.",
+      "Leaving a co-owned home unresolved during divorce: Both co-owners' consent is legally required to sell a jointly owned home, and banks rarely allow one spouse to remove the other from a Pair Loan or Joint Liability Loan without refinancing the entire balance on a single income."
+    ],
+    "body_markdown": "### Co-Buying & Pair Loan Decision Checklist\n1. **Match registered ownership (Mochibun) to exact yen contributed**: Calculate (Cash Down Payment + Loan Principal) divided by Total Purchase Price for each buyer and give that exact fraction to your judicial scrivener before closing to prevent Gift Tax.\n2. **Compare Pair Loan vs. Joint Liability vs. Joint Guarantor**: A **Pair Loan** uses two contracts with higher upfront fees and flexible rate choices (both claim the mortgage tax credit; ask about joint life insurance Rensei Danshin). A **Joint Liability Loan (Rentai Saimu)** uses one contract with lower upfront fees (both claim the tax credit by agreed share). A **Joint Guarantor Loan (Rentai Hosho)** gives the tax credit and Danshin coverage to the main borrower only.\n3. **Confirm visa and income rules early**: Verify with your bank whether both partners qualify on their current visa status before committing to a sales contract.\n4. **Keep down-payment bank trails clean**: Transfer each buyer's cash contribution from their own personal bank account—moving money from one spouse's account into the other's beforehand can still trigger gift-tax scrutiny.\n5. **File two Year-1 tax returns**: Both co-borrowers must file their own Kakutei Shinkoku (via e-Tax or local tax office) in February–March of the year after moving in to activate dual mortgage tax credits."
+  },
+  "citations": [
+    {
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/zoyo/4411.htm",
+      "title": "National Tax Agency (NTA): Tax Answer No. 4411 — Gift Tax & Ownership Ratio When Working Couples Co-Buy a Home",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1211-1.htm",
+      "title": "National Tax Agency (NTA): Tax Answer No. 1211-1 — Special Housing Loan Tax Credit Rules",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.nta.go.jp/law/shitsugi/shotoku/05/14.htm",
+      "title": "National Tax Agency (NTA): Official Q&A on Joint Liability (Rentai Saimu) Loan Shares & Ownership",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.mlit.go.jp/jutakukentiku/house/jutakukentiku_house_tk2_000017.html",
+      "title": "MLIT: Overview of Japan's Housing Loan Tax Credit System",
+      "authority_type": "national_gov",
+      "language": "ja"
+    }
+  ],
+  "last_verified_at": "2026-12-10"
+}

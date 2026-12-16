@@ -1,0 +1,141 @@
+{
+  "slug": "workplace-harassment-maternity-caregiver-leave-kanto",
+  "title": "Workplace Harassment, Maternity, Childcare & Caregiver Leave Rights in Kanto",
+  "summary": "How to report power, sexual, or maternity harassment to Prefectural Labor Bureaus, exercise protected childcare and caregiver leave rights, document workplace disputes, and access free mediation.",
+  "category": "work",
+  "region": "kanto",
+  "scope": {
+    "country": "JP",
+    "regions": [
+      "kanto"
+    ],
+    "prefectures": [
+      "tokyo",
+      "kanagawa",
+      "saitama",
+      "chiba"
+    ],
+    "municipalities": [
+      "tokyo-metro",
+      "shinjuku-ku",
+      "yokohama-shi",
+      "saitama-shi"
+    ],
+    "resident_types": [
+      "long_term_resident",
+      "permanent_resident",
+      "work_visa",
+      "spouse_visa"
+    ],
+    "life_stages": [
+      "year_2_to_20",
+      "employment",
+      "family",
+      "life_transition"
+    ]
+  },
+  "topics": [
+    "harassment",
+    "maternity-leave",
+    "childcare-leave",
+    "caregiver-leave",
+    "labor-law",
+    "disputes"
+  ],
+  "japanese_terms": [
+    {
+      "kanji": "パワーハラスメント・マタニティハラスメント",
+      "reading": "ぱわーはらすめんと・またにてぃはらすめんと",
+      "romaji": "power harassment (pawahara) / maternity harassment (matahara)",
+      "english": "Power harassment and maternity harassment",
+      "search_query": "厚生労働省 あかるい職場応援団 パワハラ マタハラ 防止措置",
+      "counter_phrase": "職場でのパワハラ（またはマタハラ）と不利益取扱いについて相談したいです。",
+      "counter_phrase_english": "I would like to consult about power harassment (or maternity harassment) and unfair treatment at my workplace."
+    },
+    {
+      "kanji": "総合労働相談コーナー・雇用環境・均等部",
+      "reading": "そうごうろうどうそうだんこーなー・こようかんきょう・きんとうぶ",
+      "romaji": "sogo rodo sodan corner / koyo kankyo kinto-bu",
+      "english": "General Labor Consultation Corner and Equal Employment Division",
+      "search_query": "厚生労働省 総合労働相談コーナー 労働局 紛争解決 斡旋",
+      "counter_phrase": "都道府県労働局の総合労働相談コーナーで、あっせん手続きについて確認したいです。",
+      "counter_phrase_english": "I would like to check the mediation procedure at the Prefectural Labor Bureau's General Labor Consultation Corner."
+    },
+    {
+      "kanji": "育児休業・産後パパ育休",
+      "reading": "いくじきゅうぎょう・さんごぱぱいくきゅう",
+      "romaji": "ikuji kyugyo / sango papa ikukyu",
+      "english": "Childcare leave and postpartum paternity leave",
+      "search_query": "厚生労働省 育児・介護休業法 産後パパ育休 分割取得 給付金",
+      "counter_phrase": "育児休業と出生時育児休業（産後パパ育休）の申請期限と給付金を確認したいです。",
+      "counter_phrase_english": "I would like to confirm the application deadlines and benefit payments for childcare leave and postpartum paternity leave."
+    },
+    {
+      "kanji": "介護休業・介護休暇",
+      "reading": "かいごきゅうぎょう・かいごきゅうか",
+      "romaji": "kaigo kyugyo / kaigo kyuka",
+      "english": "Long-term and short-term family caregiver leave",
+      "search_query": "厚生労働省 介護休業 93日 3回分割 介護休業給付金",
+      "counter_phrase": "家族の介護のため、介護休業（最大93日・3回分割）の取得手続きを確認したいです。",
+      "counter_phrase_english": "I would like to confirm how to apply for family caregiver leave (up to 93 days, split across up to three periods) to care for a family member."
+    },
+    {
+      "kanji": "不利益取扱いの禁止",
+      "reading": "ふりえきとりあつかいのきんし",
+      "romaji": "furieki toriatsukai no kinshi",
+      "english": "Prohibition of adverse workplace treatment",
+      "search_query": "厚生労働省 妊娠 出産 育児休業 不利益取扱い 禁止 解雇 降格",
+      "counter_phrase": "妊娠や育児休業の申出を理由とした降格や雇止めは法律違反ではないか確認したいです。",
+      "counter_phrase_english": "I would like to confirm whether demotion or non-renewal of a contract due to pregnancy or requesting childcare leave violates the law."
+    }
+  ],
+  "sections": {
+    "national_framework": "Japan's labor statutes provide strong, enforceable protections for workplace dignity and family leave regardless of nationality or visa category: (1) Mandatory Harassment Prevention (Comprehensive Promotion of Labor Policies Act, Equal Employment Opportunity Act, and Child Care and Family Care Leave Act): Employers of all sizes must establish anti-harassment policies, confidential complaint channels, and prompt investigation measures against Power Harassment (Pawahara—abuse of workplace authority beyond reasonable business necessity that harms your work environment), Sexual Harassment (Sekuhara), and Maternity, Paternity, or Caregiver Leave Harassment (Matahara/Patahara). Retaliating against a worker for reporting harassment or for requesting pregnancy, childbirth, childcare, or caregiver leave—such as dismissal, demotion, pay cuts, unfair transfers, or fixed-term contract non-renewal—is illegal; (2) Protected Childcare Leave (Ikuji Kyugyo) & Postpartum Paternity Leave (Sango Papa Ikukyu): Eligible employees of any gender have a legal right to take childcare leave up to a child's first birthday (extendable to 18 or 24 months if licensed daycare is unavailable), splittable into two periods, plus up to four weeks of flexible Postpartum Paternity Leave within the first eight weeks after birth (also splittable into two). Employment Insurance pays tax-free Childcare Leave Benefits (Ikuji Kyugyo Kyufukin) while both health insurance and pension premiums are exempt during approved leave; (3) Protected Family Caregiver Leave (Kaigo Kyugyo): Employees caring for a spouse, parent, child, or in-law who needs ongoing care can take up to 93 total days of Caregiver Leave split across up to three periods (supported by Employment Insurance Caregiver Leave Benefits at 67% of pre-leave wages), plus five short-term caregiving days per year (10 days for two or more dependents); and (4) Free Government Dispute Resolution: Prefectural Labor Bureaus provide free, confidential advice and neutral conciliation (Assen) between worker and employer without court costs.",
+    "local_lookup_playbook": "For harassment, demotion after announcing pregnancy, or employer pushback against childcare or caregiver leave, contact your prefectural Labor Bureau's Comprehensive Labor Consultation Corner (Sogo Rodo Sodan Corner) or Equal Employment Department (Koyo Kankyo Kinto-bu) in Tokyo, Kanagawa, Saitama, or Chiba (search \"[都道府県名] 労働局 雇用環境・均等部\" or \"総合労働相談コーナー\"). Consultation is free, requires no reservation, and can start anonymously; if legal representation or court action is needed, contact the Japan Legal Support Center (Houterasu) for multilingual legal guidance and income-based legal aid.",
+    "worked_examples": [
+      {
+        "municipality": "Tokyo Labor Bureau (Equal Employment Department & Free Conciliation)",
+        "details": "An employee in Tokyo whose manager hints that taking three months of paternity leave or announcing a pregnancy will trigger a demotion or non-renewal contacts the Tokyo Labor Bureau's Equal Employment Department (Koyo Kankyo Kinto-bu). The Bureau can advise the employee on statutory rights, issue administrative guidance to the employer, or arrange formal free mediation (Chotei/Assen) to resolve the dispute quickly."
+      },
+      {
+        "municipality": "Kanagawa, Saitama & Chiba Residents (Documenting Power Harassment Before Resigning)",
+        "details": "A worker in Yokohama or Saitama facing repeated public verbal abuse or impossible workload isolation keeps a dated contemporaneous log of incidents and saves key messages outside company servers before consulting the Kanagawa or Saitama Comprehensive Labor Consultation Corner. Bringing organized evidence helps the Labor Bureau evaluate administrative remedies—and if the worker ultimately leaves due to documented workplace harassment, Hello Work may recognize the departure as an involuntary separation with immediate unemployment benefits."
+      }
+    ],
+    "common_traps": [
+      "Assuming small companies or foreign subsidiaries are exempt from harassment law: Japan's Power Harassment prevention mandate applies to all employers nationwide—including small startups and foreign-owned branches—regardless of headcount.",
+      "Waiting to report leave requests verbally instead of in writing: Employers can only verify statutory childcare leave (requested at least one month ahead; two weeks ahead for Postpartum Paternity Leave) and caregiver leave (two weeks ahead) cleanly when requests and HR responses are documented in writing.",
+      "Quitting abruptly before documenting harassment or consulting the Labor Bureau: Resigning silently without preserving dated evidence or consulting the Labor Bureau makes it much harder to claim remedies, negotiate a settlement, or qualify for company-initiated unemployment benefits at Hello Work.",
+      "Storing harassment evidence solely inside company email or chat tools: If a dispute escalates, company IT access can be cut off immediately; maintain a private chronological journal noting dates, times, exact words, and witnesses, alongside permitted personal copies of formal notices and evaluations.",
+      "Overlooking caregiver leave benefits for overseas or aging parents: Many foreign residents do not realize Japan's 93-day Caregiver Leave (Kaigo Kyugyo) and Employment Insurance Caregiver Leave Benefits exist, or that leave can be split into three periods to coordinate medical and nursing-care arrangements."
+    ],
+    "body_markdown": "### Harassment Defense & Family Leave Checklist\n- **Document everything calmly and chronologically**: Record exact dates, times, locations, quotes, witnesses, and any medical or counseling visits in a private log outside company devices.\n- **Put leave requests in writing early**: Submit Childcare Leave (*Ikuji Kyugyo*, at least one month ahead), Postpartum Paternity Leave (*Sango Papa Ikukyu*, two weeks ahead), or Caregiver Leave (*Kaigo Kyugyo*, two weeks ahead) in writing and keep copies of every reply.\n- **Use internal desks plus free government consultation**: Report issues through your employer's harassment desk if safe, and call your prefectural Labor Bureau's Comprehensive Labor Consultation Corner (*Sogo Rodo Sodan Corner*) or Equal Employment Department (*Koyo Kankyo Kinto-bu*) for free, confidential guidance.\n- **Explore free mediation before resigning**: Ask the Labor Bureau about administrative guidance or free conciliation (*Assen*), and consult Houterasu (*Japan Legal Support Center*) if you need multilingual legal counsel."
+  },
+  "citations": [
+    {
+      "url": "https://www.no-harassment.mhlw.go.jp/",
+      "title": "MHLW: Bright Workplace Support Portal (Power, Sexual & Maternity Harassment Prevention)",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/general/seido/chihou/kaiketu/soudan.html",
+      "title": "MHLW: Comprehensive Labor Consultation Corners (Free Workplace Dispute & Conciliation Desk)",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000130583.html",
+      "title": "MHLW: Child Care and Family Care Leave Act Official Portal",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.houterasu.or.jp/site/foreign-nationals/",
+      "title": "Japan Legal Support Center (Houterasu): Multilingual Legal Information & Aid (English)",
+      "authority_type": "quasi_gov_primary",
+      "language": "en"
+    }
+  ],
+  "last_verified_at": "2026-12-10"
+}

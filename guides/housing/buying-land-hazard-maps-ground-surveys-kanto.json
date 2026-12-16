@@ -1,0 +1,112 @@
+{
+  "slug": "buying-land-hazard-maps-ground-surveys-kanto",
+  "title": "Buying Land in Kanto: Hazard Maps, Ground Surveys, Zoning & Setbacks",
+  "summary": "How to check national flood and landslide hazard maps, understand ground-survey and soil-reinforcement costs, read building coverage and floor-area ratios, and avoid non-rebuildable or setback land traps.",
+  "category": "housing",
+  "region": "kanto",
+  "scope": {
+    "country": "JP",
+    "regions": ["kanto"],
+    "prefectures": ["tokyo", "kanagawa", "saitama", "chiba"],
+    "municipalities": ["tokyo-metro", "yokohama-shi", "kawasaki-shi", "chiba-shi"],
+    "resident_types": ["long_term_resident", "permanent_resident", "work_visa", "spouse_visa"],
+    "life_stages": ["year_2_to_20", "homeowner"]
+  },
+  "topics": ["buying-land", "hazard-maps", "ground-survey", "zoning", "setback", "demolition", "housing"],
+  "japanese_terms": [
+    {
+      "kanji": "重ねるハザードマップ",
+      "reading": "かさねるはざーどまっぷ",
+      "romaji": "kasaneru hazard map",
+      "english": "Layered national disaster hazard map",
+      "search_query": "国土交通省 重ねるハザードマップ 洪水 土砂災害 液状化",
+      "counter_phrase": "この土地の洪水・土砂災害・液状化のハザードマップ上の位置を確認したいです。",
+      "counter_phrase_english": "I would like to check this plot's location on the flood, landslide, and liquefaction hazard maps."
+    },
+    {
+      "kanji": "地盤調査・地盤改良工事",
+      "reading": "じばんちょうさ・じばんかいりょうこうじ",
+      "romaji": "jiban chosa / jiban kairyo koji",
+      "english": "Ground survey and soil reinforcement work",
+      "search_query": "新築 地盤調査 スウェーデン式サウンディング 地盤改良 費用",
+      "counter_phrase": "この土地の過去の地盤調査データや周辺での地盤改良の有無を教えてください。",
+      "counter_phrase_english": "Please tell me if there is past ground survey data for this plot or whether nearby lots required ground improvement work."
+    },
+    {
+      "kanji": "建ぺい率・容積率・用途地域",
+      "reading": "けんぺいりつ・ようせきりつ・ようとちいき",
+      "romaji": "kenpeiritsu / yosekiritsu / yoto chiiki",
+      "english": "Building coverage, floor-area ratio, and zoning",
+      "search_query": "国土交通省 用途地域 建ぺい率 容積率 建築基準法",
+      "counter_phrase": "用途地域と建ぺい率・容積率、斜線制限で実際に建てられる延べ床面積を確認したいです。",
+      "counter_phrase_english": "I would like to confirm the actual total floor area I can build given the zoning, building coverage ratio, floor-area ratio, and height/slant restrictions."
+    },
+    {
+      "kanji": "接道義務・セットバック（2項道路）",
+      "reading": "せつどうぎむ・せっとばっく",
+      "romaji": "setsudo gimu / setback (niko doro)",
+      "english": "Road frontage rule and narrow-road setback",
+      "search_query": "建築基準法 接道義務 4メートル 2項道路 セットバック 再建築不可",
+      "counter_phrase": "前面道路の幅員とセットバック面積、再建築の可否を確認したいです。",
+      "counter_phrase_english": "I would like to confirm the width of the fronting road, the required setback area, and whether the property can be legally rebuilt."
+    },
+    {
+      "kanji": "解体工事・地中埋設物",
+      "reading": "かいたいこうじ・ちちゅうまいせつぶつ",
+      "romaji": "kaitai koji / chichu maisobutsu",
+      "english": "Demolition work and buried underground obstacles",
+      "search_query": "土地売買 古家付き 解体費用 地中埋設物 契約不適合責任",
+      "counter_phrase": "古家の解体費用と地中埋設物が見つかった場合の売主責任を契約書で確認したいです。",
+      "counter_phrase_english": "I would like to verify in the contract the demolition cost for the old house and the seller's liability if buried underground obstacles are found."
+    }
+  ],
+  "sections": {
+    "national_framework": "Land building rules across Japan are governed by the Building Standards Act (Kenchiku Kijun-ho) and City Planning Act overseen by the Ministry of Land, Infrastructure, Transport and Tourism (MLIT). Every plot sits in a zoning zone (Yoto Chiiki) that caps how much of the lot a building footprint can cover (Building Coverage Ratio / Kenpeiritsu) and total floor area across all stories (Floor Area Ratio / Yosekiritsu), alongside sunlight and slant-line height limits. Under Article 43 of the Building Standards Act (the Road Frontage Rule / Setsudo Gimu), a buildable lot must border a legally recognized road at least 4 meters wide for at least 2 meters of frontage. If an older neighborhood lane is narrower than 4 meters (a designated Article 42-2 'Niko Doro'), you must give up land along the road edge—called a setback (Settobakku)—to push your boundary 2 meters back from the road's centerline; you cannot build walls, carports, or structures on that setback strip. Before signing any land contract, brokers are legally required under the Real Estate Brokerage Act to disclose flood and landslide risk using official hazard maps (accessible nationwide on MLIT's Disaportal). Under the Housing Quality Assurance Act, newly built homes must also pass a pre-construction ground survey (Jiban Chosa) to ensure the soil supports the foundation for 10-year structural warranty coverage.",
+    "local_lookup_playbook": "Before visiting a plot in person, enter its exact address into MLIT's national Overlay Hazard Map (disaportal.gsi.go.jp) to check river flooding, storm surge, inland rain flooding, and steep-slope landslide warnings, plus historical land terrain (old riverbeds, ponds, or reclaimed marshes signal liquefaction risk). Next, search \"[市区町村名] 都市計画情報 インターネット\" (for example, Tokyo's Urban Planning Map or Yokohama's i-Mappy) to confirm exact zoning, height districts, fire-prevention zones (Boka / Jun-Boka Chiiki, which require pricier fire-rated windows), and whether the fronting road is a public road (Kodo) or private road (Shido).",
+    "worked_examples": [
+      {
+        "municipality": "Eastern Tokyo Lowlands, Kawasaki & Chiba Bayfront (Liquefaction & Flood Risk)",
+        "details": "Flat land near Tokyo Bay or major Kanto rivers (Arakawa, Edogawa, Tama, Tsurumi) can show deep flood-depth overlays on Disaportal and soft clay or reclaimed soil underneath. Always budget ¥600,000 to ¥2 million or more as a contingency for soil reinforcement piles (Jiban Kairyo) after your ground survey—which is typically conducted only after you buy the land unless the seller consents earlier."
+      },
+      {
+        "municipality": "Yokohama / Kamakura Hillside Lots & Older Tokyo Narrow Lanes",
+        "details": "Hillside plots in Yokohama and Kanagawa often sit inside Yellow or Red Landslide Warning Zones (Dosha Saigai Keikai Kuiki) or have aging retaining walls (Yoheki) that cost millions of yen to rebuild if they fail modern standards. In older Tokyo residential wards, check carefully whether a 'bargain' lot has a narrow lane requiring a setback or lacks legal road frontage altogether (Saikenchiku Fuka—cannot be rebuilt and rarely qualifies for a normal mortgage)."
+      }
+    ],
+    "common_traps": [
+      "Ignoring soft-soil reinforcement costs until after closing: Ground surveys (Jiban Chosa) usually happen after land transfer. If soft ground requires concrete piles or ground improvement, unexpected costs of ¥500,000 to ¥2 million+ fall entirely on the buyer.",
+      "Buying a non-rebuildable lot (Saikenchiku Fuka) or overlooking setbacks: Cheap lots down narrow alleys often fail the 4-meter road / 2-meter frontage rule. Even where a setback allows rebuilding, the setback strip shrinks your usable lot area and reduces your allowed house size.",
+      "Underestimating old-house demolition and buried debris: When buying land 'as-is with an old house' (Furuya-tsuki Tochi), demolition (Kaitai) of a standard house often costs ¥1.5 million to ¥3 million—plus extra charges if old concrete foundations, septic tanks, or asbestos are discovered underground.",
+      "Missing private-road excavation consent (Kussaku Shodakusho): If your plot borders a private road (Shido), you need signed permission from the private road owners to dig up the street for water, gas, and sewer hookups—and mortgage banks often require this document before approving your loan.",
+      "Overlooking fire-zone window requirements: Many dense Kanto neighborhoods are Semi-Fireproof Zones (Jun-Boka Chiiki), which require fire-rated window sashes and exterior materials that add ¥1 million or more to custom build costs."
+    ],
+    "body_markdown": "### Pre-Purchase Kanto Land Inspection Checklist\n- **Run MLIT Disaportal first**: Check flood depth, storm surge, steep-slope landslide zones, and historical terrain (old swamps, riverbeds, or fill) at `disaportal.gsi.go.jp`.\n- **Verify road status and setbacks**: Confirm the fronting road is legally recognized (4 meters wide with 2-meter frontage), check any setback loss, and get written dig/passage consent if it is a private road (`私道`).\n- **Check zoning, height limits, and fire zones**: Confirm Building Coverage Ratio (`建ぺい率`), Floor Area Ratio (`容積率`), height limits, and whether Semi-Fireproof (`準防火地域`) rules raise construction costs.\n- **Confirm boundary markers and survey**: Ask whether an official boundary survey (`確定測量`) with neighbor sign-offs is included before closing so property lines are undisputed.\n- **Budget for hidden site work**: Set aside cash or mortgage room for ground surveys, potential soil reinforcement (`地盤改良`), utility hookups, retaining walls (`擁壁`), and old-house demolition (`解体`)."
+  },
+  "citations": [
+    {
+      "url": "https://disaportal.gsi.go.jp/",
+      "title": "MLIT / Geospatial Information Authority of Japan: National Hazard Map Portal (Overlay & Municipal Maps)",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.mlit.go.jp/jutakukentiku/house/jutakukentiku_house_tk4_000016.html",
+      "title": "MLIT: Housing Quality Assurance Act & Structural Foundation Defect Warranty Rules",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.bousai.metro.tokyo.lg.jp/",
+      "title": "Tokyo Metropolitan Government: Tokyo Bousai Hazard & Disaster Risk Portal",
+      "authority_type": "prefectural_gov",
+      "language": "bilingual"
+    },
+    {
+      "url": "https://www.toshiseibi.metro.tokyo.lg.jp/",
+      "title": "Tokyo Metropolitan Government Bureau of Urban Development: Zoning, Land Use & Building Standards",
+      "authority_type": "prefectural_gov",
+      "language": "ja"
+    }
+  ],
+  "last_verified_at": "2026-12-10"
+}

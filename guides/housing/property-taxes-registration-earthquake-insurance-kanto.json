@@ -1,0 +1,118 @@
+{
+  "slug": "property-taxes-registration-earthquake-insurance-kanto",
+  "title": "Property Taxes, Title Registration & Earthquake Insurance in Kanto",
+  "summary": "Understanding annual Fixed Asset Tax and City Planning Tax, filing to reduce one-time Real Estate Acquisition Tax, registering title with a judicial scrivener, and claiming the Earthquake Insurance tax deduction.",
+  "category": "housing",
+  "region": "kanto",
+  "scope": {
+    "country": "JP",
+    "regions": ["kanto"],
+    "prefectures": ["tokyo", "kanagawa", "saitama", "chiba"],
+    "municipalities": ["tokyo-metro", "yokohama-shi", "saitama-shi", "chiba-shi"],
+    "resident_types": ["long_term_resident", "permanent_resident", "work_visa", "spouse_visa"],
+    "life_stages": ["year_2_to_20", "homeowner", "finance"]
+  },
+  "topics": ["property-tax", "fixed-asset-tax", "acquisition-tax", "registration", "earthquake-insurance", "fire-insurance", "homeowner"],
+  "japanese_terms": [
+    {
+      "kanji": "固定資産税・都市計画税",
+      "reading": "こていしさんぜい・としけいかくぜい",
+      "romaji": "kotei shisanzei / toshi keikakuzei",
+      "english": "Fixed asset tax and city planning tax",
+      "search_query": "東京都主税局 固定資産税 都市計画税 住宅用地 特例",
+      "counter_phrase": "固定資産税の納税通知書と住宅用地の特例適用を確認したいです。",
+      "counter_phrase_english": "I would like to check my fixed asset tax payment notice and confirm that the residential land tax reduction is applied."
+    },
+    {
+      "kanji": "不動産取得税の軽減申告",
+      "reading": "ふどうさんしゅとくぜいのけいげんしんこく",
+      "romaji": "fudosan shutokuzei no keigen shinkoku",
+      "english": "Real estate acquisition tax reduction filing",
+      "search_query": "東京都主税局 不動産取得税 軽減措置 申告期限 60日",
+      "counter_phrase": "居住用住宅を購入したため、不動産取得税の軽減申告をしたいです。",
+      "counter_phrase_english": "Because I purchased a residential home, I would like to file for the real estate acquisition tax reduction."
+    },
+    {
+      "kanji": "所有権移転登記・登録免許税",
+      "reading": "しょゆうけんいてんとうき・とうろくめんきょぜい",
+      "romaji": "shoyuken iten toki / toroku menkyozei",
+      "english": "Ownership transfer registration and registration tax",
+      "search_query": "法務局 不動産登記 登録免許税 住宅用家屋証明書",
+      "counter_phrase": "登録免許税の軽減に必要な住宅用家屋証明書の取得方法を確認したいです。",
+      "counter_phrase_english": "I would like to check how to obtain the Residential House Certificate needed to reduce the registration and license tax."
+    },
+    {
+      "kanji": "地震保険料控除",
+      "reading": "じしんほけんりょうこうじょ",
+      "romaji": "jishin hokenryo kojo",
+      "english": "Earthquake insurance premium tax deduction",
+      "search_query": "国税庁 タックスアンサー 1145 地震保険料控除",
+      "counter_phrase": "年末調整で使う地震保険料控除証明書を再発行してもらえますか。",
+      "counter_phrase_english": "Could you reissue my earthquake insurance premium deduction certificate for year-end tax adjustment?"
+    },
+    {
+      "kanji": "登記識別情報通知",
+      "reading": "とうきしきべつじょうほうつうち",
+      "romaji": "toki shikibetsu joho tsuchi",
+      "english": "Property title registration identifier notice",
+      "search_query": "法務局 登記識別情報通知 紛失 保管",
+      "counter_phrase": "法務局から発行される登記識別情報通知の受け取り時期を確認したいです。",
+      "counter_phrase_english": "I would like to confirm when I will receive the registration identifier notice (title deed code) issued by the Legal Affairs Bureau."
+    }
+  ],
+  "sections": {
+    "national_framework": "Homeownership in Japan involves three distinct property taxes plus mandatory title registration and hazard insurance. First, at closing, a licensed judicial scrivener (Shihoshoshi) registers your ownership at the Legal Affairs Bureau (Homukyoku) under the Ministry of Justice (MOJ), collecting national Registration and License Tax (Toroku Menkyozei)—which drops sharply for owner-occupied homes when you submit a municipal Residential House Certificate (Jutakuyo Kaoku Shomeisho). Second, a few months after purchase, your prefecture bills a one-time Real Estate Acquisition Tax (Fudosan Shutokuzei); major reductions apply to qualifying new and resale homes (such as a ¥12 million building-value deduction for standard new builds), but you usually must file a reduction form to claim them. Third, whoever owns the property on January 1 pays annual Fixed Asset Tax (Kotei Shisanzei, standard rate 1.4%) and City Planning Tax (Toshi Keikakuzei, up to 0.3%), cushioned by residential-land reductions (1/6 of assessed value up to 200 square meters) and temporary 50% new-build house reductions for 3 years (5 years for fire-resistant buildings of 3 or more stories). Finally, standard fire insurance (Kasai Hoken) does NOT cover earthquake fires or quake collapse: under Japan's government-backed Earthquake Insurance system overseen by the Ministry of Finance (MOF), earthquake coverage must be added onto a fire policy (at 30% to 50% of the fire limit, capped at ¥50 million for buildings and ¥10 million for contents), and premiums qualify for the National Tax Agency (NTA) Earthquake Insurance Tax Deduction (No. 1145: up to ¥50,000 for income tax and ¥25,000 for resident tax).",
+    "local_lookup_playbook": "Search \"[都道府県] 不動産取得税 軽減 申告\" immediately after closing to find your prefectural tax office's filing form and deadline. For annual property taxes, note a key Kanto distinction: inside the Tokyo 23 Wards, Tokyo Metropolitan Government (Bureau of Taxation) administers Fixed Asset Tax and bills it in 4 installments starting in June; in Tokyo's western Tama cities and throughout Kanagawa, Saitama, and Chiba, your city hall bills Fixed Asset Tax while your prefecture bills the one-time Real Estate Acquisition Tax.",
+    "worked_examples": [
+      {
+        "municipality": "Tokyo 23 Wards (Tokyo Bureau of Taxation)",
+        "details": "Tokyo requests a Real Estate Acquisition Tax declaration (with residential reduction documents attached) at your local Metropolitan Tax Office (Tozei Jimusho) within 60 days of acquiring the home. Keep your annual June Fixed Asset Tax assessment breakdown (Kazei Meisaisho)—it also serves as official valuation proof for future Legal Affairs Bureau filings."
+      },
+      {
+        "municipality": "Yokohama-shi (Kanagawa) & Saitama / Chiba Cities",
+        "details": "After closing, submit Kanagawa, Saitama, or Chiba's prefectural Real Estate Acquisition Tax mitigation form to your prefectural tax office so you do not receive an unreduced tax bill 4 to 8 months later. Annual Fixed Asset Tax bills come separately from Yokohama, Saitama, or Chiba city hall each spring and can be paid via bank auto-debit, convenience store, or eLTAX QR code."
+      }
+    ],
+    "common_traps": [
+      "Ignoring the Real Estate Acquisition Tax reduction filing: Prefectural tax offices do not automatically know your home meets owner-occupied reduction rules. If you wait passively, a bill for hundreds of thousands of yen arrives months later and forces you to rush paperwork to fix or refund it.",
+      "Assuming fire insurance covers earthquake fires: Standard Japanese fire insurance explicitly excludes fires triggered by earthquakes, volcanic eruptions, or tsunamis. Always add Earthquake Insurance (Jishin Hoken) onto your fire policy and check whether water-damage coverage (Suisai) matches your local flood map.",
+      "Peeling open or losing your Title Identification Notice (Toki Shikibetsu Joho Tsuchi): The sealed 12-character code issued by the Legal Affairs Bureau is your modern property deed. It cannot be reissued if lost—store it unopened in a fireproof place and never share the concealed code.",
+      "Forgetting the Earthquake Insurance tax deduction: Insurers mail a pink or blue deduction certificate (Kojo Shomeisho) every autumn. Submit it in your employer's year-end tax adjustment (Nenmatsu Chosei) or your individual tax return (Kakutei Shinkoku) to claim up to ¥50,000 in income tax deductions.",
+      "Being surprised by the Year-4 or Year-6 tax jump: The 50% new-build Fixed Asset Tax break expires automatically after 3 years for standard wooden homes (or 5 years for fire-resistant multi-story buildings and Long-Term Quality Homes), causing your annual property tax bill to jump."
+    ],
+    "body_markdown": "### Post-Closing Tax, Title & Insurance Checklist\n- **Store your title documents safely**: Keep the sealed *Toki Shikibetsu Joho Tsuchi* from your judicial scrivener unopened and locked away—it is required when selling or refinancing.\n- **File Real Estate Acquisition Tax reduction right away**: Submit your prefectural *Fudosan Shutokuzei* mitigation form (within 60 days in Tokyo) with your purchase contract and registration records.\n- **Budget for annual spring property taxes**: Set aside funds (or set up bank auto-debit) for the 4 annual Fixed Asset and City Planning Tax installments, and plan ahead for when the 3-to-5-year new-build discount ends.\n- **Review fire and earthquake insurance**: Confirm your policy includes Earthquake Insurance (*Jishin Hoken*) and appropriate flood coverage (*Suisai*), and confirm discounts for earthquake-resistant building grades.\n- **Claim your yearly tax deduction**: Save your insurer's autumn *Jishin Hokenryo Kojo Shomeisho* and submit it during year-end tax adjustment or *Kakutei Shinkoku*."
+  },
+  "citations": [
+    {
+      "url": "https://www.tax.metro.tokyo.lg.jp/shisan/fudosan.html",
+      "title": "Tokyo Metropolitan Government Bureau of Taxation: Real Estate Acquisition Tax & Reduction Procedures",
+      "authority_type": "prefectural_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.tax.metro.tokyo.lg.jp/",
+      "title": "Tokyo Metropolitan Government Bureau of Taxation: Fixed Asset Tax & City Planning Tax Portal",
+      "authority_type": "prefectural_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://houmukyoku.moj.go.jp/",
+      "title": "Legal Affairs Bureau (MOJ): Real Estate Registration & Title Documentation Portal",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.mof.go.jp/policy/financial_system/earthquake_insurance/index.html",
+      "title": "Ministry of Finance (MOF): National Earthquake Insurance System Overview",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1145.htm",
+      "title": "National Tax Agency (NTA): Earthquake Insurance Premium Deduction (No. 1145)",
+      "authority_type": "national_gov",
+      "language": "ja"
+    }
+  ],
+  "last_verified_at": "2026-12-10"
+}

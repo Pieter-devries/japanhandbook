@@ -1,0 +1,86 @@
+{
+  "slug": "hello-work-unemployment",
+  "title": "Filing for unemployment benefits at Hello Work",
+  "japanese_title": "ハローワークでの雇用保険（失業手当）受給手続き",
+  "where_to_go": "The Hello Work office (ハローワーク / 公共職業安定所) assigned to your home address — Employment Insurance Benefits Counter (雇用保険給付課)",
+  "deadline": "Visit as soon as your former employer mails your Separation Notices (離職票-1 & 離職票-2), usually 10–14 days after your last working day. Benefits expire 1 year after your separation date",
+  "typical_fee": "Free",
+  "estimated_time": "60–120 minutes on your first visit (includes job-seeker registration + benefit eligibility interview)",
+  "what_to_bring": [
+    "Employment Insurance Separation Notices 1 and 2 (雇用保険被保険者離職票-1、離職票-2) issued by your former employer",
+    "Residence Card (在留カード) — required to verify you are legally permitted to work in Japan",
+    "My Number Card (マイナンバーカード) — OR a Juminhyo showing your number plus photo ID",
+    "2 ID photos (3.0cm × 2.4cm, front-facing upper body, taken within 3 months — some Hello Work offices waive photos if you present a My Number Card)",
+    "Your personal Japanese bank book or cash card (for Basic Allowance 基本手当 direct deposit; foreign banks and some internet banks may not be accepted — check first)",
+    "Employment Insurance Insured Person's Certificate (雇用保険被保険者証), if you have it",
+    "Personal seal (認印 — non-Shachihata), optional at most counters now but useful as backup"
+  ],
+  "steps": [
+    "Inspect the Reason for Separation (離職理由) box on Rishokuhyo-2 BEFORE handing it in: company-initiated layoff/bankruptcy (会社都合) pays faster and longer than voluntary resignation (自己都合) — if your employer marked voluntary resignation inaccurately, tell Hello Work immediately and bring supporting emails/notices.",
+    "Register as a Job Seeker (求職申込み) using the counter tablet or pre-register online via Hello Work Internet Service before arriving to cut wait time.",
+    "Submit your Rishokuhyo-1 & -2, Residence Card, My Number Card, photos, and bank details at the Employment Insurance Benefits counter (雇用保険受給資格決定).",
+    "Attend the mandatory Employment Insurance Briefing Session (雇用保険受給者初回説明会) on the date Hello Work assigns (usually 1–3 weeks later) to receive your Eligibility Certificate (雇用保険受給資格者証).",
+    "Complete the 7-day waiting period (待期期間 — applies to everyone), followed by either immediate eligibility (company-initiated separation) or the 1-month benefit restriction period (給付制限 — shortened from 2 months to 1 month for standard voluntary resignation since April 2025).",
+    "Report in person every 4 weeks on your assigned Certification Day (認定日) with proof of at least 2 qualifying job-search activities (求職活動実績) to keep benefits flowing — and ask about Education & Training Grants (教育訓練給付金) if you plan to reskill!"
+  ],
+  "counter_phrases": [
+    {
+      "situation": "At reception on your first visit with your Separation Notices",
+      "japanese": "退職したので、雇用保険の失業手当の受給手続きをしたいです。離職票を持っています。",
+      "reading": "たいしょくしたので、こようほけんのしつぎょうてあてのじゅきゅうてつづきをしたいです。りしょくひょうをもっています。",
+      "romaji": "Taishoku shita node, koyo hoken no shitsugyo teate no jukyu tetsuzuki wo shitai desu. Rishokuhyo wo motte imasu."
+    },
+    {
+      "situation": "Disputing an incorrect 'voluntary resignation' code on your Rishokuhyo",
+      "japanese": "離職票の離職理由が自己都合になっていますが、実際は会社都合（退職勧奨）でした。相談できますか。",
+      "reading": "りしょくひょうのりしょくりゆうがじこつごうになっていますが、じっさいはかいしゃつごう（たいしょくかんしょう）でした。そうだんできますか。",
+      "romaji": "Rishokuhyo no rishoku riyu ga jiko tsugo ni natte imasu ga, jissai wa kaisha tsugo (taishoku kansho) deshita. Sodan dekimasu ka."
+    },
+    {
+      "situation": "Asking if English or multilingual interpretation is available (e.g., Shinjuku/Shibuya/Yokohama)",
+      "japanese": "英語の通訳、または外国人雇用サービスセンターの案内をお願いできますか。",
+      "reading": "えいごのつうやく、またはがいこくじんこようさーびすせんたーのあんないをおねがいできますか。",
+      "romaji": "Eigo no tsuyaku, mata wa gaikokujin koyo sabisu senta no annai wo onegai dekimasu ka."
+    },
+    {
+      "situation": "Asking about the 1-month waiting rule and early re-employment bonus",
+      "japanese": "給付制限期間と、早く就職できた場合の再就職手当の条件を教えてください。",
+      "reading": "きゅうふせいげんきかんと、はやくしゅうしょくできたばあいのさいしゅうしょくてあてのじょうけんをおしえてください。",
+      "romaji": "Kyufu seigen kikan to, hayaku shushoku dekita baai no saishushoku teate no joken wo oshiete kudasai."
+    }
+  ],
+  "watch_out": [
+    "Do not wait for benefits to handle health insurance and visa notice: You have only 14 days from leaving your job to file the ISA Notification of Contracting Organization, 14 days to join National Health Insurance (or 20 days for Kyokai Kenpo Voluntary Continuation 任意継続).",
+    "Verify you meet the enrollment minimum: Standard voluntary resignation requires at least 12 months of Employment Insurance contributions in the past 2 years; company-initiated layoff/dismissal requires only 6 months in the past 1 year.",
+    "Avoid working even 1 part-time shift without declaring it: Always report any part-time work or freelance hours on your 4-week certification sheet; unreported work during benefit periods can trigger a 3x repayment penalty.",
+    "Missing your assigned Certification Day (認定日) delays payment: Unless you have a documented emergency or interview conflict approved in advance, skipping your 4-week check-in pushes that month's payout back."
+  ],
+  "related_guide_slug": "unemployment-insurance-job-loss-reskilling-kanto",
+  "citations": [
+    {
+      "url": "https://www.hellowork.mhlw.go.jp/insurance/insurance_procedure.html",
+      "title": "Hello Work (MHLW): Step-by-Step Employment Insurance Benefit Application Procedures",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.hellowork.mhlw.go.jp/insurance/insurance_benefitdays.html",
+      "title": "Hello Work (MHLW): Unemployment Benefit Duration by Separation Reason",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/koyouhoken/index_00003.html",
+      "title": "MHLW: Employment Insurance System & Waiting Period Rules",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.kyoukaikenpo.or.jp/g3/sb3270/r147/",
+      "title": "Japan Health Insurance Association (Kyokai Kenpo): Voluntary Continuation (Nin'i Keizoku) Within 20 Days",
+      "authority_type": "quasi_gov_primary",
+      "language": "ja"
+    }
+  ],
+  "last_verified_at": "2026-12-10"
+}

@@ -1,0 +1,1132 @@
+{
+  "schema_version": "1.0",
+  "verified_at": "2026-12-11",
+  "disclaimer": "Medication import classifications, gram caps, and combination-product rules can change without notice. Verify current MHLW NCD ingredient tables before traveling, check every active ingredient on your label, and never mail controlled prescriptions to Japan.",
+  "portals": {
+    "ncd_url": "https://www.ncd.mhlw.go.jp/en/application2.html",
+    "ncd_label": "MHLW Narcotics Control Department (Controlled Drugs & Permits)",
+    "yunyu_url": "https://impconf.mhlw.go.jp/aicpte/page/login.jsp?lang=en",
+    "yunyu_label": "MHLW Online Import Confirmation Portal (Yunyu Kakunin-sho)",
+    "mhlw_guide_url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/kojinyunyu/topics/tp010401-1_00001.html",
+    "mhlw_guide_label": "MHLW Personal Medicine Import Rules (1-Month Rx / 2-Month OTC)"
+  },
+  "categories": [
+    {
+      "id": "adhd",
+      "label": "ADHD & Stimulants",
+      "japanese_label": "ADHD治療薬・覚醒剤関連",
+      "description": "Strictest border rules in Japan: amphetamines are banned, lisdexamfetamine requires an advance NCD permit, and methylphenidate is capped at 2.16 g."
+    },
+    {
+      "id": "sleep-anxiety",
+      "label": "Sleep & Anxiety",
+      "japanese_label": "睡眠薬・抗不安薬（向精神薬）",
+      "description": "Benzodiazepines and Z-drugs are regulated under the MHLW Psychotropics Table with strict total mg/g limits."
+    },
+    {
+      "id": "pain-cold",
+      "label": "Pain, Cold & Sinus",
+      "japanese_label": "鎮痛薬・風邪薬・鼻炎薬",
+      "description": "Opioid narcotics, pseudoephedrine >10%, and US levmetamfetamine inhalers carry strict permit rules or bans; plain acetaminophen/ibuprofen follow OTC rules."
+    },
+    {
+      "id": "mental-chronic",
+      "label": "Mental Health & Chronic Rx",
+      "japanese_label": "抗うつ薬・慢性疾患・処方薬",
+      "description": "Most SSRIs, thyroid, diabetes, blood pressure, and asthma prescriptions allow up to a 1-month supply without advance paperwork; THC/unverified CBD are strictly prohibited."
+    },
+    {
+      "id": "allergy-gi",
+      "label": "Allergy & Stomach",
+      "japanese_label": "アレルギー・胃腸薬",
+      "description": "Plain OTC antihistamines and famotidine allow up to a 2-month supply, but '-D' sinus combos containing pseudoephedrine can trigger Stimulant Raw Material rules."
+    },
+    {
+      "id": "devices-other",
+      "label": "Injectables, Devices & Topicals",
+      "japanese_label": "自己注射・医療機器・外用薬",
+      "description": "Pre-filled self-injection pens, EpiPens, CPAP machines, and external creams follow specific 1-month, 1-device, or 24-piece MHLW limits."
+    }
+  ],
+  "verdicts": [
+    {
+      "id": "prohibited",
+      "label": "Strictly Prohibited",
+      "tone": "critical",
+      "summary": "Illegal to bring into Japan in any quantity, even with a foreign doctor's prescription."
+    },
+    {
+      "id": "advance_permit_required",
+      "label": "Advance NCD Permit Required",
+      "tone": "high",
+      "summary": "Requires prior written permission from the MHLW Narcotics Control Department (apply >=14 days before flight; never mail)."
+    },
+    {
+      "id": "psychotropic_limit",
+      "label": "Psychotropic Quantity Cap",
+      "tone": "elevated",
+      "summary": "Allowed up to the MHLW NCD total gram/mg cap AND <=1-month non-injectable supply; exceeding either requires advance documentation."
+    },
+    {
+      "id": "general_rx_one_month",
+      "label": "General Rx (<=1 Month)",
+      "tone": "low",
+      "summary": "Up to a 1-month supply allowed without advance paperwork; bringing >1 month requires an online Yunyu Kakunin-sho."
+    },
+    {
+      "id": "otc_two_months",
+      "label": "General OTC (<=2 Months)",
+      "tone": "low",
+      "summary": "Up to a 2-month supply (or <=24 external pieces) allowed without paperwork; larger supplies require a Yunyu Kakunin-sho."
+    }
+  ],
+  "entries": [
+    {
+      "id": "adderall-amphetamine",
+      "generic_name": "Amphetamine / Dextroamphetamine Mixed Salts",
+      "brand_names": ["Adderall", "Adderall XR", "Mydayis"],
+      "japanese_name": "アンフェタミン（アデロール）",
+      "category": "adhd",
+      "verdict": "prohibited",
+      "limit_summary": "0 mg allowed — completely banned under Japan's Stimulants Control Act (Kakuseizai Torishimari-ho).",
+      "action_required": "Do NOT bring Adderall into Japan under any circumstances, even with a valid overseas prescription or doctor's letter. Switch to an approved alternative (such as Concerta, atomoxetine, or guanfacine) with your prescribing doctor before traveling.",
+      "watch_out": "Carrying even a single tablet through airport customs risks arrest, detention, and deportation. Never attempt to mail it to Japan.",
+      "official_portal_url": "https://www.ncd.mhlw.go.jp/en/application2.html",
+      "related_guide_slug": "medications-prescriptions-adhd-controlled-drugs-kanto",
+      "citations": [
+        {
+          "url": "https://www.ncd.mhlw.go.jp/en/application2.html",
+          "title": "MHLW Narcotics Control Department: Importing/Exporting Controlled Medications (English)",
+          "authority_type": "national_gov",
+          "language": "en"
+        }
+      ]
+    },
+    {
+      "id": "dexedrine-dextroamphetamine",
+      "generic_name": "Dextroamphetamine / Dexamphetamine",
+      "brand_names": ["Dexedrine", "Zenzedi", "Amfexa", "Dexedrine Spansule"],
+      "japanese_name": "デキストロアンフェタミン（デキセドリン）",
+      "category": "adhd",
+      "verdict": "prohibited",
+      "limit_summary": "0 mg allowed — strictly prohibited stimulant under Japan's Stimulants Control Act.",
+      "action_required": "Leave all dextroamphetamine medications at home. Consult your home physician before departure about switching to a Japan-legal ADHD option and verify current MHLW NCD ingredient tables before traveling.",
+      "watch_out": "No import permit exists for personal travel with amphetamine or dextroamphetamine. Foreign prescriptions do not exempt you from criminal prosecution.",
+      "official_portal_url": "https://www.ncd.mhlw.go.jp/en/application2.html",
+      "related_guide_slug": "medications-prescriptions-adhd-controlled-drugs-kanto",
+      "citations": [
+        {
+          "url": "https://www.ncd.mhlw.go.jp/en/application2.html",
+          "title": "MHLW Narcotics Control Department: Importing/Exporting Controlled Medications (English)",
+          "authority_type": "national_gov",
+          "language": "en"
+        }
+      ]
+    },
+    {
+      "id": "vyvanse-lisdexamfetamine",
+      "generic_name": "Lisdexamfetamine Dimesylate",
+      "brand_names": ["Vyvanse", "Elvanse", "Tyvense", "Venvanse"],
+      "japanese_name": "リスデキサンフェタミン（ビバンセ）",
+      "category": "adhd",
+      "verdict": "advance_permit_required",
+      "limit_summary": "ANY quantity (even 1 capsule) requires advance written NCD Import/Export Permission as a Stimulants' Raw Material.",
+      "action_required": "Apply directly to the MHLW Narcotics Control Department at least 14 days before arrival with the official application form and a physician's medical certificate. Carry the approved permit and capsules personally in cabin luggage.",
+      "watch_out": "Never mail Vyvanse internationally and remember you also need an export permit if leaving Japan with leftover capsules. In Japan, domestic Vyvanse prescribing is generally restricted to pediatric/adolescent initiation.",
+      "official_portal_url": "https://www.ncd.mhlw.go.jp/en/application2.html",
+      "related_guide_slug": "medications-prescriptions-adhd-controlled-drugs-kanto",
+      "citations": [
+        {
+          "url": "https://www.ncd.mhlw.go.jp/en/application2.html",
+          "title": "MHLW Narcotics Control Department: Importing/Exporting Controlled Medications (English)",
+          "authority_type": "national_gov",
+          "language": "en"
+        }
+      ]
+    },
+    {
+      "id": "concerta-methylphenidate",
+      "generic_name": "Methylphenidate Hydrochloride (Extended Release)",
+      "brand_names": ["Concerta", "Biphentin", "Equasym XL"],
+      "japanese_name": "メチルフェニデート徐放錠（コンサータ）",
+      "category": "adhd",
+      "verdict": "psychotropic_limit",
+      "limit_summary": "Schedule I Psychotropic: up to 2.16 g (2,160 mg) total active ingredient AND <=1-month supply without advance permit.",
+      "action_required": "Multiply tablet strength (mg) by total tablet count and confirm it is <=2,160 mg AND <=1-month supply. Carry original pharmacy bottle and an English doctor's prescription letter. Exceeding 2.16 g or 1 month requires advance MHLW/NCD documentation.",
+      "watch_out": "Never mail methylphenidate into Japan. To continue Concerta locally in Japan, you must see a psychiatrist registered in the ADHD Proper Distribution Management System and obtain a Patient Card (Kanja Kado).",
+      "official_portal_url": "https://www.ncd.mhlw.go.jp/en/application2.html",
+      "related_guide_slug": "medications-prescriptions-adhd-controlled-drugs-kanto",
+      "citations": [
+        {
+          "url": "https://www.ncd.mhlw.go.jp/en/application2.html",
+          "title": "MHLW Narcotics Control Department: Importing/Exporting Controlled Medications (English)",
+          "authority_type": "national_gov",
+          "language": "en"
+        }
+      ]
+    },
+    {
+      "id": "ritalin-methylphenidate",
+      "generic_name": "Methylphenidate Hydrochloride (Immediate Release)",
+      "brand_names": ["Ritalin", "Medikinet", "Methylin"],
+      "japanese_name": "メチルフェニデート速放錠（リタリン）",
+      "category": "adhd",
+      "verdict": "psychotropic_limit",
+      "limit_summary": "Schedule I Psychotropic: up to 2.16 g (2,160 mg) total active ingredient AND <=1-month supply without advance permit.",
+      "action_required": "Confirm total methylphenidate carried (combining IR and ER tablets if both are carried) stays <=2.16 g and <=1-month supply. Carry a signed prescription and doctor's letter; verify current MHLW NCD ingredient tables before traveling.",
+      "watch_out": "Immediate-release Ritalin is NOT approved for adult ADHD treatment inside Japan (restricted to narcolepsy only). Long-term residents must transition to Concerta or non-stimulants locally.",
+      "official_portal_url": "https://www.ncd.mhlw.go.jp/en/application2.html",
+      "related_guide_slug": "medications-prescriptions-adhd-controlled-drugs-kanto",
+      "citations": [
+        {
+          "url": "https://www.ncd.mhlw.go.jp/en/application2.html",
+          "title": "MHLW Narcotics Control Department: Importing/Exporting Controlled Medications (English)",
+          "authority_type": "national_gov",
+          "language": "en"
+        }
+      ]
+    },
+    {
+      "id": "strattera-atomoxetine",
+      "generic_name": "Atomoxetine Hydrochloride",
+      "brand_names": ["Strattera", "Axepta"],
+      "japanese_name": "アトモキセチン（ストラテラ）",
+      "category": "adhd",
+      "verdict": "general_rx_one_month",
+      "limit_summary": "Non-stimulant general Rx: up to a 1-month supply without Yunyu Kakunin-sho; >1 month requires online Yunyu Kakunin-sho.",
+      "action_required": "Pack up to 1 month in original labeled containers with a copy of your prescription. If bringing >1 month for relocation, apply free online at impconf.mhlw.go.jp 2-3 weeks before flying.",
+      "watch_out": "Atomoxetine is available as a generic in Japan and skips the Concerta Patient Card registry. Ask for generic atomoxetine at Japanese pharmacies to avoid the October 2024 brand-name surcharge.",
+      "official_portal_url": "https://impconf.mhlw.go.jp/aicpte/page/login.jsp?lang=en",
+      "related_guide_slug": "medications-prescriptions-adhd-controlled-drugs-kanto",
+      "citations": [
+        {
+          "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/kojinyunyu/topics/tp010401-1_00001.html",
+          "title": "MHLW: Bringing Medicines for Personal Use into Japan (Yunyu Kakunin-sho)",
+          "authority_type": "national_gov",
+          "language": "en"
+        },
+        {
+          "url": "https://impconf.mhlw.go.jp/aicpte/page/login.jsp?lang=en",
+          "title": "MHLW: Online Application Portal for Medicine Import Confirmation",
+          "authority_type": "national_gov",
+          "language": "en"
+        }
+      ]
+    },
+    {
+      "id": "intuniv-guanfacine",
+      "generic_name": "Guanfacine Extended Release",
+      "brand_names": ["Intuniv", "Tenex"],
+      "japanese_name": "グアンファシン（インチュニブ）",
+      "category": "adhd",
+      "verdict": "general_rx_one_month",
+      "limit_summary": "Non-stimulant general Rx: up to a 1-month supply without Yunyu Kakunin-sho; >1 month requires online Yunyu Kakunin-sho.",
+      "action_required": "Carry up to a 1-month supply in original packaging with your prescription, or apply online for a Yunyu Kakunin-sho at impconf.mhlw.go.jp for larger relocation supplies.",
+      "watch_out": "Do not abruptly stop guanfacine due to rebound blood-pressure risk — line up a Japanese psychiatrist before your supply runs low.",
+      "official_portal_url": "https://impconf.mhlw.go.jp/aicpte/page/login.jsp?lang=en",
+      "related_guide_slug": "medications-prescriptions-adhd-controlled-drugs-kanto",
+      "citations": [
+        {
+          "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/kojinyunyu/topics/tp010401-1_00001.html",
+          "title": "MHLW: Bringing Medicines for Personal Use into Japan (Yunyu Kakunin-sho)",
+          "authority_type": "national_gov",
+          "language": "en"
+        },
+        {
+          "url": "https://impconf.mhlw.go.jp/aicpte/page/login.jsp?lang=en",
+          "title": "MHLW: Online Application Portal for Medicine Import Confirmation",
+          "authority_type": "national_gov",
+          "language": "en"
+        }
+      ]
+    },
+    {
+      "id": "ambien-zolpidem",
+      "generic_name": "Zolpidem Tartrate",
+      "brand_names": ["Ambien", "Ambien CR", "Stilnox", "Myslee"],
+      "japanese_name": "ゾルピデム（マイスリー・アンビエン）",
+      "category": "sleep-anxiety",
+      "verdict": "psychotropic_limit",
+      "limit_summary": "Schedule III Psychotropic: up to 300 mg total active ingredient AND <=1-month supply without advance certificate.",
+      "action_required": "Count total milligrams (for example, 30 tablets x 10 mg = 300 mg). Keep inside original pharmacy bottle with prescription. Exceeding 300 mg or a 1-month supply requires a physician's certificate / MHLW import confirmation.",
+      "watch_out": "Even 31 tablets of 10 mg (310 mg) exceeds the 300 mg psychotropic cap. Never mail sleeping pills to Japan.",
+      "official_portal_url": "https://www.ncd.mhlw.go.jp/en/application2.html",
+      "related_guide_slug": "medications-prescriptions-adhd-controlled-drugs-kanto",
+      "citations": [
+        {
+          "url": "https://www.ncd.mhlw.go.jp/en/application2.html",
+          "title": "MHLW Narcotics Control Department: Importing/Exporting Controlled Medications (English)",
+          "authority_type": "national_gov",
+          "language": "en"
+        }
+      ]
+    },
+    {
+      "id": "xanax-alprazolam",
+      "generic_name": "Alprazolam",
+      "brand_names": ["Xanax", "Solanax", "Constan", "Kalma"],
+      "japanese_name": "アルプラゾラム（ソラナックス・コンスタン・ザナックス）",
+      "category": "sleep-anxiety",
+      "verdict": "psychotropic_limit",
+      "limit_summary": "Schedule III Psychotropic: up to 72 mg total active ingredient AND <=1-month supply without advance certificate.",
+      "action_required": "Calculate tablet strength x count (e.g., 72 tablets of 1 mg or 144 tablets of 0.5 mg = 72 mg) and confirm <=1-month supply. Carry original labeled bottle and prescription; verify current MHLW NCD ingredient tables before traveling.",
+      "watch_out": "Higher-dose 2 mg tablets reach 72 mg in just 36 tablets. Carrying over 72 mg without a doctor's certificate/MHLW confirmation violates the Narcotics and Psychotropics Control Act.",
+      "official_portal_url": "https://www.ncd.mhlw.go.jp/en/application2.html",
+      "related_guide_slug": "medications-prescriptions-adhd-controlled-drugs-kanto",
+      "citations": [
+        {
+          "url": "https://www.ncd.mhlw.go.jp/en/application2.html",
+          "title": "MHLW Narcotics Control Department: Importing/Exporting Controlled Medications (English)",
+          "authority_type": "national_gov",
+          "language": "en"
+        }
+      ]
+    },
+    {
+      "id": "valium-diazepam",
+      "generic_name": "Diazepam",
+      "brand_names": ["Valium", "Cercine", "Horizon", "Antenex"],
+      "japanese_name": "ジアゼパム（セルシン・ホリゾン・バリウム）",
+      "category": "sleep-anxiety",
+      "verdict": "psychotropic_limit",
+      "limit_summary": "Schedule III Psychotropic: up to 1.2 g (1,200 mg) total active ingredient AND <=1-month non-injectable supply.",
+      "action_required": "Confirm total oral tablets are <=1,200 mg AND <=1-month supply. Carry original pharmacy packaging and prescription letter. Any injectable diazepam requires advance documentation.",
+      "watch_out": "Do not pack loose tablets in unmarked pill organizers without your original pharmacy label and prescription copy.",
+      "official_portal_url": "https://www.ncd.mhlw.go.jp/en/application2.html",
+      "related_guide_slug": "medications-prescriptions-adhd-controlled-drugs-kanto",
+      "citations": [
+        {
+          "url": "https://www.ncd.mhlw.go.jp/en/application2.html",
+          "title": "MHLW Narcotics Control Department: Importing/Exporting Controlled Medications (English)",
+          "authority_type": "national_gov",
+          "language": "en"
+        }
+      ]
+    },
+    {
+      "id": "ativan-lorazepam",
+      "generic_name": "Lorazepam",
+      "brand_names": ["Ativan", "Wypax", "Tavor", "Temesta"],
+      "japanese_name": "ロラゼパム（ワイパックス・アティバン）",
+      "category": "sleep-anxiety",
+      "verdict": "psychotropic_limit",
+      "limit_summary": "Schedule III Psychotropic: up to 90 mg total active ingredient AND <=1-month non-injectable supply.",
+      "action_required": "Confirm total dose stays <=90 mg (e.g., 90 x 1 mg tablets) AND <=1-month supply. Carry original prescription packaging and a doctor's letter if approaching the cap.",
+      "watch_out": "In Japan, benzodiazepine prescriptions are commonly capped at 30 days per clinic visit with zero refill prescriptions.",
+      "official_portal_url": "https://www.ncd.mhlw.go.jp/en/application2.html",
+      "related_guide_slug": "medications-prescriptions-adhd-controlled-drugs-kanto",
+      "citations": [
+        {
+          "url": "https://www.ncd.mhlw.go.jp/en/application2.html",
+          "title": "MHLW Narcotics Control Department: Importing/Exporting Controlled Medications (English)",
+          "authority_type": "national_gov",
+          "language": "en"
+        }
+      ]
+    },
+    {
+      "id": "klonopin-clonazepam",
+      "generic_name": "Clonazepam",
+      "brand_names": ["Klonopin", "Rivotril", "Landsen"],
+      "japanese_name": "クロナゼパム（リボトリール・ランドセン・クロノピン）",
+      "category": "sleep-anxiety",
+      "verdict": "psychotropic_limit",
+      "limit_summary": "Schedule III Psychotropic: up to 180 mg total active ingredient AND <=1-month supply without advance certificate.",
+      "action_required": "Confirm total milligrams are <=180 mg AND <=1-month supply. Bring original pharmacy bottle and prescription; if carrying more than 180 mg or >1 month, obtain advance documentation before departure.",
+      "watch_out": "Never mail clonazepam to Japan; postal customs strictly intercepts psychotropic shipments.",
+      "official_portal_url": "https://www.ncd.mhlw.go.jp/en/application2.html",
+      "related_guide_slug": "medications-prescriptions-adhd-controlled-drugs-kanto",
+      "citations": [
+        {
+          "url": "https://www.ncd.mhlw.go.jp/en/application2.html",
+          "title": "MHLW Narcotics Control Department: Importing/Exporting Controlled Medications (English)",
+          "authority_type": "national_gov",
+          "language": "en"
+        }
+      ]
+    },
+    {
+      "id": "provigil-modafinil",
+      "generic_name": "Modafinil",
+      "brand_names": ["Provigil", "Modiodal", "Modalert"],
+      "japanese_name": "モダフィニル（モディオダール・プロビジル）",
+      "category": "sleep-anxiety",
+      "verdict": "psychotropic_limit",
+      "limit_summary": "Schedule I Psychotropic: up to 6 g (6,000 mg) total active ingredient AND <=1-month supply without advance certificate.",
+      "action_required": "Confirm total active ingredient is <=6,000 mg (e.g., 30 tablets x 200 mg) AND <=1-month supply. Carry original prescription and doctor's letter stating your diagnosis.",
+      "watch_out": "Armodafinil is NOT approved domestically in Japan and modafinil domestic prescribing is tightly restricted to narcolepsy/sleep apnea specialists. Never mail modafinil into Japan.",
+      "official_portal_url": "https://www.ncd.mhlw.go.jp/en/application2.html",
+      "related_guide_slug": "medications-prescriptions-adhd-controlled-drugs-kanto",
+      "citations": [
+        {
+          "url": "https://www.ncd.mhlw.go.jp/en/application2.html",
+          "title": "MHLW Narcotics Control Department: Importing/Exporting Controlled Medications (English)",
+          "authority_type": "national_gov",
+          "language": "en"
+        }
+      ]
+    },
+    {
+      "id": "halcion-triazolam",
+      "generic_name": "Triazolam",
+      "brand_names": ["Halcion"],
+      "japanese_name": "トリアゾラム（ハルシオン）",
+      "category": "sleep-anxiety",
+      "verdict": "psychotropic_limit",
+      "limit_summary": "Schedule III Psychotropic: up to 15 mg total active ingredient AND <=1-month supply without advance certificate.",
+      "action_required": "Verify total dose is <=15 mg (e.g., 60 tablets x 0.25 mg = 15 mg) AND <=1-month supply. Keep in original pharmacy container with prescription copy.",
+      "watch_out": "The 15 mg ceiling is very small compared to other sleep aids — double-check tablet strength before packing.",
+      "official_portal_url": "https://www.ncd.mhlw.go.jp/en/application2.html",
+      "related_guide_slug": "medications-prescriptions-adhd-controlled-drugs-kanto",
+      "citations": [
+        {
+          "url": "https://www.ncd.mhlw.go.jp/en/application2.html",
+          "title": "MHLW Narcotics Control Department: Importing/Exporting Controlled Medications (English)",
+          "authority_type": "national_gov",
+          "language": "en"
+        }
+      ]
+    },
+    {
+      "id": "depas-etizolam",
+      "generic_name": "Etizolam",
+      "brand_names": ["Depas", "Etilaam"],
+      "japanese_name": "エチゾラム（デパス）",
+      "category": "sleep-anxiety",
+      "verdict": "psychotropic_limit",
+      "limit_summary": "Schedule III Psychotropic: up to 90 mg total active ingredient AND <=1-month supply without advance certificate.",
+      "action_required": "Confirm total milligrams are <=90 mg AND <=1-month supply. Carry prescription documentation if entering or leaving Japan.",
+      "watch_out": "Etizolam was scheduled as a psychotropic in Japan in 2016 and cannot be mailed internationally.",
+      "official_portal_url": "https://www.ncd.mhlw.go.jp/en/application2.html",
+      "related_guide_slug": "medications-prescriptions-adhd-controlled-drugs-kanto",
+      "citations": [
+        {
+          "url": "https://www.ncd.mhlw.go.jp/en/application2.html",
+          "title": "MHLW Narcotics Control Department: Importing/Exporting Controlled Medications (English)",
+          "authority_type": "national_gov",
+          "language": "en"
+        }
+      ]
+    },
+    {
+      "id": "restoril-temazepam",
+      "generic_name": "Temazepam",
+      "brand_names": ["Restoril", "Normison", "Temaze"],
+      "japanese_name": "テマゼパム（レストリル）",
+      "category": "sleep-anxiety",
+      "verdict": "psychotropic_limit",
+      "limit_summary": "Schedule III Psychotropic: up to 900 mg total active ingredient AND <=1-month supply without advance certificate.",
+      "action_required": "Confirm total milligrams are <=900 mg (e.g., 30 capsules x 30 mg) AND <=1-month supply. Carry original pharmacy bottle and prescription.",
+      "watch_out": "Temazepam is not commonly prescribed in Japan — discuss local sleep-medicine alternatives with a Japanese clinic if staying long-term.",
+      "official_portal_url": "https://www.ncd.mhlw.go.jp/en/application2.html",
+      "related_guide_slug": "medications-prescriptions-adhd-controlled-drugs-kanto",
+      "citations": [
+        {
+          "url": "https://www.ncd.mhlw.go.jp/en/application2.html",
+          "title": "MHLW Narcotics Control Department: Importing/Exporting Controlled Medications (English)",
+          "authority_type": "national_gov",
+          "language": "en"
+        }
+      ]
+    },
+    {
+      "id": "melatonin",
+      "generic_name": "Melatonin",
+      "brand_names": ["Melatonin", "Circadin", "Natrol Melatonin"],
+      "japanese_name": "メラトニン（メラトベル等）",
+      "category": "sleep-anxiety",
+      "verdict": "general_rx_one_month",
+      "limit_summary": "Regulated as a pharmaceutical in Japan: up to a 1-month supply without Yunyu Kakunin-sho (NOT a 2-month OTC supplement).",
+      "action_required": "Bring no more than a 1-month supply (e.g., 30 tablets) in original packaging without paperwork, or apply for a Yunyu Kakunin-sho at impconf.mhlw.go.jp for larger supplies.",
+      "watch_out": "Even though melatonin is sold OTC as a dietary supplement in the US and Canada, Japan classifies it as a regulated drug and large 120-count bottles can be stopped at customs without a Yunyu Kakunin-sho.",
+      "official_portal_url": "https://impconf.mhlw.go.jp/aicpte/page/login.jsp?lang=en",
+      "related_guide_slug": "dentists-prescriptions-checkups-importing-medicine-kanto",
+      "citations": [
+        {
+          "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/kojinyunyu/topics/tp010401-1_00001.html",
+          "title": "MHLW: Bringing Medicines for Personal Use into Japan (Yunyu Kakunin-sho)",
+          "authority_type": "national_gov",
+          "language": "en"
+        }
+      ]
+    },
+    {
+      "id": "vicks-levmetamfetamine",
+      "generic_name": "Levmetamfetamine (L-desoxyephedrine)",
+      "brand_names": ["Vicks VapoInhaler (US version)", "Vicks Sinex Inhaler (US)", "Store-brand Levmetamfetamine Nasal Inhaler"],
+      "japanese_name": "レブメタンフェタミン（米国版ヴィックス鼻腔吸入器）",
+      "category": "pain-cold",
+      "verdict": "prohibited",
+      "limit_summary": "0 mg allowed — strictly prohibited under Japan's Stimulants Control Act (methamphetamine isomer).",
+      "action_required": "Check the Drug Facts label of any US nasal decongestant inhaler before packing. If it lists 'levmetamfetamine' or 'l-desoxyephedrine', leave it at home completely.",
+      "watch_out": "Many travelers assume Vicks inhalers are harmless OTC items. Menthol/camphor-only Vicks inhalers (common in UK/EU/Asia) do not contain levmetamfetamine, so always check the exact active ingredient panel.",
+      "official_portal_url": "https://www.ncd.mhlw.go.jp/en/application2.html",
+      "related_guide_slug": "dentists-prescriptions-checkups-importing-medicine-kanto",
+      "citations": [
+        {
+          "url": "https://www.ncd.mhlw.go.jp/en/application2.html",
+          "title": "MHLW Narcotics Control Department: Importing/Exporting Controlled Medications (English)",
+          "authority_type": "national_gov",
+          "language": "en"
+        }
+      ]
+    },
+    {
+      "id": "sudafed-pseudoephedrine",
+      "generic_name": "Pseudoephedrine Hydrochloride (>10% Concentration)",
+      "brand_names": ["Sudafed", "Actifed", "Claritin-D", "Zyrtec-D", "Allegra-D", "Advil Cold & Sinus", "Aleve-D", "Aleve-D Sinus & Cold", "Tylenol Cold & Sinus", "Tylenol Cold"],
+      "japanese_name": "プソイドエフェドリン（スダフェド等・10%超は覚醒剤原料）",
+      "category": "pain-cold",
+      "verdict": "advance_permit_required",
+      "limit_summary": "Products containing >10% pseudoephedrine (or >10% ephedrine) are Stimulants' Raw Materials requiring advance NCD permission.",
+      "action_required": "Avoid packing US/overseas Sudafed or '-D' decongestants. If medically necessary and concentration exceeds 10%, obtain advance written NCD permission before traveling; verify exact ingredient percentage and current MHLW NCD tables.",
+      "watch_out": "High-strength 30 mg–120 mg Sudafed tablets frequently exceed 10% active ingredient by tablet weight. Japanese drugstores sell legal local sinus medicines such as Pabron or Contac.",
+      "official_portal_url": "https://www.ncd.mhlw.go.jp/en/application2.html",
+      "related_guide_slug": "dentists-prescriptions-checkups-importing-medicine-kanto",
+      "citations": [
+        {
+          "url": "https://www.ncd.mhlw.go.jp/en/application2.html",
+          "title": "MHLW Narcotics Control Department: Importing/Exporting Controlled Medications (English)",
+          "authority_type": "national_gov",
+          "language": "en"
+        }
+      ]
+    },
+    {
+      "id": "codeine",
+      "generic_name": "Codeine / Dihydrocodeine (>1% Concentration)",
+      "brand_names": ["Tylenol with Codeine", "Tylenol 3", "Tylenol #3", "Tylenol No. 3", "Co-codamol", "Panadeine", "Nurofen Plus", "Solpadeine"],
+      "japanese_name": "コデイン・ジヒドロコデイン（1%超は麻薬）",
+      "category": "pain-cold",
+      "verdict": "advance_permit_required",
+      "limit_summary": "Narcotic when concentration exceeds 1% (or >10 mg/g) — requires advance written NCD Import/Export Permission.",
+      "action_required": "Apply to the MHLW Narcotics Control Department at least 14 days before flying with the official form and physician's medical certificate if your painkiller contains >1% codeine. Never mail codeine products.",
+      "watch_out": "Even low-dose OTC codeine combo tablets from the UK, Australia, or Canada can exceed 1% concentration by tablet weight. Verify current MHLW NCD ingredient tables before traveling, or switch to plain acetaminophen/ibuprofen.",
+      "official_portal_url": "https://www.ncd.mhlw.go.jp/en/application2.html",
+      "related_guide_slug": "dentists-prescriptions-checkups-importing-medicine-kanto",
+      "citations": [
+        {
+          "url": "https://www.ncd.mhlw.go.jp/en/application2.html",
+          "title": "MHLW Narcotics Control Department: Importing/Exporting Controlled Medications (English)",
+          "authority_type": "national_gov",
+          "language": "en"
+        }
+      ]
+    },
+    {
+      "id": "oxycodone",
+      "generic_name": "Oxycodone Hydrochloride",
+      "brand_names": ["OxyContin", "Percocet", "Endone", "Roxicodone"],
+      "japanese_name": "オキシコドン（オキシコンチン・パーコセット）",
+      "category": "pain-cold",
+      "verdict": "advance_permit_required",
+      "limit_summary": "Strict Narcotic: ANY quantity requires advance written NCD Import/Export Permission.",
+      "action_required": "Submit the official NCD narcotics import application and doctor's medical certificate at least 14 days prior to arrival (earlier around New Year). Carry personally in cabin baggage with the approved certificate.",
+      "watch_out": "Importing or exporting even one tablet without prior NCD written approval is a serious criminal offense. Mailing narcotics is strictly prohibited.",
+      "official_portal_url": "https://www.ncd.mhlw.go.jp/en/application2.html",
+      "related_guide_slug": "medications-prescriptions-adhd-controlled-drugs-kanto",
+      "citations": [
+        {
+          "url": "https://www.ncd.mhlw.go.jp/en/application2.html",
+          "title": "MHLW Narcotics Control Department: Importing/Exporting Controlled Medications (English)",
+          "authority_type": "national_gov",
+          "language": "en"
+        }
+      ]
+    },
+    {
+      "id": "morphine",
+      "generic_name": "Morphine Sulfate",
+      "brand_names": ["MS Contin", "Oramorph", "Kadian", "Sevredol"],
+      "japanese_name": "モルヒネ（MSコンチン）",
+      "category": "pain-cold",
+      "verdict": "advance_permit_required",
+      "limit_summary": "Strict Narcotic: ANY quantity requires advance written NCD Import/Export Permission.",
+      "action_required": "Apply to the MHLW Narcotics Control Department at least 14 days ahead with your physician's medical certificate detailing diagnosis, dosage, and travel dates. Obtain an export permit too if departing with unused doses.",
+      "watch_out": "Must be carried personally by the patient — cannot be shipped via courier or carried by a companion without formal authorization.",
+      "official_portal_url": "https://www.ncd.mhlw.go.jp/en/application2.html",
+      "related_guide_slug": "medications-prescriptions-adhd-controlled-drugs-kanto",
+      "citations": [
+        {
+          "url": "https://www.ncd.mhlw.go.jp/en/application2.html",
+          "title": "MHLW Narcotics Control Department: Importing/Exporting Controlled Medications (English)",
+          "authority_type": "national_gov",
+          "language": "en"
+        }
+      ]
+    },
+    {
+      "id": "fentanyl",
+      "generic_name": "Fentanyl",
+      "brand_names": ["Duragesic", "Durogesic", "Actiq", "Abstral"],
+      "japanese_name": "フェンタニル（デュロテップMTパッチ等）",
+      "category": "pain-cold",
+      "verdict": "advance_permit_required",
+      "limit_summary": "Strict Narcotic: ANY quantity (including transdermal patches) requires advance written NCD Import/Export Permission.",
+      "action_required": "Submit the NCD narcotics import/export application with a signed physician's medical certificate at least 14 days before your flight. Present the approved paper certificate at customs.",
+      "watch_out": "Transdermal patches are controlled under the exact same Narcotics law as tablets — count every patch (including one worn on the skin) accurately on your application.",
+      "official_portal_url": "https://www.ncd.mhlw.go.jp/en/application2.html",
+      "related_guide_slug": "medications-prescriptions-adhd-controlled-drugs-kanto",
+      "citations": [
+        {
+          "url": "https://www.ncd.mhlw.go.jp/en/application2.html",
+          "title": "MHLW Narcotics Control Department: Importing/Exporting Controlled Medications (English)",
+          "authority_type": "national_gov",
+          "language": "en"
+        }
+      ]
+    },
+    {
+      "id": "tramadol",
+      "generic_name": "Tramadol Hydrochloride",
+      "brand_names": ["Ultram", "Tramal", "Tramcet", "Zydol"],
+      "japanese_name": "トラマドール（トラマール・トラムセット）",
+      "category": "pain-cold",
+      "verdict": "general_rx_one_month",
+      "limit_summary": "Not classified as a Narcotic on MHLW traveler tables: up to a 1-month Rx supply without Yunyu Kakunin-sho (>1 month requires Yunyu Kakunin-sho).",
+      "action_required": "Confirm your product contains ONLY tramadol (or tramadol + acetaminophen) with zero codeine or other narcotics. Carry original pharmacy bottle and prescription; apply at impconf.mhlw.go.jp if bringing >1 month.",
+      "watch_out": "Because opioid rules are frequently confused at borders, carry an English doctor's letter and verify current MHLW NCD ingredient tables before traveling.",
+      "official_portal_url": "https://impconf.mhlw.go.jp/aicpte/page/login.jsp?lang=en",
+      "related_guide_slug": "dentists-prescriptions-checkups-importing-medicine-kanto",
+      "citations": [
+        {
+          "url": "https://www.ncd.mhlw.go.jp/en/application2.html",
+          "title": "MHLW Narcotics Control Department: Importing/Exporting Controlled Medications (English)",
+          "authority_type": "national_gov",
+          "language": "en"
+        },
+        {
+          "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/kojinyunyu/topics/tp010401-1_00001.html",
+          "title": "MHLW: Bringing Medicines for Personal Use into Japan (Yunyu Kakunin-sho)",
+          "authority_type": "national_gov",
+          "language": "en"
+        }
+      ]
+    },
+    {
+      "id": "tylenol-acetaminophen",
+      "generic_name": "Acetaminophen / Paracetamol (Plain)",
+      "brand_names": ["Tylenol", "Panadol", "Calonal"],
+      "japanese_name": "アセトアミノフェン（タイレノール・カロナール）",
+      "category": "pain-cold",
+      "verdict": "otc_two_months",
+      "limit_summary": "General OTC: up to a 2-month personal supply without Yunyu Kakunin-sho.",
+      "action_required": "Keep plain acetaminophen/paracetamol in original labeled retail packaging. If bringing >2 months, apply online for a Yunyu Kakunin-sho at impconf.mhlw.go.jp.",
+      "watch_out": "Watch out for multi-symptom versions! 'Tylenol Cold & Sinus' may contain pseudoephedrine and 'Tylenol with Codeine' is a narcotic.",
+      "official_portal_url": "https://impconf.mhlw.go.jp/aicpte/page/login.jsp?lang=en",
+      "related_guide_slug": "dentists-prescriptions-checkups-importing-medicine-kanto",
+      "citations": [
+        {
+          "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/kojinyunyu/topics/tp010401-1_00001.html",
+          "title": "MHLW: Bringing Medicines for Personal Use into Japan (Yunyu Kakunin-sho)",
+          "authority_type": "national_gov",
+          "language": "en"
+        }
+      ]
+    },
+    {
+      "id": "advil-ibuprofen",
+      "generic_name": "Ibuprofen (Plain)",
+      "brand_names": ["Advil", "Motrin", "Nurofen", "EVE"],
+      "japanese_name": "イブプロフェン（アドビル・イブ・リングルアイビー）",
+      "category": "pain-cold",
+      "verdict": "otc_two_months",
+      "limit_summary": "General OTC: up to a 2-month personal supply without Yunyu Kakunin-sho (1-month limit if prescription strength such as 600–800 mg).",
+      "action_required": "Bring plain 200 mg OTC ibuprofen in original packaging up to a 2-month supply. For prescription 600–800 mg bottles, treat as 1-month Rx limit.",
+      "watch_out": "Avoid 'Advil Cold & Sinus' (pseudoephedrine) or 'Nurofen Plus' (codeine), which trigger strict NCD rules.",
+      "official_portal_url": "https://impconf.mhlw.go.jp/aicpte/page/login.jsp?lang=en",
+      "related_guide_slug": "dentists-prescriptions-checkups-importing-medicine-kanto",
+      "citations": [
+        {
+          "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/kojinyunyu/topics/tp010401-1_00001.html",
+          "title": "MHLW: Bringing Medicines for Personal Use into Japan (Yunyu Kakunin-sho)",
+          "authority_type": "national_gov",
+          "language": "en"
+        }
+      ]
+    },
+    {
+      "id": "aleve-naproxen",
+      "generic_name": "Naproxen Sodium",
+      "brand_names": ["Aleve", "Naprosyn", "Naprogesic"],
+      "japanese_name": "ナプロキセン（アリーブ・ナイキサン）",
+      "category": "pain-cold",
+      "verdict": "otc_two_months",
+      "limit_summary": "General OTC (220 mg): up to a 2-month supply; prescription strength (500 mg) follows the 1-month Rx limit.",
+      "action_required": "Carry in original labeled bottle. Apply for a Yunyu Kakunin-sho at impconf.mhlw.go.jp if bringing more than a 2-month OTC supply (or >1 month for Rx strength).",
+      "watch_out": "Check for 'Aleve-D Sinus & Cold' — it contains pseudoephedrine and may be restricted.",
+      "official_portal_url": "https://impconf.mhlw.go.jp/aicpte/page/login.jsp?lang=en",
+      "related_guide_slug": "dentists-prescriptions-checkups-importing-medicine-kanto",
+      "citations": [
+        {
+          "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/kojinyunyu/topics/tp010401-1_00001.html",
+          "title": "MHLW: Bringing Medicines for Personal Use into Japan (Yunyu Kakunin-sho)",
+          "authority_type": "national_gov",
+          "language": "en"
+        }
+      ]
+    },
+    {
+      "id": "zoloft-sertraline",
+      "generic_name": "Sertraline Hydrochloride",
+      "brand_names": ["Zoloft", "Lustral", "Jzoloft"],
+      "japanese_name": "セルトラリン（ジェイゾロフト・ゾロフト）",
+      "category": "mental-chronic",
+      "verdict": "general_rx_one_month",
+      "limit_summary": "General Rx (SSRI — not on Psychotropics Table): up to a 1-month supply without paperwork; >1 month requires online Yunyu Kakunin-sho.",
+      "action_required": "Carry up to 1 month in original pharmacy bottle with prescription. For a 2-3 month bridge while settling in Japan, submit a free Yunyu Kakunin-sho online at impconf.mhlw.go.jp 2-3 weeks before flying.",
+      "watch_out": "Sertraline (Jzoloft and generics) is widely prescribed in Japan and qualifies for the 10% psychiatric copay program (Jiritsu Shien Iryo).",
+      "official_portal_url": "https://impconf.mhlw.go.jp/aicpte/page/login.jsp?lang=en",
+      "related_guide_slug": "disability-certificate-mental-health-benefits-kanto",
+      "citations": [
+        {
+          "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/kojinyunyu/topics/tp010401-1_00001.html",
+          "title": "MHLW: Bringing Medicines for Personal Use into Japan (Yunyu Kakunin-sho)",
+          "authority_type": "national_gov",
+          "language": "en"
+        },
+        {
+          "url": "https://impconf.mhlw.go.jp/aicpte/page/login.jsp?lang=en",
+          "title": "MHLW: Online Application Portal for Medicine Import Confirmation",
+          "authority_type": "national_gov",
+          "language": "en"
+        }
+      ]
+    },
+    {
+      "id": "lexapro-escitalopram",
+      "generic_name": "Escitalopram Oxalate",
+      "brand_names": ["Lexapro", "Cipralex", "Lexapro JP"],
+      "japanese_name": "エスシタロプラム（レクサプロ）",
+      "category": "mental-chronic",
+      "verdict": "general_rx_one_month",
+      "limit_summary": "General Rx (SSRI): up to a 1-month supply without paperwork; >1 month requires online Yunyu Kakunin-sho.",
+      "action_required": "Keep in original pharmacy packaging with your prescription. Apply at impconf.mhlw.go.jp if carrying >1 month.",
+      "watch_out": "Escitalopram is approved in Japan up to 20 mg/day; bring an English summary of your history to speed up your first Kanto clinic intake.",
+      "official_portal_url": "https://impconf.mhlw.go.jp/aicpte/page/login.jsp?lang=en",
+      "related_guide_slug": "disability-certificate-mental-health-benefits-kanto",
+      "citations": [
+        {
+          "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/kojinyunyu/topics/tp010401-1_00001.html",
+          "title": "MHLW: Bringing Medicines for Personal Use into Japan (Yunyu Kakunin-sho)",
+          "authority_type": "national_gov",
+          "language": "en"
+        }
+      ]
+    },
+    {
+      "id": "prozac-fluoxetine",
+      "generic_name": "Fluoxetine Hydrochloride",
+      "brand_names": ["Prozac", "Sarafem", "Lovan"],
+      "japanese_name": "フルオキセチン（プロザック・日本未承認）",
+      "category": "mental-chronic",
+      "verdict": "general_rx_one_month",
+      "limit_summary": "General Rx (SSRI): up to a 1-month supply without paperwork; >1 month requires online Yunyu Kakunin-sho.",
+      "action_required": "You may legally bring up to 1 month (or longer with an approved Yunyu Kakunin-sho at impconf.mhlw.go.jp) for personal use with your prescription.",
+      "watch_out": "Fluoxetine is NOT approved for domestic prescription at Japanese pharmacies. Long-term residents must plan ahead with their doctor to either apply for legal personal import or transition to a Japan-approved SSRI.",
+      "official_portal_url": "https://impconf.mhlw.go.jp/aicpte/page/login.jsp?lang=en",
+      "related_guide_slug": "mental-health-emergencies-ambulance-kanto",
+      "citations": [
+        {
+          "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/kojinyunyu/topics/tp010401-1_00001.html",
+          "title": "MHLW: Bringing Medicines for Personal Use into Japan (Yunyu Kakunin-sho)",
+          "authority_type": "national_gov",
+          "language": "en"
+        },
+        {
+          "url": "https://impconf.mhlw.go.jp/aicpte/page/login.jsp?lang=en",
+          "title": "MHLW: Online Application Portal for Medicine Import Confirmation",
+          "authority_type": "national_gov",
+          "language": "en"
+        }
+      ]
+    },
+    {
+      "id": "wellbutrin-bupropion",
+      "generic_name": "Bupropion Hydrochloride",
+      "brand_names": ["Wellbutrin", "Wellbutrin XL", "Zyban", "Elontril"],
+      "japanese_name": "ブプロピオン（ウェルブトリン・日本未承認）",
+      "category": "mental-chronic",
+      "verdict": "general_rx_one_month",
+      "limit_summary": "General Rx: up to a 1-month supply without paperwork; >1 month requires online Yunyu Kakunin-sho.",
+      "action_required": "Bring up to 1 month in original pharmacy containers with prescription, or submit a Yunyu Kakunin-sho at impconf.mhlw.go.jp 2-3 weeks ahead for multi-month stays.",
+      "watch_out": "Bupropion is NOT approved for domestic prescription in Japan — you cannot refill it at regular Kanto pharmacies under national health insurance.",
+      "official_portal_url": "https://impconf.mhlw.go.jp/aicpte/page/login.jsp?lang=en",
+      "related_guide_slug": "mental-health-emergencies-ambulance-kanto",
+      "citations": [
+        {
+          "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/kojinyunyu/topics/tp010401-1_00001.html",
+          "title": "MHLW: Bringing Medicines for Personal Use into Japan (Yunyu Kakunin-sho)",
+          "authority_type": "national_gov",
+          "language": "en"
+        },
+        {
+          "url": "https://impconf.mhlw.go.jp/aicpte/page/login.jsp?lang=en",
+          "title": "MHLW: Online Application Portal for Medicine Import Confirmation",
+          "authority_type": "national_gov",
+          "language": "en"
+        }
+      ]
+    },
+    {
+      "id": "synthroid-levothyroxine",
+      "generic_name": "Levothyroxine Sodium",
+      "brand_names": ["Synthroid", "Euthyrox", "Levoxyl", "Thyradin-S"],
+      "japanese_name": "レボチロキシンナトリウム（チラーヂンS・シンスロイド）",
+      "category": "mental-chronic",
+      "verdict": "general_rx_one_month",
+      "limit_summary": "General Rx: up to a 1-month supply without paperwork; >1 month requires online Yunyu Kakunin-sho.",
+      "action_required": "Pack up to 1 month in original bottle with prescription, or apply at impconf.mhlw.go.jp if bringing a 2-3 month relocation buffer.",
+      "watch_out": "Levothyroxine (Thyradin-S) is widely available in Japan under health insurance; bring recent TSH/Free T4 lab results to your first internal medicine clinic visit.",
+      "official_portal_url": "https://impconf.mhlw.go.jp/aicpte/page/login.jsp?lang=en",
+      "related_guide_slug": "chronic-illness-intractable-disease-subsidies-kanto",
+      "citations": [
+        {
+          "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/kojinyunyu/topics/tp010401-1_00001.html",
+          "title": "MHLW: Bringing Medicines for Personal Use into Japan (Yunyu Kakunin-sho)",
+          "authority_type": "national_gov",
+          "language": "en"
+        }
+      ]
+    },
+    {
+      "id": "metformin",
+      "generic_name": "Metformin Hydrochloride",
+      "brand_names": ["Glucophage", "Metgluco", "Fortamet"],
+      "japanese_name": "メトホルミン（メトグルコ）",
+      "category": "mental-chronic",
+      "verdict": "general_rx_one_month",
+      "limit_summary": "General Rx: up to a 1-month supply without paperwork; >1 month requires online Yunyu Kakunin-sho.",
+      "action_required": "Keep in original pharmacy packaging with prescription. Apply online at impconf.mhlw.go.jp if carrying >1 month of tablets.",
+      "watch_out": "Widely prescribed in Japan (Metgluco 250 mg / 500 mg) under National Health Insurance; bring your recent HbA1c labs when transferring care.",
+      "official_portal_url": "https://impconf.mhlw.go.jp/aicpte/page/login.jsp?lang=en",
+      "related_guide_slug": "chronic-illness-intractable-disease-subsidies-kanto",
+      "citations": [
+        {
+          "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/kojinyunyu/topics/tp010401-1_00001.html",
+          "title": "MHLW: Bringing Medicines for Personal Use into Japan (Yunyu Kakunin-sho)",
+          "authority_type": "national_gov",
+          "language": "en"
+        }
+      ]
+    },
+    {
+      "id": "oral-contraceptives",
+      "generic_name": "Combined Oral Contraceptives / Birth Control Pills",
+      "brand_names": ["Yasmin", "Yaz", "Microgynon", "Marvelon", "Triquilar", "Lo Loestrin"],
+      "japanese_name": "経口避妊薬・低用量ピル（ヤーズ・マーベロン・トリキュラー）",
+      "category": "mental-chronic",
+      "verdict": "general_rx_one_month",
+      "limit_summary": "Prescription-only in Japan: up to a 1-month supply (1 pack) without paperwork; >1 pack requires online Yunyu Kakunin-sho.",
+      "action_required": "For stays over 1 month, apply free online for a Yunyu Kakunin-sho at impconf.mhlw.go.jp at least 2-3 weeks before flying so you can carry multiple packs smoothly through customs.",
+      "watch_out": "In Japan, birth control pills are prescription-only at gynecology clinics (Fujinka) and are self-pay (~¥2,500-¥3,500/mo) unless prescribed for dysmenorrhea/endometriosis (LEP) under insurance.",
+      "official_portal_url": "https://impconf.mhlw.go.jp/aicpte/page/login.jsp?lang=en",
+      "related_guide_slug": "dentists-prescriptions-checkups-importing-medicine-kanto",
+      "citations": [
+        {
+          "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/kojinyunyu/topics/tp010401-1_00001.html",
+          "title": "MHLW: Bringing Medicines for Personal Use into Japan (Yunyu Kakunin-sho)",
+          "authority_type": "national_gov",
+          "language": "en"
+        },
+        {
+          "url": "https://impconf.mhlw.go.jp/aicpte/page/login.jsp?lang=en",
+          "title": "MHLW: Online Application Portal for Medicine Import Confirmation",
+          "authority_type": "national_gov",
+          "language": "en"
+        }
+      ]
+    },
+    {
+      "id": "albuterol-salbutamol-inhaler",
+      "generic_name": "Albuterol / Salbutamol Sulfate Inhaler",
+      "brand_names": ["Ventolin", "ProAir", "Proventil", "Sultanol"],
+      "japanese_name": "サルブタモール吸入器（サルタノール・ベントリン）",
+      "category": "mental-chronic",
+      "verdict": "general_rx_one_month",
+      "limit_summary": "General Rx inhaler: up to a 1-month personal supply (typically 1-2 inhalers) without paperwork; larger quantities require online Yunyu Kakunin-sho.",
+      "action_required": "Carry in cabin luggage with original pharmacy label and prescription. If packing extra backup inhalers exceeding a 1-month supply, apply at impconf.mhlw.go.jp.",
+      "watch_out": "Salbutamol (Sultanol) and common maintenance inhalers (Symbicort, Advair/Adoair) are readily available at Japanese respiratory clinics.",
+      "official_portal_url": "https://impconf.mhlw.go.jp/aicpte/page/login.jsp?lang=en",
+      "related_guide_slug": "dentists-prescriptions-checkups-importing-medicine-kanto",
+      "citations": [
+        {
+          "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/kojinyunyu/topics/tp010401-1_00001.html",
+          "title": "MHLW: Bringing Medicines for Personal Use into Japan (Yunyu Kakunin-sho)",
+          "authority_type": "national_gov",
+          "language": "en"
+        }
+      ]
+    },
+    {
+      "id": "lisinopril-amlodipine",
+      "generic_name": "Antihypertensives (Lisinopril / Amlodipine / Losartan)",
+      "brand_names": ["Norvasc", "Zestril", "Prinivil", "Cozaar", "Amlodin"],
+      "japanese_name": "降圧薬・血圧の薬（アムロジピン・リシノプリル・ロサルタン）",
+      "category": "mental-chronic",
+      "verdict": "general_rx_one_month",
+      "limit_summary": "General Rx: up to a 1-month supply without paperwork; >1 month requires online Yunyu Kakunin-sho.",
+      "action_required": "Pack up to 1 month in original labeled containers, or apply free online at impconf.mhlw.go.jp for a 2-3 month relocation supply.",
+      "watch_out": "Keep a written list of exact generic drug names and mg dosages — brand names in Japan often differ from US/EU names.",
+      "official_portal_url": "https://impconf.mhlw.go.jp/aicpte/page/login.jsp?lang=en",
+      "related_guide_slug": "chronic-illness-intractable-disease-subsidies-kanto",
+      "citations": [
+        {
+          "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/kojinyunyu/topics/tp010401-1_00001.html",
+          "title": "MHLW: Bringing Medicines for Personal Use into Japan (Yunyu Kakunin-sho)",
+          "authority_type": "national_gov",
+          "language": "en"
+        }
+      ]
+    },
+    {
+      "id": "cbd-thc-cannabis",
+      "generic_name": "Cannabis / Delta-9-THC / Unverified CBD Products",
+      "brand_names": ["Medical Marijuana", "THC Gummies", "Full-Spectrum CBD Oil", "CBD Vapes", "Hemp Edibles"],
+      "japanese_name": "大麻・THC製品・未確認のCBD製品",
+      "category": "mental-chronic",
+      "verdict": "prohibited",
+      "limit_summary": "THC is strictly illegal under Japan's Narcotics & Cannabis laws; since Dec 12, 2024, CBD exceeding trace Δ9-THC caps (10 ppm oils/powders, 0.10 ppm aqueous liquids, 1 ppm others) is an illegal narcotic.",
+      "action_required": "Do NOT bring overseas cannabis, THC gummies, or unverified CBD oils, vapes, or cosmetics into Japan. Even products labeled 'THC-free' abroad frequently fail Japan's strict residual-THC lab limits.",
+      "watch_out": "Border seizure of THC-contaminated CBD carries severe criminal penalties and deportation. Verify current MHLW NCD CBD compliance rules before importing any hemp-derived product.",
+      "official_portal_url": "https://www.ncd.mhlw.go.jp/en/application2.html",
+      "related_guide_slug": "dentists-prescriptions-checkups-importing-medicine-kanto",
+      "citations": [
+        {
+          "url": "https://www.ncd.mhlw.go.jp/en/application2.html",
+          "title": "MHLW Narcotics Control Department: Importing/Exporting Controlled Medications (English)",
+          "authority_type": "national_gov",
+          "language": "en"
+        }
+      ]
+    },
+    {
+      "id": "zyrtec-cetirizine",
+      "generic_name": "Cetirizine Hydrochloride (Plain)",
+      "brand_names": ["Zyrtec", "Reactine", "Stona Rhini Z"],
+      "japanese_name": "セチリジン（ジルテック・ストナリニZ）",
+      "category": "allergy-gi",
+      "verdict": "otc_two_months",
+      "limit_summary": "General OTC antihistamine: up to a 2-month supply without Yunyu Kakunin-sho.",
+      "action_required": "Pack plain cetirizine in original retail box. Apply at impconf.mhlw.go.jp only if bringing >2 months.",
+      "watch_out": "NEVER confuse plain Zyrtec with 'Zyrtec-D' — Zyrtec-D contains pseudoephedrine and can trigger Stimulants' Raw Material rules.",
+      "official_portal_url": "https://impconf.mhlw.go.jp/aicpte/page/login.jsp?lang=en",
+      "related_guide_slug": "dentists-prescriptions-checkups-importing-medicine-kanto",
+      "citations": [
+        {
+          "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/kojinyunyu/topics/tp010401-1_00001.html",
+          "title": "MHLW: Bringing Medicines for Personal Use into Japan (Yunyu Kakunin-sho)",
+          "authority_type": "national_gov",
+          "language": "en"
+        }
+      ]
+    },
+    {
+      "id": "claritin-loratadine",
+      "generic_name": "Loratadine (Plain)",
+      "brand_names": ["Claritin", "Clarityn", "Claritin EX"],
+      "japanese_name": "ロラタジン（クラリチンEX）",
+      "category": "allergy-gi",
+      "verdict": "otc_two_months",
+      "limit_summary": "General OTC antihistamine: up to a 2-month supply without Yunyu Kakunin-sho.",
+      "action_required": "Carry plain 10 mg loratadine in original labeled box (up to 2 months). Claritin EX is also sold OTC at drugstores throughout Japan.",
+      "watch_out": "Do NOT pack 'Claritin-D' (contains pseudoephedrine).",
+      "official_portal_url": "https://impconf.mhlw.go.jp/aicpte/page/login.jsp?lang=en",
+      "related_guide_slug": "dentists-prescriptions-checkups-importing-medicine-kanto",
+      "citations": [
+        {
+          "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/kojinyunyu/topics/tp010401-1_00001.html",
+          "title": "MHLW: Bringing Medicines for Personal Use into Japan (Yunyu Kakunin-sho)",
+          "authority_type": "national_gov",
+          "language": "en"
+        }
+      ]
+    },
+    {
+      "id": "allegra-fexofenadine",
+      "generic_name": "Fexofenadine Hydrochloride (Plain)",
+      "brand_names": ["Allegra", "Telfast", "Allegra FX"],
+      "japanese_name": "フェキソフェナジン（アレグラFX）",
+      "category": "allergy-gi",
+      "verdict": "otc_two_months",
+      "limit_summary": "General OTC antihistamine: up to a 2-month supply without Yunyu Kakunin-sho.",
+      "action_required": "Carry plain fexofenadine in original packaging up to a 2-month supply. Allegra FX is sold OTC everywhere in Japan during hay-fever (kafunsho) season.",
+      "watch_out": "Avoid 'Allegra-D' (contains pseudoephedrine).",
+      "official_portal_url": "https://impconf.mhlw.go.jp/aicpte/page/login.jsp?lang=en",
+      "related_guide_slug": "dentists-prescriptions-checkups-importing-medicine-kanto",
+      "citations": [
+        {
+          "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/kojinyunyu/topics/tp010401-1_00001.html",
+          "title": "MHLW: Bringing Medicines for Personal Use into Japan (Yunyu Kakunin-sho)",
+          "authority_type": "national_gov",
+          "language": "en"
+        }
+      ]
+    },
+    {
+      "id": "pepcid-famotidine",
+      "generic_name": "Famotidine",
+      "brand_names": ["Pepcid", "Pepcid AC", "Gaster 10"],
+      "japanese_name": "ファモチジン（ガスター10・ペプシド）",
+      "category": "allergy-gi",
+      "verdict": "otc_two_months",
+      "limit_summary": "General OTC acid reducer: up to a 2-month supply without Yunyu Kakunin-sho.",
+      "action_required": "Keep in original retail container up to 2 months. In Japan, Gaster 10 is sold as a Category 1 OTC drug (ask the in-store pharmacist).",
+      "watch_out": "Higher prescription strengths (40 mg Rx bottles) should be kept within the 1-month Rx threshold unless covered by a Yunyu Kakunin-sho.",
+      "official_portal_url": "https://impconf.mhlw.go.jp/aicpte/page/login.jsp?lang=en",
+      "related_guide_slug": "dentists-prescriptions-checkups-importing-medicine-kanto",
+      "citations": [
+        {
+          "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/kojinyunyu/topics/tp010401-1_00001.html",
+          "title": "MHLW: Bringing Medicines for Personal Use into Japan (Yunyu Kakunin-sho)",
+          "authority_type": "national_gov",
+          "language": "en"
+        }
+      ]
+    },
+    {
+      "id": "prilosec-omeprazole",
+      "generic_name": "Omeprazole / Esomeprazole",
+      "brand_names": ["Prilosec", "Nexium", "Losec", "Omepral"],
+      "japanese_name": "オメプラゾール・エソメプラゾール（オメプラール・ネキシウム）",
+      "category": "allergy-gi",
+      "verdict": "general_rx_one_month",
+      "limit_summary": "PPIs are prescription-only in Japan: treat as a 1-month Rx limit without paperwork; >1 month requires online Yunyu Kakunin-sho.",
+      "action_required": "Carry up to 1 month in original labeled packaging (even if bought OTC abroad), or apply online at impconf.mhlw.go.jp for larger supplies.",
+      "watch_out": "Unlike the US/UK, proton pump inhibitors are not sold OTC in Japanese drugstores, so customs applies the 1-month prescription cap rather than 2 months.",
+      "official_portal_url": "https://impconf.mhlw.go.jp/aicpte/page/login.jsp?lang=en",
+      "related_guide_slug": "dentists-prescriptions-checkups-importing-medicine-kanto",
+      "citations": [
+        {
+          "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/kojinyunyu/topics/tp010401-1_00001.html",
+          "title": "MHLW: Bringing Medicines for Personal Use into Japan (Yunyu Kakunin-sho)",
+          "authority_type": "national_gov",
+          "language": "en"
+        }
+      ]
+    },
+    {
+      "id": "imodium-loperamide",
+      "generic_name": "Loperamide Hydrochloride",
+      "brand_names": ["Imodium", "Imodium A-D", "Stoppa", "Lopemin"],
+      "japanese_name": "ロペラミド（イモジウム・ストッパ下痢止め）",
+      "category": "allergy-gi",
+      "verdict": "otc_two_months",
+      "limit_summary": "General OTC anti-diarrheal: up to a 2-month supply without Yunyu Kakunin-sho.",
+      "action_required": "Pack in original blister pack or bottle up to a 2-month personal supply.",
+      "watch_out": "Watch out for overseas travel kits that bundle loperamide with prescription antibiotics — prescription antibiotics follow the 1-month Rx rule.",
+      "official_portal_url": "https://impconf.mhlw.go.jp/aicpte/page/login.jsp?lang=en",
+      "related_guide_slug": "dentists-prescriptions-checkups-importing-medicine-kanto",
+      "citations": [
+        {
+          "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/kojinyunyu/topics/tp010401-1_00001.html",
+          "title": "MHLW: Bringing Medicines for Personal Use into Japan (Yunyu Kakunin-sho)",
+          "authority_type": "national_gov",
+          "language": "en"
+        }
+      ]
+    },
+    {
+      "id": "insulin-pens-syringes",
+      "generic_name": "Insulin Pens, Pre-filled Self-Injectors & Needles",
+      "brand_names": ["Lantus SoloStar", "NovoRapid FlexPen", "Humalog KwikPen", "Ozempic / GLP-1 Pens"],
+      "japanese_name": "インスリンペン・プレフィルド自己注射器・注射針",
+      "category": "devices-other",
+      "verdict": "general_rx_one_month",
+      "limit_summary": "Pre-filled self-injection pens/kits: up to a 1-month supply without Yunyu Kakunin-sho; >1 month OR loose vials + syringes require Yunyu Kakunin-sho.",
+      "action_required": "For <=1 month of pre-filled pens, carry in cabin luggage with prescription and doctor's letter. If bringing >1 month OR separate syringes/needles with vials, apply online at impconf.mhlw.go.jp 2-3 weeks before flying.",
+      "watch_out": "Loose hypodermic syringes generally require an approved Yunyu Kakunin-sho regardless of quantity — always check the exact kit rule on MHLW's portal before departure.",
+      "official_portal_url": "https://impconf.mhlw.go.jp/aicpte/page/login.jsp?lang=en",
+      "related_guide_slug": "chronic-illness-intractable-disease-subsidies-kanto",
+      "citations": [
+        {
+          "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/kojinyunyu/topics/tp010401-1_00001.html",
+          "title": "MHLW: Bringing Medicines for Personal Use into Japan (Yunyu Kakunin-sho)",
+          "authority_type": "national_gov",
+          "language": "en"
+        },
+        {
+          "url": "https://impconf.mhlw.go.jp/aicpte/page/login.jsp?lang=en",
+          "title": "MHLW: Online Application Portal for Medicine Import Confirmation",
+          "authority_type": "national_gov",
+          "language": "en"
+        }
+      ]
+    },
+    {
+      "id": "epipen-epinephrine",
+      "generic_name": "Epinephrine Auto-Injector",
+      "brand_names": ["EpiPen", "EpiPen Jr", "Auvi-Q", "Jext"],
+      "japanese_name": "アドレナリン自己注射薬（エピペン）",
+      "category": "devices-other",
+      "verdict": "general_rx_one_month",
+      "limit_summary": "Pre-filled emergency self-injector: up to a 1-month personal supply (typically 1-2 injectors) without Yunyu Kakunin-sho; extra units require Yunyu Kakunin-sho.",
+      "action_required": "Carry in cabin baggage with original pharmacy label and an English physician's letter confirming anaphylaxis necessity. Apply online at impconf.mhlw.go.jp if bringing multiple backup twin-packs.",
+      "watch_out": "In Japan, EpiPen prescriptions require a registered prescriber (often a pediatrician or allergist) and are covered under National Health Insurance.",
+      "official_portal_url": "https://impconf.mhlw.go.jp/aicpte/page/login.jsp?lang=en",
+      "related_guide_slug": "dentists-prescriptions-checkups-importing-medicine-kanto",
+      "citations": [
+        {
+          "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/kojinyunyu/topics/tp010401-1_00001.html",
+          "title": "MHLW: Bringing Medicines for Personal Use into Japan (Yunyu Kakunin-sho)",
+          "authority_type": "national_gov",
+          "language": "en"
+        },
+        {
+          "url": "https://impconf.mhlw.go.jp/aicpte/page/login.jsp?lang=en",
+          "title": "MHLW: Online Application Portal for Medicine Import Confirmation",
+          "authority_type": "national_gov",
+          "language": "en"
+        }
+      ]
+    },
+    {
+      "id": "cpap-medical-device",
+      "generic_name": "CPAP Machine, CGM Sensors & Personal Medical Devices",
+      "brand_names": ["ResMed AirSense CPAP", "Philips DreamStation", "Dexcom / FreeStyle Libre CGM", "Blood Glucose Meter"],
+      "japanese_name": "CPAP装置・持続血糖測定器・個人用医療機器",
+      "category": "devices-other",
+      "verdict": "general_rx_one_month",
+      "limit_summary": "1 personal home-use device generally allowed without Yunyu Kakunin-sho; medical-professional devices or >1-month replacement sensors/masks require Yunyu Kakunin-sho.",
+      "action_required": "Carry 1 personal CPAP or meter with your prescription/manual. If bringing a multi-month supply of CGM sensors or prescription-grade medical equipment, apply online at impconf.mhlw.go.jp 2-3 weeks ahead.",
+      "watch_out": "Verify current MHLW medical-device classification rules at impconf.mhlw.go.jp before shipping or carrying replacement parts or spare units.",
+      "official_portal_url": "https://impconf.mhlw.go.jp/aicpte/page/login.jsp?lang=en",
+      "related_guide_slug": "chronic-illness-intractable-disease-subsidies-kanto",
+      "citations": [
+        {
+          "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/kojinyunyu/topics/tp010401-1_00001.html",
+          "title": "MHLW: Bringing Medicines for Personal Use into Japan (Yunyu Kakunin-sho)",
+          "authority_type": "national_gov",
+          "language": "en"
+        },
+        {
+          "url": "https://impconf.mhlw.go.jp/aicpte/page/login.jsp?lang=en",
+          "title": "MHLW: Online Application Portal for Medicine Import Confirmation",
+          "authority_type": "national_gov",
+          "language": "en"
+        }
+      ]
+    },
+    {
+      "id": "topical-creams-patches",
+      "generic_name": "Non-Prescription External Creams, Ointments & Eye Drops",
+      "brand_names": ["Hydrocortisone 1% OTC", "Voltaren Gel", "Neosporin", "Contact Lens Solution", "Artificial Tears"],
+      "japanese_name": "一般外用薬・軟膏・目薬・コンタクト洗浄液",
+      "category": "devices-other",
+      "verdict": "otc_two_months",
+      "limit_summary": "External-use non-prescription products: up to 24 pieces per item (or 2-month contact lens supply) without Yunyu Kakunin-sho.",
+      "action_required": "Keep tubes, bottles, and patches in original labeled packaging within 24 pieces per item. Prescription-strength topical steroids or antibiotic ointments follow the 1-month Rx limit.",
+      "watch_out": "Disposable contact lenses allow up to a 2-month supply without a Yunyu Kakunin-sho; verify prescription topical creams carefully before packing large quantities.",
+      "official_portal_url": "https://impconf.mhlw.go.jp/aicpte/page/login.jsp?lang=en",
+      "related_guide_slug": "dentists-prescriptions-checkups-importing-medicine-kanto",
+      "citations": [
+        {
+          "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/kojinyunyu/topics/tp010401-1_00001.html",
+          "title": "MHLW: Bringing Medicines for Personal Use into Japan (Yunyu Kakunin-sho)",
+          "authority_type": "national_gov",
+          "language": "en"
+        }
+      ]
+    }
+  ]
+}

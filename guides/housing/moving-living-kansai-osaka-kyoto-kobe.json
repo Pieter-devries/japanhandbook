@@ -1,0 +1,118 @@
+{
+  "slug": "moving-living-kansai-osaka-kyoto-kobe",
+  "title": "Moving to & Living in Kansai (Osaka, Kyoto & Kobe): Key Differences from Kanto",
+  "summary": "Practical, official-source guide to relocating to Osaka, Kyoto, or Kobe: Kansai rental lease customs (shikibiki), 60Hz appliance compatibility, FY2026 Kyokai Kenpo rates, ward office schedules, ICOCA transit, and flood/tsunami hazard maps.",
+  "category": "housing",
+  "region": "kansai",
+  "scope": {
+    "country": "JP",
+    "regions": ["kansai"],
+    "prefectures": ["osaka", "kyoto", "hyogo"],
+    "municipalities": ["osaka-shi", "kyoto-shi", "kobe-shi"],
+    "resident_types": ["long_term_resident", "permanent_resident", "work_visa", "student", "spouse_visa"],
+    "life_stages": ["arrival", "year_1", "year_2_to_20"]
+  },
+  "topics": ["kansai", "osaka", "kyoto", "kobe", "shikibiki", "60hz", "relocation", "housing", "moving"],
+  "japanese_terms": [
+    {
+      "kanji": "敷引き・解約引き",
+      "reading": "しきびき・かいやくびき",
+      "romaji": "shikibiki / kaiyakubiki",
+      "english": "Non-refundable deposit deduction (Kansai lease custom)",
+      "search_query": "敷引き 解約引き 消費者契約法 判例 関西",
+      "counter_phrase": "この物件の敷引き・解約引きの金額と、退去時の原状回復費が別途かかるか教えてください。",
+      "counter_phrase_english": "Could you please explain the shikibiki deduction amount for this property and whether move-out restoration fees are charged separately?"
+    },
+    {
+      "kanji": "関西60Hz（ヘルツ）家電対応",
+      "reading": "かんさいろくじゅうへるつかでんたいおう",
+      "romaji": "kansai 60Hz kaden taio",
+      "english": "60Hz West Japan electrical frequency compatibility",
+      "search_query": "引っ越し 50Hz 60Hz ヘルツフリー 家電 関西",
+      "counter_phrase": "関東から関西へ引っ越すため、この家電が60Hz対応（ヘルツフリー）か確認したいです。",
+      "counter_phrase_english": "I am moving from Kanto to Kansai, so I would like to confirm whether this appliance supports 60Hz (dual-frequency)."
+    },
+    {
+      "kanji": "関西の区役所・夜間日曜窓口",
+      "reading": "かんさいのくやくしょ・やか日曜まどぐち",
+      "romaji": "kansai no kuyakusho yakan nichiyo madoguchi",
+      "english": "Kansai ward office evening and Sunday counters",
+      "search_query": "大阪市 京都市 神戸市 区役所 延長窓口 転入届",
+      "counter_phrase": "平日の日中に行けないため、延長窓口や日曜開庁で転入届ができるか確認したいです。",
+      "counter_phrase_english": "Because I cannot visit on a weekday daytime, could you confirm whether moving-in registration is accepted during evening or Sunday counter hours?"
+    },
+    {
+      "kanji": "景観条例（京都市等）",
+      "reading": "けいかんじょうれい",
+      "romaji": "keikan jorei",
+      "english": "Historic landscape and exterior design ordinance",
+      "search_query": "京都市 景観条例 外壁 太陽光パネル 規制",
+      "counter_phrase": "この地域は景観条例の対象区域ですか。外壁や太陽光パネルの制限を確認したいです。",
+      "counter_phrase_english": "Is this address inside a landscape ordinance zone? I would like to check restrictions on exterior walls and solar panels."
+    },
+    {
+      "kanji": "南海トラフ・水害ハザードマップ",
+      "reading": "なんかとらふ・すいがいハザードマップ",
+      "romaji": "nankai trough / suigai hazard map",
+      "english": "Nankai Trough tsunami and flood hazard map",
+      "search_query": "大阪市 京都市 神戸市 ハザードマップ 浸水 土砂災害",
+      "counter_phrase": "この住所の津波・河川氾濫・土砂災害のハザードマップと避難場所を確認したいです。",
+      "counter_phrase_english": "I would like to check the tsunami, river flood, and landslide hazard map and evacuation shelters for this address."
+    }
+  ],
+  "sections": {
+    "national_framework": "Almost all major legal systems in Japan—immigration visas (ISA), national income tax (NTA), pension, labor law, consumer cooling-off rights, and MLIT rental restoration guidelines—apply identically in Kansai (Osaka, Kyoto, Hyogo) and Kanto. However, several regional statutory and practical differences matter immediately when relocating to Kansai: (1) West Japan's power grid runs at 60Hz rather than East Japan's 50Hz, so older single-frequency 50Hz microwaves, fluorescent fixtures, or washing machines from Kanto may malfunction unless marked 50/60Hz (Hertz-free); (2) Kansai rental contracts frequently use shikibiki or kaiyakubiki—a pre-agreed non-refundable deduction taken from a larger security deposit (hoshokin) at move-out—instead of separate Kanto key money (reikin), which Japan's Supreme Court permits only when the amount is not unreasonably excessive under the Consumer Contract Act; and (3) Kyokai Kenpo employee health insurance rates vary by prefecture every fiscal year (FY2026 combined rates: Osaka 10.13%, Hyogo 10.12%, Kyoto 9.89%, split 50/50 with your employer).",
+    "local_lookup_playbook": "Start by choosing your exact Kansai municipality rather than the prefectural capital: Osaka City (24 wards), Kyoto City (11 wards), and Kobe City (9 wards) all process moving-in notices (tennyu todoke) at local ward offices rather than main City Hall. Search \"[市区町村名] ハザードマップ\" before signing a lease to check Yodo River/Osaka Bay flood and Nankai Trough tsunami zones in Osaka, Kamo/Katsura River basins in Kyoto, or Mt. Rokko landslide slopes in Kobe. Also search \"[市区町村名] ごみ分別 アプリ\" because Kyoto and Kobe require paid city-designated garbage bags while Osaka accepts free clear/translucent bags.",
+    "worked_examples": [
+      {
+        "municipality": "Relocating from Tokyo (Kanto) to Osaka City (Kansai)",
+        "details": "Before moving out of Tokyo, file a moving-out notice (tenshutsu todoke) to obtain a moving-out certificate (or submit online with a My Number Card). Check every appliance label for '50/60Hz' before paying movers to ship an old 50Hz microwave to Osaka's 60Hz grid. Within 14 days of moving in, visit your local Osaka ward office (all 24 wards stay open Fridays until 19:00 and on the 4th Sunday 9:00–17:30 for selected filings) to register your address, update your Residence Card, and confirm garbage pickup days."
+      },
+      {
+        "municipality": "Comparing Osaka, Kyoto & Kobe Before Picking a Kansai Base",
+        "details": "Commuters working in Umeda or Namba can compare all three cities directly on JapanHandbook (/areas/compare?a=osaka-shi&b=kyoto-shi&c=kobe-shi): Kyoto has the lowest FY2026 Kyokai Kenpo health-insurance rate in Kansai (9.89% total vs 10.13% in Osaka) and kokoka multilingual support Tue–Sun, but has no regular weekend ward hours and strict historic landscape rules; Kobe offers 2nd & 4th Thursday evening counters (17:00–18:45), KICC English support, and 24/7 cashless online oversized-trash booking; Osaka offers the broadest Friday evening and 4th Sunday ward access plus free clear household trash bags."
+      }
+    ],
+    "common_traps": [
+      "Assuming a Kansai hoshokin (security deposit) is fully refundable: Always read the shikibiki / kaiyakubiki clause in the Important Matters Explanation (Juyo Jiko Setsumeisho). If a lease specifies a ¥200,000 hoshokin with ¥150,000 shikibiki, only ¥50,000 is refundable even if you leave the apartment spotless—and verify whether cleaning fees are inside or on top of shikibiki.",
+      "Shipping 50Hz-only Kanto appliances to 60Hz Kansai: Most modern laptops, TVs, and inverter refrigerators are 50/60Hz dual-frequency, but budget microwaves, older washing machines, and corded clocks from Tokyo may overheat or run at the wrong speed on Kansai's 60Hz grid.",
+      "Expecting identical ward-office evening/weekend hours across Kansai: Osaka wards stay open Fridays until 19:00 and 4th Sundays; Kobe shifted in Dec 2025 to 9:00–17:00 weekdays with 2nd & 4th Thursday evening counters until 18:45; Kyoto ward offices are weekdays 9:00–17:00 only.",
+      "Using non-designated trash bags in Kyoto or Kobe: Unlike Osaka (which allows clear/translucent bags), Kyoto strictly requires official paid municipal bags (yellow for burnables) and unapproved bags will be left uncollected with a warning sticker.",
+      "Overlooking Kyoto landscape ordinances (keikan jorei) when buying or renovating: Even exterior paint colors, signage, roof tiles, and residential solar panels in Kyoto face strict municipal scenic approval rules."
+    ],
+    "body_markdown": "### Kansai Relocation Quick Checklist (Osaka · Kyoto · Kobe)\n- **Check 50/60Hz labels before moving**: Confirm every microwave, washing machine, and clock supports `60Hz` before shipping from Kanto.\n- **Audit `敷引き` (`shikibiki`) in your lease**: Ask your agent in writing how much of the security deposit (`保証金`) is non-refundable and whether exit cleaning is separate.\n- **Confirm your ward office schedule**: Osaka (Fri until 19:00 + 4th Sun), Kobe (2nd & 4th Thu until 18:45), Kyoto (weekdays 9:00–17:00 only).\n- **Check FY2026 health insurance & transit**: Use `/tools/take-home` with `Osaka`, `Kyoto`, or `Hyogo` selected; JR West **ICOCA** works nationwide interchangeably with Suica/PASMO.\n- **Review Kansai hazard maps before signing**: Check Yodo River/Osaka Bay flood & tsunami maps (Osaka), Kamo/Katsura flood maps (Kyoto), and Mt. Rokko landslide zones (Kobe)."
+  },
+  "citations": [
+    {
+      "url": "https://www.mlit.go.jp/jutakukentiku/house/jutakukentiku_house_tk3_000020.html",
+      "title": "MLIT: Guidelines on Residential Lease Restoration and Deposit Handling",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.kyoukaikenpo.or.jp/about/business/insurance_rate/premium_prefectures/r08/",
+      "title": "Kyokai Kenpo: Official FY2026 Prefectural Health Insurance Premium Rates (Osaka, Kyoto, Hyogo)",
+      "authority_type": "quasi_gov_primary",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.city.osaka.lg.jp/contents/wdu020/enjoy/en/",
+      "title": "City of Osaka: Official Living Information for Foreign Residents (English)",
+      "authority_type": "municipal_gov",
+      "language": "en"
+    },
+    {
+      "url": "https://www.city.kyoto.lg.jp/menu1/index.html",
+      "title": "City of Kyoto: Official Resident Living Information Portal",
+      "authority_type": "municipal_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.city.kobe.lg.jp/foreignlanguage/index.html",
+      "title": "City of Kobe: Official Multilingual Information for Foreign Residents",
+      "authority_type": "municipal_gov",
+      "language": "bilingual"
+    }
+  ],
+  "last_verified_at": "2026-12-11"
+}

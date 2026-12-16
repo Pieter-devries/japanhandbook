@@ -1,0 +1,136 @@
+{
+  "slug": "babysitters-childcare-support-kanto",
+  "title": "Vetted Babysitters, Hourly Subsidies & Sick-Child Care in Kanto",
+  "summary": "How to verify a babysitter's government notification certificate (todokede shomeisho), claim Tokyo hourly babysitter subsidies, join local Family Support Centers, and pre-register for sick-child care.",
+  "category": "family",
+  "region": "kanto",
+  "scope": {
+    "country": "JP",
+    "regions": [
+      "kanto"
+    ],
+    "prefectures": [
+      "tokyo",
+      "kanagawa",
+      "saitama",
+      "chiba"
+    ],
+    "municipalities": [
+      "tokyo-metro",
+      "setagaya-ku",
+      "chiba-shi"
+    ],
+    "resident_types": [
+      "long_term_resident",
+      "permanent_resident",
+      "work_visa",
+      "spouse_visa"
+    ],
+    "life_stages": [
+      "year_2_to_20",
+      "family"
+    ]
+  },
+  "topics": [
+    "babysitters",
+    "childcare",
+    "subsidies",
+    "family-support",
+    "ninkagai"
+  ],
+  "japanese_terms": [
+    {
+      "kanji": "認可外保育施設設置届出",
+      "reading": "にんかがいほいくしせつせっちとどけで",
+      "romaji": "ninkagai hoiku shisetsu secchi todokede",
+      "english": "Unlicensed childcare provider registration filing",
+      "search_query": "居宅訪問型保育事業 届出証明書 ベビーシッター",
+      "counter_phrase": "届出済みの居宅訪問型保育事業者一覧を確認したいです。",
+      "counter_phrase_english": "I would like to see the list of registered in-home babysitting providers."
+    },
+    {
+      "kanji": "ベビーシッター利用支援事業",
+      "reading": "べびーしったーりようしえんじぎょう",
+      "romaji": "babysitter riyo shien jigyo",
+      "english": "Municipal babysitter subsidy program",
+      "search_query": "東京都 ベビーシッター利用支援事業 一時預かり",
+      "counter_phrase": "この区市町村でベビーシッター利用支援事業は使えますか。",
+      "counter_phrase_english": "Is the municipal babysitter subsidy program available in this ward or city?"
+    },
+    {
+      "kanji": "ファミリー・サポート・センター",
+      "reading": "ふぁみりー・さぽーと・せんたー",
+      "romaji": "family support center",
+      "english": "Municipal Family Support Center",
+      "search_query": "市区町村 ファミリーサポートセンター 登録",
+      "counter_phrase": "ファミリー・サポート・センターの利用会員登録をしたいです。",
+      "counter_phrase_english": "I would like to register as a user member of the Family Support Center."
+    },
+    {
+      "kanji": "病児保育",
+      "reading": "びょうじほいく",
+      "romaji": "byoji hoiku",
+      "english": "Sick-child daycare",
+      "search_query": "市区町村 病児保育 事前登録",
+      "counter_phrase": "病児保育の事前登録と医師連絡票の書式をください。",
+      "counter_phrase_english": "Please give me the pre-registration form for sick-child care and the doctor referral sheet."
+    },
+    {
+      "kanji": "届出証明書",
+      "reading": "とどけでしょうめいしょ",
+      "romaji": "todokede shomeisho",
+      "english": "Official provider registration certificate",
+      "search_query": "ベビーシッター 届出証明書 確認",
+      "counter_phrase": "無償化や補助金の対象となる届出証明書の確認方法を教えてください。",
+      "counter_phrase_english": "Could you tell me how to verify a provider's registration certificate for free childcare or subsidies?"
+    }
+  ],
+  "sections": {
+    "national_framework": "Under Japan's Child Welfare Act, overseen by the Children and Families Agency (CFA), both babysitter agencies and independent home-visit sitters (kyotaku homon-gata hoiku) must file an official notification (ninkagai hoiku shisetsu todokede) with their prefectural or designated-city government, complete required safety training, and hold a Notification Certificate (todokede shomeisho). Only notified providers who meet official safety standards qualify for national free childcare reimbursements (youho mushoka), municipal hourly subsidies, or employer-linked Children and Families Agency babysitter discount tickets.",
+    "local_lookup_playbook": "Search \"ベビーシッター利用支援事業 届出証明書\" and \"[市区町村名] ファミリーサポートセンター\" to find your local provider registry and hourly subsidy rules. Confirm three things before booking: (1) whether your ward or city participates in prefectural programs like Tokyo's Babysitter Utilization Support, (2) whether pre-registration is required for sick-child care (byoji hoiku), and (3) how your municipality verifies receipts for reimbursement.",
+    "worked_examples": [
+      {
+        "municipality": "Tokyo Metropolitan Government & Setagaya-ku (Tokyo)",
+        "details": "Tokyo's Bureau of Social Welfare runs the Tokyo Babysitter Utilization Support Program (babysitter riyo shien jigyo) through participating wards including Setagaya-ku. It provides steep hourly subsidies for both temporary care (ichiji azukari, up to annual hour caps) and daycare-waitlisted families (taiki jido) when you book through certified Tokyo partner agencies."
+      },
+      {
+        "municipality": "Chiba-shi (Chiba)",
+        "details": "Chiba City operates the Chiba-shi Family Support Center for low-cost local pickup, drop-off, and short-term home care by trained resident members, alongside citywide lists of notified home-visit sitters and pre-registered sick-child care clinics."
+      }
+    ],
+    "common_traps": [
+      "Hiring an unregistered sitter from classifieds: Booking an individual sitter who cannot show an official Notification Certificate (todokede shomeisho) forfeits government safety oversight and disqualifies you from all public subsidies.",
+      "Using a non-partner agency for Tokyo subsidies: Tokyo's Babysitter Utilization Support Program only reimburses hours booked through officially certified partner providers, so always confirm eligibility before scheduling.",
+      "Waiting until your child is sick to register: Most municipal sick-child care centers (byoji hoiku) require advance registration and a pediatrician's referral form, making same-day enrollment nearly impossible during a fever.",
+      "Oversharing family schedules on public boards: Avoid posting your child's age, home address, or daily daycare pickup routine on open community forums or unvetted listing sites."
+    ],
+    "body_markdown": "### Vetting Checklist Before Booking a Kanto Babysitter\n1. **Check the notification certificate**: Ask the agency or sitter for their *todokede shomeisho* and confirm their name appears on your prefectural or city registry.\n2. **Confirm subsidy eligibility before paying**: Check whether your ward or city offers Tokyo's *Babysitter Riyo Shien Jigyo*, national *youho mushoka* reimbursement, or employer discount tickets.\n3. **Pre-register for backup care**: Complete your local *Family Support Center* orientation and sick-child care (*byoji hoiku*) registration while your child is healthy.\n4. **Keep receipts and family details safe**: Save itemized sitter receipts with hours and certification numbers for municipal reimbursement claims, and keep private home pickup notes out of public chats."
+  },
+  "citations": [
+    {
+      "url": "https://www.cfa.go.jp/policies/hoiku/ninkagai/tsuuchi",
+      "title": "Children and Families Agency: Babysitter Safety & Notification Guidelines",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.fukushi.metro.tokyo.lg.jp/kodomo/hoiku/bs/bsitijiazukari",
+      "title": "Tokyo Metropolitan Government Bureau of Social Welfare: Babysitter Support Program",
+      "authority_type": "prefectural_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.city.setagaya.lg.jp/01044/28399.html",
+      "title": "Setagaya City: Babysitter Utilization Support & Temporary Childcare",
+      "authority_type": "municipal_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.city.chiba.jp/kodomomirai/yojikyoiku/shien/familysupport.html",
+      "title": "Chiba City: Family Support Center and Childcare Assistance",
+      "authority_type": "municipal_gov",
+      "language": "ja"
+    }
+  ],
+  "last_verified_at": "2026-12-10"
+}

@@ -1,0 +1,86 @@
+{
+  "slug": "applying-for-daycare-hoikuen",
+  "title": "Applying for licensed daycare (Hoikuen)",
+  "japanese_title": "認可保育園の入園申込",
+  "where_to_go": "Your ward or city hall — Childcare / Nursery Admissions Counter (保育課 / 子ども家庭課)",
+  "deadline": "April enrollment (main intake): typically October–November of the prior year; mid-year entry: typically the 1st–10th of the month before your target start month",
+  "typical_fee": "Free to apply (monthly tuition is free nationwide for ages 3–5; ages 0–2 are income-based, with Tokyo waiving fees for first and subsequent children under municipal/Tokyo subsidies)",
+  "estimated_time": "30–60 minutes (book an application consultation slot early during October–November peak)",
+  "what_to_bring": [
+    "Completed Daycare Admission Application & Childcare Need Certification Form (教育・保育給付認定申請書兼保育所等利用申込書)",
+    "Certificate of Employment (就労証明書) filled out by BOTH parents' employers — using the exact standardized format accepted by your ward",
+    "Residence Card (在留カード) and My Number Card (マイナンバーカード) of the applying parent",
+    "Mother and Child Health Handbook (母子健康手帳) and child's medical/allergy info if requested",
+    "Your ranked list of preferred licensed daycare centers (希望園リスト — usually up to 5–20 choices; touring them first is strongly recommended)",
+    "Proof of bonus-point circumstances if applicable (e.g., licensed/unlicensed daycare contract & payment receipts showing you already pay for private care while working, or medical certificate for illness/disability)",
+    "Previous year's Resident Tax Certificate (課税証明書) ONLY if you moved to your current ward after January 1"
+  ],
+  "steps": [
+    "Pick up or download your ward's annual Hoikuen Admission Guidebook (入園のしおり) in September–October and check the point table (選考指数表) to calculate your household score.",
+    "Tour at least 3–5 realistic daycare centers (園見学) before ranking them — many Kanto centers require a visit before you can confirm commute, drop-off rules, and allergy support.",
+    "Ask both parents' employers (or prepare self-employment tax filings/invoices if freelance) for the official Employment Certificate (就労証明書) at least 3 weeks before the ward deadline.",
+    "Book an in-person counter consultation (or use Mynaportal / municipal online filing where offered) to submit your packet before the cutoff date.",
+    "Ask the Childcare Concierge (保育コンシェルジュ) at the counter to review your ranked list and point total so you do not waste top slots on impossible facilities.",
+    "Keep your acceptance/rejection notice (内定通知 / 保留通知): if waitlisted (保留), immediately use the non-admission notice (入所不承諾通知書) to extend parental leave benefits (育児休業給付金) with your employer or apply for second-round openings."
+  ],
+  "counter_phrases": [
+    {
+      "situation": "Asking for a Childcare Concierge to review your points and school choices",
+      "japanese": "認可保育園の申込について、保育コンシェルジュに相談したいです。",
+      "reading": "にんかほいくえんのもうしこみについて、ほいくこんしぇるじゅにそうだんしたいです。",
+      "romaji": "Ninka hoikuen no moshikomi ni tsuite, hoiku konsheruju ni sodan shitai desu."
+    },
+    {
+      "situation": "Submitting your completed application packet and Employment Certificates",
+      "japanese": "四月入園の申込書と両親の就労証明書を持ってきました。不備がないか確認していただけますか。",
+      "reading": "しがつにゅうえんのもうしこみしょとりょうしんのしゅうろうしょうめいしょをもってきました。ふびがないかかくにんしていただけますか。",
+      "romaji": "Shigatsu nyuen no moshikomisho to ryoshin no shuro shomeisho wo motte kimashita. Fubi ga nai ka kakunin shite itadakemasu ka."
+    },
+    {
+      "situation": "Asking about bonus points if using a private/ninkagai nursery while waiting",
+      "japanese": "認可外保育園に預けている場合、加点に必要な書類は何ですか。",
+      "reading": "にんかがいほいくえんにあずけているばあい、かてんにひつようなしょるいはなんですか。",
+      "romaji": "Ninkagai hoikuen ni azukete iru baai, katen ni hitsuyo na shorui wa nan desu ka."
+    },
+    {
+      "situation": "Requesting a waitlist proof certificate to extend parental leave",
+      "japanese": "育児休業の延長手続きに使うため、入所保留通知書の発行時期を教えてください。",
+      "reading": "いくじきゅうぎょうのえんちょうてつづきにつかうため、にゅうしょほりゅうつうちしょのはっこうじきをおしえてください。",
+      "romaji": "Ikuji kyugyo no encho tetsuzuki ni tsukau tame, nyusho horyu tsuchisho no hakko jiki wo oshiete kudasai."
+    }
+  ],
+  "watch_out": [
+    "Never leave the preference list short: Only ranking 1–2 popular stationside daycares often results in rejection; list every daycare you could genuinely commute to (including small-scale 0–2 nurseries 小規模保育).",
+    "Self-employed and remote workers need extra proof: Freelancers and remote employees working for overseas firms should confirm early what contracts, tax returns, or work schedules the ward requires instead of a standard Japanese HR form.",
+    "Turning down an offered slot can penalize your score: In many Kanto wards, declining an assigned daycare you listed on your form deducts priority points in future rounds — never list a facility you would refuse.",
+    "Check Tokyo and local fee waivers: Tuition for ages 3–5 is free nationwide, and Tokyo plus several Kanto cities now waive fees even for 0–2-year-olds (note that meal fees and optional supplies may still be billed separately)."
+  ],
+  "related_guide_slug": "daycare-hoikuen-kanto",
+  "citations": [
+    {
+      "url": "https://www.cfa.go.jp/policies/kokoseido/mushouka",
+      "title": "Children and Families Agency: Free Early Childhood Education and Care (Youho Mushoka)",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.city.setagaya.lg.jp/01044/34825.html",
+      "title": "Setagaya City: Hoikuen Admission Guide and Childcare Facilities",
+      "authority_type": "municipal_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.city.shibuya.tokyo.jp/kodomo/hoiku/hoikuen-nyuen/",
+      "title": "Shibuya City: Hoikuen Admission Guide and Childcare Support",
+      "authority_type": "municipal_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.city.yokohama.lg.jp/kosodate-kyoiku/hoiku-yoji/shisetsu/riyou/hoikuriyou/",
+      "title": "Yokohama City: Licensed Daycare (Hoikuen) Enrollment Information",
+      "authority_type": "municipal_gov",
+      "language": "ja"
+    }
+  ],
+  "last_verified_at": "2026-12-10"
+}

@@ -1,0 +1,152 @@
+{
+  "slug": "commuter-passes-ic-cards-etc-highway-tolls-kanto",
+  "title": "Commuter Passes, IC Cards, Shinkansen Booking, Child Fares & ETC Highway Tolls in Kanto",
+  "summary": "How Suica and PASMO commuter passes (Teikiken), nationwide IC card interoperability, Shinkansen ticketless apps (SmartEX and Eki-net), child train fares, and ETC expressway cards with weekend and late-night discounts work across Kanto.",
+  "category": "mobility",
+  "region": "kanto",
+  "scope": {
+    "country": "JP",
+    "regions": [
+      "kanto"
+    ],
+    "prefectures": [
+      "tokyo",
+      "kanagawa",
+      "saitama",
+      "chiba"
+    ],
+    "municipalities": [
+      "tokyo-metro",
+      "yokohama-shi",
+      "kawasaki-shi",
+      "saitama-shi",
+      "chiba-shi"
+    ],
+    "resident_types": [
+      "long_term_resident",
+      "permanent_resident",
+      "work_visa",
+      "spouse_visa",
+      "student_visa"
+    ],
+    "life_stages": [
+      "arrival",
+      "year_2_to_20",
+      "mobility",
+      "family"
+    ]
+  },
+  "topics": [
+    "commuter-pass",
+    "suica",
+    "pasmo",
+    "ic-cards",
+    "shinkansen",
+    "etc",
+    "highway-tolls",
+    "child-fares",
+    "mobility"
+  ],
+  "japanese_terms": [
+    {
+      "kanji": "定期券（通勤定期・通学定期）",
+      "reading": "ていきけん（つうきんていき・つうがくていき）",
+      "romaji": "teikiken (tsukin teiki / tsugaku teiki)",
+      "english": "Commuter pass (work or student)",
+      "search_query": "Suica PASMO 定期券 1ヶ月 3ヶ月 6ヶ月 連絡定期",
+      "counter_phrase": "自宅の最寄り駅から勤務先の駅までの6か月通勤定期券をICカードで購入したいです。",
+      "counter_phrase_english": "I would like to buy a six-month work commuter pass on an IC card from my nearest home station to my workplace station."
+    },
+    {
+      "kanji": "小児用ICカード（小児運賃）",
+      "reading": "しょうにようあいしーかーど（しょうにうんちん）",
+      "romaji": "shoniyo IC card (shoni unchin)",
+      "english": "Child IC transit card (child fare)",
+      "search_query": "国土交通省 鉄道 小児運賃 6歳 12歳 半額",
+      "counter_phrase": "小学生の子ども用に、小児運賃が自動適用される記名式ICカードを作りたいです。",
+      "counter_phrase_english": "I would like to make a registered IC card for my elementary school child that automatically applies child fares."
+    },
+    {
+      "kanji": "ETCカード・ETC車載器（セットアップ）",
+      "reading": "いーてぃーしーかーど・しゃさいき",
+      "romaji": "ETC card / ETC shasaiki (setup)",
+      "english": "ETC highway toll card and onboard unit",
+      "search_query": "国土交通省 ETC 休日割引 深夜割引 高速道路",
+      "counter_phrase": "高速道路の休日割引や深夜割引を使うため、ETC車載器のセットアップをお願いしたいです。",
+      "counter_phrase_english": "I would like to have my ETC onboard unit set up so I can use weekend and late-night expressway discounts."
+    },
+    {
+      "kanji": "新幹線チケットレス乗車",
+      "reading": "しんかんせんちけっとれすじょうしゃ",
+      "romaji": "shinkansen ticketless josha",
+      "english": "Ticketless Shinkansen IC card boarding",
+      "search_query": "スマートEX えきねっと 交通系ICカード 紐づけ 新幹線",
+      "counter_phrase": "予約した新幹線のチケットを普段使っているSuica（またはPASMO）に紐づけて乗車したいです。",
+      "counter_phrase_english": "I want to link my reserved Shinkansen ticket to my regular Suica (or PASMO) card to board."
+    },
+    {
+      "kanji": "乗継精算・ICエリアまたぎ",
+      "reading": "のりつぎせいさん・えりあまたぎ",
+      "romaji": "noritsugi seisan / IC area matagi",
+      "english": "Transfer fare adjustment and cross-region IC travel",
+      "search_query": "国土交通省 交通系ICカード 全国相互利用 エリアまたぎ",
+      "counter_phrase": "ICエリアをまたいで乗車してしまったので、有人改札で精算をお願いします。",
+      "counter_phrase_english": "I traveled across separate IC card zones, so could you please adjust the fare at the staffed gate?"
+    }
+  ],
+  "sections": {
+    "national_framework": "Under Japan's Railway Business Act and transit interoperability initiatives overseen by the Ministry of Land, Infrastructure, Transport and Tourism (MLIT), the 10 major nationwide IC cards—including Kanto's Suica (JR East) and PASMO (private railways, Tokyo Metro, Toei, Yokohama Municipal Subway, and buses)—work interchangeably for pay-as-you-go rides across Japan's major metro regions. Commuter Passes (Teikiken) are sold in 1-, 3-, and 6-month blocks for a fixed route (and can combine JR plus a connecting private railway or subway on a single 'Joint Commuter Pass' / Renraku Teiki), giving unlimited rides and free stopovers at every station along your designated route; companies in Japan typically reimburse commuter passes tax-free up to ¥150,000/month. Under MLIT's national railway fare standards, Child Fares (Shoni Unchin) apply to elementary school children (ages 6 to 11, until March 31 of their final elementary year) at 50% of adult fare, while preschoolers ages 1 to 5 ride free (up to 2 children per accompanying paying passenger) unless occupying a reserved Shinkansen seat, and infants under age 1 always ride free. For intercity travel, SmartEX (Tokaido/Sanyo/Kyushu Shinkansen from Tokyo/Shinagawa toward Kyoto/Osaka) and Eki-net (JR East Tohoku/Hokuriku/Joetsu Shinkansen) offer early-bird discounts and let you link tickets directly to your physical or mobile Suica/PASMO. On expressways, MLIT's ETC (Electronic Toll Collection) system requires both an ETC credit/personal card and a vehicle-registered ETC onboard unit (Shasaiki); ETC unlocks major discounts on regional expressways—such as 30% Weekend/Holiday Discounts (excluding major peak holiday blackout periods like Golden Week, Obon, and New Year) and 30% Late-Night Discounts (0:00–4:00)—plus distance-based cap rates on metropolitan expressways (Shuto Expressway / Shutoko) where cash drivers pay the maximum flat toll.",
+    "local_lookup_playbook": "For daily rail commuting in Kanto, calculate whether you ride at least 15 to 18 round trips per month before buying a Commuter Pass—hybrid remote workers commuting only 1–2 days per week often save money paying per trip on Suica/PASMO (or using JR East's Off-Peak Commuter Pass for lower fares outside rush hour). Register a Child IC Card (Shoniyo Suica/PASMO) at a staffed station counter with your child's passport, Residence Card, or health insurance card as soon as they start elementary school so gates automatically charge half-price. Before driving onto Kanto expressways, verify that your ETC card is properly inserted and check MLIT's ETC portal (mlit.go.jp/road/yuryo/etc/) for current holiday discount blackout dates and regional toll rules.",
+    "worked_examples": [
+      {
+        "municipality": "Tokyo Metro, JR East & Yokohama Municipal Subway (Joint Passes & Mobile IC)",
+        "details": "Commuters traveling between Yokohama Municipal Subway and JR East or Tokyu lines can load a single Joint Commuter Pass onto Mobile Suica, Mobile PASMO, or a physical card—letting you tap straight through transfer gates and hop on and off at any intermediate station on your route for free on weekends. Note that Student Commuter Passes (Tsugaku Teiki) offer steeper discounts than work passes but require an official school enrollment certificate."
+      },
+      {
+        "municipality": "Kanto Expressways (Shutoko, Tomei, Chuo, Kan-etsu & Aqua-Line)",
+        "details": "On the Tokyo Metropolitan Expressway (Shutoko) and Tokyo Bay Aqua-Line, driving with an ETC card saves dramatically: cash drivers on Shutoko pay the maximum distance toll (around ¥1,950 for standard cars) even for a short 2-kilometer hop, whereas ETC drivers pay a low distance-based toll starting near ¥300. Remember that NEXCO's 30% Weekend/Holiday Discount applies to rural/intercity expressways outside the Tokyo/Osaka core urban zones and is suspended on Golden Week, Obon, and New Year blackout dates."
+      }
+    ],
+    "common_traps": [
+      "Tapping across two different IC card regions on one trip: Even though Suica and PASMO work nationwide, you cannot ride continuously across two separate JR IC zones (for example, from Tokyo's JR East Suica area directly onto a local JR Central TOICA station past Atami) on one IC tap—you must buy a paper ticket or settle at a staffed gate.",
+      "Driving on Shutoko or Aqua-Line without an ETC card: Paying cash on Tokyo's Shutoko expressway automatically charges the maximum flat distance fare regardless of how short your trip is, and Aqua-Line's deep discount toll is ETC-only.",
+      "Expecting NEXCO 30% weekend discounts inside central Tokyo or during major holidays: Weekend expressway discounts exclude the Tokyo metropolitan core zone and are suspended during Golden Week, Obon, and New Year holiday periods.",
+      "Letting an elementary school child tap an adult IC card: Regular adult Suica/PASMO cards charge full adult fare. Register a Child IC Card at a station counter with ID so your 6-to-11-year-old automatically pays half fare (it converts automatically to adult fare on April 1 after 6th grade).",
+      "Forgetting to transfer your ETC onboard unit registration when buying a used car: Even if a used car already has an ETC reader installed, you must pay a shop (about ¥2,500–¥3,500) to re-run ETC Setup (Saito-settoappu) whenever the license plate number changes."
+    ],
+    "body_markdown": "### Kanto Transit & Highway Savings Playbook\n- **Match your transit pass to your commute days**: Buy a **3- or 6-month Commuter Pass (Teikiken)** if commuting 3+ days/week (and check JR East's cheaper Off-Peak Pass if you travel outside peak rush hour); pay per ride with Mobile Suica/PASMO if working mostly remotely.\n- **Set up Child IC Cards at age 6**: Visit a staffed JR, Tokyo Metro, or Yokohama Subway counter with your child's ID to issue a **Child Suica/PASMO** for automatic 50% elementary-school fares.\n- **Book Shinkansen ticketless**: Use **SmartEX** (Tokaido/Sanyo/Kyushu) or **Eki-net** (JR East Tohoku/Hokuriku/Joetsu) for early-booking discounts and tap through Shinkansen gates with your linked Suica/PASMO.\n- **Always install ETC before driving Kanto highways**: Get an ETC card through your Japanese credit card (or an ETC Personal Card via deposit) and make sure your car's ETC unit is set up for your current license plate to unlock Shutoko distance pricing, Aqua-Line discounts, and regional weekend/late-night 30% discounts."
+  },
+  "citations": [
+    {
+      "url": "https://www.mlit.go.jp/sogoseisaku/transport/sosei_transport_tk_000030.html",
+      "title": "MLIT: Nationwide Transit IC Card Interoperability & Expansion Initiatives",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.mlit.go.jp/tetudo/sonota/10_03.html",
+      "title": "MLIT Railway Bureau: Railway Fare Rules, Commuter Passes & Child Fare Standards",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.mlit.go.jp/road/yuryo/etc/",
+      "title": "MLIT Road Bureau: ETC Expressway Usage & Toll Discount Guide",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.mlit.go.jp/road/yuryo/etc/waribiki/other.html",
+      "title": "MLIT Road Bureau: Nationwide Expressway Toll System & Discount Policies",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.city.yokohama.lg.jp/kotsu/sub/unchin/sub_teiki.html",
+      "title": "City of Yokohama Transportation Bureau: Municipal Subway Commuter Passes & Child Fares",
+      "authority_type": "municipal_gov",
+      "language": "ja"
+    }
+  ],
+  "last_verified_at": "2026-12-10"
+}

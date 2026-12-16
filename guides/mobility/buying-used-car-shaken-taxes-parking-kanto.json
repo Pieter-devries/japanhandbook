@@ -1,0 +1,149 @@
+{
+  "slug": "buying-used-car-shaken-taxes-parking-kanto",
+  "title": "Buying a Used Car in Kanto: Shaken, Taxes, Parking Certificates & Kei vs. White Plates",
+  "summary": "How to buy a used car safely in Kanto without hidden Shaken or repair bills, compare yellow-plate Kei cars against white-plate regular cars, obtain a police Parking Certificate (Shako Shomeisho), and budget for annual Auto Tax and Weight Tax.",
+  "category": "mobility",
+  "region": "kanto",
+  "scope": {
+    "country": "JP",
+    "regions": [
+      "kanto"
+    ],
+    "prefectures": [
+      "tokyo",
+      "kanagawa",
+      "saitama",
+      "chiba"
+    ],
+    "municipalities": [
+      "tokyo-metro",
+      "yokohama-shi",
+      "kawasaki-shi",
+      "saitama-shi",
+      "chiba-shi"
+    ],
+    "resident_types": [
+      "long_term_resident",
+      "permanent_resident",
+      "work_visa",
+      "spouse_visa"
+    ],
+    "life_stages": [
+      "arrival",
+      "year_2_to_20",
+      "mobility",
+      "family"
+    ]
+  },
+  "topics": [
+    "used-cars",
+    "shaken",
+    "shako-shomeisho",
+    "kei-car",
+    "automobile-tax",
+    "weight-tax",
+    "mobility"
+  ],
+  "japanese_terms": [
+    {
+      "kanji": "車検（継続検査・自動車重量税）",
+      "reading": "しゃけん（けいぞくけんさ・じどうしゃじゅうりょうぜい）",
+      "romaji": "shaken (keizoku kensa / jidosha juryozei)",
+      "english": "Vehicle inspection (Shaken) and weight tax",
+      "search_query": "国土交通省 車検 費用 自動車重量税 自賠責保険",
+      "counter_phrase": "この中古車の車検残存期間と、支払総額に車検整備・自動車重量税が含まれているか教えてください。",
+      "counter_phrase_english": "Could you tell me how much inspection time remains on this used car, and whether the total price includes inspection servicing and automobile weight tax?"
+    },
+    {
+      "kanji": "車庫証明書（自動車保管場所証明書）",
+      "reading": "しゃこしょうめいしょ",
+      "romaji": "shako shomeisho",
+      "english": "Parking space certificate (Shako Shomeisho)",
+      "search_query": "警視庁 保管場所手続 車庫証明 必要書類 軽自動車",
+      "counter_phrase": "普通車購入のため警察署で車庫証明を申請するので、駐車場の使用承諾証明書をお願いします。",
+      "counter_phrase_english": "I am applying for a parking space certificate at the police station to buy a regular car, so could you please issue a parking space consent certificate?"
+    },
+    {
+      "kanji": "軽自動車・普通自動車",
+      "reading": "けいじどうしゃ・ふつうじどうしゃ",
+      "romaji": "kei jidosha / futsu jidosha",
+      "english": "Kei car vs. regular passenger car",
+      "search_query": "総務省 軽自動車税 自動車税 税額 違い",
+      "counter_phrase": "軽自動車（黄色ナンバー）と普通車（白ナンバー）の毎年の自動車税と車検費用の違いを比べたいです。",
+      "counter_phrase_english": "I want to compare the difference in annual automobile tax and vehicle inspection costs between a kei car (yellow plate) and a regular car (white plate)."
+    },
+    {
+      "kanji": "修復歴あり・点検整備記録簿",
+      "reading": "しゅうふくれきあり・てんけんせいびきろくぼ",
+      "romaji": "shufukureki ari / tenken seibi kirokubo",
+      "english": "Frame repair history and maintenance logbook",
+      "search_query": "中古車 修復歴 点検整備記録簿 支払総額表示",
+      "counter_phrase": "この車両の修復歴の有無と、過去の点検整備記録簿・保証内容を見せてください。",
+      "counter_phrase_english": "Please show me whether this vehicle has any structural repair history, along with its past maintenance records and warranty details."
+    },
+    {
+      "kanji": "自動車税（種別割）・環境性能割",
+      "reading": "じどうしゃぜい（しゅべつわり）・かんきょうせいのうわり",
+      "romaji": "jidoshazei / kankyo seinowari",
+      "english": "Annual automobile tax and environmental performance tax",
+      "search_query": "東京都主税局 自動車税 4月1日 納税証明書",
+      "counter_phrase": "4月1日時点の所有者に課税される自動車税の月割精算と、環境性能割の有無を確認したいです。",
+      "counter_phrase_english": "I would like to check the prorated settlement of the annual automobile tax assessed on the April 1 owner and whether environmental performance tax applies."
+    }
+  ],
+  "sections": {
+    "national_framework": "Used car ownership in Japan is governed by the Ministry of Land, Infrastructure, Transport and Tourism (MLIT) for safety inspections (Shaken) and registration, the National Tax Agency (NTA) for Motor Vehicle Tonnage Tax (Jidosha Juryozei), the Ministry of Internal Affairs and Communications (MIC) and prefectural/municipal tax offices for annual Automobile Tax, and local police under the Garage Act for parking proof. Every passenger car must pass a Shaken roadworthiness inspection every 2 years (3 years from brand-new), at which you pay three mandatory statutory items—Tonnage Tax (which rises sharply once a car reaches 13 and 18 years old), 24-month compulsory Jibaiseki liability insurance, and the inspection stamp fee—plus any maintenance or dealer inspection labor. Every April 1, registered owners are billed annual Automobile Tax (billed in May): a yellow-plate Kei car (engine 660cc or less) costs a flat ¥10,800 per year (rising slightly after 13 years), whereas a standard white-plate car costs ¥25,000 to ¥110,000+ per year depending on engine size (with a roughly 15% surcharge once gasoline cars pass 13 years). Before registering a white-plate car, you must obtain a police-issued Garage Certificate (Shako Shomeisho) proving you have an off-street parking space within 2 km of your home; in major Kanto cities (such as Tokyo's 23 wards, Yokohama, Kawasaki, Saitama, and Chiba), yellow-plate Kei cars also require a post-purchase police parking notification (Hokan Basho Todokede), though some smaller outer towns exempt Kei cars.",
+    "local_lookup_playbook": "When shopping for a used car in Kanto, always compare the Total Payment Price (Shiharai Sogaku)—which legally must include vehicle price plus all mandatory taxes, registration fees, and basic pre-delivery inspection costs—rather than the base sticker price alone. Check remaining Shaken validity (Shaken Zan) and ask for the car's maintenance logbook (Tenken Seibi Kirokubo) and Accident Structural Repair History (Shufukureki). Confirm your parking space rules before signing by searching \"[都道府県警察] 保管場所手続\" (for example, Tokyo Metropolitan Police's Keishicho garage page) and check your prefecture's annual auto tax schedule (such as Tokyo Bureau of Taxation's Automobile Tax page).",
+    "worked_examples": [
+      {
+        "municipality": "Tokyo 23 Wards (Strict Parking & High Monthly Lot Costs)",
+        "details": "In Tokyo's 23 wards, monthly parking (Tsukigime Chushajo) commonly runs ¥25,000 to ¥55,000+, and police verify physical lot dimensions before issuing a Garage Certificate (taking 3 to 7 business days). If you rent an apartment, your landlord or parking operator must sign a Parking Use Consent Form (Hokan Basho Shiyo Shodakusho), for which management companies often charge a ¥3,000 to ¥10,000 paperwork fee."
+      },
+      {
+        "municipality": "Kanagawa, Saitama & Chiba Suburban Commuters (Kei vs. White Plate)",
+        "details": "For families and suburban commuters in Yokohama, Kawasaki, Saitama, and Chiba, a yellow-plate Kei car (660cc, max 4 passengers) offers dramatic savings: ¥10,800 annual municipal Light Vehicle Tax, lower Shaken weight tax (¥6,600 for 2 years on standard Kei cars), and lower expressway tolls. White-plate compact cars (1.0L–1.5L) offer 5 seats and stronger highway comfort at roughly ¥30,500/year in prefectural Automobile Tax."
+      }
+    ],
+    "common_traps": [
+      "Focusing on the base car price instead of Total Payment Price (Shiharai Sogaku): Cheap online listings sometimes have expired Shaken and tack on ¥150,000 to ¥250,000 in inspection, registration, and maintenance fees—always confirm the full out-the-door Shiharai Sogaku in writing.",
+      "Buying a 13-year-old car without checking the aging tax penalty: Both annual Automobile Tax and 2-year Shaken Tonnage Tax jump higher after a gasoline car hits 13 years (and Tonnage Tax rises again at 18 years) from first registration.",
+      "Assuming Kei cars never need police parking paperwork: While Kei cars skip the pre-registration Shako Shomeisho wait, Tokyo's 23 wards and major Kanto cities still legally require you to file a police Parking Notification (Hokan Basho Todokede) after registration.",
+      "Buying a 'Repair History' (Shufukureki Ari) car without inspection details: In Japan, Shufukureki specifically means damage to the vehicle's core frame or structural pillars—not a minor bumper scratch. Avoid frame-damaged cars unless you have an independent inspection and written warranty.",
+      "Forgetting to activate voluntary insurance (Nin'i Hoken) before pickup day: Dealer handover includes only mandatory Jibaiseki insurance (which covers zero property damage). Activate your own voluntary policy with unlimited bodily injury and property liability effective from the exact hour you drive off the lot."
+    ],
+    "body_markdown": "### Used Car Buying & Registration Checklist\n1. **Lock in your parking space first**: Secure a signed parking lease and landlord consent form (Hokan Basho Shiyo Shodakusho) within 2 km of home—confirm exact length, width, and height limits if using a mechanical tower garage.\n2. **Compare Kei (yellow plate) vs. white plate**: Kei cars save significantly on annual tax (¥10,800 vs. ¥25,000+), Shaken weight tax, and highway tolls, while white-plate cars seat 5+ and handle long expressway trips more comfortably.\n3. **Inspect the full out-the-door quote**: Demand the written **Total Payment Price (Shiharai Sogaku)**, check remaining Shaken months, verify no structural frame repair history (Shufukureki Nashi), and review the maintenance book.\n4. **Prepare registration documents**: White-plate cars require a registered seal (Jitsuin) and Seal Certificate (Inkan Shomeisho) from city hall; Kei cars only require a recent Residence Certificate (Juminhyo).\n5. **Activate voluntary insurance before driving**: Set up **unlimited** bodily injury and property liability coverage (Nin'i Hoken) to start before you pick up the keys, and budget for annual Automobile Tax every May and Shaken every 2 years."
+  },
+  "citations": [
+    {
+      "url": "https://www.mlit.go.jp/jidosha/jidosha_fr6_000008.html",
+      "title": "MLIT: Vehicle Inspection (Shaken) & Registration Official Guide",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/7192.htm",
+      "title": "National Tax Agency (NTA): Tax Answer No. 7192 — Overview of Motor Vehicle Tonnage Tax (Jidosha Juryozei)",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/czaisei_seido/149767_13.html",
+      "title": "Ministry of Internal Affairs and Communications (MIC): Automobile Tax & Light Vehicle (Kei) Tax System",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.tax.metro.tokyo.lg.jp/kazei/automobiles/shubetsu",
+      "title": "Tokyo Metropolitan Government Bureau of Taxation: Annual Automobile Tax Guide",
+      "authority_type": "prefectural_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.keishicho.metro.tokyo.lg.jp/tetsuzuki/kotsu/hokan/syako_tetsuzuki/jidousha_syomei.html",
+      "title": "Tokyo Metropolitan Police Department (Keishicho): Vehicle Parking Space Certificate (Shako Shomeisho) Procedures",
+      "authority_type": "prefectural_gov",
+      "language": "ja"
+    }
+  ],
+  "last_verified_at": "2026-12-10"
+}

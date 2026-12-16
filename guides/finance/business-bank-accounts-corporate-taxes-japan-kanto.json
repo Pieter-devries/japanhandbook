@@ -1,0 +1,118 @@
+{
+  "slug": "business-bank-accounts-corporate-taxes-japan-kanto",
+  "title": "Corporate Bank Accounts, Corporate Taxes, Director Salary & Social Insurance for KK/GK in Kanto",
+  "summary": "How to pass corporate bank account screening for a Japanese KK or GK, meet National Tax Agency corporate and consumption tax deadlines, follow the fixed-monthly director salary rule, and enroll in mandatory corporate social insurance.",
+  "category": "finance",
+  "region": "kanto",
+  "scope": {
+    "country": "JP",
+    "regions": ["kanto"],
+    "prefectures": ["tokyo", "kanagawa", "saitama", "chiba"],
+    "municipalities": ["tokyo-metro", "minato-ku", "shibuya-ku", "yokohama-shi"],
+    "resident_types": ["long_term_resident", "permanent_resident", "work_visa", "spouse_visa"],
+    "life_stages": ["year_2_to_20", "employment", "finance"]
+  },
+  "topics": ["corporate-banking", "kk", "gk", "corporate-tax", "director-salary", "social-insurance", "company-formation"],
+  "japanese_terms": [
+    {
+      "kanji": "法人口座開設",
+      "reading": "ほうじんこうざかいせつ",
+      "romaji": "hojin koza kaisetsu",
+      "english": "Corporate bank account opening",
+      "search_query": "法人口座 開設 審査 必要書類 ネット銀行 信用金庫 合同会社 株式会社",
+      "counter_phrase": "新しく設立した会社の法人口座を開設したいので、審査に必要な書類一覧を教えてください。",
+      "counter_phrase_english": "I would like to open a corporate bank account for my newly incorporated company. Could you give me the list of documents required for screening?"
+    },
+    {
+      "kanji": "役員給与（定期同額給与）",
+      "reading": "やくいんきゅうよ（ていきどうがくきゅうよ）",
+      "romaji": "yakuin hoshu / yakuin kyuyo (teiki dogaku kyuyo)",
+      "english": "Director salary (fixed monthly compensation)",
+      "search_query": "国税庁 5211 役員給与 定期同額給与 3か月以内 損金算入",
+      "counter_phrase": "法人税の損金に算入するため、定期同額給与の決定期限（期首から3か月以内）を確認したいです。",
+      "counter_phrase_english": "I would like to confirm the deadline (within 3 months of the fiscal year start) for setting a fixed monthly director salary so it qualifies as a deductible corporate tax expense."
+    },
+    {
+      "kanji": "法人設立届出書・青色申告承認申請書",
+      "reading": "ほうじんせつりつとどけでしょ・あおいろしんこくしょうにんしんせいしょ",
+      "romaji": "hojin setsuritsu todokedesho / aoiro shinkoku shonin shinseisho",
+      "english": "Corporate establishment notice and blue-return application",
+      "search_query": "国税庁 5100 新設法人 届出書類 2か月以内 3か月以内",
+      "counter_phrase": "新設法人の法人設立届出書と青色申告承認申請書の提出期限を確認したいです。",
+      "counter_phrase_english": "I would like to confirm the filing deadlines for a new company's Corporate Establishment Notification and Blue Form Tax Return Application."
+    },
+    {
+      "kanji": "社会保険新規適用届",
+      "reading": "しゃかいほけんしんきてきようとどけ",
+      "romaji": "shakai hoken shinki tekiyo todoke",
+      "english": "New corporate social insurance enrollment notice",
+      "search_query": "日本年金機構 適用事業所 法人 新規適用届 5日以内 一人社長",
+      "counter_phrase": "法人を設立したため、健康保険と厚生年金保険の新規適用届を提出したいです。",
+      "counter_phrase_english": "I have incorporated a company and would like to submit a new enrollment notice for Health Insurance and Employees' Pension Insurance."
+    },
+    {
+      "kanji": "法人税・消費税の確定申告（決算期末から2か月以内）",
+      "reading": "ほうじんぜい・しょうひぜいのかくていしんこく",
+      "romaji": "hojinzei / shohizei no kakutei shinkoku",
+      "english": "Corporate and consumption tax filing (2-month deadline)",
+      "search_query": "国税庁 法人税 確定申告 事業年度終了 2か月以内 法人住民税 均等割",
+      "counter_phrase": "決算期末の翌日から2か月以内の法人税・地方税・消費税の申告手続きを確認したいです。",
+      "counter_phrase_english": "I would like to confirm the filing procedures for corporate, local, and consumption taxes due within two months after the fiscal year-end."
+    }
+  ],
+  "sections": {
+    "national_framework": "Incorporating a Kabushiki Kaisha (KK, joint-stock company) or Godo Kaisha (GK, limited liability company) in Japan immediately triggers four strict banking, tax, and social-insurance compliance frameworks: (1) Opening a Corporate Bank Account (Hojin Koza): Under Japan's anti-money-laundering guidelines, megabanks frequently reject newly formed companies with virtual offices, low paid-in capital, or limited Japanese business track records. Startups in Kanto typically succeed fastest by applying simultaneously to an online corporate bank (such as GMO Aozora Net Bank, Sumishin SBI Net Bank, or Rakuten Bank) and a local credit union (Shinkin Bank) near the registered office—presenting a clear company website, signed client contracts or invoices, office lease, corporate registry certificate (Tokibo Tohon), and company seal certificate; (2) Post-Incorporation Filings & Annual Corporate Tax Deadlines (NTA Tax Answer No. 5100): Within two months of incorporation, file the Corporate Establishment Notification with your local National Tax Office (Zeimusho), prefectural tax office, and municipal tax office, and within three months (or before the first fiscal year-end) submit the Blue Form Tax Return Application (Aoiro Shinkoku) to unlock 10-year loss carryforwards. Every fiscal year, corporate income tax, corporate inhabitant tax (including a mandatory flat minimum tax of roughly ¥70,000 per year even when the company loses money), corporate enterprise tax, and consumption tax returns and payments are due within TWO months after the fiscal year-end; (3) Fixed-Monthly Director Salary Rule (Yakuin Hoshu / Teiki Dogaku Kyuyo, NTA Tax Answer No. 5211): Unlike sole proprietors who freely withdraw profits, a corporation's director compensation is only tax-deductible as a corporate expense if you fix the exact monthly amount within three months of the fiscal year start (recorded in shareholder or member minutes) and pay that exact same amount every month all year. Raising or cutting your monthly director salary mid-year—or paying an unregistered bonus—makes the excess non-deductible, causing the company and director to be taxed twice on the same money; and (4) Mandatory Corporate Social Insurance: Every KK and GK in Japan—even a one-person company paying a single director—is legally required to enroll in Employees' Health Insurance (Kyokai Kenpo) and Employees' Pension (Kosei Nenkin) at the local Japan Pension Service office within five days of formation, splitting premiums roughly 50/50 between the company and the director.",
+    "local_lookup_playbook": "Founders in Tokyo can book free multilingual guidance at the Tokyo One-Stop Business Establishment Center (TOSBEC) in Akasaka or Shibuya to complete tax, pension, and labor setup forms together. For banking, gather your certified corporate registry (Rireki Jiko Zenbu Shomeisho), articles of incorporation, real office lease or co-working permission, website URL, and at least one signed customer contract or invoice before visiting a nearby Kanto Shinkin Bank or submitting an online corporate bank application.",
+    "worked_examples": [
+      {
+        "municipality": "Tokyo One-Person GK Opening a Bank Account & Setting Director Salary",
+        "details": "A foreign software consultant incorporates a Godo Kaisha in Shibuya-ku with ¥1 million capital, a coworking-space lease, and a bilingual website showing active client contracts. Rejected by a megabank due to short operating history, they open an online corporate account within two weeks plus a local Shinkin Bank account for tax and social-insurance auto-debits. At month two, they pass a member resolution fixing their monthly director salary (Yakuin Hoshu) at ¥500,000 for the entire fiscal year, enroll in Kyokai Kenpo and Employees' Pension, and hire a local tax accountant (Zeirishi) before their first fiscal year-end."
+      },
+      {
+        "municipality": "Yokohama KK Managing First-Year Corporate Tax & Loss-Year Minimum Tax",
+        "details": "A small trading KK in Yokohama-shi chooses a March 31 fiscal year-end and finishes Year 1 with a ¥400,000 net loss. Because they filed their Blue Form application within three months of incorporation, they carry that ¥400,000 loss forward to offset future profits—but they still file corporate tax returns by May 31 (two months after fiscal year-end) and pay the roughly ¥70,000 local corporate inhabitant equal-share tax (Kintowari) that applies regardless of profit."
+      }
+    ],
+    "common_traps": [
+      "Changing your director salary mid-year when revenue spikes or dips: Under NTA Tax Answer No. 5211, altering your monthly director salary after the third month of the fiscal year generally disqualifies the change from corporate tax deductions, creating painful double taxation.",
+      "Skipping corporate social insurance because you are a solo founder: Even a one-person KK or GK with zero staff must enroll its paid director in corporate Employees' Health Insurance and Employees' Pension—staying on municipal National Health Insurance violates Japanese pension law and triggers retroactive back-billing.",
+      "Applying to a corporate bank with only a virtual address and no proof of business: Japanese banks screen aggressively against shell companies, so applying without a live website, business plan, client contracts, or clear physical workspace regularly results in immediate rejection.",
+      "Forgetting to file the Blue Form application within three months of incorporation: Missing the three-month deadline for Aoiro Shinkoku forfeits your right to carry first-year startup losses forward against profits in later years.",
+      "Using an online bank that cannot pay Japanese taxes or social insurance by direct debit: Some internet-only corporate banks do not support automatic withdrawals for Japan Pension Service social insurance or municipal corporate taxes—keeping a local Shinkin Bank or Japan Post corporate account alongside an online bank avoids manual bank-counter payment runs every month."
+    ],
+    "body_markdown": "### KK / GK Corporate Banking, Tax & Social Insurance Checklist\n- **Prepare a bank screening packet right after registration**: Assemble your corporate registry certificate, articles of incorporation, company seal certificate, office lease, live website, and client contracts before applying to an online corporate bank and a local Kanto Shinkin Bank.\n- **Submit startup tax notifications within two to three months**: File your Corporate Establishment Notification (within two months), Blue Form Tax Return Application (within three months), and payroll withholding office notice at your local tax office.\n- **Lock in your monthly director salary within three months**: Record a fixed monthly Yakuin Hoshu in formal company minutes and pay that exact amount every month throughout the fiscal year.\n- **Enroll in corporate social insurance immediately**: File the New Applicable Office form (Shinki Tekiyo Todoke) with your local Japan Pension Service branch to move from NHI/National Pension onto corporate health and pension coverage.\n- **Calendar the strict two-month fiscal year-end deadline**: Engage a licensed Japanese tax accountant (Zeirishi) at least three months before your fiscal year closes so corporate income, local, and consumption tax returns are filed and paid within two months of year-end."
+  },
+  "citations": [
+    {
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5100.htm",
+      "title": "National Tax Agency: Required Tax Notifications for Newly Incorporated Companies (No. 5100)",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5211.htm",
+      "title": "National Tax Agency: Deductible Director Compensation & Fixed Monthly Rules (No. 5211)",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.nenkin.go.jp/service/kounen/tekiyo/jigyosho/",
+      "title": "Japan Pension Service: Mandatory Corporate Social Insurance Enrollment Procedures",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.jetro.go.jp/en/invest/setting_up/",
+      "title": "JETRO: Setting Up Business in Japan — Corporate Taxes, Banking & Social Security (English)",
+      "authority_type": "national_gov",
+      "language": "en"
+    },
+    {
+      "url": "https://www.startup-support.metro.tokyo.lg.jp/onestop/en/",
+      "title": "Tokyo Metropolitan Government: Tokyo One-Stop Business Establishment Center (English)",
+      "authority_type": "prefectural_gov",
+      "language": "en"
+    }
+  ],
+  "last_verified_at": "2026-12-10"
+}

@@ -1,0 +1,184 @@
+{
+  "slug": "certified-contents-mail-naiyo-shomei-delivery-proof-kanto",
+  "title": "Certified Contents Mail (Naiyo Shomei / e-Naiyo) & Proof of Delivery in Japan",
+  "summary": "How to prepare, format, and send Certified Contents Mail (Naiyo Shomei Yubin) online via e-Naiyo or at a major collection/delivery post office, why you should always pair it with Proof of Delivery (Haitatsu Shomei), and how to use it cleanly for cooling-off, deposit returns, and final demands.",
+  "category": "legal-exit",
+  "region": "kanto",
+  "scope": {
+    "country": "JP",
+    "regions": [
+      "kanto"
+    ],
+    "prefectures": [
+      "tokyo",
+      "kanagawa",
+      "saitama",
+      "chiba"
+    ],
+    "municipalities": [
+      "tokyo-metro",
+      "yokohama-shi",
+      "saitama-shi",
+      "chiba-shi"
+    ],
+    "resident_types": [
+      "long_term_resident",
+      "permanent_resident",
+      "work_visa",
+      "spouse_visa",
+      "student_visa"
+    ],
+    "life_stages": [
+      "arrival",
+      "year_2_to_20",
+      "legal_protection",
+      "work",
+      "homeowner"
+    ]
+  },
+  "topics": [
+    "legal-exit",
+    "naiyo-shomei",
+    "certified-mail",
+    "e-naiyo",
+    "haitatsu-shomei",
+    "cooling-off",
+    "disputes",
+    "contracts"
+  ],
+  "japanese_terms": [
+    {
+      "kanji": "内容証明郵便",
+      "reading": "ないようしょうめいゆうびん",
+      "romaji": "naiyo shomei yubin",
+      "english": "Certified Contents Mail",
+      "search_query": "日本郵便 内容証明郵便 取扱郵便局 集配局",
+      "counter_phrase": "内容証明郵便を配達証明付きで差し出したいです。",
+      "counter_phrase_english": "I would like to send Certified Contents Mail with Proof of Delivery attached."
+    },
+    {
+      "kanji": "配達証明",
+      "reading": "はいたつしょうめい",
+      "romaji": "haitatsu shomei",
+      "english": "Official Proof of Delivery option",
+      "search_query": "日本郵便 配達証明 内容証明 料金",
+      "counter_phrase": "相手への到達日を証明するため、必ず配達証明を付けてください。",
+      "counter_phrase_english": "Please be sure to attach Proof of Delivery so the date the recipient receives it is officially certified."
+    },
+    {
+      "kanji": "e内容証明（電子内容証明）",
+      "reading": "いーないようしょうめい（でんしないようしょうめい）",
+      "romaji": "e-naiyo shomei",
+      "english": "Online 24/7 Certified Contents Mail",
+      "search_query": "日本郵便 e内容証明 ひな形 Word",
+      "counter_phrase": "e内容証明の公式Wordひな形と文字数チェックルールを確認したいです。",
+      "counter_phrase_english": "I want to verify the official Word template and character validation rules for e-Naiyo Shomei."
+    },
+    {
+      "kanji": "集配郵便局",
+      "reading": "しゅうはいゆうびんきょく",
+      "romaji": "shuhai yubinkyoku",
+      "english": "Collection and delivery post office",
+      "search_query": "日本郵便 集配郵便局 内容証明 窓口 検索",
+      "counter_phrase": "こちらの郵便局の窓口で紙の内容証明郵便を受け付けられますか。",
+      "counter_phrase_english": "Can this post office counter accept paper Certified Contents Mail?"
+    },
+    {
+      "kanji": "特定記録郵便",
+      "reading": "とくていきろくゆうびん",
+      "romaji": "tokutei kiroku yubin",
+      "english": "Tracked ordinary mail without signature",
+      "search_query": "日本郵便 特定記録郵便 内容証明 受取拒絶",
+      "counter_phrase": "万一の受取拒絶に備え、同じ内容の普通郵便を特定記録郵便でも送りたいです。",
+      "counter_phrase_english": "In case delivery is refused, I would also like to send an ordinary copy by tracked mail."
+    }
+  ],
+  "sections": {
+    "national_framework": "Certified Contents Mail (Naiyo Shomei Yubin) is an official Japan Post service authorized under the Postal Act that certifies the exact text of a notice, who sent it, who it was addressed to, and the dispatch date, while retaining a certified copy in Japan Post's archive for 5 years. Crucially, Naiyo Shomei alone does NOT prove when—or whether—the recipient received the letter. Whenever legal deadlines depend on arrival or notice receipt (such as statutory cooling-off, rescission, deposit refunds, or contract termination), you should almost always pair Naiyo Shomei with Proof of Delivery (Haitatsu Shomei) and General Registered Mail (Ippan Kakitome, which is required for Certified Contents Mail). Sending can be done in two ways: (1) Online e-Naiyo (Web Yubin from a PC browser, available 24/7) using Japan Post's official Word (.docx) template only, MS Mincho or MS Gothic fonts, up to 5 pages (~1,584 characters per page), strict character rules (no tables, images, or emoji, and avoid unsupported half-width symbols), and credit card payment; or (2) Paper counter filing with 3 identical copies (recipient copy, 5-year post office archive copy, and sender certified copy), strict character/line grid caps (horizontal 20x26, 13x40, or 26x20; vertical 20x26), verbatim address/name matching between letter and envelope, and correction/binding seals (Teisei-in / Kei-in). Combined postage, registered mail, Naiyo Shomei, and Haitatsu Shomei fees typically total roughly ¥1,500–¥2,500+ for a short notice depending on pages and weight—verify current official fee schedules directly with Japan Post before sending.",
+    "local_lookup_playbook": "For paper Certified Contents Mail, do NOT walk into a tiny neighborhood counter—only major collection/delivery post offices (shuhai yubinkyoku) and specifically designated post offices handle Naiyo Shomei at the counter. Search \"日本郵便 内容証明郵便 取扱郵便局 集配局\" to verify which post office near your ward or city accepts paper filings (many central offices also have extended Yu-Yu Madoguchi evening/weekend windows, though certified-mail counter acceptance hours can be shorter than general mail). If using online e-Naiyo from home, search \"日本郵便 e内容証明 ひな形 Word\" to download the official Japan Post .docx template directly—custom Word layouts are automatically rejected by the validator. Before sending a high-stakes notice, consult Consumer Hotline 188, Houterasu (0570-078377), or a local Bar Association legal consultation clinic (Horitsu Sodan Center).",
+    "worked_examples": [
+      {
+        "municipality": "Online via e-Naiyo Shomei (24/7 Nationwide PC Browser Submission)",
+        "details": "A resident exercising a cooling-off right or demanding an overdue rental deposit downloads the official Japan Post e-Naiyo .docx template, types the notice in MS Mincho or MS Gothic using full-width Japanese characters (no tables, embedded images, or unsupported half-width symbols), uploads it to the Web Yubin portal, enables Proof of Delivery (Haitatsu Shomei), and pays by credit card. Japan Post prints, seals, dispatches the certified letter, and mails back the official stamped certified copy (Tohon) plus the Proof of Delivery postcard."
+      },
+      {
+        "municipality": "In-Person Counter Filing at a Kanto Collection/Delivery Post Office (集配郵便局)",
+        "details": "A resident bringing a paper cooling-off or unpaid-wage demand prints 3 identical copies (13x40 or 20x26 horizontal layout, 1 page), leaves the envelope unsealed, and confirms the recipient company's legal name, registered headquarters address, and Representative Director title match word-for-word on both letter and envelope. At a collection/delivery post office counter, the clerk inspects character counts per line, stamps all copies, seals the envelope, collects postage + General Registered + Naiyo Shomei + Haitatsu Shomei fees, and hands back the sender's certified copy and receipt."
+      }
+    ],
+    "common_traps": [
+      "Sending Naiyo Shomei without Proof of Delivery (Haitatsu Shomei): Naiyo Shomei alone only proves when you mailed the letter, not when the other party received it—always add Haitatsu Shomei so arrival date is certified.",
+      "Taking paper letters to a small neighborhood post office: Non-collection local branches generally turn away Certified Contents Mail; verify in advance that the branch is a collection/delivery post office (shuhai yubinkyoku) or designated office.",
+      "Uploading custom Word files or using unsupported characters in e-Naiyo: Web Yubin rejects non-template .docx files, non-standard fonts, tables, images, and certain half-width symbols—always start from Japan Post's official template and convert ASCII punctuation/symbols carefully if flagged.",
+      "Addressing a sales rep or storefront instead of the company's legal headquarters: For corporate disputes (solar, renovation, gym, or contractor contracts), pull the company's registry info and address the letter to its registered HQ and Representative Director (Daihyo Torishimariyaku), and avoid sending uncoordinated side emails that contradict your notice.",
+      "Leaving delivery refusal or unclaimed mail unaddressed: Because Registered/Certified Mail requires a signature, a hostile counterparty may refuse delivery (Uketori Kyozetsu) or ignore notices until the holding period expires (Hokan Kikan Keika); consult Consumer Hotline 188, Houterasu, or a lawyer about pairing with tracked ordinary mail (Tokutei Kiroku Yubin) that drops into the mailbox, and keep your wording strictly factual."
+    ],
+    "body_markdown": "### Certified Contents Mail (Naiyo Shomei) Action Checklist\n- **Use it for legally timed notices**: Cooling-off notices (`クーリング・オフ`) and statutory document defects (`法定書面不備`), Consumer Contract Act rescission (`消費者契約法`), rental deposit return demands (`敷金返還請求`), unpaid wage/overtime demands (`未払い賃金請求`), equipment removal deadlines (`撤去請求`), and pre-Small-Claims final notices.\n- **Always include Proof of Delivery (`配達証明`)**: Select General Registered + Certified Contents Mail + Proof of Delivery so both exact wording and delivery date are legally recorded (keep all stamped copies and receipts for at least 5 years; verify exact current Japan Post fees directly on `post.japanpost.jp`).\n- **Choose online `e内容証明` or a collection/delivery post office (`集配郵便局`)**: Online `e内容証明` runs 24/7 via PC browser using official `.docx` templates (`MS明朝`/`MSゴシック`, max 5 pages, strict validator). Paper counter filing requires 3 identical copies within strict character/line grid caps (20x26, 13x40, or 26x20 horizontal; 20x26 vertical), verbatim matching between letter and envelope, and proper correction/binding seals (`訂正印` / `契印`).\n- **Address the legal entity accurately and keep tone factual**: Name the registered HQ and Representative Director (`代表取締役 〇〇 殿`) rather than an individual salesperson, stick strictly to dates, contract clauses, and factual demands (avoid threats or defamatory language), and avoid conflicting informal emails.\n- **Get free or low-cost review before high-value demands**: Call Consumer Hotline `188`, `法テラス` Houterasu (`0570-078377`), or a prefectural Bar Association consultation (`法律相談センター`)—especially if you expect delivery refusal (`受取拒絶`) or unclaimed mail (`保管期間経過`) where pairing with `特定記録郵便` may help."
+  },
+  "citations": [
+    {
+      "url": "https://www.post.japanpost.jp/service/send/domestic/option/syomei/",
+      "title": "Japan Post: Certified Contents Mail (Naiyo Shomei) Rules, Formatting & Fees",
+      "authority_type": "quasi_gov_primary",
+      "language": "ja",
+      "verified_at": "2026-12-16"
+    },
+    {
+      "url": "https://www.post.japanpost.jp/service/send/domestic/option/haitatsu/",
+      "title": "Japan Post: Proof of Delivery (Haitatsu Shomei) Optional Service",
+      "authority_type": "quasi_gov_primary",
+      "language": "ja",
+      "verified_at": "2026-12-16"
+    },
+    {
+      "url": "https://www.post.japanpost.jp/service/send/domestic/web/electronic-certified-mail/",
+      "title": "Japan Post: Electronic Certified Contents Mail (e-Naiyo Shomei / Web Yubin)",
+      "authority_type": "quasi_gov_primary",
+      "language": "ja",
+      "verified_at": "2026-12-16"
+    },
+    {
+      "url": "https://www.soumu.go.jp/yusei/index.html",
+      "title": "Ministry of Internal Affairs and Communications (MIC): Postal Administration & Postal Act Framework",
+      "authority_type": "national_gov",
+      "language": "ja",
+      "verified_at": "2026-12-16"
+    },
+    {
+      "url": "https://www.kokusen.go.jp/soudan_now/data/coolingoff.html",
+      "title": "National Consumer Affairs Center of Japan (NCAC): Cooling-Off System & Hotline 188",
+      "authority_type": "national_gov",
+      "language": "ja",
+      "verified_at": "2026-12-16"
+    },
+    {
+      "url": "https://www.no-trouble.caa.go.jp/",
+      "title": "Consumer Affairs Agency (CAA): Specified Commercial Transactions Act Guide",
+      "authority_type": "national_gov",
+      "language": "ja",
+      "verified_at": "2026-12-16"
+    },
+    {
+      "url": "https://www.caa.go.jp/policies/policy/consumer_system/consumer_contract_act/",
+      "title": "Consumer Affairs Agency (CAA): Consumer Contract Act Overview",
+      "authority_type": "national_gov",
+      "language": "ja",
+      "verified_at": "2026-12-16"
+    },
+    {
+      "url": "https://www.courts.go.jp/saiban/syurui/syurui_minzi/minzi_25_02/index.html",
+      "title": "Courts in Japan: Summary Court Small Claims Litigation Procedure",
+      "authority_type": "national_gov",
+      "language": "ja",
+      "verified_at": "2026-12-16"
+    },
+    {
+      "url": "https://www.houterasu.or.jp/site/english/",
+      "title": "Houterasu (Japan Legal Support Center): Multilingual Legal Information and Civil Legal Aid",
+      "authority_type": "quasi_gov_primary",
+      "language": "en",
+      "verified_at": "2026-12-16"
+    }
+  ],
+  "last_verified_at": "2026-12-16"
+}

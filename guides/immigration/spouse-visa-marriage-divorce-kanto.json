@@ -1,0 +1,138 @@
+{
+  "slug": "spouse-visa-marriage-divorce-kanto",
+  "title": "Getting Married, Spouse Visas & Navigating Divorce in Kanto",
+  "summary": "How to register a marriage (kon'in todoke) at a Kanto city or ward office, apply for a Spouse Visa, and handle mandatory 14-day Immigration notifications and visa transitions after divorce or bereavement.",
+  "category": "immigration",
+  "region": "kanto",
+  "scope": {
+    "country": "JP",
+    "regions": [
+      "kanto"
+    ],
+    "prefectures": [
+      "tokyo",
+      "kanagawa",
+      "saitama",
+      "chiba"
+    ],
+    "municipalities": [
+      "setagaya-ku",
+      "shinjuku-ku",
+      "yokohama-shi"
+    ],
+    "resident_types": [
+      "long_term_resident",
+      "permanent_resident",
+      "spouse_visa",
+      "work_visa"
+    ],
+    "life_stages": [
+      "year_2_to_20",
+      "family",
+      "life_transition"
+    ]
+  },
+  "topics": [
+    "visas",
+    "spouse-visa",
+    "marriage",
+    "divorce",
+    "legal",
+    "immigration"
+  ],
+  "japanese_terms": [
+    {
+      "kanji": "婚姻届",
+      "reading": "こんいんとどけ",
+      "romaji": "kon'in todoke",
+      "english": "Marriage registration form",
+      "search_query": "市区町村 婚姻届 外国人 必要書類 婚姻要件具備証明書",
+      "counter_phrase": "外国籍との婚姻届に必要な書類と翻訳の要件を教えてください。",
+      "counter_phrase_english": "Could you tell me the required documents and translation rules for registering a marriage involving a foreign national?"
+    },
+    {
+      "kanji": "婚姻要件具備証明書",
+      "reading": "こんいんようけんぐびしょうめいしょ",
+      "romaji": "kon'in yoken gubi shomeisho",
+      "english": "Certificate of Legal Capacity to Contract Marriage",
+      "search_query": "婚姻要件具備証明書 翻訳 記載事項",
+      "counter_phrase": "大使館で取得した独身証明書の日本語訳を提出します。",
+      "counter_phrase_english": "I am submitting the Japanese translation of the certificate of single status I obtained from my embassy."
+    },
+    {
+      "kanji": "配偶者に関する届出",
+      "reading": "はいぐうしゃにかんするとどけで",
+      "romaji": "haigusha ni kansuru todokede",
+      "english": "Notification regarding spouse to Immigration",
+      "search_query": "出入国在留管理庁 配偶者に関する届出 離婚 死別 14日",
+      "counter_phrase": "配偶者との離婚に伴う14日以内の届出について確認したいです。",
+      "counter_phrase_english": "I would like to check the 14-day notification required after divorcing my spouse."
+    },
+    {
+      "kanji": "定住者",
+      "reading": "ていじゅうしゃ",
+      "romaji": "teijusha",
+      "english": "Long-Term Resident visa status",
+      "search_query": "出入国在留管理庁 離婚定住 在留資格変更",
+      "counter_phrase": "離婚後の在留資格変更（定住者・就労資格）について相談したいです。",
+      "counter_phrase_english": "I would like advice on changing my residence status to Long-Term Resident or a work visa after divorce."
+    },
+    {
+      "kanji": "戸籍謄本",
+      "reading": "こせきとうほん",
+      "romaji": "koseki tohon",
+      "english": "Certified copy of family registry",
+      "search_query": "戸籍謄本 広域交付 請求方法",
+      "counter_phrase": "配偶者ビザ申請用の戸籍謄本を発行してください。",
+      "counter_phrase_english": "Please issue a certified copy of our family registry for a spouse visa application."
+    }
+  ],
+  "sections": {
+    "national_framework": "Marriage in Japan becomes legally valid when you submit a Marriage Registration form (kon'in todoke) to a municipal office (yakusho) along with the foreign partner's passport, a Certificate of Legal Capacity to Contract Marriage (kon'in yoken gubi shomeisho) from their embassy, and full Japanese translations signed with the translator's name and address. Registering your marriage does not automatically change your visa; switching to Spouse or Child of Japanese National (Nihonjin no Haigusha-to) or Spouse of Permanent Resident requires a separate Change of Status application with the Immigration Services Agency (ISA). A Spouse Visa removes work-type restrictions and opens a faster Permanent Residency path after 3 years of marriage and 1 year of living in Japan. If a Spouse Visa holder divorces or loses their spouse, immigration law requires notifying Immigration within 14 days and switching to another valid status—such as a work visa or Long-Term Resident (teijusha) status—within 6 months to avoid revocation proceedings.",
+    "local_lookup_playbook": "Always ask your municipal office's Family Registry Division (koseki-ka) to pre-check your foreign marriage documents and Japanese translations several days before your filing date—search \"[市区町村名] 婚姻届 外国籍 事前確認\". If you are navigating a divorce, child custody question, or post-divorce visa switch, contact Houterasu (Japan Legal Support Center) Multilingual Information Service or the Foreign Residents Support Center (FRESC) for free initial guidance.",
+    "worked_examples": [
+      {
+        "municipality": "Setagaya-ku & Shinjuku-ku (Tokyo)",
+        "details": "Both wards handle large numbers of international marriages and offer pre-submission document checks at their Family Registry counters. Ask for a Certificate of Acceptance of Marriage (kon'in todoke juri shomeisho) on the day you file if your home embassy needs proof before the Japanese spouse's family register (koseki) finishes updating."
+      },
+      {
+        "municipality": "Yokohama-shi (Kanagawa)",
+        "details": "Ward office Family Registry counters review international marriage registrations during weekday business hours—after-hours drop-offs are held until the next business day and rejected if any translation detail is missing. Yokohama also connects residents to Kanagawa legal consultation desks through Houterasu."
+      }
+    ],
+    "common_traps": [
+      "Using the after-hours drop box without a pre-check: Submitting an international marriage form at a night window without prior Family Registry review often leads to delays or rejection over a missing translator address or signature.",
+      "Missing the 14-day divorce or bereavement notice: Spouse Visa holders must report divorce or bereavement to Immigration within 14 days, and staying more than 6 months without transitioning to a new eligible visa risks status revocation.",
+      "Expecting an automatic surname or family-register change: Foreign spouses are recorded in the remarks section of the Japanese spouse's family register (koseki) rather than receiving their own, and marriage does not automatically change the legal name on your passport or Residence Card.",
+      "Signing informal divorce terms without legal review: Informal agreements on child custody or pension division (nenkin bunkatsu) can be hard to enforce later—consult Houterasu or a Japanese family lawyer before signing a divorce form."
+    ],
+    "body_markdown": "### Step-by-Step Marriage & Visa Transition Checklist\n1. **Before registering your marriage**: Get your embassy affidavit (*kon'in yoken gubi shomeisho*), prepare signed Japanese translations with the translator's name and address, and have your ward office's Family Registry counter (*koseki-ka*) pre-check the packet.\n2. **Applying for a Spouse Visa**: Gather the updated family register (*koseki tohon*), relationship questionnaire (*shitsumonsho*), municipal tax certificates (*kazei* and *nozei shomeisho*), and guarantor letter (*mimoto hoshosho*).\n3. **If divorcing or bereaved on a Spouse Visa**: File the 14-day Spouse Notification (*haigusha ni kansuru todokede*) with Immigration right away, book a free consultation with FRESC or Houterasu, and apply to switch to Long-Term Resident (*teijusha*) or an employer-sponsored work visa."
+  },
+  "citations": [
+    {
+      "url": "https://www.moj.go.jp/isa/applications/status/spouseorchildofjapanese01.html",
+      "title": "Immigration Services Agency: Spouse or Child of Japanese National Status",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.moj.go.jp/isa/applications/procedures/nyuukokukanri10_00016.html",
+      "title": "Immigration Services Agency: Notification Concerning Spouse (Divorce / Bereavement 14-Day Rule)",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.houterasu.or.jp/site/english/",
+      "title": "Houterasu (Japan Legal Support Center): Multilingual Legal Information Service",
+      "authority_type": "quasi_gov_primary",
+      "language": "en"
+    },
+    {
+      "url": "https://www.city.setagaya.lg.jp/02233/61.html",
+      "title": "Setagaya City: Marriage Registration (Kon'in Todoke) Procedures",
+      "authority_type": "municipal_gov",
+      "language": "ja"
+    }
+  ],
+  "last_verified_at": "2026-12-10"
+}

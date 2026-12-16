@@ -1,0 +1,132 @@
+{
+  "slug": "lost-stolen-residence-card-passport-kanto",
+  "title": "Lost or Stolen Residence Card & Renewing Your Passport in Kanto",
+  "summary": "Immediate recovery steps if your Residence Card or passport is lost or stolen in Kanto: filing a police report (ishitsu todoke), meeting the mandatory 14-day Immigration card replacement deadline, and knowing what to do after renewing your passport.",
+  "category": "immigration",
+  "region": "kanto",
+  "scope": {
+    "country": "JP",
+    "regions": [
+      "kanto"
+    ],
+    "prefectures": [
+      "tokyo",
+      "kanagawa",
+      "saitama",
+      "chiba"
+    ],
+    "municipalities": [
+      "shibuya-ku",
+      "shinjuku-ku",
+      "yokohama-shi",
+      "chiba-shi"
+    ],
+    "resident_types": [
+      "work_visa",
+      "permanent_resident",
+      "spouse_visa",
+      "student_visa",
+      "dependent_visa",
+      "hsp_visa"
+    ],
+    "life_stages": [
+      "arrival",
+      "year_2_to_20",
+      "emergency"
+    ]
+  },
+  "topics": [
+    "residence-card",
+    "lost-property",
+    "passport",
+    "police-report",
+    "immigration",
+    "emergency"
+  ],
+  "japanese_terms": [
+    {
+      "kanji": "遺失届・盗難届",
+      "reading": "いしつとどけ・とうなんとどけ",
+      "romaji": "ishitsu todoke / tonan todoke",
+      "english": "Police lost-property or theft report",
+      "search_query": "警視庁 遺失届 在留カード 受理番号",
+      "counter_phrase": "在留カードを紛失したので、遺失届の受理番号を発行してほしいです。",
+      "counter_phrase_english": "I lost my Residence Card, so please issue a lost-property report receipt number."
+    },
+    {
+      "kanji": "在留カード再交付申請",
+      "reading": "ざいりゅうカードさいこうふしんせい",
+      "romaji": "zairyu kado saikofu shinsei",
+      "english": "Residence Card reissuance application",
+      "search_query": "出入国在留管理庁 在留カード 紛失 再交付 14日以内",
+      "counter_phrase": "紛失した在留カードの再交付申請をしたいです。",
+      "counter_phrase_english": "I would like to apply for reissuance of my lost Residence Card."
+    },
+    {
+      "kanji": "遺失届受理証明書",
+      "reading": "いしつとどけじゅりしょうめいしょ",
+      "romaji": "ishitsu todoke juri shomeisho",
+      "english": "Lost-property report acceptance certificate",
+      "search_query": "警察署 遺失届受理証明書 パスポート 大使館",
+      "counter_phrase": "大使館でのパスポート再発行に使うため、遺失届の証明書または受理番号が必要です。",
+      "counter_phrase_english": "I need a lost-property report certificate or receipt number to reissue my passport at my embassy."
+    },
+    {
+      "kanji": "住居地以外の記載事項変更届出",
+      "reading": "じゅうきょちいがいのきさいじこうへんこうとどけで",
+      "romaji": "jukyochi igai no kisai jiko henko todokede",
+      "english": "Notice of change in non-address card details",
+      "search_query": "出入国在留管理庁 在留カード 氏名変更 14日以内",
+      "counter_phrase": "新しいパスポートで氏名が変わったので、在留カードの記載事項変更を届け出たいです。",
+      "counter_phrase_english": "My name changed on my new passport, so I would like to report a change to the details on my Residence Card."
+    }
+  ],
+  "sections": {
+    "national_framework": "Foreign residents aged 16 and over are legally required to carry their Residence Card at all times in Japan. If your Residence Card is lost, stolen, or destroyed, you must apply for a replacement at your Regional Immigration Bureau within 14 days of discovering the loss (or within 14 days of re-entering Japan if you lost it overseas). Replacement due to loss or theft is free of charge, and Immigration usually prints and hands you the new card the same day once you bring a police report acceptance number (ishitsu todoke or tonan todoke), your passport, and one 4 cm by 3 cm ID photo. For passports, simply renewing an expiring passport—where only the passport number and expiry date change—does NOT require a separate report to Immigration because passport numbers are not printed on Residence Cards; carry both your new passport and old passport together when traveling or renewing your visa. However, if your new passport changes your legal name, nationality, date of birth, or gender, you must report the change to Immigration within 14 days.",
+    "local_lookup_playbook": "First check train station lost-and-found counters if you lost your wallet on a commute, then visit the nearest police box (koban) or police station to file a lost-property report and write down the official acceptance number (juri bango). Search \"警視庁 落とし物検索\" in Tokyo or \"[県名]警察 遺失物検索\" in Kanagawa, Saitama, or Chiba to check if your card was turned in, and bring your police acceptance number straight to Shinagawa, Yokohama, Saitama, or Chiba Immigration.",
+    "worked_examples": [
+      {
+        "municipality": "Tokyo (Shibuya-ku / Shinjuku-ku Police & Shinagawa Immigration)",
+        "details": "File a lost-property report at any Tokyo koban or police station (or online through the Tokyo Metropolitan Police portal for lost items, then confirm the acceptance number). Bring that acceptance number, your passport, and a 4 cm by 3 cm photo to the Tokyo Regional Immigration Bureau in Shinagawa; reissuance for loss or theft has no fee and is normally completed the same day."
+      },
+      {
+        "municipality": "Yokohama-shi (Kanagawa) & Chiba-shi (Chiba)",
+        "details": "If both your passport and Residence Card were stolen together, request a printed Police Report Certificate at a main police station (keisatsusho) rather than a small koban, because many embassies in Tokyo require a stamped police certificate to issue an emergency passport before you visit Yokohama or Chiba Immigration."
+      }
+    ],
+    "common_traps": [
+      "Waiting to see if the card turns up past Day 14: Even if you hope a train station finds your wallet, failing to apply for reissuance within 14 days of noticing the loss violates the Immigration Control Act and can trigger fines or hurt future visa renewals.",
+      "Leaving the koban without the official acceptance number: Immigration requires the exact police station name, report date, and lost-property acceptance number (juri bango)—ask the officer to write it on a slip of paper before you leave.",
+      "Going to Immigration just to report a routine passport number change: Routine passport renewals do not require an Immigration visit, so save yourself the trip unless your legal name, nationality, birth date, or gender changed on the new passport.",
+      "Forgetting to update your new Residence Card number with your bank and employer: Your replacement Residence Card receives a brand-new card number, so notify your employer human resources and your Japanese bank right away to avoid payroll or account freezes."
+    ],
+    "body_markdown": "### Lost Residence Card & Passport Recovery Checklist\n1. **Same day (Lost or stolen in Kanto)**: Retrace train or shop lost-and-found desks, then visit the nearest police box (koban) or police station to file a lost-property report (ishitsu todoke) or theft report (tonan todoke) and save the acceptance number.\n2. **If your passport is also missing**: Contact your home embassy in Tokyo immediately with the police report certificate to arrange a replacement or emergency travel document.\n3. **Within 14 days (Immigration Bureau)**: Visit Shinagawa, Yokohama, Saitama, or Chiba Immigration with your passport, one 4 cm by 3 cm photo, the police acceptance number, and the Reissuance Application form (no fee).\n4. **After receiving your new Residence Card**: Share a copy of the new card number with your employer, bank, and mobile carrier, and verify that any prior part-time work permit stamp was re-entered on the back.\n5. **If you only renewed an expiring passport**: No Immigration report is needed unless your name, nationality, birth date, or gender changed—just carry your old and new passports together on your next trip or visa renewal."
+  },
+  "citations": [
+    {
+      "url": "https://www.moj.go.jp/isa/applications/procedures/nyuukokukanri10_00010.html",
+      "title": "Immigration Services Agency: Application for Reissuance of a Residence Card Due to Loss or Theft",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.moj.go.jp/isa/applications/procedures/nyuukokukanri10_00009.html",
+      "title": "Immigration Services Agency: Notification of Change in Residence Card Particulars (Name, Nationality, etc.)",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.keishicho.metro.tokyo.lg.jp/multilingual/english/finding_services/lost_and_found/information_map.html",
+      "title": "Tokyo Metropolitan Police Department: Lost and Found Guide (English)",
+      "authority_type": "prefectural_gov",
+      "language": "en"
+    },
+    {
+      "url": "https://www.moj.go.jp/isa/applications/online/onlineshinsei.html",
+      "title": "Immigration Services Agency: Online Residence Application System",
+      "authority_type": "national_gov",
+      "language": "ja"
+    }
+  ],
+  "last_verified_at": "2026-12-10"
+}

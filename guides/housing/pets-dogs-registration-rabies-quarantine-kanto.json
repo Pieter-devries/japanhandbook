@@ -1,0 +1,112 @@
+{
+  "slug": "pets-dogs-registration-rabies-quarantine-kanto",
+  "title": "Pets in Kanto: Dog Registration, Annual Rabies Shots, Microchips & Importing Pets",
+  "summary": "Navigating Japan's mandatory dog registration and annual rabies vaccination laws, Ministry of the Environment microchip registration, and the strict 180-day Animal Quarantine import timeline for dogs and cats.",
+  "category": "housing",
+  "region": "kanto",
+  "scope": {
+    "country": "JP",
+    "regions": ["kanto"],
+    "prefectures": ["tokyo", "kanagawa", "saitama", "chiba"],
+    "municipalities": ["tokyo-metro", "yokohama-shi", "saitama-shi", "chiba-shi"],
+    "resident_types": ["long_term_resident", "permanent_resident", "work_visa", "spouse_visa", "student_visa"],
+    "life_stages": ["arrival", "year_2_to_20", "daily_life", "family"]
+  },
+  "topics": ["pets", "dogs", "cats", "rabies", "microchip", "quarantine", "importing-pets"],
+  "japanese_terms": [
+    {
+      "kanji": "犬の登録・鑑札",
+      "reading": "いぬのとうろく・かんさつ",
+      "romaji": "inu no toroku / kansatsu",
+      "english": "Dog registration and official license tag",
+      "search_query": "厚生労働省 狂犬病予防法 犬の登録 30日以内 鑑札",
+      "counter_phrase": "犬を飼い始めたので、狂犬病予防法に基づく登録と鑑札の交付をしたいです。",
+      "counter_phrase_english": "I just got a dog, so I would like to register it under the Rabies Prevention Act and receive its license tag."
+    },
+    {
+      "kanji": "狂犬病予防注射・注射済票",
+      "reading": "きょうけんびょうよぼうちゅうしゃ・ちゅうしゃずみひょう",
+      "romaji": "kyokenbyo yobo chusha / chushazumihyo",
+      "english": "Rabies vaccination and annual vaccination tag",
+      "search_query": "市区町村 狂犬病予防注射 毎年 4月 6月 注射済票",
+      "counter_phrase": "今年の狂犬病予防注射済票の交付手続きをお願いします。",
+      "counter_phrase_english": "I would like to apply for this year's rabies vaccination completion tag."
+    },
+    {
+      "kanji": "マイクロチップ情報登録（特例制度）",
+      "reading": "まいくろちっぷじょうほうとうろく（とくれいせいど）",
+      "romaji": "microchip joho toroku (tokurei seido)",
+      "english": "Microchip registration (municipal special exception system)",
+      "search_query": "環境省 犬と猫のマイクロチップ情報登録 狂犬病予防法 特例制度",
+      "counter_phrase": "環境省のマイクロチップ登録を済ませましたが、この自治体は特例制度に参加していますか。",
+      "counter_phrase_english": "I have completed the Ministry of the Environment microchip registration—does this municipality participate in the streamlined special exception system?"
+    },
+    {
+      "kanji": "動物検疫所（輸入検疫・180日待機）",
+      "reading": "どうぶつけんえきじょ（ゆにゅうけんえき）",
+      "romaji": "dobutsu ken'ekijo (yunyu ken'eki)",
+      "english": "Animal Quarantine Service (import quarantine, 180-day wait)",
+      "search_query": "農林水産省 動物検疫所 犬 猫 輸入 180日 事前届出 40日前",
+      "counter_phrase": "海外から犬（猫）を日本へ持ち込むための輸入検疫と事前届出の手順を確認したいです。",
+      "counter_phrase_english": "I would like to confirm the import quarantine and advance notification procedures for bringing a dog (or cat) into Japan from overseas."
+    },
+    {
+      "kanji": "飼い犬の住所変更届",
+      "reading": "かいいぬのじゅうしょへんこうとどけ",
+      "romaji": "kai-inu no jusho henko todoke",
+      "english": "Registered dog address change notification",
+      "search_query": "市区町村 犬 引っ越し 住所変更 鑑札",
+      "counter_phrase": "引っ越しをしたので、登録している犬の所在地変更を届け出たいです。",
+      "counter_phrase_english": "I moved recently, so I would like to report a change of address for my registered dog."
+    }
+  ],
+  "sections": {
+    "national_framework": "Japan is officially rabies-free and enforces strict national rules for both local pet owners and international pet imports across three ministries. First, under the Rabies Prevention Act overseen by the Ministry of Health, Labour and Welfare (MHLW), every dog aged 91 days or older must be registered once for life with your municipality within 30 days (typical fee ¥3,000), receive an annual rabies vaccination every year between April 1 and June 30 (typical tag fee ¥550 plus vet shot fee), and wear its municipal license tag (Kansatsu) and annual vaccine tag (Chushazumihyo) on its collar. Second, under the revised Animal Welfare and Management Act overseen by the Ministry of the Environment (MOE), dogs and cats sold by pet shops or breeders must have a microchip registered in MOE's national database (reg.mc.env.go.jp), and new owners must update ownership within 30 days—and in municipalities participating in the Rabies Law Special Exception System (Tokurei Seido), the registered microchip replaces the physical municipal dog-registration visit. Third, importing a dog or cat into Japan is strictly policed by the Ministry of Agriculture, Forestry and Fisheries (MAFF) Animal Quarantine Service: animals arriving from non-designated countries (everywhere except Iceland, Australia, New Zealand, Fiji, Hawaii, and Guam) must complete an exact sequence—ISO 11784/11785 microchip, at least two rabies vaccinations after 91 days of age, a rabies antibody blood test at an approved lab (0.5 IU/mL or higher), a mandatory 180-day wait counted from the blood-draw date, an advance arrival notice at least 40 days before landing (via NACCS or email), and a government-endorsed export health certificate.",
+    "local_lookup_playbook": "Search \"[市区町村名] 犬の登録 狂犬病 マイクロチップ 特例\" to check whether your Kanto city or ward participates in MOE's Microchip Special Exception System (if it does not, you still must register your dog at city hall or a participating local vet even after registering online with MOE). Also check your municipality's public health center (Hokenjo) schedule for spring group rabies vaccination clinics and confirm pet disaster-evacuation rules (many Kanto shelters allow 'accompanying evacuation'—Doko Hinan—in designated outdoor or partitioned areas, requiring a crate, vaccine proof, and 5 to 7 days of pet food).",
+    "worked_examples": [
+      {
+        "municipality": "Tokyo Wards & Yokohama-shi (Dog Registration & Annual Rabies Shots)",
+        "details": "In Yokohama and Tokyo wards, newly acquired or newly imported dogs must be registered within 30 days at the ward Public Health and Welfare Center (or at an authorized local veterinary clinic that issues tags directly; Yokohama also offers online filing). When moving to a new city or ward, report your dog's address change to the NEW municipality (or update your MOE microchip record if both cities join the Special Exception System) within 30 days."
+      },
+      {
+        "municipality": "Importing a Pet Through Narita or Haneda Airport (MAFF Animal Quarantine)",
+        "details": "Start preparations at least 7 to 8 months before moving to Kanto. Because the 180-day wait starts only on the day blood is drawn for the rabies antibody test (Day 0), flying even 3 days early results in your pet being held at Narita or Haneda's Animal Quarantine facility for the remaining days at your expense. Confirm advance approval (Notification of Import) with the Narita or Haneda quarantine branch at least 40 days before arrival."
+      }
+    ],
+    "common_traps": [
+      "Starting pet import paperwork too late for the 180-day rule: Missing a single step—such as giving a rabies shot before microchipping, using a non-ISO microchip, using an unapproved blood-test lab, or landing before 180 full days pass—can force up to 180 days of airport quarantine (at owner expense) or return shipment.",
+      "Assuming an MOE microchip automatically replaces city dog registration everywhere: Not every Kanto municipality participates in the Rabies Law Special Exception System. Always verify with your ward or city hall whether you still need a physical dog registration and metal Kansatsu tag.",
+      "Forgetting the annual rabies shot even for tiny indoor dogs: Under Japanese law, annual rabies vaccination and reporting to city hall apply to all dogs regardless of size or whether they stay indoors—ignoring the spring reminder card violates the Rabies Prevention Act (carrying fines up to ¥200,000).",
+      "Letting a dog off-leash outside fenced dog runs: Tokyo and neighboring Kanto prefectural ordinances legally prohibit off-leash walking in public streets and parks—only use officially designated fenced dog runs (Doggu Ran) after registering.",
+      "Renting a standard apartment and adopting a pet later: Most Kanto leases strictly prohibit pets unless explicitly marked Pet-Friendly (Pet Ka), and pet-friendly units usually require an extra 1 to 2 months of security deposit and written landlord approval per animal."
+    ],
+    "body_markdown": "### Pet Ownership & Import Checklist for Kanto\n- **Importing a dog or cat from abroad (start 8+ months ahead)**: Implant an ISO 11784/11785 microchip, give 2 qualifying rabies shots, pass the approved-lab antibody blood test, wait a full 180 days from the blood-draw date, file your 40-day advance notice with Narita/Haneda Animal Quarantine, and secure government-endorsed export certificates.\n- **Register your dog within 30 days**: Register via your ward/city hall or authorized vet (or verify MOE microchip Special Exception coverage at `reg.mc.env.go.jp`), and keep the license tag (*Kansatsu*) on your dog's collar.\n- **Complete annual rabies vaccination (April–June)**: Get the yearly shot at a vet or municipal clinic, obtain the yearly *Chushazumihyo* tag, and attach it to the collar.\n- **Update records when moving**: File an address change within 30 days with your new municipality and on MOE's microchip portal.\n- **Prepare for Kanto disasters**: Keep a hard-sided carrier, printed copies of rabies/vaccine certificates, and 5 to 7 days of pet food and water ready for shelter evacuation."
+  },
+  "citations": [
+    {
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/kenkou/kekkaku-kansenshou18/kyokenbyou.html",
+      "title": "Ministry of Health, Labour and Welfare (MHLW): Rabies Prevention Act (Dog Registration & Annual Vaccination)",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://reg.mc.env.go.jp/",
+      "title": "Ministry of the Environment (MOE): National Dog & Cat Microchip Registration Portal",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.env.go.jp/nature/dobutsu/aigo/pickup/chip.html",
+      "title": "Ministry of the Environment (MOE): Microchip Registration & Special Exception System Guide",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.maff.go.jp/aqs/animal/dog/import-index.html",
+      "title": "MAFF Animal Quarantine Service: Importing Dogs and Cats into Japan",
+      "authority_type": "national_gov",
+      "language": "ja"
+    }
+  ],
+  "last_verified_at": "2026-12-10"
+}

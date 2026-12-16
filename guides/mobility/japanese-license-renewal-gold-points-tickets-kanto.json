@@ -1,0 +1,148 @@
+{
+  "slug": "japanese-license-renewal-gold-points-tickets-kanto",
+  "title": "Japanese Driver's License Renewal, Gold Status, Violation Points & DUI Rules in Kanto",
+  "summary": "How Green, Blue, and Gold license renewals work at Kanto police stations versus license centers, how Japan's cumulative traffic-violation point system triggers 6-point license suspension, and Japan's zero-tolerance drunk driving penalties.",
+  "category": "mobility",
+  "region": "kanto",
+  "scope": {
+    "country": "JP",
+    "regions": [
+      "kanto"
+    ],
+    "prefectures": [
+      "tokyo",
+      "kanagawa",
+      "saitama",
+      "chiba"
+    ],
+    "municipalities": [
+      "tokyo-metro",
+      "yokohama-shi",
+      "kawasaki-shi",
+      "saitama-shi",
+      "chiba-shi"
+    ],
+    "resident_types": [
+      "long_term_resident",
+      "permanent_resident",
+      "work_visa",
+      "spouse_visa"
+    ],
+    "life_stages": [
+      "arrival",
+      "year_2_to_20",
+      "mobility"
+    ]
+  },
+  "topics": [
+    "drivers-license",
+    "license-renewal",
+    "gold-license",
+    "violation-points",
+    "traffic-tickets",
+    "dui",
+    "mobility"
+  ],
+  "japanese_terms": [
+    {
+      "kanji": "運転免許証更新（優良・一般・違反運転者講習）",
+      "reading": "うんてんめんきょしょうこうしん",
+      "romaji": "unten menkyosho koshin",
+      "english": "Driver's license renewal and safety lecture",
+      "search_query": "警視庁 運転免許 更新 優良 一般 違反 予約",
+      "counter_phrase": "更新連絡書が届いたので、運転免許証の更新手続きと講習の予約をしたいです。",
+      "counter_phrase_english": "I received my renewal postcard, so I would like to book my driver's license renewal and safety lecture."
+    },
+    {
+      "kanji": "ゴールド免許（優良運転者）",
+      "reading": "ごーるどめんきょ（ゆうりょううんてんしゃ）",
+      "romaji": "gold menkyo (yuryo untensha)",
+      "english": "Gold driver's license (excellent driver)",
+      "search_query": "警察庁 ゴールド免許 5年 無事故無違反 メリット",
+      "counter_phrase": "5年間無事故・無違反なので、今回の更新で優良運転者（ゴールド免許）になりますか。",
+      "counter_phrase_english": "Since I have had no accidents or violations for five years, will I qualify for an excellent driver (gold) license at this renewal?"
+    },
+    {
+      "kanji": "交通違反点数制度・免許停止（免停）",
+      "reading": "こうつういはんてんすうせいど・めんきょていし",
+      "romaji": "kotsu ihan tensu seido / menkyo teishi",
+      "english": "Traffic violation points and license suspension",
+      "search_query": "警視庁 交通違反 点数一覧 6点 免許停止 取消",
+      "counter_phrase": "現在の累積点数と、免許停止処分の基準について確認したいです。",
+      "counter_phrase_english": "I would like to check my current accumulated violation points and the threshold for license suspension."
+    },
+    {
+      "kanji": "反則金（青切符）・赤切符",
+      "reading": "はんそくきん（あおきっぷ）・あかきっぷ",
+      "romaji": "hansokukin (ao kippu) / aka kippu",
+      "english": "Administrative fine (blue ticket) vs. red ticket",
+      "search_query": "警察庁 交通反則通告制度 青切符 赤切符 違い",
+      "counter_phrase": "青切符の反則金の納付期限と、納付場所（銀行・郵便局）を教えてください。",
+      "counter_phrase_english": "Could you tell me the payment deadline for a blue ticket fine and where to pay it (bank or post office)?"
+    },
+    {
+      "kanji": "酒気帯び運転・酒酔い運転",
+      "reading": "しゅきおびうんてん・さけよいうんてん",
+      "romaji": "shukiobi unten / sakeyoi unten",
+      "english": "Driving under the influence or while intoxicated",
+      "search_query": "警察庁 飲酒運転 罰則 13点 25点 35点 同乗者",
+      "counter_phrase": "日本では少しでも飲酒したら運転禁止で、同乗者や酒類提供者も処罰対象になります。",
+      "counter_phrase_english": "In Japan, driving after drinking any alcohol is prohibited, and passengers or anyone who served the alcohol can also face penalties."
+    }
+  ],
+  "sections": {
+    "national_framework": "Japanese driver's licenses are color-coded by driving record and validity under the Road Traffic Act overseen by the National Police Agency (NPA): Green (first-time new drivers, valid 3 years), Blue (standard drivers or those with recent minor/major tickets, valid 3 or 5 years depending on record), and Gold (Superior Drivers / Yuryo Untensha with 5 consecutive years of zero accidents and zero traffic violations, valid 5 years, requiring only a 30-minute safety lecture, eligible for lower voluntary car insurance premiums, and renewable at convenient local designated police stations). You must renew within the 2-month window running from 1 month before to 1 month after your birthday in the expiration year (your prefectural police mail a renewal postcard about 35 days before your birthday). Japan tracks violations by adding points (not subtracting): accumulating 6 points within 3 years (with no prior suspensions) triggers a 30-day license suspension (Menkyo Teishi), and 15 points triggers full license revocation (Menkyo Torikeshi)—with a clean 1-year stretch resetting accumulated minor points back to zero. Minor tickets (Blue Ticket / Ao Kippu, e.g., rolling stop = 2 pts, handheld phone use = 3 pts) are settled by paying an administrative fine (Hansokukin), while serious offenses (Red Ticket / Aka Kippu, e.g., 30+ km/h over on surface roads or DUI) trigger criminal prosecution. Japan enforces strict zero-tolerance drunk driving: breath alcohol of 0.15 mg/L or more carries 13 points (immediate 90-day suspension), 0.25 mg/L or more carries 25 points (immediate 2-year revocation), and impaired driving (Sakeyoi Unten) carries 35 points (3-year revocation) plus up to 5 years in prison or ¥1,000,000 fine—and passengers, car lenders, and anyone who served alcohol knowing the person would drive also face criminal penalties.",
+    "local_lookup_playbook": "Read your renewal postcard (Koshin Renrakusho) carefully to check your exact driver category (Gold/Superior, General, First-Time, or Violator) because your category controls where you can renew and how long your lecture takes: Gold (30 min) and General (1 hr) drivers can renew at designated local police stations or Renewal Centers, while First-Time and Violator (2 hr) renewals generally must go to main Driver's License Centers (such as Fuchu, Samezu, or Koto in Tokyo; Futamatagawa in Kanagawa; Konosu in Saitama; Makuhari or Nagareyama in Chiba). Many Kanto police departments now require advance online reservations for renewals—search \"[都道府県警察] 運転免許 更新 予約\" before visiting. If you move, update your license address at your local police station immediately so your renewal postcard reaches you.",
+    "worked_examples": [
+      {
+        "municipality": "Tokyo Metropolis (Keishicho — Advance Reservation & Station Renewals)",
+        "details": "Tokyo Metropolitan Police (Keishicho) require advance online or phone reservations for most renewal visits at Fuchu, Samezu, and Koto Centers as well as Shinjuku and Kanda Renewal Centers. Gold-license holders can also renew at designated local police stations on weekdays (usually receiving the new card immediately at centers, or by mail/pickup at stations). Bring your current license, renewal postcard, fee cash/cashless payment, and glasses/contacts for the eye test."
+      },
+      {
+        "municipality": "Kanagawa, Saitama & Chiba (Weekend Crowds & Address Updates)",
+        "details": "Sunday renewals are available at main prefectural Driver's License Centers (such as Futamatagawa in Yokohama, Konosu in Saitama, and Makuhari in Chiba) but draw heavy crowds—arrive early or book an online slot. Police stations are generally open weekdays only and do not process Sunday renewals."
+      }
+    ],
+    "common_traps": [
+      "Missing your renewal window because you forgot to update your address: Police mail the renewal postcard to the address printed on your license. If you moved without updating your license at a police station, you will never receive the reminder—and letting your license expire (Shikko) forces an arduous reinstatement or full re-test.",
+      "Assuming a single drink is safe to drive in Japan: Japan's threshold (0.15 mg/L breath alcohol) is dramatically stricter than the US or UK, and even 1 beer can trigger a 13-point suspension, criminal record, and severe visa or Permanent Residency consequences.",
+      "Getting hit with a 3-point handheld smartphone ticket while stopped in traffic: Touching or holding a phone while driving carries 3 violation points and an ¥18,000 fine for standard cars—just two such tickets within 3 years triggers an immediate 30-day license suspension.",
+      "Riding in a car with a drunk driver: Under Japan's Road Traffic Act, passengers who knowingly ride with an intoxicated driver—or friends who lend a car or serve alcohol to a driver—face heavy criminal fines and imprisonment alongside the driver.",
+      "Ignoring a Blue Ticket fine deadline: Paying a Blue Ticket (Ao Kippu) fine at a bank or post office within the short 7-day payment window closes the administrative penalty; ignoring it escalates the matter into criminal court proceedings."
+    ],
+    "body_markdown": "### License Renewal & Clean-Record Playbook\n- **Check your renewal window**: Renew during the **2-month window** (1 month before to 1 month after your birthday in the expiry year). Update your license address at a local police station right after every move so your renewal postcard arrives.\n- **Gold license (Superior, 5 years)**: Requires only a 30-minute safety lecture, costs the lowest renewal fee, can be renewed at designated local police stations or Renewal Centers, and unlocks voluntary car insurance discounts.\n- **Blue or Green license (3 or 5 years)**: Blue General drivers (at most 1 minor 3-point-or-less ticket in 5 years) take a 1-hour lecture; Green first-time drivers and Blue Violators take a 2-hour lecture and generally must renew at a main License Center.\n- **Watch the 6-point suspension cliff**: Rolling stops (2 pts), speeding, and smartphone use (3 pts) add up quickly—6 cumulative points in 3 years triggers a **30-day license suspension**.\n- **Observe strict zero-tolerance DUI**: Never drive after even one drink—and never ride with, lend a car to, or serve alcohol to someone who is driving."
+  },
+  "citations": [
+    {
+      "url": "https://www.keishicho.metro.tokyo.lg.jp/menkyo/koshin/koshin/kousin00.html",
+      "title": "Tokyo Metropolitan Police Department (Keishicho): Driver's License Renewal Procedures & Lecture Categories",
+      "authority_type": "prefectural_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.npa.go.jp/policies/application/license_renewal/index.html",
+      "title": "National Police Agency (NPA): National Driver's License Renewal & Procedures Portal",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.keishicho.metro.tokyo.lg.jp/menkyo/torishimari/gyosei/seido/gyosei20.html",
+      "title": "Tokyo Metropolitan Police Department (Keishicho): Traffic Violation Point Thresholds for License Suspension & Revocation",
+      "authority_type": "prefectural_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.npa.go.jp/bureau/traffic/insyu/",
+      "title": "National Police Agency (NPA): Zero-Tolerance Drunk Driving Penalties & Passenger Liability",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.police.pref.kanagawa.jp/",
+      "title": "Kanagawa Prefectural Police: Driver's License Renewal & Traffic Safety Portal",
+      "authority_type": "prefectural_gov",
+      "language": "ja"
+    }
+  ],
+  "last_verified_at": "2026-12-10"
+}

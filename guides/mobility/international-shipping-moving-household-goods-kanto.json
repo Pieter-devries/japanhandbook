@@ -1,0 +1,148 @@
+{
+  "slug": "international-shipping-moving-household-goods-kanto",
+  "title": "International Moving & Shipping Household Goods to/from Kanto: Customs Form C-5360",
+  "summary": "How Japan Customs' Unaccompanied Baggage (Bekko-hin) rules let you ship household goods duty-free when moving to Kanto, why you MUST stamp two copies of Form C-5360 at Narita or Haneda on arrival, the 6-month import window, and strictly prohibited items.",
+  "category": "mobility",
+  "region": "kanto",
+  "scope": {
+    "country": "JP",
+    "regions": [
+      "kanto"
+    ],
+    "prefectures": [
+      "tokyo",
+      "kanagawa",
+      "saitama",
+      "chiba"
+    ],
+    "municipalities": [
+      "tokyo-metro",
+      "yokohama-shi",
+      "chiba-shi"
+    ],
+    "resident_types": [
+      "long_term_resident",
+      "permanent_resident",
+      "work_visa",
+      "spouse_visa",
+      "student_visa"
+    ],
+    "life_stages": [
+      "arrival",
+      "year_2_to_20",
+      "leaving_japan",
+      "mobility"
+    ]
+  },
+  "topics": [
+    "international-moving",
+    "customs",
+    "unaccompanied-baggage",
+    "c-5360",
+    "shipping",
+    "relocation",
+    "mobility"
+  ],
+  "japanese_terms": [
+    {
+      "kanji": "別送品（携帯品・別送品申告書 C-5360）",
+      "reading": "べっそうひん（けいたいひん・べっそうひんしんこくしょ）",
+      "romaji": "bekko-hin (keitaibin / bekko-hin shinkokusho C-5360)",
+      "english": "Unaccompanied baggage declaration (Form C-5360)",
+      "search_query": "税関 別送品 申告書 C-5360 2通 確認印 6か月",
+      "counter_phrase": "引越荷物の別送品があるので、携帯品・別送品申告書を2通提出して確認印をもらいたいです。",
+      "counter_phrase_english": "I have unaccompanied moving goods, so I would like to submit two copies of the Customs Declaration Form and get a confirmation stamp."
+    },
+    {
+      "kanji": "引越荷物免税（旅具通関）",
+      "reading": "ひっこしにもつめんぜい（りょぐつうかん）",
+      "romaji": "hikkoshi nimotsu menzei (ryogu tsukan)",
+      "english": "Duty-free moving goods customs clearance",
+      "search_query": "税関 カスタムスアンサー 7301 引越荷物 輸出入 免税",
+      "counter_phrase": "1年以上日本に居住する予定の引越荷物（家財道具）として免税通関を申請したいです。",
+      "counter_phrase_english": "I would like to apply for duty-free customs clearance for my household moving goods as a resident planning to live in Japan for over one year."
+    },
+    {
+      "kanji": "輸入禁止品・規制品（動植物検疫・薬機法）",
+      "reading": "ゆにゅうきんしひん・きせいひん",
+      "romaji": "yunyu kinshihin / kiseihin",
+      "english": "Prohibited and restricted import items",
+      "search_query": "税関 輸入禁止品 肉製品 医薬品 持ち込み 制限",
+      "counter_phrase": "別送品の中に肉製品や植物、規制対象の医薬品が含まれていないか事前に確認します。",
+      "counter_phrase_english": "I will check in advance that my unaccompanied goods do not contain meat products, plants, or regulated medications."
+    },
+    {
+      "kanji": "到着通知書（外郵・国際宅配）",
+      "reading": "とうちゃくつうちしょ",
+      "romaji": "tochaku tsuchisho",
+      "english": "International parcel arrival notice",
+      "search_query": "東京税関 別送品 通関 手続き 到着通知書",
+      "counter_phrase": "別送品の到着通知が届いたので、税関の確認印入りC-5360申告書とパスポートを提出します。",
+      "counter_phrase_english": "I received the arrival notice for my unaccompanied goods, so I am submitting my stamped C-5360 declaration form and passport."
+    },
+    {
+      "kanji": "船便・航空便（国際引越）",
+      "reading": "ふなびん・こうくうびん",
+      "romaji": "funabin / kokubin",
+      "english": "Sea freight and air freight shipping",
+      "search_query": "海外引越し 船便 航空便 所要日数 関税",
+      "counter_phrase": "入国から6か月以内に通関が完了するよう、船便と航空便の発送スケジュールを組みたいです。",
+      "counter_phrase_english": "I want to schedule my sea and air freight shipments so customs clearance finishes within six months of entering Japan."
+    }
+  ],
+  "sections": {
+    "national_framework": "Under Japan Customs regulations (Customs Answer No. 7301 and No. 7102), individuals moving to Japan for 1 year or longer (or returning Japanese/foreign residents who lived abroad for over 1 year) can import their used personal effects and household goods—furniture, clothing, books, kitchenware, and personal tools—free of customs duty and consumption tax as Unaccompanied Baggage (Bekko-hin), provided two strict rules are obeyed. First, you MUST declare your unaccompanied baggage at the exact moment you pass through airport customs on arrival in Japan (at Narita or Haneda) by submitting two copies of Japan Customs Form C-5360 (Declaration of Accompanied Articles and Unaccompanied Articles) at the staffed customs counter (marking 'Yes' for Unaccompanied Articles and stating the exact number of boxes/shipments). The officer stamps and hands back one copy—you cannot apply retroactively after leaving the airport customs hall, and Japan Customs cannot reissue a lost stamped form. Second, all unaccompanied shipments must arrive and clear customs within 6 months of your entry date into Japan, and every box and shipping label must clearly read 'Unaccompanied Baggage' (別送品) addressed to you personally. Brand-new commercial-quantity goods, alcohol/tobacco beyond standard traveler limits, and vehicles (cars/motorcycles generally must have been owned and used abroad, and meet Japanese emissions/safety rules) face stricter rules, while narcotics, cannabis/CBD with any THC, firearms/swords, counterfeit goods, and almost all meat products (jerky, sausages, canned meat, bouillon) and fresh plants/fruits are strictly prohibited.",
+    "local_lookup_playbook": "Before packing boxes overseas, review Japan Customs' English Prohibited/Restricted Goods list (customs.go.jp/english/summary/prohibit.htm) and Relocation FAQ 7301 (customs.go.jp/english/c-answer-e/ryooko7/7301_e.htm). If you use Visit Japan Web before flying into Narita or Haneda, be extra careful: automated e-Gates do NOT hand you a physical stamped C-5360 copy—go to a staffed Red Channel customs officer with two filled paper copies of Form C-5360 so you walk out of the airport holding your officially stamped return copy. When moving OUT of Japan later, export clearance for household goods is far simpler (no C-5360 needed on exit), but confirm destination-country quarantine rules, battery/aerosol bans for air/sea freight, and lithium-ion restrictions with your mover or Japan Post.",
+    "worked_examples": [
+      {
+        "municipality": "Narita & Haneda Arrivals (Air Cargo, Sea Freight & International Postal Boxes)",
+        "details": "Whether you ship 20 boxes by sea freight through an international mover into Tokyo/Yokohama Port (taking 6 to 10 weeks) or mail 4 boxes via your home country's postal service (EMS/parcel post), every shipment needs your single arrival-stamped C-5360 copy to clear Tokyo Customs or Yokohama Customs duty-free. Give the original stamped form to your moving broker (or mail it to the international post office customs branch upon receiving a postcard arrival notice) and keep a clear photo/scan beforehand."
+      },
+      {
+        "municipality": "Leaving Kanto (Shipping Household Goods Overseas)",
+        "details": "When departing Japan, book international movers 6 to 8 weeks before your move-out date—especially during March–April or June–August corporate transfer peaks. Note that Japanese 100V appliances (rice cookers, hair dryers, microwaves) often fail or pose fire risks on 220V–240V grids abroad, and international shippers strictly forbid flammable liquids, spray cans, loose lithium batteries, and perishable food in sea or air boxes."
+      }
+    ],
+    "common_traps": [
+      "Walking through the automated e-Gate without getting a stamped C-5360 form: If you exit Narita or Haneda customs without submitting two C-5360 forms and receiving your stamped copy, Japan Customs will NOT let you file retroactively—forcing your boxes into expensive commercial import clearance with full duty and 10% consumption tax.",
+      "Forgetting to write 'Unaccompanied Baggage' on postal boxes and customs labels: If you mail boxes via national post or courier without clearly marking 'Unaccompanied Baggage / 別送品' on both the outer box and shipping invoice, customs treats them as regular taxable overseas mail.",
+      "Shipping boxes outside the arrival-to-6-month window: Shipments arriving before you clear immigration cannot use your arrival-stamped C-5360 and incur storage fees; shipments arriving after the 6-month window lose duty-free relocation eligibility.",
+      "Packing meat snacks, bouillon cubes, spices with seeds, or restricted prescription meds: Japan's Animal and Plant Quarantine inspections open moving boxes and impose severe penalties for meat products (including jerky, sausage, and instant ramen with meat flakes) or controlled medications (such as Adderall, codeine, or pseudoephedrine) without prior government import certificates.",
+      "Losing your stamped C-5360 paper before sea freight arrives 2 months later: Japan Customs cannot reissue a lost stamped C-5360. Keep the original in your passport folder and immediately photograph it at the airport."
+    ],
+    "body_markdown": "### International Moving & Customs C-5360 Checklist\n1. **Screen every box before packing**: Remove all meat/animal products, fresh plants/seeds, aerosols/flammables, counterfeit items, and any prescription/OTC drugs restricted in Japan (verify medication rules before shipping).\n2. **Label every box and invoice clearly**: Write **UNACCOMPANIED BAGGAGE (別送品)** on each outer carton and customs invoice, addressed to **your own name** (matching your passport).\n3. **Time shipments within the 6-month window**: Schedule air/postal boxes to arrive shortly **after** your arrival date and sea containers well within **6 months** of entering Japan.\n4. **Get Form C-5360 stamped at Narita or Haneda on Day 1**: Complete **two paper copies** of Form C-5360 (check 'Yes' for Unaccompanied Articles and list the total piece count), go to a **staffed customs desk**, and safely keep the **stamped copy** returned to you.\n5. **Clear arriving boxes promptly**: Hand your stamped C-5360 and passport copy to your moving company (or follow Japan Post's arrival notice instructions) to complete duty-free Tokyo/Yokohama Customs clearance."
+  },
+  "citations": [
+    {
+      "url": "https://www.customs.go.jp/english/c-answer_e/keitaibetsuso/7301_e.htm",
+      "title": "Japan Customs: Customs Answer 7301 — Procedures for Importing/Exporting Household Effects for Home Relocation",
+      "authority_type": "national_gov",
+      "language": "en"
+    },
+    {
+      "url": "https://www.customs.go.jp/english/c-answer_e/keitaibetsuso/7102_e.htm",
+      "title": "Japan Customs: Customs Answer 7102 — Passenger & Unaccompanied Baggage Declaration (Form C-5360)",
+      "authority_type": "national_gov",
+      "language": "en"
+    },
+    {
+      "url": "https://www.customs.go.jp/english/summary/passenger.htm",
+      "title": "Japan Customs: Procedures of Passenger Clearance & Customs Declarations",
+      "authority_type": "national_gov",
+      "language": "en"
+    },
+    {
+      "url": "https://www.customs.go.jp/english/summary/prohibit.htm",
+      "title": "Japan Customs: List of Prohibited and Restricted Articles",
+      "authority_type": "national_gov",
+      "language": "en"
+    },
+    {
+      "url": "https://www.customs.go.jp/tetsuzuki/c-answer/keitaibetsuso/7301_jr.htm",
+      "title": "Japan Customs (Japanese): Relocation Household Goods Import & Export Rules (FAQ 7301)",
+      "authority_type": "national_gov",
+      "language": "ja"
+    }
+  ],
+  "last_verified_at": "2026-12-10"
+}

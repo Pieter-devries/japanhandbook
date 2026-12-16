@@ -1,0 +1,144 @@
+{
+  "slug": "nisa-ideco-pensions-retirement-kanto",
+  "title": "New NISA, iDeCo Retirement Accounts, Public Pensions & Social Security Treaties in Japan",
+  "summary": "Tax-free investing under the Financial Services Agency's New NISA (¥18 million lifetime cap), iDeCo tax-deductible retirement savings, public pensions, bilateral treaties, and Lump-Sum Withdrawal rules.",
+  "category": "finance",
+  "region": "kanto",
+  "scope": {
+    "country": "JP",
+    "regions": [
+      "kanto"
+    ],
+    "prefectures": [
+      "tokyo",
+      "kanagawa",
+      "saitama",
+      "chiba"
+    ],
+    "municipalities": [
+      "tokyo-metro",
+      "yokohama-shi"
+    ],
+    "resident_types": [
+      "long_term_resident",
+      "permanent_resident",
+      "work_visa",
+      "spouse_visa"
+    ],
+    "life_stages": [
+      "year_2_to_20",
+      "finance",
+      "retirement",
+      "leaving_japan"
+    ]
+  },
+  "topics": [
+    "nisa",
+    "ideco",
+    "pension",
+    "investing",
+    "retirement",
+    "finance"
+  ],
+  "japanese_terms": [
+    {
+      "kanji": "新しいNISA（つみたて投資枠・成長投資枠）",
+      "reading": "あたらしいにーさ",
+      "romaji": "atarashii NISA",
+      "english": "New NISA (regular and growth investment quotas)",
+      "search_query": "金融庁 新しいNISA 非課税保有限度額 1800万円",
+      "counter_phrase": "新しいNISA口座の開設手続きと本人確認書類を確認したいです。",
+      "counter_phrase_english": "I would like to confirm the application process and identity verification documents needed to open a New NISA account."
+    },
+    {
+      "kanji": "個人型確定拠出年金（iDeCo）",
+      "reading": "こじんがたかくていきょしゅつねんきん",
+      "romaji": "kojin-gata kakutei kyoshutsu nenkin (iDeCo)",
+      "english": "Individual defined contribution pension (iDeCo)",
+      "search_query": "厚生労働省 iDeCo 拠出限度額 所得控除",
+      "counter_phrase": "iDeCoの掛金上限額と勤務先手続きについて確認したいです。",
+      "counter_phrase_english": "I would like to confirm my iDeCo contribution limit and any employer verification procedures required."
+    },
+    {
+      "kanji": "脱退一時金",
+      "reading": "だったいいちじきん",
+      "romaji": "dattai ichijikin",
+      "english": "Pension lump-sum withdrawal payment",
+      "search_query": "日本年金機構 脱退一時金 2年以内 請求書",
+      "counter_phrase": "帰国後の年金脱退一時金の請求要件と社会保障協定の影響を教えてください。",
+      "counter_phrase_english": "Could you explain the eligibility rules for claiming the pension lump-sum withdrawal after leaving Japan and how social security agreements affect it?"
+    },
+    {
+      "kanji": "社会保障協定（通算）",
+      "reading": "しゃかいほしょうきょうてい",
+      "romaji": "shakai hosho kyotei",
+      "english": "Social security totalization agreement",
+      "search_query": "日本年金機構 社会保障協定 締結国 通算",
+      "counter_phrase": "母国との社会保障協定による年金加入期間の通算について相談したいです。",
+      "counter_phrase_english": "I would like advice on combining pension coverage periods under the social security agreement with my home country."
+    },
+    {
+      "kanji": "国民年金・厚生年金",
+      "reading": "こくみんねんきん・こうせいねんきん",
+      "romaji": "kokumin nenkin / kosei nenkin",
+      "english": "National Pension and Employees' Pension",
+      "search_query": "日本年金機構 国民年金 厚生年金 10年 受給資格",
+      "counter_phrase": "ねんきん定期便と加入期間の合計を確認したいです。",
+      "counter_phrase_english": "I would like to check my annual pension statement and total contribution period."
+    }
+  ],
+  "sections": {
+    "national_framework": "Long-term residents in Japan build retirement security across three official pillars: (1) Public Pensions (Japan Pension Service): Every resident aged 20 to 59 must enroll in National Pension (Kokumin Nenkin) or Employees' Pension (Kosei Nenkin). Ten years of contributions qualify you for a Japanese old-age pension payable worldwide, and Japan's bilateral Social Security Agreements with more than 20 partner countries allow combining contribution years across borders to reach that 10-year threshold. Non-citizens leaving Japan with six months or more of contributions may claim a Lump-Sum Withdrawal Payment (Dattai Ichijikin, capped at five years or 60 months of credits) within two years of departure—but claiming it permanently erases those years from pension totalization; (2) New NISA (Financial Services Agency): Adult residents can invest up to ¥3.6 million per year (¥1.2 million in the regular installment bucket plus ¥2.4 million in the growth bucket) up to an ¥18 million lifetime cost-basis cap with permanent Japanese tax exemption on dividends and capital gains; and (3) iDeCo (Individual-Type Defined Contribution Pension, overseen by the Ministry of Health, Labour and Welfare): Contributions are 100% income-tax deductible in Japan, though funds remain locked until age 60 with strict early-withdrawal rules if you leave Japan.",
+    "local_lookup_playbook": "Check your exact contribution history online through the Japan Pension Service's Nenkin Net portal, or visit your local Pension Office (Nenkin Jimusho)—every major Tokyo ward and Kanto city has a dedicated branch. Before opening a New NISA or iDeCo account, check your home country's tax rules: U.S. citizens and green-card holders face severe U.S. Internal Revenue Service (IRS) Passive Foreign Investment Company (PFIC) taxation and reporting burdens on non-U.S. mutual funds and exchange-traded funds.",
+    "worked_examples": [
+      {
+        "municipality": "Tokyo & Kanagawa Pension Offices (Nenkin Jimusho)",
+        "details": "Bring your Basic Pension Number notice (Kiso Nenkin Bango Tsuchisho) and Residence Card (Zairyu Card) to your local Pension Office—such as Setagaya, Shibuya, or Yokohama-Naka—to fix missing contribution months, apply for low-income or student exemptions (Menjo, which protect Permanent Residency compliance unlike leaving bills unpaid), or confirm Social Security Agreement coverage."
+      },
+      {
+        "municipality": "Leaving Japan & Reclaiming 20.42% Tax on Employees' Pension Refunds",
+        "details": "Employees' Pension (Kosei Nenkin) Lump-Sum Withdrawals automatically have 20.42% Japanese income tax withheld. To reclaim that withheld tax, appoint a Tax Agent (Nozei Kanrinin) at your Kanto National Tax Office (Zeimusho) before you depart so they can file a refund claim once your Payment Decision Notice arrives."
+      }
+    ],
+    "common_traps": [
+      "U.S. taxpayer fund restrictions inside NISA and iDeCo: U.S. citizens and green-card holders who hold non-U.S. mutual funds or exchange-traded funds in NISA or iDeCo can trigger punitive U.S. Passive Foreign Investment Company (PFIC) taxes and costly Form 8621 filings.",
+      "Wiping out pension credits with a lump-sum refund: Claiming the five-year Lump-Sum Withdrawal Payment when you have contributed for seven to ten or more years forfeits all payments beyond 60 months and permanently erases your credits for bilateral pension totalization.",
+      "Ignoring National Pension bills during a job gap: Leaving bills unpaid damages future Permanent Residency applications, whereas applying for an official exemption (Menjo) at your ward or pension office keeps your record legally compliant.",
+      "Assuming NISA stays tax-free after permanent departure: Non-residents generally cannot keep or contribute to NISA accounts after leaving Japan permanently unless temporarily assigned overseas by a Japanese employer under formal brokerage notifications."
+    ],
+    "body_markdown": "### Long-Term Resident Retirement Checklist\n- **Audit your pension record**: Activate *Nenkin Net* and confirm whether your home country has a bilateral **Social Security Agreement** with Japan.\n- **Check cross-border rules before investing**: Review **New NISA** (¥18 million lifetime cap) and **iDeCo** (tax-deductible, locked until age 60) alongside any home-country tax rules—especially for U.S. taxpayers.\n- **Protect your pension history between jobs**: Enroll in National Pension (*Kokumin Nenkin*) at your ward office right away and apply for an official exemption (*Menjo*) if your income drops.\n- **Plan before leaving Japan**: Weigh keeping your 10-year or treaty-combined pension rights against taking a Lump-Sum Withdrawal (*Dattai Ichijikin*) with a registered Tax Agent (*Nozei Kanrinin*) to reclaim the 20.42% withholding tax."
+  },
+  "citations": [
+    {
+      "url": "https://www.fsa.go.jp/policy/nisa2/index.html",
+      "title": "Financial Services Agency (FSA): New NISA Official Portal",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.nenkin.go.jp/international/japanese-system/withdrawalpayment/payment.html",
+      "title": "Japan Pension Service: Lump-Sum Withdrawal Payments (English)",
+      "authority_type": "national_gov",
+      "language": "en"
+    },
+    {
+      "url": "https://www.nenkin.go.jp/international/agreement/index.html",
+      "title": "Japan Pension Service: International Social Security Agreements (English)",
+      "authority_type": "national_gov",
+      "language": "en"
+    },
+    {
+      "url": "https://www.ideco-koushiki.jp/",
+      "title": "National Pension Fund Association: Official iDeCo Portal",
+      "authority_type": "quasi_gov_primary",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/nenkin/kyoshutsu/ideco.html",
+      "title": "MHLW: Overview of Individual-Type Defined Contribution Pension (iDeCo)",
+      "authority_type": "national_gov",
+      "language": "ja"
+    }
+  ],
+  "last_verified_at": "2026-12-10"
+}

@@ -1,0 +1,99 @@
+{
+  "slug": "shibuya-ku",
+  "name": "Shibuya Ward",
+  "japanese_name": "渋谷区",
+  "prefecture": "Tokyo",
+  "summary": "A major commercial and residential hub covering Ebisu, Daikanyama, Yoyogi, and Hiroo, featuring a modern main city office, an English resident portal, and on-site weekday English interpreters.",
+  "city_hall": {
+    "name": "Shibuya City Office",
+    "address": "1-1 Udagawacho, Shibuya-ku, Tokyo 150-8010",
+    "hours": "Weekdays 8:30–17:00 (closed weekends and holidays; Residents Services Center offers weekday evenings until 19:00 and Saturdays 9:00–17:00 for select certificates)",
+    "phone": "03-3463-1211"
+  },
+  "english_support": {
+    "name": "Shibuya City English Interpreting Desk (7F Cultural Promotion Division)",
+    "details": "On-site English interpreters assist foreign residents across city office counters weekdays 9:00–17:00; call the main switchboard and request the English interpreter desk (Ext. 2457).",
+    "phone": "03-3463-1211"
+  },
+  "highlights": [
+    {
+      "topic": "Daycare & Babysitters",
+      "summary": "Shibuya's childcare portal covers licensed hoikuen scoring, temporary drop-in care, and Tokyo's babysitter subsidy; demand is competitive around Ebisu and Yoyogi, so apply early with complete employment certificates.",
+      "guide_slug": "daycare-hoikuen-kanto"
+    },
+    {
+      "topic": "Solar & Eco Subsidies",
+      "summary": "Shibuya residents installing solar arrays, home batteries, or high-efficiency insulation can combine municipal eco-housing subsidies with Tokyo Metropolitan Cool Net Tokyo incentives prior to starting work.",
+      "guide_slug": "solar-panels-subsidies-kanto"
+    },
+    {
+      "topic": "Garbage & Oversized Trash",
+      "summary": "Follow the Living in Shibuya English sorting calendar for burnable, non-burnable, and recyclable pickups; book sodai gomi collection in advance and attach Shibuya-specific disposal stickers sold at convenience stores.",
+      "guide_slug": "utilities-garbage-sodai-gomi-disaster-prep-kanto"
+    },
+    {
+      "topic": "Moving & Ward Office",
+      "summary": "Register your address within 14 days at the main Udagawacho building or local branch offices; note that the Saturday Residents Services Center focuses on certificates rather than overseas moving-in filings.",
+      "guide_slug": "ward-office-juminhyo-inkan-moving-kanto"
+    },
+    {
+      "topic": "Disaster & Evacuation",
+      "summary": "Low-lying valleys around Shibuya Station and the Shibuya River can flood during heavy downpours; check Shibuya's English emergency pages and Tokyo's disaster portal for evacuation zones and Yoyogi Park assembly areas.",
+      "guide_slug": "neighborhood-disputes-noise-earthquakes-evacuation-kanto"
+    }
+  ],
+  "citations": [
+    {
+      "url": "https://www.city.shibuya.tokyo.jp/",
+      "title": "Shibuya City Official Website",
+      "authority_type": "municipal_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.city.shibuya.tokyo.jp/contents/living-in-shibuya/en/",
+      "title": "Living in Shibuya: Official English Portal for Foreign Residents",
+      "authority_type": "municipal_gov",
+      "language": "en"
+    },
+    {
+      "url": "https://www.city.shibuya.tokyo.jp/kodomo/hoiku/hoikuen-nyuen/",
+      "title": "Shibuya City: Hoikuen Admission Guide and Childcare Support",
+      "authority_type": "municipal_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.tokyo-co2down.jp/subsidy",
+      "title": "Cool Net Tokyo: Residential Solar & Storage Battery Subsidies",
+      "authority_type": "quasi_gov_primary",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.bousai.metro.tokyo.lg.jp/",
+      "title": "Tokyo Metropolitan Government: Disaster Prevention Information (English)",
+      "authority_type": "prefectural_gov",
+      "language": "en"
+    }
+  ],
+  "last_verified_at": "2026-12-10",
+  "compare_facts": {
+    "structure": "Main + branch offices",
+    "registration_office": "Udagawacho Main Building or local branches",
+    "weekday_hours": "08:30–17:00",
+    "extra_hours": "Weekdays to 19:00 & Sat 9:00–17:00 (certs)",
+    "english_tier": "On-site 7F interpreters",
+    "english_schedule": "Weekdays 9:00–17:00 across counters (Ext. 2457)",
+    "daycare_tags": [
+      "Hoikuen",
+      "Tokyo babysitter"
+    ],
+    "daycare_note": "High demand around Ebisu & Yoyogi",
+    "solar_stacking": "Ward + Cool Net Tokyo",
+    "solar_items": "Solar · Battery · Insulation",
+    "trash_bags": "Standard sorting",
+    "trash_note": "English calendar · Shibuya Sodai Gomi stickers",
+    "hazards": [
+      "Urban flood"
+    ],
+    "hazard_note": "Shibuya Station valley & Shibuya River"
+  }
+}

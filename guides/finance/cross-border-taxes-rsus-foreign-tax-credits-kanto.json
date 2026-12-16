@@ -1,0 +1,118 @@
+{
+  "slug": "cross-border-taxes-rsus-foreign-tax-credits-kanto",
+  "title": "Cross-Border Taxes, RSUs, Foreign Tax Credits, Amended Returns & Corporate DC Pensions",
+  "summary": "How to report vested Restricted Stock Units and stock options, claim Foreign Tax Credits, file amended returns in Japan, manage corporate Defined Contribution pensions, and use Japan's tax treaties.",
+  "category": "finance",
+  "region": "kanto",
+  "scope": {
+    "country": "JP",
+    "regions": ["kanto"],
+    "prefectures": ["tokyo", "kanagawa", "saitama", "chiba"],
+    "municipalities": ["tokyo-metro", "minato-ku", "yokohama-shi"],
+    "resident_types": ["long_term_resident", "permanent_resident", "work_visa", "spouse_visa"],
+    "life_stages": ["year_2_to_20", "employment", "finance", "leaving_japan"]
+  },
+  "topics": ["taxes", "rsu", "stock-options", "foreign-tax-credit", "tax-treaties", "corporate-dc", "amended-returns"],
+  "japanese_terms": [
+    {
+      "kanji": "修正申告・更正の請求",
+      "reading": "しゅうせいしんこく・こうせいのせいきゅう",
+      "romaji": "shusei shinkoku / kosei no seikyu",
+      "english": "Amended tax return and correction request",
+      "search_query": "国税庁 確定申告 間違えた 修正申告 更正の請求 5年",
+      "counter_phrase": "過去に提出した確定申告の修正申告（または更正の請求）の手続きを確認したいです。",
+      "counter_phrase_english": "I would like to confirm the procedure for filing an amended return (or requesting a tax reassessment) for a past income tax return."
+    },
+    {
+      "kanji": "外国税額控除",
+      "reading": "がいこくぜいがくこうじょ",
+      "romaji": "gaikoku zeigaku kojo",
+      "english": "Foreign tax credit",
+      "search_query": "国税庁 外国税額控除 1240 明細書 繰越",
+      "counter_phrase": "海外で納付した所得税について、外国税額控除の必要書類を確認したいです。",
+      "counter_phrase_english": "I would like to confirm the required documents to claim a foreign tax credit for income tax paid overseas."
+    },
+    {
+      "kanji": "外国親会社からの株式報酬（RSU・ストックオプション）",
+      "reading": "がいこくおやがいしゃからのかぶしきほうしゅう",
+      "romaji": "gaikoku oyagaisha kara no kabushiki hoshu",
+      "english": "Foreign parent equity compensation (RSUs, options)",
+      "search_query": "国税庁 外国親会社 株式報酬 給与所得 確定申告 調書",
+      "counter_phrase": "外国親会社から付与された株式報酬の権利確定時の給与所得申告について相談したいです。",
+      "counter_phrase_english": "I would like advice on reporting equity compensation granted by a foreign parent company as employment income upon vesting."
+    },
+    {
+      "kanji": "企業型確定拠出年金（企業型DC）",
+      "reading": "きぎょうがたかくていきょしゅつねんきん",
+      "romaji": "kigyo-gata kakutei kyoshutsu nenkin (kigyo-gata DC)",
+      "english": "Corporate defined contribution pension (Corporate DC)",
+      "search_query": "厚生労働省 企業型確定拠出年金 概要 退職 6か月 移換",
+      "counter_phrase": "退職時の企業型確定拠出年金の移換手続きと6か月期限を確認したいです。",
+      "counter_phrase_english": "I would like to confirm the rollover procedure and 6-month deadline for a corporate defined contribution pension when leaving a company."
+    },
+    {
+      "kanji": "租税条約に関する届出書",
+      "reading": "そぜいじょうやくにかんするとどけでしょ",
+      "romaji": "sozei joyaku ni kansuru todokedesho",
+      "english": "Tax treaty application form",
+      "search_query": "財務省 租税条約 一覧 国税庁 届出書",
+      "counter_phrase": "母国との租税条約に基づく源泉徴収税率の軽減手続きを確認したいです。",
+      "counter_phrase_english": "I would like to confirm the procedure for reducing withholding tax rates under the tax treaty with my home country."
+    }
+  ],
+  "sections": {
+    "national_framework": "Foreign residents working for multinational employers or holding overseas investments in Japan frequently navigate five intersecting tax and pension rules overseen by the National Tax Agency (NTA), Ministry of Finance (MOF), and Ministry of Health, Labour and Welfare (MHLW): (1) Equity Awards (Restricted Stock Units, or RSUs, and Non-Qualified Stock Options): RSUs granted by an overseas parent company are not taxed at grant, but become taxable Japanese employment income (Kyuyo Shotoku) on the exact date they vest—valued at that day's market share price converted into yen using the day's exchange rate. Non-qualified stock options are similarly taxed as employment income upon exercise. Because overseas parent companies rarely withhold Japanese income tax through local payroll, recipients must declare this income on an annual tax return (Kakutei Shinkoku), and later capital gains on sale are calculated using the vest-day or exercise-day yen value as the acquisition cost; (2) Foreign Tax Credits (Gaikoku Zeigaku Kojo, NTA Tax Answer No. 1240): When you are taxed both abroad and in Japan on foreign-source income, you can claim a credit against Japanese income tax (and, within limits, municipal resident tax) up to Japan's statutory foreign-income cap, with unused credits or limit room eligible for a three-year carryforward; (3) Amending Filed Returns (NTA Tax Answer No. 2026): If you underreported income or overclaimed a credit, file an Amended Return (Shusei Shinkoku) promptly to minimize additional penalties and interest; if you overpaid tax or later finalized foreign taxes that increase your Foreign Tax Credit, file a Request for Correction (Kosei no Seikyu) within five years of the statutory filing deadline; (4) Employer Corporate Defined Contribution Pensions (Kigyo-gata DC): Company contributions grow tax-deferred in Japan, but if you leave your employer you have only six months to roll the balance into a new employer's plan or an individual retirement account (iDeCo) before it is auto-transferred into a non-invested holding account with ongoing fees; and (5) Bilateral Tax Treaties (Sozei Joyaku): Japan maintains treaties with dozens of countries that define residency tie-breakers, cap withholding taxes on cross-border dividends and interest, and prevent double taxation.",
+    "local_lookup_playbook": "Check whether your Japanese subsidiary files an annual 'Statement of Economic Benefits Provided by a Foreign Parent Company' with your local National Tax Office (Zeimusho)—most multinational employers in Tokyo and Kanagawa must submit this statement by March 31, so the National Tax Agency already receives a record of your vested shares. Search \"財務省 租税条約 一覧\" to inspect the exact treaty between Japan and your home country, and consult a bilingual licensed tax accountant (Zeirishi) whenever both countries' tax years or amended returns overlap.",
+    "worked_examples": [
+      {
+        "municipality": "Tokyo Multinational Employees (RSU Vesting & Pro-Rating Across Moves)",
+        "details": "An engineer living in Minato-ku or Shibuya-ku whose overseas parent company vests Restricted Stock Units quarterly calculates the yen value on each vest date using the Telegraphic Transfer Middle (TTM) rate and adds it to employment income on their annual tax return (Kakutei Shinkoku). If part of the vesting schedule occurred while working outside Japan before relocating, only the Japan-workday portion is generally Japan-source employment income—keep exact travel and grant-to-vest workday logs."
+      },
+      {
+        "municipality": "Kanto Dual-Filer Adjusting Foreign Tax Credits After Amending",
+        "details": "A resident in Yokohama who files an Amended Return (Shusei Shinkoku) in Japan—or receives a final tax assessment from their home country months after Japan's March 15 deadline—uses the updated tax payment proof to file either a Request for Correction (Kosei no Seikyu) in Japan within five years or a matching Foreign Tax Credit adjustment on their home-country return so neither country double-taxes the same income."
+      }
+    ],
+    "common_traps": [
+      "Assuming your Japanese employer withheld taxes on overseas stock awards: Even if your overseas brokerage sells shares to cover home-country withholding, your Japanese subsidiary's Year-End Adjustment usually excludes overseas parent-company Restricted Stock Units, leaving you legally responsible for filing an annual tax return.",
+      "Paying double tax when selling vested shares: When reporting capital gains from selling vested stock, forgetting to set your yen cost basis to the vest-day fair market value you already reported as employment income causes you to pay tax twice on the same value.",
+      "Amending one country's return without updating the other: Filing an amended Japanese return (Shusei Shinkoku) changes the total Japanese tax eligible for Foreign Tax Credits on your home-country return—and vice versa—so keep both filings synchronized.",
+      "Missing the six-month rollover window on corporate Defined Contribution pensions: Leaving a Japanese company without rolling your corporate DC balance into a new employer plan or iDeCo within six months automatically moves your savings to a non-invested holding account that charges maintenance fees while earning zero return.",
+      "Overlooking home-country reporting on Japanese corporate retirement plans: Some home countries—especially the United States—may require reporting Japanese employer Defined Contribution plans or local brokerage accounts on foreign-account disclosures, so confirm treaty treatment before enrolling in voluntary matching."
+    ],
+    "body_markdown": "### Cross-Border Equity & Tax Credit Action Checklist\n- **Log every vest or exercise date**: Record the share count, market price, and that exact day's yen exchange rate whenever Restricted Stock Units vest or stock options are exercised.\n- **Track Japan vs. overseas workdays**: If you moved to Kanto mid-vesting cycle, preserve your grant schedule and workday calendar to allocate Japan-source vs. foreign-source income accurately.\n- **Save foreign tax payment proofs**: Keep official foreign tax statements and withholding notices to attach to your National Tax Agency Foreign Tax Credit schedule (*Gaikoku Zeigaku Kojo Meisaisho*).\n- **Use the right correction form**: File *Shusei Shinkoku* promptly if you owe additional tax, or *Kosei no Seikyu* within five years if you overpaid or finalized additional foreign tax credits.\n- **Act within six months when changing jobs**: Roll over your employer corporate Defined Contribution (*Kigyo-gata DC*) balance promptly and check your home country's tax treaty rules on retirement accounts."
+  },
+  "citations": [
+    {
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1240.htm",
+      "title": "National Tax Agency: Foreign Tax Credit for Residents (Gaikoku Zeigaku Kojo — No. 1240)",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2026.htm",
+      "title": "National Tax Agency: Correcting a Filed Income Tax Return (Shusei Shinkoku & Kosei no Seikyu — No. 2026)",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1543.htm",
+      "title": "National Tax Agency: Income Tax Treatment of Non-Qualified Stock Options (No. 1543)",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/nenkin/nenkin/kyoshutsu/gaiyou.html",
+      "title": "MHLW: Overview of Corporate and Individual Defined Contribution Pensions (DC)",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.mof.go.jp/english/tax_policy/tax_conventions/index.htm",
+      "title": "Ministry of Finance (MOF): Japan's Tax Conventions and Bilateral Treaties (English)",
+      "authority_type": "national_gov",
+      "language": "en"
+    }
+  ],
+  "last_verified_at": "2026-12-10"
+}

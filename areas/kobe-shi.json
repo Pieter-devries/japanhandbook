@@ -1,0 +1,113 @@
+{
+  "slug": "kobe-shi",
+  "name": "Kobe City",
+  "japanese_name": "神戸市",
+  "prefecture": "Hyogo",
+  "summary": "An international port city between Mt. Rokko and Osaka Bay, organized into 9 wards with 2nd & 4th Thursday evening counters, multilingual support via KICC (Kobe International Community Center), and cashless online oversized-trash booking.",
+  "city_hall": {
+    "name": "Kobe City Hall (Main Office; resident procedures handled at each of the 9 Ward Offices)",
+    "address": "6-5-1 Kano-cho, Chuo-ku, Kobe, Hyogo 650-8570",
+    "hours": "Local Ward Offices weekdays 9:00–17:00 (revised Dec 2025) plus 2nd & 4th Thursday evening special counters 17:00–18:45 for select resident filings",
+    "phone": "078-331-8181"
+  },
+  "english_support": {
+    "name": "Kobe International Community Center (KICC) & Chuo Ward Multilingual Desk",
+    "details": "Call KICC at 078-742-8705 (weekdays; phone from 9:00, walk-in 10:00–12:00 & 13:00–17:00) for English/multilingual guidance on visas, city filings, schools, and daily life; Chuo Ward Office 4F also provides an on-site foreign resident desk.",
+    "phone": "078-742-8705"
+  },
+  "highlights": [
+    {
+      "topic": "Daycare & Babysitters",
+      "summary": "Kobe City processes licensed hoikuen, certified nurseries, and childcare consultations through each ward's Children and Families Support division and the Kobe childcare portal.",
+      "guide_slug": "daycare-hoikuen-kanto"
+    },
+    {
+      "topic": "Solar & Eco Subsidies",
+      "summary": "Kobe City focuses on joint-purchase residential solar/battery programs (Group Power Choice) alongside Hyogo Prefecture and national decarbonization grants—verify active fiscal-year programs before signing.",
+      "guide_slug": "solar-panels-subsidies-kanto"
+    },
+    {
+      "topic": "Garbage & Oversized Trash",
+      "summary": "Kobe uses city-designated garbage bags and publishes multilingual waste guides; oversized trash (ogata gomi) can be booked 24/7 online at ogatagomi.city.kobe.lg.jp (with cashless PayPay/card payment) or via 078-392-7953.",
+      "guide_slug": "utilities-garbage-sodai-gomi-disaster-prep-kanto"
+    },
+    {
+      "topic": "Moving & Ward Office",
+      "summary": "File moving-in notices within 14 days at your local ward office; note that standard weekday hours shifted to 9:00–17:00 in Dec 2025 and evening counters run on the 2nd & 4th Thursdays 17:00–18:45.",
+      "guide_slug": "ward-office-juminhyo-inkan-moving-kanto"
+    },
+    {
+      "topic": "Disaster & Evacuation",
+      "summary": "Steep Mt. Rokko hillsides carry landslide warnings while coastal wards face storm-surge and tsunami risks; review Kobe's ward-by-ward disaster prevention guide and seismic preparedness resources.",
+      "guide_slug": "neighborhood-disputes-noise-earthquakes-evacuation-kanto"
+    }
+  ],
+  "citations": [
+    {
+      "url": "https://www.city.kobe.lg.jp/",
+      "title": "City of Kobe Official Website",
+      "authority_type": "municipal_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.city.kobe.lg.jp/foreignlanguage/index.html",
+      "title": "City of Kobe: Official Information for Foreign Residents (Multilingual)",
+      "authority_type": "municipal_gov",
+      "language": "bilingual"
+    },
+    {
+      "url": "https://www.city.kobe.lg.jp/2/0006.html",
+      "title": "City of Kobe: Garbage Sorting, Designated Bags, and Recycling",
+      "authority_type": "municipal_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.ogatagomi.city.kobe.lg.jp/",
+      "title": "City of Kobe: Oversized Trash (Ogata Gomi) 24/7 Online Booking",
+      "authority_type": "municipal_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.city.kobe.lg.jp/kosodate/index.html",
+      "title": "City of Kobe: Childcare and Daycare (Hoikuen) Information Portal",
+      "authority_type": "municipal_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.city.kobe.lg.jp/2/0017.html",
+      "title": "City of Kobe: Disaster Prevention and Ward Hazard Maps",
+      "authority_type": "municipal_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://web.pref.hyogo.lg.jp/",
+      "title": "Hyogo Prefectural Government Official Website",
+      "authority_type": "prefectural_gov",
+      "language": "ja"
+    }
+  ],
+  "last_verified_at": "2026-12-11",
+  "compare_facts": {
+    "structure": "9 wards",
+    "registration_office": "Local Ward Office (not Main City Hall)",
+    "weekday_hours": "09:00–17:00 (wards)",
+    "extra_hours": "2nd & 4th Thu 17:00–18:45",
+    "english_tier": "KICC + Chuo Ward desk",
+    "english_schedule": "KICC weekdays 9:00–17:00 (078-742-8705) + Chuo 4F desk",
+    "daycare_tags": [
+      "Hoikuen",
+      "Childcare Portal"
+    ],
+    "daycare_note": "Ward Children & Families Support Div",
+    "solar_stacking": "Joint-buy + Hyogo Pref",
+    "solar_items": "Group Power Choice · Check Hyogo grants",
+    "trash_bags": "Designated city bags",
+    "trash_note": "Cashless online Ogata Gomi · 078-392-7953",
+    "hazards": [
+      "Landslide",
+      "Tsunami",
+      "Storm surge"
+    ],
+    "hazard_note": "Mt. Rokko slopes & Osaka Bay waterfront"
+  }
+}

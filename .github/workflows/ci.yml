@@ -1,0 +1,149 @@
+name: JapanHandbook CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, edited, synchronize, reopened, ready_for_review]
+  schedule:
+    # Weekly Monday 04:00 UTC supply-chain CVE audit
+    - cron: "0 4 * * 1"
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  JAPANHANDBOOK_CARGO_OFFLINE: ""
+
+jobs:
+  pr-governance:
+    name: PR Governance (Issue + Design Doc + Changelog)
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Enforce linked Issue, docs/DESIGN.md, and CHANGELOG.md updates
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          python3 - <<'PY'
+          import os, re, subprocess, sys
+
+          body = os.environ.get("PR_BODY") or ""
+          base_ref = os.environ["BASE_REF"]
+          errors = []
+
+          if not re.search(r"\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?|refs?)\s+#\d+\b", body, re.IGNORECASE):
+              errors.append(
+                  "PR description must link a GitHub Issue (e.g. `Closes #12` or `Refs #12`)."
+              )
+
+          diff = subprocess.run(
+              ["git", "diff", "--name-only", f"origin/{base_ref}...HEAD"],
+              capture_output=True,
+              text=True,
+              check=True,
+          ).stdout.splitlines()
+          changed = set(diff)
+
+          has_design = "docs/DESIGN.md" in changed or any(
+              p.startswith("docs/designs/") and p.endswith(".md") for p in changed
+          )
+          if not has_design:
+              errors.append(
+                  "PR must update `docs/DESIGN.md` (or a spec under `docs/designs/*.md`)."
+              )
+
+          if "CHANGELOG.md" not in changed:
+              errors.append("PR must update `CHANGELOG.md` under `## [Unreleased]`.")
+
+          if errors:
+              for e in errors:
+                  print(f"::error::{e}")
+              sys.exit(1)
+
+          print("OK  PR governance passed (linked issue + design doc + CHANGELOG.md verified).")
+          PY
+
+  verify:
+    name: Pure-Rust Build, Binary Health, Tests & Citation Audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Install native build libraries (SQLite3 + OpenSSL)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends pkg-config libssl-dev libsqlite3-dev
+
+      - name: Install Rust stable + clippy
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+
+      - name: Cache Cargo registry and build
+        uses: Swatinem/rust-cache@v2
+
+      - name: Enforce Zero-JS repository rule
+        run: |
+          if find . \( -path './.git' -o -path './.jj' -o -path './target' \) -prune -o \
+            -type f \( -name '*.js' -o -name '*.mjs' -o -name '*.cjs' -o -name '*.ts' -o -name '*.tsx' -o -name '*.jsx' -o -name '*.html' -o -name 'package.json' \) -print | grep -q .; then
+            echo "ERROR: Forbidden JS/TS/HTML file detected in Pure-Rust workspace!"
+            exit 1
+          fi
+
+      - name: Pure-CSS & SSR hygiene guard
+        run: python3 scripts/check_css_hygiene.py
+
+      - name: Python ops tests & Japanese/Chinese translation quality gates
+        run: |
+          python3 -m py_compile scripts/*.py
+          python3 -m unittest scripts/test_worker_and_quality.py
+          python3 scripts/check_ja_quality.py
+          python3 scripts/check_zh_quality.py
+
+      - name: Clippy (-D warnings, --locked)
+        run: cargo clippy --locked --all-targets -- -D warnings
+
+      - name: Full Release Test Suite (incl. 68-query search benchmark & flashcard i18n)
+        run: cargo test --release --locked
+
+      - name: Build stripped release binaries & verify binary/dependency/unsafe budgets
+        run: |
+          cargo build --release --locked --bins
+          python3 scripts/check_binary_health.py
+          ./target/release/japanhandbook audit-citations --min-verified-date 2026-01-01
+
+      - name: Live HTTP link check on changed JSON files (PRs)
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          mapfile -t CHANGED < <(git diff --name-only "origin/${BASE_REF}...HEAD" -- 'guides/*.json' 'guides/**/*.json' 'areas/*.json' 'packets/*.json' 'data_sources/*.json' || true)
+          if [ "${#CHANGED[@]}" -gt 0 ]; then
+            echo "Live-verifying citations in changed files:"
+            printf '%s\n' "${CHANGED[@]}"
+            python3 scripts/check_live_links.py "${CHANGED[@]}"
+          else
+            echo "No content JSON files modified in this PR."
+          fi
+
+  security-audit:
+    name: RustSec Advisory Audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+      - name: Install latest cargo-audit (supports Cargo.lock v4)
+        uses: taiki-e/install-action@cargo-audit
+      - name: Run RustSec audit
+        run: cargo audit

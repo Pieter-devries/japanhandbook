@@ -1,0 +1,140 @@
+{
+  "slug": "after-school-care-gakudo-pta-school-lunches-kanto",
+  "title": "After-School Care (Gakudo), School Lunches & PTA Basics in Kanto",
+  "summary": "How working families navigate elementary school life in Kanto: overcoming the 1st-grade wall with municipal gakudo after-school clubs, submitting school lunch (kyushoku) allergy forms, and understanding how Japanese PTAs actually work.",
+  "category": "family",
+  "region": "kanto",
+  "scope": {
+    "country": "JP",
+    "regions": [
+      "kanto"
+    ],
+    "prefectures": [
+      "tokyo",
+      "kanagawa",
+      "saitama",
+      "chiba"
+    ],
+    "municipalities": [
+      "shibuya-ku",
+      "minato-ku",
+      "setagaya-ku",
+      "yokohama-shi"
+    ],
+    "resident_types": [
+      "work_visa",
+      "permanent_resident",
+      "spouse_visa",
+      "long_term_resident"
+    ],
+    "life_stages": [
+      "family",
+      "school_age",
+      "year_2_to_20"
+    ]
+  },
+  "topics": [
+    "gakudo",
+    "after-school-care",
+    "school-lunch",
+    "kyushoku",
+    "pta",
+    "allergies",
+    "family"
+  ],
+  "japanese_terms": [
+    {
+      "kanji": "放課後児童クラブ（学童保育）",
+      "reading": "ほうかごじどうくらぶ（がくどうほいく）",
+      "romaji": "hokago jido kurabu (gakudo hoiku)",
+      "english": "After-school childcare club",
+      "search_query": "市区町村 学童クラブ 放課後児童クラブ 申し込み 就労証明書",
+      "counter_phrase": "新1年生の学童保育の申し込みスケジュールと延長時間を教えてください。",
+      "counter_phrase_english": "Could you tell me the application schedule and extended hours for after-school care for incoming first-graders?"
+    },
+    {
+      "kanji": "小1の壁",
+      "reading": "しょういちのかべ",
+      "romaji": "sho-ichi no kabe",
+      "english": "First-grade childcare gap",
+      "search_query": "市区町村 小1の壁 朝の居場所 放課後子ども教室",
+      "counter_phrase": "登校前の朝の見守り事業や、夏休み中の学童の開始時間を確認したいです。",
+      "counter_phrase_english": "I would like to check morning supervision programs before school and the opening hours for after-school care during summer vacation."
+    },
+    {
+      "kanji": "学校給食・食物アレルギー対応",
+      "reading": "がっこうきゅうしょく・しょくもつあれるぎーたいおう",
+      "romaji": "gakko kyushoku / shokumotsu arerugi taio",
+      "english": "School lunches and food allergy accommodations",
+      "search_query": "市区町村 教育委員会 学校給食 食物アレルギー 生活管理指導表",
+      "counter_phrase": "学校給食の食物アレルギー対応に必要な学校生活管理指導表の様式をください。",
+      "counter_phrase_english": "Please give me the school life management guidance form needed for school lunch food allergy accommodations."
+    },
+    {
+      "kanji": "学校生活管理指導表",
+      "reading": "がっこうせいかつかんりしどうひょう",
+      "romaji": "gakko seikatsu kanri shidohyo",
+      "english": "School medical management guidance form",
+      "search_query": "文部科学省 学校生活管理指導表 アレルギー 提出",
+      "counter_phrase": "主治医に記入してもらった学校生活管理指導表を提出し、栄養士と面談したいです。",
+      "counter_phrase_english": "I would like to submit the school medical management form completed by our doctor and meet with the nutritionist."
+    },
+    {
+      "kanji": "PTA・旗振り当番",
+      "reading": "ぴーてぃーえー・はたふりとうばん",
+      "romaji": "PTA / hatafuri toban",
+      "english": "PTA and crosswalk safety duty",
+      "search_query": "公立小学校 PTA 任意加入 役員 免除 外国人",
+      "counter_phrase": "PTAの活動内容と、仕事や日本語の都合で参加しやすい係について教えてください。",
+      "counter_phrase_english": "Could you explain what the PTA does and which roles are easier to join given work schedules or Japanese language limitations?"
+    }
+  ],
+  "sections": {
+    "national_framework": "When a child enters 1st grade in Japan, working parents frequently hit the 1st-Grade Wall (sho-ichi no kabe): whereas licensed daycares open around 07:15 and run until 19:00 or later, public elementary school gates often open only around 08:00, 1st graders dismiss around 13:30 to 14:30, and long summer, winter, and spring breaks leave weeks of daytime gaps. Under the Children and Families Agency framework, municipalities run After-School Children's Clubs (hokago jido kurabu, commonly called gakudo hoiku) for working households alongside open after-school play programs (hokago kodomo kyoshitsu) for all students. Separately, Japanese public elementary schools serve hot, nutritionist-planned school lunches (kyushoku) daily—now subsidized free of charge in all 23 Tokyo wards and expanding across Kanto. Under Ministry of Education (MEXT) food-allergy guidelines, schools can provide allergen-eliminated meals (jokyoshoku) or permit parent-packed lunches only after you submit a doctor-signed School Life Management Guidance Form (gakko seikatsu kanri shidohyo) and hold a joint meeting with the school nurse and nutritionist. Finally, Parent-Teacher Associations (PTAs) are legally voluntary organizations, though most Kanto public schools invite every family to join and contribute a small annual fee plus light school-safety duties such as morning crosswalk flag duty (hatafuri) or festival shifts.",
+    "local_lookup_playbook": "Search \"[市区町村名] 学童クラブ 申請\" or \"[市区町村名] 放課後クラブ\" in October of the year before your child starts 1st grade—not in spring—because priority slots for working parents fill on a strict autumn application schedule using employer work certificates (shuro shomeisho). Also check whether your ward offers morning drop-off care (asa no ibasho / asa kids) for parents who commute before 08:00, and ask your school at the February orientation for its food-allergy form and PTA volunteer options.",
+    "worked_examples": [
+      {
+        "municipality": "Tokyo (Shibuya-ku & Minato-ku)",
+        "details": "Shibuya operates integrated school-based After-School Clubs plus morning supervision programs (Asa Kids) so early-commuting parents can drop off 1st graders before the standard 08:00 school gate opening. Minato runs Hokago GO clubs directly on elementary school grounds with extended evening hours for working households, and both wards provide free public elementary school lunches with formal nutritionist consultations for allergies or religious dietary needs."
+      },
+      {
+        "municipality": "Yokohama-shi (Kanagawa) & Setagaya-ku (Tokyo)",
+        "details": "Yokohama's Hokago Kids Club combines general after-school play with working-parent extended care inside public elementary schools, reducing waitlists compared with stand-alone private clubs. Setagaya runs school-site BOP and Shin-BOP programs alongside municipal gakudo clubs—if your family needs care past 18:00 or during school breaks with bento lunch delivery, check private gakudo (minkan gakudo) options early in the autumn."
+      }
+    ],
+    "common_traps": [
+      "Missing the autumn gakudo deadline: Municipal after-school clubs for April 1st graders typically open applications between October and December—waiting until your child starts school in April often leaves you on a waitlist during your busiest work transition.",
+      "Forgetting that gakudo requires packed bento lunches during school holidays: Even when your ward provides free school lunches on regular school days, municipal gakudo clubs during summer, winter, and spring vacations usually require parents to pack a daily bento (or opt into a paid delivery bento).",
+      "Requesting school lunch allergy accommodations verbally without a doctor's form: Under MEXT safety rules, teachers cannot alter school meals based on a verbal note—you must submit an annual physician-signed gakko seikatsu kanri shidohyo before the new school year begins.",
+      "Feeling pressured into heavy Japanese-only PTA officer roles: PTA membership is legally voluntary, and even if you join to support the school, you can proactively volunteer for low-language tasks (like crosswalk flag duty, library shelving, or event setup) rather than getting drafted by lottery into a Japanese-heavy committee chair role."
+    ],
+    "body_markdown": "### Elementary After-School, Lunch & PTA Checklist (Kanto)\n1. **October to December (Before 1st Grade)**: Obtain updated employer work certificates (shuro shomeisho) and submit your municipal gakudo hoiku application on time; check if your school offers morning drop-off (asa kids) to beat the 08:00 gate time.\n2. **January to February (Orientation)**: Attend the school orientation (nyugaku setsumeikai) and collect the food-allergy form (gakko seikatsu kanri shidohyo) if your child has allergies—or ask the school nutritionist about halal, vegetarian, or partial bento options.\n3. **February to March (Medical & Nutritionist Meeting)**: Have your pediatrician complete the allergy management form and attend the pre-entry meal-safety meeting with the school nurse and nutritionist.\n4. **April (First Month of School)**: Confirm emergency pick-up rules for typhoons and early dismissal days (when 1st graders finish before lunch during the first 1 to 2 weeks), and plan packed bento lunches for summer and winter breaks.\n5. **First PTA Meeting (April to May)**: Confirm whether PTA enrollment is opt-in, pay the small annual dues if joining, and pick a practical volunteer shift that fits your work schedule and Japanese comfort level."
+  },
+  "citations": [
+    {
+      "url": "https://www.cfa.go.jp/policies/kosodateshien/houkago-jidou",
+      "title": "Children and Families Agency: After-School Children's Clubs (Hokago Jido Club / Gakudo)",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.mext.go.jp/a_menu/sports/syokuiku/1355536.htm",
+      "title": "MEXT: Guidelines for Food Allergy Management in School Lunches (Kyushoku)",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.kyoiku.metro.tokyo.lg.jp/school/content/meal/allergy",
+      "title": "Tokyo Metropolitan Board of Education: School Allergy Countermeasures & Management Forms",
+      "authority_type": "prefectural_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.city.shibuya.tokyo.jp/kodomo/gakko-kyoiku/hokago-kurabu/",
+      "title": "Shibuya City: After-School Clubs & Morning Supervision (Asa Kids)",
+      "authority_type": "municipal_gov",
+      "language": "ja"
+    }
+  ],
+  "last_verified_at": "2026-12-10"
+}

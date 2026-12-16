@@ -1,0 +1,143 @@
+{
+  "slug": "job-offers-probation-non-compete-severance-kanto",
+  "title": "Job Offers (Naitei), Probation, Non-Competes & Negotiating Severance in Kanto",
+  "summary": "Your legal protections under Japanese labor law when a formal job offer is revoked, how probation dismissal works, when post-employment non-compete clauses are unenforceable, and how to negotiate a resignation severance package.",
+  "category": "work",
+  "region": "kanto",
+  "scope": {
+    "country": "JP",
+    "regions": [
+      "kanto"
+    ],
+    "prefectures": [
+      "tokyo",
+      "kanagawa",
+      "saitama",
+      "chiba"
+    ],
+    "municipalities": [
+      "tokyo-metro",
+      "minato-ku",
+      "shinjuku-ku",
+      "yokohama-shi"
+    ],
+    "resident_types": [
+      "long_term_resident",
+      "permanent_resident",
+      "work_visa",
+      "spouse_visa",
+      "new_arrival"
+    ],
+    "life_stages": [
+      "first_year",
+      "year_2_to_20",
+      "employment",
+      "life_transition"
+    ]
+  },
+  "topics": [
+    "job-offers",
+    "naitei",
+    "probation",
+    "non-compete",
+    "severance",
+    "resignation",
+    "labor-law"
+  ],
+  "japanese_terms": [
+    {
+      "kanji": "採用内定・内定取消し",
+      "reading": "さいようないてい・ないていとりけし",
+      "romaji": "saiyo naitei / naitei torikeshi",
+      "english": "Job offer and offer revocation",
+      "search_query": "厚生労働省 採用内定取消 労働契約 解雇相当 客観的合理的理由",
+      "counter_phrase": "書面で採用内定を承諾した後に内定取消しを通告されたため、法的な有効性を相談したいです。",
+      "counter_phrase_english": "My job offer was revoked after I accepted it in writing, so I would like to consult on whether the revocation is legally valid."
+    },
+    {
+      "kanji": "試用期間・本採用拒否",
+      "reading": "しようきかん・ほんさいようきょひ",
+      "romaji": "shiyo kikan / hon-saiyo kyohi",
+      "english": "Probationary period and refusal of regular hire",
+      "search_query": "厚生労働省 試用期間 解雇 14日 解雇予告手当 30日",
+      "counter_phrase": "試用期間中の本採用拒否について、解雇予告手当と不当解雇にあたるか相談したいです。",
+      "counter_phrase_english": "Regarding being denied regular employment during probation, I would like advice on dismissal notice pay and whether this constitutes unfair dismissal."
+    },
+    {
+      "kanji": "競業避止義務",
+      "reading": "きょうぎょうひしぎむ",
+      "romaji": "kyogyo hishi gimu",
+      "english": "Non-compete obligation",
+      "search_query": "東京都 労働相談 退職後 競業避止義務 有効性 職業選択の自由 代償措置",
+      "counter_phrase": "退職後の競業避止誓約書の範囲が広すぎるため、法的な有効性を確認したいです。",
+      "counter_phrase_english": "The scope of my post-employment non-compete agreement seems overly broad, so I would like to check its legal enforceability."
+    },
+    {
+      "kanji": "退職勧奨・合意退職（退職パッケージ）",
+      "reading": "たいしょくかんしょう・ごういたいしょく",
+      "romaji": "taishoku kansho / goi taishoku",
+      "english": "Resignation encouragement and mutual separation package",
+      "search_query": "東京都 労働相談 退職勧奨 退職強要 割増退職金 会社都合",
+      "counter_phrase": "会社から退職勧奨を受けていますが、合意条件と離職理由の扱いについて相談したいです。",
+      "counter_phrase_english": "My company is encouraging me to resign, and I would like advice on the separation terms and how my reason for leaving will be classified."
+    },
+    {
+      "kanji": "解雇理由証明書",
+      "reading": "かいこりゆうしょうめいしょ",
+      "romaji": "kaiko riyu shomeisho",
+      "english": "Certificate of reasons for dismissal",
+      "search_query": "厚生労働省 解雇理由証明書 労働基準法 22条 請求",
+      "counter_phrase": "労働基準法に基づき、書面での解雇理由証明書の発行を請求したいです。",
+      "counter_phrase_english": "Under the Labor Standards Act, I would like to request a written certificate stating the reasons for my dismissal."
+    }
+  ],
+  "sections": {
+    "national_framework": "Japan's Labor Contract Act and Labor Standards Act give regular employees—and even accepted job applicants—much stronger legal protections than at-will employment systems abroad: (1) Formal Job Offers (Naitei): Once an employer issues a written offer letter (Naitei Tsuchisho) with a start date and salary and you accept it, Japanese courts treat a binding employment contract as already formed. Rescinding a formal offer (Naitei Torikeshi) is legally judged by the same strict standard as firing an employee—it is invalid without an objectively reasonable, socially acceptable reason (such as a major resume fabrication or severe verified restructuring), entitling affected candidates to negotiate compensation or challenge the cancellation; (2) Probation Period (Shiyo Kikan, typically 3 to 6 months): Probation is NOT an at-will trial where a company can dismiss you on a whim. Although courts allow slightly broader evaluation than for tenured staff, terminating someone during probation still requires concrete, documented unsuitability that could not have been known at hiring, plus fair coaching. Moreover, once you have worked past your first 14 calendar days of probation, the employer MUST give at least 30 days' advance notice or pay 30 days' average wages as Dismissal Notice Allowance (Kaiko Yokoku Teate); (3) Post-Employment Non-Compete Clauses (Kyogyo Hishi Gimu): While you cannot compete with your employer during employment, post-resignation non-compete clauses restrict your constitutional freedom to choose an occupation. Japanese courts frequently strike down broad blanket non-competes unless the employer proves all key factors: a genuine trade-secret interest, a senior or specialized role, narrow limits on duration, geography, and prohibited work, and meaningful financial compensation (Daisho Sochi) paid specifically in exchange for sitting out; and (4) Negotiating Severance & Resignation Encouragement (Taishoku Kansho): Because unilateral dismissal is extraordinarily hard for employers to defend in Japan, companies looking to downsize or part ways usually invite employees into Resignation Encouragement (Taishoku Kansho)—offering a voluntary mutual separation agreement. You have the complete legal right to decline, ask for time to review, and negotiate extra severance pay (often several months of salary depending on tenure and circumstances), garden leave, unused paid-leave payout, and a company-initiated separation code (Kaisha Tsugo) on your Separation Notice so you receive immediate Hello Work unemployment benefits.",
+    "local_lookup_playbook": "Never sign a resignation letter, separation agreement, or broad post-employment non-compete on the spot during an HR meeting. In Tokyo, call the Tokyo Metropolitan Government Labor Consultation Information Center (Tokyo Rodo Sodan Joho Center, which offers free multilingual consultations in English and other languages) or MHLW's Foreign Workers Consultation Hotline to review your written offer, probation notice, or separation package before replying—and request a formal written Certificate of Reason for Dismissal (Kaiko Riyu Shomeisho) if an employer threatens termination.",
+    "worked_examples": [
+      {
+        "municipality": "Tokyo Tech Worker Receiving a Resignation Encouragement Offer",
+        "details": "A mid-career product manager in Minato-ku is called into a surprise HR meeting and offered one month's pay if they sign a voluntary resignation form within 48 hours. Knowing that Japanese labor law forbids unilateral dismissal without strict objective grounds, they politely decline to sign immediately, take notes, consult the Tokyo Labor Consultation Center and a labor lawyer, and negotiate a mutual separation package with four months' extra severance, full paid-leave payout, and a Kaisha Tsugo (company-initiated) separation code for immediate Hello Work benefits."
+      },
+      {
+        "municipality": "Yokohama Candidate Challenging a Last-Minute Offer Revocation",
+        "details": "After resigning from their previous employer on the strength of a signed Naitei offer letter, a specialist in Yokohama-shi is told two weeks before their start date that headcount was frozen. Because a binding employment contract already existed upon written acceptance, they document all emails and losses, consult MHLW's General Labor Consultation Corner, and secure a multi-month settlement covering lost wages during their replacement job search."
+      }
+    ],
+    "common_traps": [
+      "Signing a resignation form during a surprise HR meeting: Signing a voluntary resignation (Taishoku Todoke) under pressure immediately surrenders your legal leverage against unfair dismissal and can delay Hello Work unemployment benefits.",
+      "Assuming your employer can fire you freely during probation: Even during a three- or six-month probation period, Japanese law prohibits arbitrary dismissal—and after day 14, any termination still requires 30 days' notice or 30 days' severance pay.",
+      "Letting an overly broad non-compete stop you from changing jobs without checking enforceability: Many foreign-headquartered companies copy US-style 1- to 2-year non-compete agreements into Japanese contracts without offering financial compensation; Japanese courts routinely narrow or void uncompensated blanket bans.",
+      "Accepting a verbal job offer without a written Working Conditions Notice: Before quitting your current job, insist on a written Naitei letter and statutory Notice of Working Conditions (Rodo Joken Tsuchisho) stating exact salary, probation length, fixed overtime hours, and start date.",
+      "Agreeing to a voluntary separation code when pushed out by restructuring: If you negotiate a severance package following Resignation Encouragement (Taishoku Kansho), make sure your Separation Notice (Rishokuhyo) reflects company-initiated separation (Kaisha Tsugo) so you avoid Hello Work waiting restrictions and unlock municipal National Health Insurance discounts."
+    ],
+    "body_markdown": "### Job Offer, Probation & Severance Protection Checklist\n- **Get every job offer in writing before resigning**: Confirm your start date, base salary, fixed overtime terms, and probation length in a signed offer letter and Notice of Working Conditions.\n- **Know your 14-day and 30-day probation rights**: After 14 days on the job, your employer cannot dismiss you without 30 days' notice or 30 days' pay—and must prove genuine, documented unsuitability.\n- **Review post-employment non-competes critically**: Do not sign a new restrictive covenant at exit without checking whether it is narrowly scoped and backed by fair financial compensation.\n- **Pause before signing any exit paperwork**: If HR suggests mutual resignation (Taishoku Kansho), ask for the proposal in writing, take several days to review it, and keep dated notes of every conversation.\n- **Negotiate the full exit package**: Discuss extra severance months, unused annual leave payout, visa transition timing, and company-initiated separation coding (Kaisha Tsugo), using free Tokyo or MHLW multilingual labor consultations for guidance."
+  },
+  "citations": [
+    {
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/keiyaku/",
+      "title": "MHLW: Employment Contracts, Job Offers, Probation & Statutory Dismissal Rules",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/foreign/index.html",
+      "title": "MHLW: Labour Standards & Employment Contract Rules in Japan (English)",
+      "authority_type": "national_gov",
+      "language": "en"
+    },
+    {
+      "url": "https://www.hataraku.metro.tokyo.lg.jp/soudan-c/",
+      "title": "Tokyo Metropolitan Government: Tokyo Labor Consultation Information Center (Multilingual Support)",
+      "authority_type": "prefectural_gov",
+      "language": "bilingual"
+    },
+    {
+      "url": "https://www.check-roudou.mhlw.go.jp/soudan/foreigner.html",
+      "title": "MHLW: Telephone Consultation Service for Foreign Workers on Employment Disputes",
+      "authority_type": "national_gov",
+      "language": "bilingual"
+    }
+  ],
+  "last_verified_at": "2026-12-10"
+}

@@ -1,0 +1,147 @@
+{
+  "slug": "visa-renewal-change-status-switching-jobs-kanto",
+  "title": "Renewing Your Visa, Changing Status & Switching Jobs in Kanto",
+  "summary": "How to renew or change your residence status online or in person, use the automatic 2-month grace period while waiting, file the mandatory 14-day employer notice, and confirm work eligibility when changing jobs.",
+  "category": "immigration",
+  "region": "kanto",
+  "scope": {
+    "country": "JP",
+    "regions": [
+      "kanto"
+    ],
+    "prefectures": [
+      "tokyo",
+      "kanagawa",
+      "saitama",
+      "chiba"
+    ],
+    "municipalities": [
+      "minato-ku",
+      "yokohama-shi",
+      "saitama-shi",
+      "chiba-shi"
+    ],
+    "resident_types": [
+      "work_visa",
+      "hsp_visa",
+      "student_visa",
+      "spouse_visa",
+      "long_term_resident"
+    ],
+    "life_stages": [
+      "arrival",
+      "year_2_to_20",
+      "employment",
+      "life_transition"
+    ]
+  },
+  "topics": [
+    "visas",
+    "visa-renewal",
+    "change-of-status",
+    "switching-jobs",
+    "immigration",
+    "online-application"
+  ],
+  "japanese_terms": [
+    {
+      "kanji": "在留期間更新許可申請",
+      "reading": "ざいりゅうきかんこうしんきょかしんせい",
+      "romaji": "zairyu kikan koshin kyoka shinsei",
+      "english": "Application for extension of period of stay",
+      "search_query": "出入国在留管理庁 在留期間更新許可申請 必要書類",
+      "counter_phrase": "在留期間の更新許可申請を提出したいです。",
+      "counter_phrase_english": "I would like to submit an application to renew my period of stay."
+    },
+    {
+      "kanji": "在留資格変更許可申請",
+      "reading": "ざいりゅうしかくへんこうきょかしんせい",
+      "romaji": "zairyu shikaku henko kyoka shinsei",
+      "english": "Application for change of status of residence",
+      "search_query": "出入国在留管理庁 在留資格変更許可申請 手続き",
+      "counter_phrase": "新しい仕事に合わせて在留資格の変更申請をしたいです。",
+      "counter_phrase_english": "I would like to apply to change my status of residence to match my new job."
+    },
+    {
+      "kanji": "特例期間",
+      "reading": "とくれいきかん",
+      "romaji": "tokurei kikan",
+      "english": "Automatic two-month grace period",
+      "search_query": "出入国在留管理庁 特例期間 2か月 オンライン申請",
+      "counter_phrase": "更新申請中の特例期間について確認したいです。",
+      "counter_phrase_english": "I would like to confirm how the grace period works while my renewal application is being processed."
+    },
+    {
+      "kanji": "就労資格証明書",
+      "reading": "しゅうろうしかくしょうめいしょ",
+      "romaji": "shuro shikaku shomeisho",
+      "english": "Certificate of Authorized Employment",
+      "search_query": "出入国在留管理庁 就労資格証明書 転職 申請",
+      "counter_phrase": "転職先の業務が現在の在留資格に該当するか確認するため、就労資格証明書を申請したいです。",
+      "counter_phrase_english": "I would like to apply for a Certificate of Authorized Employment to confirm my new job fits my current visa status."
+    },
+    {
+      "kanji": "所属機関等に関する届出",
+      "reading": "しょぞくきかんとうにかんするとどけで",
+      "romaji": "shozoku kikan to ni kansuru todokede",
+      "english": "Notification of change in contracting organization",
+      "search_query": "出入国在留管理庁 所属機関に関する届出 14日以内",
+      "counter_phrase": "退職・転職に伴う14日以内の所属機関に関する届出を出したいです。",
+      "counter_phrase_english": "I would like to submit the 14-day employer notification after leaving or changing my job."
+    }
+  ],
+  "sections": {
+    "national_framework": "Under Japan's Immigration Control and Refugee Recognition Act, administered by the Immigration Services Agency (ISA), residents can apply to extend their current status (Extension of Period of Stay, Procedure 16-3) starting 3 months before their Residence Card expires, or apply to switch categories (Change of Status of Residence, Procedure 16-2) whenever their main activity changes—such as moving from Student to a work visa or switching into an unrelated profession. Eligible residents with a My Number Card and card reader (or an employer or certified administrative scrivener) can file via the ISA Online Residence Application System instead of queuing at Shinagawa. Once an extension or change application is properly accepted before expiry, Japanese law grants an automatic 2-month special grace period (tokurei kikan) past the card's printed expiration date while Immigration finishes screening. When changing employers within the same visa category, you must report both leaving your old company and joining your new company to Immigration within 14 days, and you can optionally apply for a Certificate of Authorized Employment (shuro shikaku shomeisho, Procedure 16-9) to verify in advance that your new role matches your current visa.",
+    "local_lookup_playbook": "Confirm your Regional Immigration Bureau branch before going in person: Tokyo residents use the Tokyo Regional Immigration Services Bureau (Shinagawa), Kanagawa uses Yokohama District Office (Shin-Sugita), Saitama uses the Saitama Branch Office (Yono-Honmachi), and Chiba uses the Chiba Branch Office. Search \"出入国在留管理庁 オンライン申請 利用申出\" if filing from home, and check your company's corporate category (Category 1 through 4) on the Immigration checklist because listed companies require far fewer financial attachments than small private firms.",
+    "worked_examples": [
+      {
+        "municipality": "Tokyo (Shinagawa Regional Bureau & Online System)",
+        "details": "Shinagawa handles the heaviest volume in Japan, so filing online saves an entire weekday morning and lets you receive your new Residence Card by mail after sending your old card and revenue stamp. Note that online filings do not receive an ink stamp on the back of your Residence Card, so you must print and carry the official ISA receipt email during the 2-month grace period."
+      },
+      {
+        "municipality": "Yokohama-shi (Kanagawa) & Chiba-shi (Chiba)",
+        "details": "Both local branches accept in-person renewals, status changes, and Certificate of Authorized Employment filings for residents living in their prefectures. Submitting a Certificate of Authorized Employment right after a mid-visa job switch typically smooths out your next renewal by pre-clearing your new employer's job duties."
+      }
+    ],
+    "common_traps": [
+      "Assuming your new employer files the 14-day Immigration notice for you: Even when human resources updates your social insurance, the Contracting Organization Notification (shozoku kikan todokede) is your personal legal duty and must be submitted within 14 days of leaving an employer and again within 14 days of joining a new one.",
+      "Forgetting to carry the online receipt during the 2-month grace period: Unlike counter filings that stamp the back of your Residence Card, online renewals leave the card unstamped—always carry a printout or copy of your official receipt email alongside your Residence Card if screening passes your expiry date.",
+      "Starting a different kind of job without checking visa fit: Switching from engineering to running a restaurant or teaching outside your authorized category without a Change of Status violates immigration rules—apply for a Certificate of Authorized Employment (shuro shikaku shomeisho) when in doubt.",
+      "Waiting until the final week before expiry to renew: Missing a single employer tax withholding slip or company registry certificate can delay acceptance past your expiration date, costing you the automatic 2-month grace period."
+    ],
+    "body_markdown": "### Visa Renewal & Job-Switch Action Checklist (Kanto)\n1. **3 months before visa expiry**: Check your company's ISA category (Categories 1 to 4), request the employer-signed portion of the form, and gather your municipal taxation and tax-payment certificates (*kazei* and *nozei shomeisho*).\n2. **Choose online or in-person filing**: Submit via the ISA Online Residence Application System (requires a valid My Number Card) or visit your Kanto regional bureau early in the morning.\n3. **If your expiry date passes while waiting**: Verify you are inside the 2-month *tokurei kikan* grace period and carry either your stamped Residence Card or a printed copy of your online acceptance email.\n4. **When changing employers**: File the free online 14-day Contracting Organization Notification after resigning and again after starting your new job, and consider applying for a *shuro shikaku shomeisho* if you still have more than 6 months left on your card.\n5. **Pick up your new card promptly**: Buy the required revenue stamp (*shunyu inshi*) at a post office or convenience store and update your My Number Card's expiry date at your city or ward office right afterward."
+  },
+  "citations": [
+    {
+      "url": "https://www.moj.go.jp/isa/applications/procedures/16-3.html",
+      "title": "Immigration Services Agency: Application for Extension of Period of Stay (Procedure 16-3)",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.moj.go.jp/isa/applications/procedures/16-2.html",
+      "title": "Immigration Services Agency: Application for Change of Status of Residence (Procedure 16-2)",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.moj.go.jp/isa/applications/procedures/16-9.html",
+      "title": "Immigration Services Agency: Application for Certificate of Authorized Employment (Procedure 16-9)",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.moj.go.jp/isa/applications/online/onlineshinsei.html",
+      "title": "Immigration Services Agency: Online Residence Application System",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.moj.go.jp/isa/applications/procedures/nyuukokukanri10_00015.html",
+      "title": "Immigration Services Agency: Notification Concerning the Contracting Organization (14-Day Rule)",
+      "authority_type": "national_gov",
+      "language": "ja"
+    }
+  ],
+  "last_verified_at": "2026-12-10"
+}

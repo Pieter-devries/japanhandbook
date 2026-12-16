@@ -1,0 +1,149 @@
+{
+  "slug": "high-school-entrance-university-scholarships-kanto",
+  "title": "Public High School Foreign-Student Quotas, Tuition Support & JASSO Scholarships",
+  "summary": "How foreign and internationally raised teens enter Kanto public high schools through special foreign-student exam quotas (tokubetsu waku), access Tokyo and national high school tuition subsidies, and apply for JASSO university scholarships.",
+  "category": "family",
+  "region": "kanto",
+  "scope": {
+    "country": "JP",
+    "regions": [
+      "kanto"
+    ],
+    "prefectures": [
+      "tokyo",
+      "kanagawa",
+      "saitama",
+      "chiba"
+    ],
+    "municipalities": [
+      "shinjuku-ku",
+      "setagaya-ku",
+      "yokohama-shi",
+      "kawasaki-shi"
+    ],
+    "resident_types": [
+      "work_visa",
+      "permanent_resident",
+      "spouse_visa",
+      "long_term_resident",
+      "dependent_visa",
+      "student_visa"
+    ],
+    "life_stages": [
+      "family",
+      "school_age",
+      "student",
+      "year_2_to_20"
+    ]
+  },
+  "topics": [
+    "high-school-exams",
+    "foreign-student-quota",
+    "tuition-support",
+    "jasso",
+    "scholarships",
+    "education",
+    "family"
+  ],
+  "japanese_terms": [
+    {
+      "kanji": "在京外国人生徒等対象入試",
+      "reading": "ざいきょうがいこくじんせいととうたいしょうにゅうし",
+      "romaji": "zaikyo gaikokujin seito to taisho nyushi",
+      "english": "Tokyo public high school foreign-student exam",
+      "search_query": "東京都教育委員会 在京外国人生徒等対象入試 募集要項",
+      "counter_phrase": "都立高校の在京外国人生徒等対象の特別枠入試の出願資格を確認したいです。",
+      "counter_phrase_english": "I would like to check eligibility for the special foreign-student entrance exam at Tokyo metropolitan high schools."
+    },
+    {
+      "kanji": "在県外国人等特別募集",
+      "reading": "ざいけんがいこくじんとうとくべつぼしゅう",
+      "romaji": "zaiken gaikokujin to tokubetsu boshu",
+      "english": "Prefectural high school foreign-student special admissions",
+      "search_query": "神奈川県 教育委員会 在県外国人等特別募集 志願資格確認",
+      "counter_phrase": "神奈川県立高校の在県外国人等特別募集の事前資格確認について教えてください。",
+      "counter_phrase_english": "Could you explain the advance eligibility check for Kanagawa prefectural high school foreign-student special admissions?"
+    },
+    {
+      "kanji": "高等学校等就学支援金",
+      "reading": "こうとうがっこうとうしゅうがくしえんきん",
+      "romaji": "kotogakko to shugaku shienkin",
+      "english": "National high school tuition support fund",
+      "search_query": "文部科学省 高等学校等就学支援金 東京都 授業料無償化",
+      "counter_phrase": "高校の就学支援金と都独自の授業料助成のオンライン申請方法を教えてください。",
+      "counter_phrase_english": "Could you show me how to apply online for the national high school tuition support fund and Tokyo's own tuition subsidy?"
+    },
+    {
+      "kanji": "日本学生支援機構（JASSO）奨学金",
+      "reading": "にほんがくせいしえんきこうしょうがくきん",
+      "romaji": "Nihon Gakusei Shien Kiko (JASSO) shogakukin",
+      "english": "JASSO university student scholarships",
+      "search_query": "JASSO 奨学金 外国人 永住者 定住者 留学生",
+      "counter_phrase": "大学進学に向けたJASSO奨学金の在留資格要件と予約採用の締切を確認したいです。",
+      "counter_phrase_english": "I would like to check the visa requirements and advance-selection deadlines for JASSO university scholarships."
+    },
+    {
+      "kanji": "志願資格審査",
+      "reading": "しがんしかくしんさ",
+      "romaji": "shigan shikaku shinsa",
+      "english": "Application eligibility screening",
+      "search_query": "教育委員会 高校入試 外国籍 志願資格審査 必要書類",
+      "counter_phrase": "海外の学校やインターナショナルスクールからの出願に必要な志願資格審査を受けたいです。",
+      "counter_phrase_english": "I would like to undergo the application eligibility screening required for students applying from an overseas or international school."
+    }
+  ],
+  "sections": {
+    "national_framework": "Unlike elementary and junior high school, high school (koko, grades 10 to 12) in Japan is not compulsory and requires passing an entrance exam—even for public schools. To give students who arrived in Japan partway through schooling a fair shot, prefectural Boards of Education across Kanto run dedicated foreign-student special quotas (gaikokuseki seito tokubetsu waku) at designated public high schools. Instead of the standard 5-subject Japanese exam, these special-quota exams typically evaluate students through a short essay (often in Japanese, English, or another approved language depending on the school), an interview, and accommodated core subjects (such as math and English with furigana readings), provided the student meets residency-duration criteria and completes advance eligibility screening (shigan shikaku shinsa). On costs, Japan's national High School Tuition Support Fund (kotogakko to shugaku shienkin) substantially offsets public and private high school tuition for eligible foreign residents as well as Japanese citizens—and the Tokyo Metropolitan Government eliminates income caps on its public and private high school tuition grants for Tokyo-resident families. For university, the Japan Student Services Organization (JASSO) offers two distinct tracks: standard Japanese-resident scholarships and student loans (open to Permanent Residents, Spouses/Children of Japanese Nationals, Long-Term Residents, and certain work-visa children who graduated Japanese high schools) and separate Monbukagakusho Honors Scholarships for international students on Student visas.",
+    "local_lookup_playbook": "Start researching high school tracks by the spring of 8th grade (Chugaku 2-nensei), because eligibility for foreign-student special quotas depends strictly on total years spent in Japan (commonly within 3 to 6 years depending on the prefecture and school). Search \"東京都教育委員会 在京外国人生徒等対象入試\" for Tokyo Metropolitan high schools, or \"神奈川県 在県外国人等特別募集\" for Kanagawa public high schools, and ask your child's junior high homeroom teacher to schedule the mandatory advance eligibility review (shigan shikaku shinsa) well before winter applications open.",
+    "worked_examples": [
+      {
+        "municipality": "Tokyo (Metropolitan High Schools & Income-Cap-Free Tuition Support)",
+        "details": "Tokyo designates specific public high schools—such as Kokusai High School, Tagara, Takehaya, and several comprehensive/international tracks—with foreign-student admission slots using interviews, essays, and accommodated tests. Tokyo residents attending accredited public or private high schools apply online through the Tokyo Metropolitan Board of Education portal for both the national Tuition Support Fund and Tokyo's expanded no-income-cap tuition grants."
+      },
+      {
+        "municipality": "Yokohama-shi & Kawasaki-shi (Kanagawa Prefectural & Municipal High Schools)",
+        "details": "Kanagawa's Special Selection for Foreign Residents (zaiken gaikokujin to tokubetsu boshu) covers designated prefectural and Yokohama/Kawasaki municipal high schools for foreign-national students generally within 6 years of entering Japan. Applicants must complete Kanagawa's official pre-application eligibility check (shigan shikaku kakunin) before exam registration, and Kanagawa also publishes multilingual high school guidance booklets on its prefectural site."
+      }
+    ],
+    "common_traps": [
+      "Missing the pre-application eligibility screening deadline: Foreign-student special-quota exams require an advance eligibility review (shigan shikaku shinsa) weeks or months before regular high school applications open—missing that check locks your child out of the special quota.",
+      "Assuming years in Japan do not disqualify a foreign-national teen from special quotas: Foreign-student quotas are aimed at newer arrivals (typically under 3 years in Tokyo's main tracks or up to 6 years in Kanagawa); foreign teens who completed all of elementary and junior high school in Japan usually take the regular entrance exam (sometimes with furigana or dictionary accommodations).",
+      "Assuming high school tuition support happens automatically: Even under Tokyo's income-cap-free tuition program, families must actively submit the online school tuition-support application each spring or risk being billed full tuition upfront.",
+      "Discovering JASSO scholarship visa restrictions only in 12th grade: Standard JASSO domestic grants and loans restrict eligibility by residence status—Dependent-visa teens whose parents are not Permanent Residents should verify early whether they qualify under the Long-Term / high-school-graduate rules or must switch to a Student visa and apply for JASSO international-student scholarships."
+    ],
+    "body_markdown": "### High School & University Funding Checklist (Kanto)\n1. **8th Grade (Spring to Autumn)**: Review your prefecture's foreign-student special-quota rules (Tokyo zaikyo gaikokujin or Kanagawa zaiken gaikokujin) and attend open-campus visits at designated high schools.\n2. **9th Grade (Summer to Autumn)**: Confirm with your child's junior high school whether they qualify for special-quota exams or regular-exam language accommodations (such as furigana readings or extended time), and complete the mandatory pre-screening (shigan shikaku shinsa) before deadlines.\n3. **9th Grade (January to March)**: Sit the special-quota or general public/private high school entrance exams and confirm admission paperwork.\n4. **High School Entry (April)**: File your online application promptly for the national High School Tuition Support Fund (shugaku shienkin) and any Tokyo or prefectural private-school tuition grant.\n5. **11th to 12th Grade (University Planning)**: Verify your child's residence status against JASSO's domestic scholarship pre-application (yoyaku saiyo) rules—or international Student-visa scholarship tracks—at least 1 year before university admission."
+  },
+  "citations": [
+    {
+      "url": "https://www.kyoiku.metro.tokyo.lg.jp/admission/high_school/interview",
+      "title": "Tokyo Metropolitan Board of Education: High School Entrance Exams for Foreign Students",
+      "authority_type": "prefectural_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.pref.kanagawa.jp/docs/dc4/nyusen/nyusen/tokubetsuboshutou-shiganshikaku.html",
+      "title": "Kanagawa Prefecture: Eligibility Screening for Foreign-Student High School Special Selection",
+      "authority_type": "prefectural_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.mext.go.jp/a_menu/shotou/mushouka/index.htm",
+      "title": "MEXT: National High School Tuition Support Fund (Shugaku Shienkin)",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.kyoiku.metro.tokyo.lg.jp/admission/tuition/tuition/scholarship.html",
+      "title": "Tokyo Metropolitan Board of Education: High School Tuition Support & Fee Exemption System",
+      "authority_type": "prefectural_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.jasso.go.jp/en/ryugaku/scholarship_j/index.html",
+      "title": "JASSO: Scholarships for International & Foreign Students in Japan (English)",
+      "authority_type": "national_gov",
+      "language": "en"
+    }
+  ],
+  "last_verified_at": "2026-12-10"
+}

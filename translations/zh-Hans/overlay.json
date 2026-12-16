@@ -1,0 +1,484 @@
+{
+  "version": "1.0",
+  "lang": "zh-Hans",
+  "domains": {
+    "housing": "租房、购房与建房",
+    "legal-exit": "合同、维权与离日回国",
+    "finance": "税务、银行与跨境汇款",
+    "family": "育儿、保育园与学校",
+    "immigration": "签证、永住与役所手续",
+    "healthcare": "医保、就医与紧急求助",
+    "work": "劳动法、职场与创业",
+    "mobility": "驾照、买车与交通出行"
+  },
+  "tools": {
+    "take-home": {
+      "title": "税后到手薪资与故乡纳税计算器",
+      "summary": "估算 2026/2025 年月度与年度税后收入、第二年住民税扣除、关东协会健保、iDeCo 节税及安全故乡纳税额度。"
+    },
+    "movein-cost": {
+      "title": "日本租房初期费用与负担力评估器",
+      "summary": "拆解可退押金与不可退杂费、对比 UR 团地「四零」省钱幅度，并核查宅建业法第 46 条 0.5 个月中介费上限。"
+    },
+    "loan-finder": {
+      "title": "外籍居民贷款筛选与利率对比工具",
+      "summary": "按签证类型与日语能力筛选经核实的日本房贷、光伏翻新贷、车贷、教育及创业贷款机构，对比总利息成本。"
+    },
+    "moveout-cost": {
+      "title": "退房账单与国土交通省折旧评估器",
+      "summary": "按入住年限计算壁纸 6 年直线折旧，识别不合理原状恢复扣款，并生成可直接发送给房东的日语核查信。"
+    },
+    "tax-residency": {
+      "title": "5 年税务居民身份与海外资产自查",
+      "summary": "判断非永住税务居民与永住税务居民分界线，核查 5,000 万日元海外财产调书及 1 亿日元出境税门槛。"
+    },
+    "medicine-checker": {
+      "title": "日本入境携带药品与处方药合规查询",
+      "summary": "对照厚生劳动省 NCD 精神药物克数上限、违禁成分清单及进口确认书（輸入確認書）规则，查询 47 种常见处方与非处方药。"
+    },
+    "form-helper": {
+      "title": "和历年份换算与日本官方表格填写助手",
+      "summary": "精确换算公历与和历（令和至明治），并逐栏提供转入届、课税证明、签证更新、自立支援医疗等 5 大高频表格填写示范。"
+    },
+    "mail-decoder": {
+      "title": "日本信件、催缴单与役所通知解码器",
+      "summary": "快速识别红黄信封、税金缴费单、快递不在票、NHK 账单与年金明信片，附纸面字段标注与官方核验方法。"
+    },
+    "pr-points": {
+      "title": "永住许可与高度人才（HSP）积分计算器",
+      "summary": "估算高度人才 70 分（3 年永住）或 80 分（1 年永住）积分，并核对常规 10 年与配偶永住路径。"
+    },
+    "scam-check": {
+      "title": "防骗自查：合同、报价与可疑短信核查",
+      "summary": "针对装修外构报价、光伏贷款、中介、搬家、NHK 拜访、求职邀请与可疑信息排查风险，并生成日语维权模板。"
+    },
+    "checklist": {
+      "title": "我的日本生活个性化清单",
+      "summary": "按家庭结构、签证与所在市区生成专属指南、紧急窗口与截止日期清单，所有信息均不落库保存。"
+    },
+    "calendar": {
+      "title": "日本居民法定日程与 .ics 导出",
+      "summary": "浏览 1–12 月法定税费节点及搬家 14 天、新生儿 30 天签证等生活事件倒计时，支持导出日历文件。"
+    },
+    "phrases": {
+      "title": "日本役所与生活实用短语词典",
+      "summary": "检索 463 条带汉字、假名与罗马音的窗口表达，随时打开全屏大字卡片在窗口出示。"
+    },
+    "packets": {
+      "title": "役所窗口办事清单（可打印）",
+      "summary": "打开 16 份可打印的窗口随身清单，涵盖携带材料、法定截止期、办理流程与现场日语短语。"
+    }
+  },
+  "packets": {
+    "applying-for-daycare-hoikuen": "申请认可保育园（保育園）",
+    "applying-mental-health-support-disability-certificate": "申请精神科 10% 自付补助（自立支援医疗）与残障手册",
+    "calling-consumer-hotline-188": "拨打消费者热线 188 处理合同或消费纠纷",
+    "converting-drivers-license": "外国驾照换领日本驾照（外免切替）",
+    "filing-kakutei-shinkoku": "办理年度个人所得税确定申告（確定申告）",
+    "getting-tax-certificates": "开具课税证明与纳税证明（用于签证或房贷）",
+    "hello-work-unemployment": "前往 Hello Work 申请失业保险金",
+    "maina-card-renewal": "更新个人番号卡或在签证续签后延长卡面有效期",
+    "moving-in-ward-office": "迁入新市区役所办理转入登记（14 天内）",
+    "moving-out-leaving-japan": "迁出住所或永久离日回国手续清单",
+    "opening-japanese-bank-account": "前往日本银行网点开立个人账户",
+    "permanent-residency-application": "向入管局递交永住许可申请",
+    "registering-marriage": "在市区役所办理结婚登记（婚姻届）",
+    "registering-newborn-baby": "新生儿出生登记（役所 14 天 + 入管 30 天签证）",
+    "registering-personal-seal-inkan": "办理个人实印登记（印鑑登録）",
+    "visa-renewal-job-change": "办理签证更新、在留资格变更或跳槽报备"
+  },
+  "guides": {
+    "ward-office-juminhyo-inkan-moving-kanto": {
+      "title": "关东搬家迁入、住民票与实印登记指南",
+      "summary": "详解搬家后 14 天内转出/转入登记、在留卡背面改址、住民票开具与外籍居民实印登记规则。"
+    },
+    "daycare-hoikuen-kanto": {
+      "title": "关东认可保育园（保育園）入园申请与免费幼教补贴",
+      "summary": "解析各市区保育园积分标准、在职证明、10–11 月集中申请时间线，以及 3–5 岁幼教保育免费政策。"
+    },
+    "visas-permanent-residency-hsp-kanto": {
+      "title": "日本工作签证、高度人才积分与永住许可申请",
+      "summary": "对照出入国在留管理厅官方准则，说明 10 年常规永住、70/80 分高度人才 3 年/1 年快轨及社保纳税零延迟红线。"
+    },
+    "visa-renewal-change-status-switching-jobs-kanto": {
+      "title": "日本签证更新、在留资格变更与跳槽 14 天报备",
+      "summary": "涵括签证到期前 3 个月续签、换工作后 14 天入管局在线申报及就劳资格证明书的实务要点。"
+    },
+    "taxes-kakutei-shinkoku-banking-kanto": {
+      "title": "关东地区所得税（「確定申告」）、macOS 电子报税（e-Tax）、住民税、海外资产申报与银行汇款基础指南",
+      "summary": "详解日本五年税务居民判定规则、雇主年末调整与年度所得税确定申告的区别、在 macOS 上通过 MynaPortal 手机 NFC 或 IC 读卡器办理 e-Tax 电子报税、国外财产调书申报义务、市区町村住民税跨年滞后征缴机制及跨境支付常见误区。"
+    },
+    "furusato-nozei-medical-deductions-gift-tax-kanto": {
+      "title": "故乡纳税（ふるさと納税）、医疗费控除与海外抚养扣除",
+      "summary": "讲解故乡纳税 2,000 日元自付上限与一站式特例、家庭医疗费超过 10 万日元控除及海外亲属汇款凭证要求。"
+    },
+    "loans-in-japan-house-car-solar-foreigners-kanto": {
+      "title": "外籍居民日本贷款指南：房贷、光伏翻新、车贷与创业贷",
+      "summary": "汇总经核实的日本银行与金融机构产品条件，按是否持永住、日语要求及利率上限避开高息陷阱。"
+    },
+    "medications-prescriptions-adhd-controlled-drugs-kanto": {
+      "title": "日本处方药、4 天取药期限与 ADHD 管制药物管理规则",
+      "summary": "详解日本处方 4 天有效期、专注达/Vyvanse 患者卡登记制度、Adderall 严格禁令及入境携药审批规则。"
+    },
+    "disability-certificate-mental-health-benefits-kanto": {
+      "title": "精神障碍者保健福祉手册与精神科 10% 自付（自立支援医疗）",
+      "summary": "区分无需等待 6 个月的自立支援医疗 10% 自付上限与精神残障手册、同时申请流程、税费控除及 JR 车费优惠。"
+    },
+    "building-a-house-exterior-gaiko-kanto": {
+      "title": "关东地区自建独栋住宅（注文住宅）与外构庭院施工避坑",
+      "summary": "解析建筑确认申请、500 万日元建设业许可门槛、分期付款节点、外构独立发包及国土交通省资质核查。"
+    },
+    "buying-land-hazard-maps-ground-surveys-kanto": {
+      "title": "关东购地必查：灾害风险图、地基勘测、用途地域与接道规则",
+      "summary": "签约前必核查的洪水滑坡图、建蔽率/容积率、道路退线及地基加固费用风险。"
+    },
+    "solar-panels-subsidies-kanto": {
+      "title": "关东家用光伏发电、蓄电池与自治体补贴叠加攻略",
+      "summary": "对比东京都与神奈川等自治体补贴、严禁审批前动工（交付決定前着工）的红线及回本周期测算。"
+    },
+    "scam-detection-contractor-contract-traps-kanto": {
+      "title": "关东地区防范诈骗、施工方陷阱与不公平合同指南",
+      "summary": "简明实用的风险核查清单，帮助识别无证施工方、违规拆分合同、光伏及家装冷静期书面瑕疵、临时合同高额请款陷阱与虚假催税短信，并说明如何安全叫停施工与解除合同。"
+    },
+    "rental-contracts-tenant-rights-disputes-kanto": {
+      "title": "日本租房合同、退房押金纠纷与租客法定权益",
+      "summary": "依据国土交通省原状恢复指引，说明自然损耗由房东承担、壁纸 6 年折旧及不合理退房账单交涉方法。"
+    },
+    "consumer-rights-cooling-off-leaving-japan-kanto": {
+      "title": "消费者维权、冷静期解约与离日回国全流程清单",
+      "summary": "整合消费者保护法解约规则、离日前海外转出届、税务管理人指定、年金脱退一时金与银行关户顺序。"
+    },
+    "health-insurance-high-cost-medical-kanto": {
+      "title": "日本健康保险、高额疗养费月度上限与英文就医指南",
+      "summary": "说明社会保险与国民健康保险区别、30% 自付比例、限度额适用认定证申请及关东外语诊所查找。"
+    },
+    "registering-newborn-baby-30-day-visa-kanto": {
+      "title": "日本新生儿出生登记（14 天）与入管 30 天在留资格申请",
+      "summary": "按时间轴拆解医院出生证明、市区役所 14 天出生届、使领馆护照办理及入管局 30 天内签证申请。"
+    },
+    "spouse-visa-marriage-divorce-kanto": {
+      "title": "在日本结婚登记、配偶签证申请与离婚后的在留资格处理",
+      "summary": "说明跨国婚姻要件具备证明、配偶签证审核重点，以及离婚后 14 天入管报备与定住者签证衔接规则。"
+    },
+    "driving-license-conversion-car-ownership-kanto": {
+      "title": "外国驾照换领日本驾照（外免切替）与日本拥车费用",
+      "summary": "详解免试换证国名单、笔试与场内路考流程、车库证明办理及年度自动车税与车检成本。"
+    },
+    "opening-bank-account-credit-cards-cashless-kanto": {
+      "title": "外籍居民日本银行开户、信用卡申请与无现金支付",
+      "summary": "克服抵日前 6 个月非居民开户限制，对比邮储银行与主流网银、全银转账（振込）及日常扫码支付配置。"
+    },
+    "mortgages-home-loans-buying-property-kanto": {
+      "title": "外籍居民日本购房贷款、Flat 35 与首付税费指南",
+      "summary": "对比有永住与无永住的房贷审批条件、变动与固定利率、团体信用生命保险及住宅贷款减税。"
+    },
+    "real-estate-broker-fees-key-money-negotiation-kanto": {
+      "title": "日本租房中介费 0.5 个月法定上限、礼金与初期费用谈判",
+      "summary": "解析宅建业法第 46 条中介费原则、担保公司费用及可合法拒绝的消毒费、24 小时支援等捆绑杂费。"
+    },
+    "short-term-furnished-housing-sharehouses-ur-kanto": {
+      "title": "UR 团地、月租公寓、合租房与合法民宿指南",
+      "summary": "详解免礼金免中介费免更新费免担保人的 UR 团地申请条件，以及初抵关东的过渡住房选择。"
+    },
+    "nisa-ideco-pensions-retirement-kanto": {
+      "title": "新 NISA、iDeCo 个人养老金与日本公的年金制度",
+      "summary": "解析 2024 新 NISA 永久免税额度、iDeCo 节税上限与 60 岁锁定规则，以及双边社保协定注意事项。"
+    },
+    "cross-border-taxes-rsus-foreign-tax-credits-kanto": {
+      "title": "跨境税务、美股 RSU 股权激励、外国税额控除与离境税",
+      "summary": "面向科技与外企员工，详解抵日 5 年内汇款课税规则、海外雇主 RSU 归属申报与避免双重征税方法。"
+    },
+    "currency-exchange-overseas-remittances-kanto": {
+      "title": "日元换汇、跨境国际汇款、银行合规审查与海关现金限额",
+      "summary": "比较注册资金移动机构与银行电汇成本，说明 100 万日元以上海关申报要求及汇款用途证明准备。"
+    },
+    "pregnancy-childbirth-allowances-kanto": {
+      "title": "日本怀孕登记、50 万日元分娩补助、产假育儿假津贴与儿童手当",
+      "summary": "汇总母子健康手册领取、出产育儿一时金直接支付制度、产休/育休给付金比例与 2024 年扩大的儿童补贴。"
+    },
+    "maina-card-mynaportal-health-insurance-kanto": {
+      "title": "个人番号卡、Mynaportal 与医保卡绑定指南",
+      "summary": "说明个人番号卡办理、作为医保卡使用的绑定流程、便利店打印住民票及签证更新后的电子证书延期。"
+    },
+    "naturalization-kika-vs-permanent-residency-kanto": {
+      "title": "日本归化入籍（帰化）与永住许可（PR）核心对比",
+      "summary": "从居住年限、单一国籍要求、再入国限制、贷款便利度与法务局审核周期全面对比两条长期定居路径。"
+    },
+    "labor-law-employment-contracts-disputes-kanto": {
+      "title": "日本劳动法、雇佣合同、年假、解雇保护与劳务维权",
+      "summary": "解析日本严格的解雇限制、法定带薪年假、加班费计算及综合劳动咨询窗口免费维权渠道。"
+    },
+    "unemployment-insurance-job-loss-reskilling-kanto": {
+      "title": "日本离职失业保险（Hello Work）、医保衔接与再培训补贴",
+      "summary": "说明 2025 年 4 月自愿离职给付限制缩短至 1 个月的新规、国民健保减免与教育训练给付金。"
+    },
+    "bicycles-registration-insurance-traffic-fines-kanto": {
+      "title": "关东自行车骑行新规：2026 交通违章蓝单罚款、强制保险与防盗登录",
+      "summary": "详解 2026 年 4 月起实施的自行车交通违章反则金制度、关东各都县强制个人赔偿责任险与防盗登记。"
+    },
+    "after-school-care-gakudo-pta-school-lunches-kanto": {
+      "title": "关东小学课后托管（学童保育）、学校营养午餐与 PTA 指南",
+      "summary": "帮助双职工家庭应对小学一年级壁垒：申请市区学童保育、提交学校给食过敏申报表，并了解日本 PTA 实际运作方式。"
+    },
+    "babysitters-childcare-support-kanto": {
+      "title": "关东正规保姆资质核验、东京都时薪补贴与病儿保育",
+      "summary": "说明如何查验保姆的官方届出证明书、申请东京都每小时保姆补贴、加入家庭支援中心及提前登记病儿保育。"
+    },
+    "child-safety-allergies-sick-child-care-kanto": {
+      "title": "病儿保育、食物过敏管理表与 #8000 儿童夜间医疗热线",
+      "summary": "指导关东家长应对儿童突发高烧与安全问题：提前注册病儿保育、提交医生签署的过敏管理表，以及何时拨打 #8000 或 119。"
+    },
+    "divorce-child-custody-hague-convention-kanto": {
+      "title": "日本跨国离婚、2026 共同亲权改革、抚养费与海牙公约规则",
+      "summary": "解析协议离婚与家事调停区别、2026 年 4 月施行的共同亲权与法定抚养费新规，以及严格的《海牙公约》跨境带娃红线。"
+    },
+    "high-school-entrance-university-scholarships-kanto": {
+      "title": "关东公立高中外籍生特别名额、学费减免与 JASSO 大学奖学金",
+      "summary": "介绍外籍及海外背景青少年如何通过外籍特别选拔考入关东公立高中、申请东京都与国家高中无偿化补助及 JASSO 奖学金。"
+    },
+    "international-schools-tuition-subsidies-pediatrics-kanto": {
+      "title": "关东国际学校学费补贴资格、儿童免费医疗证与常规疫苗接种",
+      "summary": "对比国家与东京都学费补贴对国际学校与一条校的适用边界，说明各市区儿童免费医疗证（子ども医療証）与常规疫苗计划。"
+    },
+    "prenatal-checkups-choosing-hospital-birth-plan-kanto": {
+      "title": "关东产检补助券、产科医院选择与无痛分娩预约补贴",
+      "summary": "详解如何使用市区产检免费券、对比综合医院与产科诊所、提前预约无痛分娩并申领东京都无痛分娩补贴。"
+    },
+    "public-schools-education-kanto": {
+      "title": "关东公立中小学入学、日语辅导（日本語指導）与课后托管",
+      "summary": "说明外籍子女如何就近入读关东公立小学和初中、申请学校日语指导支援、报名学童保育并对比幼儿园与保育园。"
+    },
+    "business-bank-accounts-corporate-taxes-japan-kanto": {
+      "title": "日本株式会社/合同会社对公账户开户、法人税与强制社保指南",
+      "summary": "讲解如何通过日本法人银行账户审查、遵守国税厅法人税与消费税申报期、固定董事薪酬规则及强制加入社会保险。"
+    },
+    "credit-card-rejections-building-credit-history-kanto": {
+      "title": "日本信用卡被拒原因、CIC/JICC 征信查询与信用积累",
+      "summary": "剖析外籍居民申卡被拒的常见原因、如何查询本人 CIC 信用报告，以及避开手机分期逾期导致黑名单的陷阱。"
+    },
+    "inheritance-gift-tax-rules-foreign-residents-kanto": {
+      "title": "在日外籍居民继承税与赠与税规则（表一签证 vs 表二签证）",
+      "summary": "解析每年 110 万日元赠与免税额、继承税基础扣除、不同签证类型对海外资产课税的范围及 10 个月申报红线。"
+    },
+    "invoice-system-consumption-tax-freelancers-kanto": {
+      "title": "日本适格发票制度（インボイス制度）与自由职业者消费税",
+      "summary": "详解 1,000 万日元免税门槛、自由职业者是否需要注册 T 号、2 割特例向 3 割特例过渡以及简易课税选择。"
+    },
+    "life-earthquake-insurance-tax-deductions-kanto": {
+      "title": "日本寿险与地震保险税务扣除及避免重复投保指南",
+      "summary": "说明如何在年末调整或确定申告中申报生命保险与地震保险控除、政府地震险机制，以及先核对公的保障再买商业险。"
+    },
+    "mail-deliveries-customs-duties-importing-kanto": {
+      "title": "日本邮政快递、16,666 日元海关免税线、不在票与搬家转寄",
+      "summary": "说明日本海关个人邮包 16,666 日元免税计算规则、禁运食品清单、处理快递不在票（不在票）及一年免费邮件转寄。"
+    },
+    "pension-lump-sum-withdrawal-vs-totalization-kanto": {
+      "title": "年金脱退一时金（上限 5 年）vs 社保协定通算与退回 20.42% 税金",
+      "summary": "对比离日时领取脱退一时金与利用双边社会保障协定累计缴费年限的利弊，并说明如何指定纳税管理人退回 20.42% 源泉税。"
+    },
+    "side-income-crypto-rental-income-taxes-kanto": {
+      "title": "日本副业、加密货币与房租收入报税（20 万日元规则与住民税隐私）",
+      "summary": "解释国税 20 万日元免申告界线、为何低于 20 万仍需申报住民税、加密货币杂所得课税，以及勾选普通征收避免通知雇主。"
+    },
+    "chronic-illness-intractable-disease-subsidies-kanto": {
+      "title": "日本慢性病诊疗、指定难病医疗费补贴与市区癌症筛查券",
+      "summary": "说明如何通过指定难病补贴降低长期医疗自付上限、使用市区发放的癌症筛查券与 40–74 岁特定健诊券及年度更新。"
+    },
+    "dentists-prescriptions-checkups-importing-medicine-kanto": {
+      "title": "日本年度体检、牙科医保报销、药局 4 天取药与携药入境",
+      "summary": "涵盖公司及市区年度体检、日本牙科医保覆盖与自费边界、处方 4 天有效期与用药手册，以及合法携带个人药物入境。"
+    },
+    "eye-care-glasses-contact-lenses-hearing-aids-kanto": {
+      "title": "日本眼科就诊、配眼镜、隐形眼镜处方与助听器市区补贴",
+      "summary": "区分眼科诊所与眼镜连锁店服务、医保报销范围、可计入医疗费控除的视听支出以及关东各市区助听器补贴。"
+    },
+    "finding-english-doctors-referrals-large-hospitals-kanto": {
+      "title": "在关东查找英文诊所、转诊介绍信（紹介状）与大医院初诊附加费",
+      "summary": "指导使用医疗信息网与东京都向日葵专线寻找外语医生，了解日本基层诊所转诊体系并避开大医院 7,000 日元以上无介绍信附加费。"
+    },
+    "hospitalization-surgery-consent-medical-interpreters-kanto": {
+      "title": "日本住院准备、手术同意书、连带保证人与医疗口译安排",
+      "summary": "梳理择期或紧急住院所需物品、保证人制度与知情同意书、出院前适用高额疗养费月度上限及市区医疗口译服务。"
+    },
+    "mental-health-emergencies-ambulance-kanto": {
+      "title": "日本急救电话（119 / #7119 / #8000）与心理健康医疗费减免",
+      "summary": "区分免费救护车 119、护士分诊热线 #7119 与儿童热线 #8000，并说明如何将精神科门诊与药费自付从 30% 降至 10%。"
+    },
+    "nursing-care-insurance-age-40-disability-support-kanto": {
+      "title": "年满 40 岁介护保险（介護保険）扣缴规则与残障支援手册",
+      "summary": "解释为何 40 岁起工资单或市税账单新增介护保险费、要介护认定申请流程，以及日本三类残障手册带来的税费与交通优惠。"
+    },
+    "vaccinations-flu-covid-travel-clinics-kanto": {
+      "title": "关东成人疫苗接种：流感、新冠、带状疱疹补贴与旅行疫苗诊所",
+      "summary": "区分定期补贴疫苗与自费任意疫苗、关东各市区流感/新冠/带状疱疹资助政策，以及通过检疫所 FORTH 目录预约旅行疫苗。"
+    },
+    "buying-used-homes-akiya-inspections-kanto": {
+      "title": "关东购买二手房与空屋（空き家）：房屋验房、1981 新抗震与风险核查",
+      "summary": "说明签约前如何聘请持证验房师检查二手独栋或空屋、核实 1981 年 6 月新抗震标准、白蚁与石棉风险及安全使用市区空屋银行。"
+    },
+    "co-buying-pair-loans-joint-ownership-kanto": {
+      "title": "关东夫妻联名购房：双人房贷、连带债务与产权比例",
+      "summary": "对比双人贷款、连带债务与收入合算差异，解释为何产权登记比例必须严格匹配出资比例以免触发赠与税，以及双方同享房贷减税。"
+    },
+    "condo-mansion-ownership-management-kanto": {
+      "title": "关东购买与持有公寓（マンション）：管理规约、修缮积立金与理事会",
+      "summary": "解析日本公寓管理组合运作、购前如何识别修缮积立金不足的隐患，以及装修、隔音、养宠与轮值理事会规定。"
+    },
+    "home-disaster-insurance-claims-typhoon-earthquake-kanto": {
+      "title": "日本住宅台风地震理赔、受灾证明书（罹災証明書）与防维修骗局",
+      "summary": "说明台风、水灾与地震后如何正规申请火灾/地震险理赔、向市区役所申领受灾证明，并防范「用保险免费修屋顶」黑中介骗局。"
+    },
+    "home-renovations-eco-subsidies-kanto": {
+      "title": "关东住宅节能翻新、内窗隔热、热水器与抗震改造补贴叠加",
+      "summary": "整合国家住宅省能源补贴（双层内窗、高效热水器、无障碍改造）与 Cool Net Tokyo 及关东各市区抗震补贴的叠加规则。"
+    },
+    "mobile-sim-home-internet-nhk-kanto": {
+      "title": "日本手机 SIM 卡、家庭光纤宽带与 NHK 接收费应对指南",
+      "summary": "介绍外籍居民办理日本手机号与 MNP 携号转网、避开光纤施工费陷阱、行使 8 天初期契约解除权及了解 NHK 收费规则。"
+    },
+    "moving-companies-estimates-change-of-address-kanto": {
+      "title": "日本搬家公司比价、法定取消违约金上限与全套地址变更清单",
+      "summary": "依据国土交通省标准搬家条款核查报价与取消规则（搬家前 3 天免费取消）、应对 3–4 月搬家旺季高价并逐项完成地址变更。"
+    },
+    "noise-mold-pests-landlord-repairs-rights-kanto": {
+      "title": "日本租房房东维修义务、减租权利及霉菌虫害与噪音纠纷处理",
+      "summary": "依据日本民法第 606/607-2/611 条明确空调热水器故障时的维修与减租权、妥善处理潮湿霉菌避免扣押金及免费市区调解渠道。"
+    },
+    "pets-dogs-registration-rabies-quarantine-kanto": {
+      "title": "关东养宠规定：宠物犬登记、年度狂犬疫苗、芯片与 180 天入境检疫",
+      "summary": "详解日本法定的犬只登记与每年狂犬病疫苗注射、环境省微芯片注册，以及携猫狗入境日本严格的 180 天动物检疫时间线。"
+    },
+    "property-taxes-registration-earthquake-insurance-kanto": {
+      "title": "日本房产持有税（固定资产税）、产权登记与地震保险扣除",
+      "summary": "梳理年度固定资产税与都市计划税、一次性不动产取得税减免申报、司法书士产权过户登记及地震保险税务扣除。"
+    },
+    "selling-a-house-capital-gains-30m-deduction-kanto": {
+      "title": "关东卖房指南：自住房 3,000 万日元免税额、中介费上限与涂销抵押",
+      "summary": "详解如何适用自住房 3,000 万日元转让所得特别扣除、核查法定中介费上限、区分短期与长期转让税率并办理解押交割。"
+    },
+    "utilities-garbage-sodai-gomi-disaster-prep-kanto": {
+      "title": "关东水电煤开通、大型垃圾（粗大ゴミ）预约、家电回收与防灾准备",
+      "summary": "说明电力燃气自来水开户流程、各市区大型垃圾贴纸与预约方式、四类大家电法定回收规则及关东地震水灾应急包准备。"
+    },
+    "bringing-parents-short-term-visitor-invitations-kanto": {
+      "title": "邀请父母亲属短期赴日探亲材料清单与高龄父母特定活动签证规则",
+      "summary": "区分免签与需签国籍的 90 天探亲邀请流程、外务省“招へい理由書”与身元保证书准备，以及日本对高龄父母长期同居的严苛标准。"
+    },
+    "business-manager-startup-visa-tokyo-kanto": {
+      "title": "日本经营管理签证、东京/横滨创业签证与 J-Find / J-Skip 通道",
+      "summary": "解析 2025 年收紧后的经营管理签证资本金与雇佣要求、东京都与横滨市创业签证过渡期，以及高学历高收入快轨 J-Find/J-Skip。"
+    },
+    "dependent-visas-family-part-time-work-kanto": {
+      "title": "家族滞在签证（家属陪读/随行）、每周 28 小时打工许可与收入壁垒",
+      "summary": "详解如何为配偶与子女申请家族滞在签证、办理资格外活动许可（每周 28 小时上限）、避开超时陷阱及税务社保扶养门槛。"
+    },
+    "embassy-apostille-official-translations-kanto": {
+      "title": "关东海牙认证（Apostille）、公印确认、公证处一站式与官方翻译",
+      "summary": "说明如何通过外务省办理日本公文海牙认证或领事认证、利用东京/神奈川公证役场一站式认证，以及婚育签证所需的合格译文。"
+    },
+    "lost-stolen-residence-card-passport-kanto": {
+      "title": "在留卡或护照遗失被盗紧急补办流程（警察报案 + 14 天入管补发）",
+      "summary": "提供证件丢失后的即时处理步骤：前往交番报案开具遗失届证明、在法定 14 天内向入管局补办在留卡，以及换发新护照后的注意事项。"
+    },
+    "re-entry-permits-long-overseas-trips-kanto": {
+      "title": "再入国许可与长期离境安排（机场 1 年みなし再入国 vs 5 年多次许可）",
+      "summary": "说明离境时如何保住签证与永住身份：机场免费 1 年视同再入国许可与入管局 5 年多次再入国许可区别，及长期离日时的住民票处理。"
+    },
+    "student-visa-working-graduating-job-hunting-kanto": {
+      "title": "日本留学签证合法打工（28 小时）、毕业求职特定活动签与转工签",
+      "summary": "讲解留学生每周 28 小时（长假 40 小时）打工规则、毕业后申请最长达 1 年的求职特定活动签证，以及换发技术·人文知识·国际业务签证。"
+    },
+    "death-in-japan-funerals-reporting-repatriation-kanto": {
+      "title": "在日身故紧急程序：7 天死亡届、火葬许可、丧葬补助与遗体/骨灰回国",
+      "summary": "梳理外籍居民在关东身故后的法定流程：7 天内死亡登记、火葬许可、5–7 万日元公的丧葬费补助、14 天退还在留卡及使馆协调。"
+    },
+    "defamation-privacy-cyber-scams-online-harassment-kanto": {
+      "title": "日本名誉毁损法（真实差评也可能违法）、网络维权与电信诈骗报警",
+      "summary": "警示日本名誉毁损罪对真实负面评价的严苛认定，说明如何依据《信息流通平台法》申请删帖与发帖人信息披露，及举报 SNS 诈骗。"
+    },
+    "domestic-violence-stalking-emergency-shelters-kanto": {
+      "title": "日本家暴（DV）与跟踪骚扰求助、庇护所、地址隐藏与签证保护",
+      "summary": "介绍 24 小时多语种 DV Consultation+ 热线、警方警告与法院保护令、在市区役所申请住民票阅览限制（支援措置）及保住在留资格。"
+    },
+    "neighborhood-disputes-noise-earthquakes-evacuation-kanto": {
+      "title": "关东地震避难场所区分、防灾准备与邻里噪音民事纠纷调解",
+      "summary": "详解防灾地图中紧急避难场所与避难所的区别，以及面对邻里噪音、垃圾或边界纠纷时如何通过役所、日本司法支援中心（法テラス）与简易裁判所调解。"
+    },
+    "online-shopping-subscription-gym-cancellation-traps-kanto": {
+      "title": "日本网购定期扣款陷阱、退款维权与美容院/健身房法定解约上限",
+      "summary": "说明如何依据《特定商取引法》取消诱导性定期购买、行使信用卡抗辩权止付，以及美容院、医美、语言班和健身房的法定违约金上限。"
+    },
+    "police-lost-property-traffic-accidents-safety-kanto": {
+      "title": "日本报警（110 vs #9110）、随身携带在留卡义务、失物招领与交通事故",
+      "summary": "区分紧急报警 110 与警方咨询 #9110、说明依法随身携带在留卡原件的必要性、关东失物找回流程以及汽车/自行车事故现场法定处置。"
+    },
+    "small-claims-court-civil-mediation-disputes-kanto": {
+      "title": "日本少额诉讼（60 万日元以内一日审结）、民事调停与司法支援中心（法テラス）援助",
+      "summary": "讲解如何在关东简易裁判所通过低成本少额诉讼快速追讨 60 万日元以下欠款或押金、何时选用民事调停，以及申请日本司法支援中心（法テラス）多语种协助。"
+    },
+    "wills-estate-planning-inheritance-foreigners-kanto": {
+      "title": "外籍居民在日遗嘱、跨国继承法冲突与法务局遗嘱保管制度",
+      "summary": "解析日本继承法与本国法律的适用衔接、使用法务局低成本自笔遗嘱保管或公证遗嘱，以及继承人必须遵守的 3 个月/10 个月/3 年期限。"
+    },
+    "buying-used-car-shaken-taxes-parking-kanto": {
+      "title": "关东买二手车指南：车检（車検）、车库证明、黄牌轻自动车 vs 白牌",
+      "summary": "说明如何安全选购二手车避开隐性车检与维修费、对比轻自动车与普通白牌车成本、向警署办理车库证明并预算年度自动车税与重量税。"
+    },
+    "commuter-passes-ic-cards-etc-highway-tolls-kanto": {
+      "title": "关东通勤定期券、Suica/PASMO、新干线购票、儿童票与 ETC 高速卡",
+      "summary": "汇总 Suica/PASMO 通勤定期券、全国交通 IC 卡互通、SmartEX 与 Eki-net 无票新干线、儿童车票年龄界线及 ETC 周末深夜折扣。"
+    },
+    "international-shipping-moving-household-goods-kanto": {
+      "title": "跨国搬家与海运私人物品进出关东：海关 C-5360 别送品申报表",
+      "summary": "详解日本海关别送品（別送品）免税规则、为何抵达羽田/成田机场时必须当场盖章两份 C-5360 表格、6 个月免税入境期及违禁品。"
+    },
+    "japanese-license-renewal-gold-points-tickets-kanto": {
+      "title": "日本驾照更新、优良驾驶金卡资格、违章扣分停照与酒驾零容忍",
+      "summary": "介绍绿/蓝/金驾照在警察署与考场的更新区别、累计 6 分即触发停照的违章记分制，以及日本对酒后驾驶（含骑车）的严厉刑罚。"
+    },
+    "freelancing-sole-proprietor-kk-gk-kanto": {
+      "title": "日本自由职业（个人事业主）、65 万日元青色申告、发票制度与创业公司",
+      "summary": "说明提交开业届与青色申告审批申请以享 65 万日元扣除、权衡适格发票注册、对比合同会社（GK）与株式会社（KK）及关东创业扶持。"
+    },
+    "job-offers-probation-non-compete-severance-kanto": {
+      "title": "日本录用通知（内定）、试用期解雇保护、竞业限制与离职补偿谈判",
+      "summary": "解析日本劳动法对撤销正式内定的严格限制、试用期解雇门槛、离职后竞业协议何时无效，以及如何理性谈判劝退（退職勧奨）补偿。"
+    },
+    "remote-work-foreign-employer-eor-taxes-kanto": {
+      "title": "在日远程为海外雇主工作：签证边界、EOR 名义雇主、自主报税与社保",
+      "summary": "说明在关东远程受雇于无日本实体海外公司时的签证限制、对比 EOR 与个人事业主承包模式、自行办理确定申告及缴纳国保与国民年金。"
+    },
+    "retiring-in-japan-pension-claims-senior-benefits-kanto": {
+      "title": "在日本养老退休：10 年年金领取资格、60–75 岁申领测算与长者福利",
+      "summary": "讲解日本公的年金 10 年最低缴费门槛、对比 65 岁常规领取与提前/延迟（60–75 岁）金额差异、通过 Nenkin Net 核对记录及高龄福利。"
+    },
+    "workplace-harassment-maternity-caregiver-leave-kanto": {
+      "title": "日本职场骚扰（职权/性/孕期骚扰）维权与产假、育儿假及护理假权益",
+      "summary": "指导如何向各都县劳动局举报职权骚扰或孕产歧视、依法行使产休/育休与介护休业权利、保留证据并申请免费劳动纠纷调停。"
+    },
+    "workplace-injury-workers-comp-rosai-kanto": {
+      "title": "日本工伤与通勤灾害保障：劳灾保险（労災保険）100% 医疗与 80% 停工补助",
+      "summary": "说明工作或上下班途中受伤时劳灾保险全额报销医疗并补偿 80% 工资、为何切勿刷普通健保卡，以及雇主不配合时如何直接向劳基署申报。"
+    },
+    "moving-living-kansai-osaka-kyoto-kobe": {
+      "title": "关西（大阪・京都・神户）搬家与移居指南：与关东的核心差异",
+      "summary": "结合官方来源详解移居大阪、京都或神户必知的关西租房“敷引き”惯例、60Hz 电器兼容、2026 年度协会健保费率、区役所夜间与周日窗口、ICOCA 交通卡及防灾地图。"
+    },
+    "permanent-residency-revocation-unpaid-tax-nhi-kanto": {
+      "title": "欠缴居民税、国民健康保险或年金对永住资格取消与签证续签审查的影响",
+      "summary": "详述欠缴居民税、国民健康保险费及逾期缴纳年金对日本全国及关东地区居民的影响：涵盖2027年4月1日起施行的修订版《出入境管理及难民认定法》永住资格取消制度、签证续签审查以及永住许可申请审核标准。"
+    },
+    "foreign-license-conversion-gaiten-osaka-kansai": {
+      "title": "大阪外国驾照换领（外免切替）：门真、光明池驾照中心与 2025 年 10 月新规指南",
+      "summary": "详解在大阪府门真与光明池驾驶执照考试场办理外国驾照换领的流程：涵盖 2025 年 10 月起实施的住民票强制要求、50 题 90% 合格交通知识测试，以及门真免试国窗口预约与隔周周五电话预约的分流机制。"
+    },
+    "certified-contents-mail-naiyo-shomei-delivery-proof-kanto": {
+      "title": "日本内容证明邮便（「内容証明郵便」/ e内容证明）与送达证明（「配達証明」）实务指南",
+      "summary": "详解内容证明邮便的法律证明范围及为何必须附带送达证明（「配達証明」）、24小时在线「e内容証明」与集配邮局窗口3份纸质提交的排版字数规则，以及用于冷静期退订、退租押金追讨及催告函时的常见误区。"
+    },
+    "residence-card-renewal-parent-family-proxy-kanto": {
+      "title": "父母在留卡更新与家属代办规则指南（品川区・关东地区）",
+      "summary": "详解在东京都品川区及关东地区为父母办理在留卡更新的操作流程与法定代办规则：区分永住者卡片有效期更新（16岁以上同住亲属可凭委托书免费代办）与普通签证在留期间更新（不可仅凭委托书代办，须符合患病等代递条件或线上/行政书士办理），以及更新后的个人编号卡有效期延长手续。"
+    }
+  }
+}

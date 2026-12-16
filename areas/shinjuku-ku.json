@@ -1,0 +1,99 @@
+{
+  "slug": "shinjuku-ku",
+  "name": "Shinjuku Ward",
+  "japanese_name": "新宿区",
+  "prefecture": "Tokyo",
+  "summary": "Home to one of Tokyo's largest and most diverse international populations, Shinjuku runs a dedicated English website, a 1F Foreign Resident Advisory Corner, and Tuesday evening plus 4th-Sunday counter hours.",
+  "city_hall": {
+    "name": "Shinjuku City Office (Main Building)",
+    "address": "1-4-1 Kabukicho, Shinjuku-ku, Tokyo 160-8484",
+    "hours": "Weekdays 8:30–17:00; selected counters open Tuesdays until 19:00 and the 4th Sunday of each month 9:00–17:00",
+    "phone": "03-3209-1111"
+  },
+  "english_support": {
+    "name": "Foreign Resident Advisory Corner (Main Building 1F) & Shinjuku Multicultural Plaza",
+    "details": "Direct English phone and counter guidance weekdays 9:30–12:00 and 13:00–17:00 at the Main Building 1F (plus Shinjuku Multicultural Plaza at Hygeia 11F, 03-3202-5535, weekdays 9:00–16:00).",
+    "phone": "03-5272-5060"
+  },
+  "highlights": [
+    {
+      "topic": "Daycare & Babysitters",
+      "summary": "Shinjuku publishes English childcare and nursery overview pages and participates in Tokyo's babysitter support scheme; confirm point requirements early at the Childcare Division or local branch office.",
+      "guide_slug": "daycare-hoikuen-kanto"
+    },
+    {
+      "topic": "Solar & Eco Subsidies",
+      "summary": "Eligible Shinjuku homeowners can pair the ward's energy-saving and energy-creating equipment grants with Tokyo's Cool Net Tokyo subsidies for solar panels and storage batteries—apply before contracting.",
+      "guide_slug": "solar-panels-subsidies-kanto"
+    },
+    {
+      "topic": "Garbage & Oversized Trash",
+      "summary": "Shinjuku's English portal details neighborhood collection days and sorting rules; oversized items (sodai gomi over 30 cm) require advance reservation and Shinjuku-only processing fee stickers.",
+      "guide_slug": "utilities-garbage-sodai-gomi-disaster-prep-kanto"
+    },
+    {
+      "topic": "Moving & Ward Office",
+      "summary": "Use the Main Building or 10 local Branch Offices (Tokubetsu Shucchojo) within 14 days of moving; Tuesday evening and 4th-Sunday windows cover select domestic filings, while overseas arrivals need regular weekday hours.",
+      "guide_slug": "ward-office-juminhyo-inkan-moving-kanto"
+    },
+    {
+      "topic": "Disaster & Evacuation",
+      "summary": "Areas near the Kanda and Myoshoji rivers have urban flood zones; check Shinjuku's hazard maps and Tokyo's English disaster portal to locate your local shelter and multilingual alert channels.",
+      "guide_slug": "neighborhood-disputes-noise-earthquakes-evacuation-kanto"
+    }
+  ],
+  "citations": [
+    {
+      "url": "https://www.city.shinjuku.lg.jp/",
+      "title": "Shinjuku City Official Website",
+      "authority_type": "municipal_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.foreign.city.shinjuku.lg.jp/en/",
+      "title": "Shinjuku City Official Foreign Language Website (English)",
+      "authority_type": "municipal_gov",
+      "language": "en"
+    },
+    {
+      "url": "https://tabunka.tokyo-tsunagari.or.jp/guide_eng/",
+      "title": "Tokyo Intercultural Portal Site: Living Information in English",
+      "authority_type": "quasi_gov_primary",
+      "language": "en"
+    },
+    {
+      "url": "https://www.tokyo-co2down.jp/subsidy",
+      "title": "Cool Net Tokyo: Residential Solar & Storage Battery Subsidies",
+      "authority_type": "quasi_gov_primary",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.bousai.metro.tokyo.lg.jp/",
+      "title": "Tokyo Metropolitan Government: Disaster Prevention Information (English)",
+      "authority_type": "prefectural_gov",
+      "language": "en"
+    }
+  ],
+  "last_verified_at": "2026-12-10",
+  "compare_facts": {
+    "structure": "Main + 10 branches",
+    "registration_office": "Main Building or 10 Tokubetsu Shucchojo",
+    "weekday_hours": "08:30–17:00",
+    "extra_hours": "Tue until 19:00 & 4th Sun 9:00–17:00",
+    "english_tier": "1F desk + Plaza",
+    "english_schedule": "1F weekdays 9:30–17:00 + Multicultural Plaza",
+    "daycare_tags": [
+      "Hoikuen",
+      "Tokyo babysitter"
+    ],
+    "daycare_note": "English childcare overview pages",
+    "solar_stacking": "Ward + Cool Net Tokyo",
+    "solar_items": "Solar · Battery · Eco",
+    "trash_bags": "Standard sorting",
+    "trash_note": "English portal · Shinjuku Sodai Gomi >30cm",
+    "hazards": [
+      "Urban flood"
+    ],
+    "hazard_note": "Kanda & Myoshoji river zones"
+  }
+}

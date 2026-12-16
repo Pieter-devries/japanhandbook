@@ -1,0 +1,112 @@
+{
+  "slug": "side-income-crypto-rental-income-taxes-kanto",
+  "title": "Side Income, Crypto & Rental Income Taxes in Kanto (¥200,000 Rule & Resident-Tax Privacy)",
+  "summary": "How the National Tax Agency's ¥200,000 side-income rule works, why municipal resident tax still applies below ¥200,000, how crypto gains and rental income are taxed, deductible expenses, and keeping side-job resident tax separate from your employer.",
+  "category": "finance",
+  "region": "kanto",
+  "scope": {
+    "country": "JP",
+    "regions": ["kanto"],
+    "prefectures": ["tokyo", "kanagawa", "saitama", "chiba"],
+    "municipalities": ["tokyo-metro", "shibuya-ku", "yokohama-shi", "saitama-shi"],
+    "resident_types": ["long_term_resident", "permanent_resident", "work_visa", "spouse_visa"],
+    "life_stages": ["year_2_to_20", "employment", "finance"]
+  },
+  "topics": ["side-income", "crypto-tax", "rental-income", "miscellaneous-income", "resident-tax", "kakutei-shinkoku", "taxes"],
+  "japanese_terms": [
+    {
+      "kanji": "給与所得者で確定申告が必要な人（20万円ルール）",
+      "reading": "きゅうよしょとくしゃでかくていしんこくがひつようなひと",
+      "romaji": "kyuyo shotokusha de kakutei shinkoku ga hitsuyo na hito (20-man-en ruru)",
+      "english": "Salaried employees requiring tax filing (200k-yen rule)",
+      "search_query": "国税庁 1900 給与所得者 20万円 確定申告 副業",
+      "counter_phrase": "給与以外の副業所得が20万円を超えた場合の確定申告の書き方を確認したいです。",
+      "counter_phrase_english": "I would like to confirm how to fill out an income tax return when side income outside my salary exceeds 200,000 yen."
+    },
+    {
+      "kanji": "雑所得（暗号資産）",
+      "reading": "ざつしょとく（あんごうしさん）",
+      "romaji": "zatsu shotoku (ango shisan)",
+      "english": "Miscellaneous income (cryptocurrency)",
+      "search_query": "国税庁 暗号資産 1524 雑所得 計算書 移動平均法 総平均法",
+      "counter_phrase": "暗号資産の売却や交換で生じた雑所得の申告方法と必要書類を確認したいです。",
+      "counter_phrase_english": "I would like to confirm how to report miscellaneous income from selling or swapping cryptocurrency and which supporting documents are needed."
+    },
+    {
+      "kanji": "不動産所得・必要経費",
+      "reading": "ふどうさんしょとく・ひつようけいひ",
+      "romaji": "fudosan shotoku / hitsuyo keihi",
+      "english": "Real estate income and deductible expenses",
+      "search_query": "国税庁 不動産所得 1370 必要経費 減価償却 損益通算",
+      "counter_phrase": "賃貸収入の不動産所得について、計上できる必要経費と収支内訳書の記載方法を確認したいです。",
+      "counter_phrase_english": "I would like to confirm which expenses are deductible for rental real estate income and how to complete the income and expense breakdown form."
+    },
+    {
+      "kanji": "住民税の普通徴収（自分で納付）",
+      "reading": "じゅうみんぜいのふつうちょうしゅう（じぶんでのうふ）",
+      "romaji": "juminzei no futsu choshu (jibun de nofu)",
+      "english": "Direct resident tax payment (self-paid)",
+      "search_query": "確定申告 第二表 住民税 自分で納付 普通徴収 副業",
+      "counter_phrase": "副業分の住民税を給与からの天引きではなく、自分で納付（普通徴収）にしたいです。",
+      "counter_phrase_english": "I would like to pay the resident tax on my side income directly myself rather than having it deducted from my salary."
+    },
+    {
+      "kanji": "住民税の申告（20万円以下の副業）",
+      "reading": "じゅうみんぜいのしんこく",
+      "romaji": "juminzei no shinkoku",
+      "english": "Resident tax filing (side income under 200k)",
+      "search_query": "市区町村 住民税申告 副業 20万円以下 確定申告不要",
+      "counter_phrase": "副業所得が20万円以下で所得税の確定申告は不要ですが、住民税の申告をしたいです。",
+      "counter_phrase_english": "My side income is 200,000 yen or less so no national income tax return is required, but I would like to file a resident tax return."
+    }
+  ],
+  "sections": {
+    "national_framework": "Salaried employees in Japan who earn extra money from freelancing, online sales, cryptocurrency, or rental property must navigate four key National Tax Agency (NTA) and municipal resident-tax rules: (1) The ¥200,000 Side-Income Filing Threshold (NTA Tax Answer No. 1900): If you have one employer handling your Year-End Adjustment and annual salary is ¥20 million or less, you are exempt from filing a national income tax return (Kakutei Shinkoku) when your total net non-salary income (revenue minus deductible expenses) is ¥200,000 or less for the calendar year. Critically, this exemption applies ONLY to national income tax—there is NO ¥200,000 exemption for municipal resident tax (Juminzei), so you must still file a simple municipal resident-tax declaration at your Kanto city or ward office if you skip national filing. Also, if you file a national tax return for ANY other reason (such as medical deductions, first-year mortgage credit, or Furusato Nozei beyond the five-municipality limit), you must report every yen of side income even if it is under ¥200,000; (2) Cryptocurrency as Miscellaneous Income (NTA Tax Answer No. 1524): Selling crypto for yen, swapping one token for another (such as ETH to BTC or stablecoins), paying for goods with crypto, or earning staking/airdrop rewards all trigger taxable Miscellaneous Income (Zatsu Shotoku). Unlike Japanese stocks taxed at a flat 20.315%, crypto gains are stacked on top of your salary at progressive national plus local rates up to 55%, cannot offset salary losses, and cannot be carried forward to future years; (3) Rental Property Income (NTA Tax Answer No. 1370): Rent collected from domestic or overseas properties is reported as Real Estate Income (Fudosan Shotoku), allowing deductions for management fees, fixed asset tax, repairs, insurance, loan interest (on the building portion), and depreciation; and (4) Employer Resident-Tax Privacy: When filing Kakutei Shinkoku, ticking Direct Payment (Jibun de Nofu / Futsu Choshu) on Page 2 of the return instructs your city hall to bill resident tax on side business, miscellaneous, or rental income directly to your home instead of adding it to your employer's monthly payroll withholding notice.",
+    "local_lookup_playbook": "If your side income is ¥200,000 or less and you do not file a national return, search \"[市区町村名] 住民税 申告\" (for example, Shibuya-ku or Yokohama-shi) between February 16 and March 15 to submit a municipal resident-tax declaration. If you DO file a national return via e-Tax and ticked Direct Payment (Jibun de Nofu) for side-income resident tax, call your Kanto ward or city office's Resident Tax Section (Juminzei-ka) in April to confirm your side income will be billed separately by postal slip rather than routed to your employer's payroll.",
+    "worked_examples": [
+      {
+        "municipality": "Tokyo Salaried Worker with ¥150,000 in Freelance & Crypto Profits",
+        "details": "An employee in Shibuya-ku earns ¥150,000 net from weekend design work and crypto sales and has no other reason to file a national tax return. Under NTA No. 1900, they do not need to file Kakutei Shinkoku for national income tax, so they submit a short municipal resident-tax return to Shibuya City Office by March 15 and select Direct Payment (Futsu Choshu) to pay the roughly ¥15,000 resident tax directly at a convenience store."
+      },
+      {
+        "municipality": "Yokohama Homeowner Renting an Overseas Condo & Deducting Expenses",
+        "details": "A Permanent Resident in Yokohama-shi collects ¥2.4 million in annual rent from an apartment in their home country. Using NTA's Real Estate Income statement (Shushi Uchiwakesho), they convert monthly rent and documented expenses—property management fees, local property tax, fire insurance, repairs, and building depreciation calculated under Japanese statutory useful life—into yen, reporting only the net taxable profit on Kakutei Shinkoku."
+      }
+    ],
+    "common_traps": [
+      "Believing the ¥200,000 rule cancels municipal resident tax: The ¥200,000 threshold waives only national income tax filing—municipal resident tax applies from ¥1 of net side income, requiring a city-hall resident-tax filing if you skip national filing.",
+      "Assuming crypto-to-crypto swaps are tax-free until cashing out to yen: Under NTA rules, trading one cryptocurrency for another or spending crypto on purchases immediately realizes taxable Miscellaneous Income measured in yen on the transaction date.",
+      "Omitting side income under ¥200,000 when filing for other refunds: Once you submit a national income tax return for medical deductions or Furusato Nozei, the ¥200,000 omission exception disappears completely and all side income must be included.",
+      "Expecting Direct Payment (Futsu Choshu) to hide a second salaried part-time job: Direct payment works for self-employed, freelance, crypto, and rental income, but municipal offices generally combine resident tax from two W-2-style payroll salaries onto your main employer's withholding notice.",
+      "Ignoring immigration work-permission limits on side jobs: Work-visa holders (such as Engineer/Specialist in Humanities) cannot legally perform side work outside their visa category without first obtaining Permission to Engage in Activity Other Than That Permitted (Shikakugai Katsudo Kyoka) from Immigration."
+    ],
+    "body_markdown": "### Side Income, Crypto & Rental Tax Action Checklist\n- **Check your visa and employer rules first**: Confirm your work visa permits your side activity (or apply for Immigration permission) and review your company's side-job notification policy.\n- **Track revenue and receipts all year**: Save invoices, software receipts, exchange CSV logs, and rental expense statements—you are taxed on net profit (revenue minus legitimate business expenses), not gross sales.\n- **Log every crypto disposal in yen**: Export annual transaction histories from both Japanese and overseas exchanges to compute gains accurately under NTA's Total Average or Moving Average method.\n- **File the right return by March 15**: Submit Kakutei Shinkoku via e-Tax if net non-salary income exceeds ¥200,000 (or if claiming other tax refunds), or file a municipal resident-tax return at city hall if net side income is ¥200,000 or less.\n- **Select Direct Payment on Page 2 for side-job privacy**: Tick Jibun de Nofu (Direct Payment) on Page 2 of your return and verify with your ward office in April so side-business resident tax is billed to your home."
+  },
+  "citations": [
+    {
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1900.htm",
+      "title": "National Tax Agency: Salaried Workers Required to File & the ¥200,000 Side-Income Rule (No. 1900)",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1524.htm",
+      "title": "National Tax Agency: Tax Treatment of Cryptocurrency Gains as Miscellaneous Income (No. 1524)",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1370.htm",
+      "title": "National Tax Agency: Real Estate Rental Income & Deductible Expenses (No. 1370)",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/czaisei_seido/150790_06.html",
+      "title": "Ministry of Internal Affairs and Communications (MIC): Municipal Resident Tax System & Collection Methods",
+      "authority_type": "national_gov",
+      "language": "ja"
+    }
+  ],
+  "last_verified_at": "2026-12-10"
+}

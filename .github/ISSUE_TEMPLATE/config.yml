@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Resident Question Queue (Live JapanHandbook)
+    url: https://japanhandbook.jp/requests
+    about: Submit general living-in-Japan topic requests without a GitHub account.

@@ -1,0 +1,150 @@
+{
+  "slug": "noise-mold-pests-landlord-repairs-rights-kanto",
+  "title": "Landlord Repair Duties, Rent Reductions, Mold, Pests & Noise Disputes in Kanto",
+  "summary": "Your legal rights under Japan's Civil Code (Articles 606, 607-2, and 611) when air conditioners, water heaters, or roofs fail, how rent reductions work, how to handle mold and pests without losing your deposit, and where to get free municipal mediation in Kanto.",
+  "category": "housing",
+  "region": "kanto",
+  "scope": {
+    "country": "JP",
+    "regions": [
+      "kanto"
+    ],
+    "prefectures": [
+      "tokyo",
+      "kanagawa",
+      "saitama",
+      "chiba"
+    ],
+    "municipalities": [
+      "tokyo-metro",
+      "yokohama-shi",
+      "kawasaki-shi",
+      "saitama-shi",
+      "chiba-shi"
+    ],
+    "resident_types": [
+      "long_term_resident",
+      "permanent_resident",
+      "work_visa",
+      "spouse_visa",
+      "student_visa"
+    ],
+    "life_stages": [
+      "arrival",
+      "year_2_to_20",
+      "renter"
+    ]
+  },
+  "topics": [
+    "landlord-repairs",
+    "rent-reduction",
+    "mold",
+    "pests",
+    "noise",
+    "tenant-rights",
+    "civil-code",
+    "housing"
+  ],
+  "japanese_terms": [
+    {
+      "kanji": "修繕義務（民法第606条）",
+      "reading": "しゅうぜんぎむ（みんぽうだい606じょう）",
+      "romaji": "shuzen gimu (minpo dai-606-jo)",
+      "english": "Landlord repair obligation (Civil Code Article 606)",
+      "search_query": "民法 606条 賃貸人 修繕義務 エアコン 給湯器 雨漏り",
+      "counter_phrase": "設備のエアコン（または給湯器）が故障しているため、民法606条に基づき管理会社側で修繕をお願いします。",
+      "counter_phrase_english": "The included air conditioner (or water heater) is broken, so please arrange for the management company to repair it under Civil Code Article 606."
+    },
+    {
+      "kanji": "賃料減額（民法第611条）",
+      "reading": "ちんりょうげんがく（みんぽうだい611じょう）",
+      "romaji": "chinryo gengaku (minpo dai-611-jo)",
+      "english": "Rent reduction right (Civil Code Article 611)",
+      "search_query": "法務省 改正民法 611条 賃料減額 設備故障 ガイドライン",
+      "counter_phrase": "設備が長期間使えない状態が続いているため、民法611条に基づく賃料減額について相談したいです。",
+      "counter_phrase_english": "Because the equipment has remained unusable for an extended period, I would like to discuss a rent reduction under Civil Code Article 611."
+    },
+    {
+      "kanji": "善管注意義務（結露・カビ防止）",
+      "reading": "ぜんかんちゅういぎむ（けつろ・かびぼうし）",
+      "romaji": "zenkan chui gimu (ketsuro / kabi boshi)",
+      "english": "Duty of due care (preventing condensation/mold)",
+      "search_query": "原状回復 ガイドライン 結露 カビ 善管注意義務 通知",
+      "counter_phrase": "室内の結露・漏水が激しくカビが発生しているため、建物側の原因確認と対処を書面で依頼します。",
+      "counter_phrase_english": "Severe indoor condensation and water leakage are causing mold, so I am requesting in writing that you inspect and address the building-side cause."
+    },
+    {
+      "kanji": "残置物（設備外）",
+      "reading": "ざんちぶつ（せつびがい）",
+      "romaji": "zanchibutsu (setsubigai)",
+      "english": "Previous-tenant fixtures excluded from lease equipment",
+      "search_query": "賃貸 残置物 エアコン 修理 費用 貸主 借主",
+      "counter_phrase": "このエアコンは契約上の「設備」ですか、それとも貸主の修繕義務がない「残置物」ですか。",
+      "counter_phrase_english": "Is this air conditioner listed as lease equipment, or is it a left-behind item that the landlord is not obligated to repair?"
+    },
+    {
+      "kanji": "住宅紛争相談・法テラス",
+      "reading": "じゅうたくふんそうそうだん・ほうてらす",
+      "romaji": "jutaku funso sodan / houterasu",
+      "english": "Housing dispute consultation and Houterasu legal aid",
+      "search_query": "東京都 不動産取引 相談 窓口 法テラス 賃貸トラブル",
+      "counter_phrase": "管理会社が修繕や騒音対応をしてくれないため、公的な相談窓口でアドバイスを受けたいです。",
+      "counter_phrase_english": "The management company is not addressing repairs or noise issues, so I would like advice from a public consultation service."
+    }
+  ],
+  "sections": {
+    "national_framework": "Under Japan's revised Civil Code (enforced April 2020 and explained by the Ministry of Justice) and MLIT's Standard Residential Lease Contract, landlords have a clear statutory duty to keep a rented home livable. Civil Code Article 606 obligates the landlord to perform repairs necessary for normal residential use—such as fixing leaking roofs, broken plumbing, failed water heaters, or broken landlord-supplied air conditioners—unless the tenant caused the damage. Civil Code Article 607-2 explicitly allows a tenant to arrange repairs themselves (and claim reasonable costs) if the landlord fails to act within a reasonable time after being notified, or in an urgent emergency (such as a burst water pipe). Civil Code Article 611 goes further: if part of the rental becomes unusable through no fault of the tenant (for example, no hot water, no working toilet, no electricity, or a broken air conditioner during peak summer heat), rent is automatically reduced by law in proportion to the unusable portion and duration—though you should never unilaterally withhold full rent without written agreement, as withholding rent can trigger eviction disputes. Instead, document the outage in writing and negotiate the exact deduction (often referencing standard industry guides such as 10%–30% daily reductions for major utilities/facilities) or seek mediation.",
+    "local_lookup_playbook": "Always report leaks, broken appliances, structural mold, pest infestations from building pipes/gaps, or persistent neighbor noise to your management company in writing (email or app message with dated photos or audio logs)—not just by phone. Before arguing over a broken air conditioner or stove, check the Facilities List (Setsubi-hyo) in your lease to verify it is listed as a Landlord Facility (Setsubi) rather than a Left-Behind Item (Zanchibutsu) left by a previous tenant. If the management company ignores urgent repairs or serious neighbor nuisances, contact Tokyo Metropolitan Government's Real Estate & Housing Consultation Desk (for Tokyo rentals), your local Consumer Affairs Center (188), or the Japan Legal Support Center (Houterasu) for multilingual or free/low-cost legal guidance.",
+    "worked_examples": [
+      {
+        "municipality": "Tokyo Metropolis (Broken AC, Hot Water & Condensation Mold Disputes)",
+        "details": "Tokyo summers regularly exceed 35°C and winter condensation on single-pane windows in concrete apartments is notorious. If your lease-included air conditioner or water heater breaks, report it immediately in writing and track every day it stays unusable—if repairs drag on beyond a few days, politely cite Civil Code Articles 606 and 611 to request a rent credit. For heavy winter condensation or wall leaks, notify management promptly in writing; failing to report condensation or never running bathroom exhaust fans can shift mold-cleanup costs onto you at move-out under your duty of reasonable care (Zenkan Chui Gimu)."
+      },
+      {
+        "municipality": "Kanagawa, Saitama & Chiba (Neighbor Noise & Pest Infestations)",
+        "details": "In multi-unit apartments across Kanto, never confront a noisy neighbor directly late at night—log dates, times, and noise descriptions for 1 to 2 weeks and send the log to your management company so they issue formal notices (and call police at 110 if noise involves yelling, threats, or midnight disturbances). For pests (cockroaches, rats, termites, or wasp nests), building-structure entry points or common-area infestations fall under the landlord's maintenance duty, whereas poor indoor sanitation falls on the tenant."
+      }
+    ],
+    "common_traps": [
+      "Stopping rent payments on your own during a repair dispute: Even when Civil Code Article 611 entitles you to a rent reduction, unilaterally stopping rent transfers risks breach-of-contract notices or guarantor company collection actions. Pay or deposit carefully while documenting your written rent-reduction claim and seeking mediation.",
+      "Overlooking 'Left-Behind Items' (Zanchibutsu) when signing a lease: If an air conditioner, washlet toilet, or gas stove is listed as Zanchibutsu rather than Setsubi, the landlord has zero legal obligation to repair or replace it when it breaks.",
+      "Waiting to report leaks or chronic condensation until move-out: Under your tenant duty of care (Zenkan Chui Gimu), failing to report a leak or ignoring heavy window condensation until wallpaper rots and molds can make you liable for repair bills you could have avoided by emailing early.",
+      "Hiring a repair technician without notifying the landlord first: Under Article 607-2, unless it is an immediate emergency like flooding, you must notify the landlord and allow a reasonable period to fix the issue before arranging your own repair and requesting reimbursement.",
+      "Calling urgent 24-hour '¥980 plumbing/pest' magnet ads: Consumer Affairs Centers warn that many low-price magnet or search-ad repair/pest services inflate bills to ¥100,000+ on site. Always call your management company's official emergency line first."
+    ],
+    "body_markdown": "### Tenant Repair, Mold, Pest & Noise Action Guide\n1. **Check your lease's Facilities List (Setsubi-hyo)**: Confirm whether the broken item (AC, water heater, intercom, stove) is a landlord-maintained **Setsubi** or a tenant-risk **Zanchibutsu**.\n2. **Report every issue in writing with photos**: Email or message the management company the exact date the problem started, attach clear photos/video, and keep copies—this protects your deposit and starts the clock under **Civil Code Articles 606 and 611**.\n3. **Prevent condensation mold proactively**: Run your 24-hour ventilation system, use bathroom exhaust fans after showers, pull furniture a few centimeters off exterior concrete walls, and wipe winter window condensation—and report any structural wall leaks immediately.\n4. **Request rent reduction properly**: If essential facilities (hot water, toilet, water, electricity, or AC in extreme weather) remain broken for days despite notice, request a written proportional rent reduction under Civil Code Article 611 rather than withholding rent unilaterally.\n5. **Escalate stalled cases**: If management ignores serious defects or ongoing neighbor disturbances, contact your prefectural housing consultation desk (Tokyo Real Estate Consultation Desk), call **188** (Consumer Affairs), or consult **Houterasu**."
+  },
+  "citations": [
+    {
+      "url": "https://www.moj.go.jp/MINJI/minji06_00107.html",
+      "title": "Ministry of Justice (MOJ): Revised Civil Code (Obligations Reform) — Landlord Repair Duties & Rent Reduction Rules",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.mlit.go.jp/jutakukentiku/house/jutakukentiku_house_tk3_000023.html",
+      "title": "MLIT: Standard Residential Lease Contract (Chintai Jutaku Hyojun Keiyakusho)",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.juutakuseisaku.metro.tokyo.lg.jp/fudosan/torihiki/300soudan",
+      "title": "Tokyo Metropolitan Government Bureau of Housing Policy: Rental Housing & Real Estate Dispute Consultation Desk",
+      "authority_type": "prefectural_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.houterasu.or.jp/",
+      "title": "Japan Legal Support Center (Houterasu): Public Legal Information & Consultation Portal",
+      "authority_type": "quasi_gov_primary",
+      "language": "bilingual"
+    },
+    {
+      "url": "https://www.kokusen.go.jp/",
+      "title": "National Consumer Affairs Center (NCAC): Consumer Hotline 188 & Urgent Repair Scam Warnings",
+      "authority_type": "national_gov",
+      "language": "ja"
+    }
+  ],
+  "last_verified_at": "2026-12-10"
+}

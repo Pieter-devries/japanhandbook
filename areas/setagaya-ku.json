@@ -1,0 +1,100 @@
+{
+  "slug": "setagaya-ku",
+  "name": "Setagaya Ward",
+  "japanese_name": "世田谷区",
+  "prefecture": "Tokyo",
+  "summary": "Tokyo's most populous residential ward, known for leafy neighborhoods, family parks, and five regional administration offices. Offers weekday English consultation and selected Saturday counter openings for busy residents.",
+  "city_hall": {
+    "name": "Setagaya City Office (Main Building)",
+    "address": "4-21-27 Setagaya, Setagaya-ku, Tokyo 154-8504",
+    "hours": "Weekdays 8:30–17:00; selected resident counters open Saturdays 9:00–17:00 (excluding the 3rd Saturday and holidays)",
+    "phone": "03-5432-1111"
+  },
+  "english_support": {
+    "name": "Setagaya Foreign Residents' Advisory Desk",
+    "details": "Free in-person and phone consultation in English on weekdays (8:30–12:00 and 13:00–17:00) at the Setagaya District Administration Office West Building 1F, plus tablet and telephone interpretation across roughly 20 languages.",
+    "phone": "03-5432-2892"
+  },
+  "highlights": [
+    {
+      "topic": "Daycare & Babysitters",
+      "summary": "Setagaya operates a large licensed hoikuen network alongside Tokyo's babysitter utilization support program and local temporary childcare; apply via your regional Sogo Shisho before the autumn April-entry deadline.",
+      "guide_slug": "daycare-hoikuen-kanto"
+    },
+    {
+      "topic": "Solar & Eco Subsidies",
+      "summary": "Homeowners can combine Setagaya's municipal eco-equipment grants with Tokyo Metropolitan Government Cool Net Tokyo subsidies for rooftop solar panels and home storage batteries—always apply before signing a contract.",
+      "guide_slug": "solar-panels-subsidies-kanto"
+    },
+    {
+      "topic": "Garbage & Oversized Trash",
+      "summary": "Regular trash uses clear or semi-transparent bags by 8:00 AM on collection days; oversized items (sodai gomi over 30 cm) require advance reservation and Setagaya-specific fee stickers or online payment.",
+      "guide_slug": "utilities-garbage-sodai-gomi-disaster-prep-kanto"
+    },
+    {
+      "topic": "Moving & Ward Office",
+      "summary": "Setagaya splits procedures across five regional Sogo Shisho (Setagaya, Kitazawa, Tamagawa, Kinuta, and Karasuyama); register moves within 14 days and use weekday daytime hours if arriving directly from overseas.",
+      "guide_slug": "ward-office-juminhyo-inkan-moving-kanto"
+    },
+    {
+      "topic": "Disaster & Evacuation",
+      "summary": "Check Setagaya's Tama River and inland-water flood hazard maps alongside Tokyo's English disaster portal to confirm your nearest designated evacuation shelter before typhoon season.",
+      "guide_slug": "neighborhood-disputes-noise-earthquakes-evacuation-kanto"
+    }
+  ],
+  "citations": [
+    {
+      "url": "https://www.city.setagaya.lg.jp/",
+      "title": "Setagaya City Official Website",
+      "authority_type": "municipal_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.city.setagaya.lg.jp/kurashi/kosekijuumin/11531.html",
+      "title": "Setagaya City: Resident Registration, Moving & Seal Registration Portal",
+      "authority_type": "municipal_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.city.setagaya.lg.jp/01044/34825.html",
+      "title": "Setagaya City: Hoikuen Admission Guide and Childcare Facilities",
+      "authority_type": "municipal_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.tokyo-co2down.jp/subsidy",
+      "title": "Cool Net Tokyo: Residential Solar & Storage Battery Subsidies",
+      "authority_type": "quasi_gov_primary",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.bousai.metro.tokyo.lg.jp/",
+      "title": "Tokyo Metropolitan Government: Disaster Prevention Information (English)",
+      "authority_type": "prefectural_gov",
+      "language": "en"
+    }
+  ],
+  "last_verified_at": "2026-12-10",
+  "compare_facts": {
+    "structure": "5 regional Sogo Shisho",
+    "registration_office": "Setagaya, Kitazawa, Tamagawa, Kinuta, Karasuyama",
+    "weekday_hours": "08:30–17:00",
+    "extra_hours": "Saturdays 9:00–17:00 (excl. 3rd Sat)",
+    "english_tier": "Walk-in 1F + ~20 langs",
+    "english_schedule": "Weekdays 8:30–12:00 & 13:00–17:00 + tablet/phone",
+    "daycare_tags": [
+      "Hoikuen",
+      "Tokyo babysitter"
+    ],
+    "daycare_note": "Apply at regional Sogo Shisho in autumn",
+    "solar_stacking": "Ward + Cool Net Tokyo",
+    "solar_items": "Solar · Battery",
+    "trash_bags": "Clear bags (by 8:00 AM)",
+    "trash_note": "Sodai Gomi >30cm · Stickers or online pay",
+    "hazards": [
+      "River flood",
+      "Inland flood"
+    ],
+    "hazard_note": "Tama River & inland-water zones"
+  }
+}

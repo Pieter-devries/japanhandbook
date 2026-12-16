@@ -1,0 +1,112 @@
+{
+  "slug": "pension-lump-sum-withdrawal-vs-totalization-kanto",
+  "title": "Pension Lump-Sum Withdrawal vs. Totalization Agreements & Reclaiming the 20.42% Tax",
+  "summary": "Comparing Japan's 5-year-capped Lump-Sum Withdrawal Payment against preserving pension credits under International Social Security Agreements, plus how to appoint a tax agent and reclaim the 20.42% withholding tax.",
+  "category": "finance",
+  "region": "kanto",
+  "scope": {
+    "country": "JP",
+    "regions": ["kanto"],
+    "prefectures": ["tokyo", "kanagawa", "saitama", "chiba"],
+    "municipalities": ["tokyo-metro", "minato-ku", "yokohama-shi", "chiba-shi"],
+    "resident_types": ["long_term_resident", "work_visa", "spouse_visa", "student_visa"],
+    "life_stages": ["leaving_japan", "year_2_to_20", "finance", "retirement"]
+  },
+  "topics": ["pension", "lump-sum-withdrawal", "dattai-ichijikin", "totalization", "social-security-agreement", "tax-refund", "tax-agent", "leaving-japan"],
+  "japanese_terms": [
+    {
+      "kanji": "脱退一時金",
+      "reading": "だったいいちじきん",
+      "romaji": "dattai ichijikin",
+      "english": "Pension lump-sum withdrawal payment",
+      "search_query": "日本年金機構 脱退一時金 60か月 5年 2年以内 請求",
+      "counter_phrase": "帰国後の脱退一時金の請求手続きと上限60か月の計算方法を確認したいです。",
+      "counter_phrase_english": "I would like to confirm how to claim the pension lump-sum withdrawal after leaving Japan and how the 60-month maximum calculation works."
+    },
+    {
+      "kanji": "社会保障協定（保険期間の通算）",
+      "reading": "しゃかいほしょうきょうてい（ほけんきかんのつうさん）",
+      "romaji": "shakai hosho kyotei (hoken kikan no tsusan)",
+      "english": "Social security agreement (coverage totalization)",
+      "search_query": "日本年金機構 社会保障協定 通算 発効済みの国 一覧",
+      "counter_phrase": "母国と日本の社会保障協定により、年金加入期間を通算できるか確認したいです。",
+      "counter_phrase_english": "I would like to confirm whether I can combine my pension contribution periods under the social security agreement between Japan and my home country."
+    },
+    {
+      "kanji": "納税管理人の届出書",
+      "reading": "のうぜいかんりにんのとどけでしょ",
+      "romaji": "nozei kanrinin no todokedesho",
+      "english": "Tax representative appointment form",
+      "search_query": "国税庁 納税管理人 1923 脱退一時金 20.42% 還付",
+      "counter_phrase": "出国前に脱退一時金の源泉徴収税を還付請求するため、納税管理人の届出をしたいです。",
+      "counter_phrase_english": "I would like to appoint a tax representative before departing Japan so I can claim a refund of the withholding tax on my pension lump-sum withdrawal."
+    },
+    {
+      "kanji": "退職所得の選択課税",
+      "reading": "たいしょくしょとくのせんたくかぜい",
+      "romaji": "taishoku shotoku no sentaku kazei",
+      "english": "Optional retirement income taxation",
+      "search_query": "国税庁 非居住者 脱退一時金 退職所得の選択課税 確定申告 還付",
+      "counter_phrase": "厚生年金の脱退一時金について、退職所得の選択課税による還付申告の手続きを教えてください。",
+      "counter_phrase_english": "Could you explain how to file a tax refund under optional retirement income taxation for the Employees' Pension lump-sum withdrawal?"
+    },
+    {
+      "kanji": "基礎年金番号通知書",
+      "reading": "きそねんきんばんごうつうちしょ",
+      "romaji": "kiso nenkin bango tsuchisho",
+      "english": "Basic Pension Number notice",
+      "search_query": "日本年金機構 基礎年金番号通知書 確認 再発行",
+      "counter_phrase": "帰国後の手続きに備えて、基礎年金番号とこれまでの加入記録を確認したいです。",
+      "counter_phrase_english": "I would like to check my Basic Pension Number and past contribution records to prepare for procedures after leaving Japan."
+    }
+  ],
+  "sections": {
+    "national_framework": "Non-Japanese residents who have paid into Japan's National Pension (Kokumin Nenkin) or Employees' Pension (Kosei Nenkin) for at least six months and leave Japan permanently face a major irreversible choice overseen by the Japan Pension Service (JPS) and the National Tax Agency (NTA): (1) Claim the Lump-Sum Withdrawal Payment (Dattai Ichijikin): After moving out of Japan (submitting your moving-out notice at city hall and no longer holding a Japanese address), you have strictly two years from your departure date to mail your claim to the Japan Pension Service. For anyone whose final insured month is April 2021 or later, the payout calculation is capped at 60 months (5 years)—any contributions paid beyond five years add zero extra money to the lump-sum payout. Claiming the lump sum permanently erases all refunded Japanese pension months from your record; (2) Keep Your Credits Under a Social Security Totalization Agreement (Shakai Hosho Kyotei): Japan maintains bilateral totalization agreements with more than 20 countries (including the United States, Germany, Canada, Australia, France, Netherlands, and Spain; note that agreements with the UK, South Korea, China, and Italy cover dual-contribution relief rather than full period totalization). Under a totalization agreement, you can combine Japanese coverage years with home-country years to clear Japan's 10-year minimum pension eligibility threshold and receive a lifetime monthly Japanese pension starting at age 65—which often exceeds a 5-year-capped lump sum if you worked in Japan for 6 to 9+ years; and (3) Reclaiming the 20.42% Withholding Tax: National Pension lump sums are not taxed at payout, but Employees' Pension lump sums have 20.42% national income tax automatically withheld. By appointing a Japan-resident Tax Agent (Nozei Kanrinin) at your local tax office before leaving (NTA Tax Answer No. 1923) and filing a Selective Taxation on Retirement Income refund return once you receive the official Notice of Lump-Sum Withdrawal Payment, you can typically reclaim most or all of that 20.42% tax within five years.",
+    "local_lookup_playbook": "Before leaving Kanto, visit your local Japan Pension Service branch (Nenkin Jimusho) in Tokyo, Yokohama, Saitama, or Chiba to print your full contribution history and confirm whether your home country has a totalization agreement with Japan. Next, visit the National Tax Office (Zeimusho) covering your ward or city before you file your moving-out notice at city hall to register a trusted friend, relative, or licensed tax accountant (Zeirishi) as your Tax Agent (Nozei Kanrinin) so they can receive your 20.42% tax refund into a Japanese bank account.",
+    "worked_examples": [
+      {
+        "municipality": "Tokyo 3-Year Worker Claiming Lump Sum & Full 20.42% Tax Refund",
+        "details": "A marketing specialist leaving Minato-ku after 3.5 years of Employees' Pension contributions submits a moving-out notice at Minato City Office, registers a trusted colleague in Tokyo as their Tax Agent at Azabu Tax Office, and mails the Lump-Sum Withdrawal application to the Japan Pension Service after arriving home. Six months later, they receive 79.58% of their lump sum into their overseas bank account and mail the original Notice of Payment to their Tax Agent in Tokyo, who files a Selective Taxation refund return and forwards the reclaimed 20.42% withholding tax."
+      },
+      {
+        "municipality": "Kanagawa 8-Year Resident Choosing Totalization Instead of Lump Sum",
+        "details": "An engineer leaving Yokohama after eight years in Employees' Pension realizes that taking the lump sum would forfeit three full years of contributions beyond the 60-month cap and wipe out all eight years permanently. Because their home country has a totalization agreement with Japan, they leave their Japanese pension credits intact, keep their Basic Pension Number safe, and plan to combine their eight Japanese years with home-country work years to claim a lifetime Japanese Employees' Pension at age 65."
+      }
+    ],
+    "common_traps": [
+      "Taking the lump sum without checking the 60-month cap: Contributions beyond five years (60 months) generate zero extra lump-sum payout, yet claiming the refund permanently wipes out those refunded years from future Japanese pension eligibility.",
+      "Applying while you still hold an active Japanese address or valid re-entry permit: If you leave on a Special Re-Entry Permit without filing a moving-out notice (Tenshutsu Todoke) at city hall, Japan Pension Service may reject your lump-sum claim until your residency officially ends.",
+      "Forgetting to appoint a Tax Agent before departing Japan: Although you can still appoint a Tax Agent later when filing, registering a Japan-resident Tax Agent with your local tax office before moving out avoids cross-border signature delays and lets the refund deposit smoothly into a Japanese account.",
+      "Throwing away the original Notice of Lump-Sum Withdrawal Payment: The National Tax Agency requires the official Notice of Payment issued by the Japan Pension Service to process your 20.42% withholding tax refund—keep the original document safe and mail it to your Tax Agent.",
+      "Assuming every Social Security Agreement includes pension totalization: Agreements with the United Kingdom, South Korea, China, and Italy primarily prevent double contributions while posted abroad and do not combine work years for pension eligibility—always check the official JPS country chart before deciding."
+    ],
+    "body_markdown": "### Leaving Japan Pension Decision & Refund Checklist\n- **Check your exact contribution months and country treaty**: Log in to Nenkin Net or visit a Kanto Nenkin Jimusho to verify total months paid and whether your home country allows period totalization.\n- **Compare lump sum vs. lifetime pension**: If you paid more than five years and have a totalization country, calculate whether keeping your credits for an age-65 lifetime pension beats the 60-month-capped refund.\n- **File your moving-out notice at city hall**: Complete Tenshutsu Todoke before departure so your Japanese address officially ends on your departure date.\n- **Register a Tax Agent before leaving**: Submit the Notification of Tax Agent (Nozei Kanrinin no Todokedesho) at your local tax office if you contributed to Employees' Pension and want your 20.42% tax back.\n- **Mail the lump-sum claim within two years**: Send the JPS claim form, passport departure copy, and certified overseas bank details from abroad, then forward the official Notice of Payment to your Tax Agent for the tax refund."
+  },
+  "citations": [
+    {
+      "url": "https://www.nenkin.go.jp/international/japanese-system/withdrawalpayment/payment.html",
+      "title": "Japan Pension Service: Lump-Sum Withdrawal Payments Eligibility, 60-Month Cap & Application Guide (English)",
+      "authority_type": "national_gov",
+      "language": "en"
+    },
+    {
+      "url": "https://www.nenkin.go.jp/international/english/agreement/index.html",
+      "title": "Japan Pension Service: International Social Security Agreements Overview (English)",
+      "authority_type": "national_gov",
+      "language": "en"
+    },
+    {
+      "url": "https://www.nenkin.go.jp/international/english/agreement/status.html",
+      "title": "Japan Pension Service: Status of Social Security Agreements in Force by Country (English)",
+      "authority_type": "national_gov",
+      "language": "en"
+    },
+    {
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1923.htm",
+      "title": "National Tax Agency: Appointing a Tax Agent (Nozei Kanrinin) When Departing Japan (No. 1923)",
+      "authority_type": "national_gov",
+      "language": "ja"
+    }
+  ],
+  "last_verified_at": "2026-12-10"
+}

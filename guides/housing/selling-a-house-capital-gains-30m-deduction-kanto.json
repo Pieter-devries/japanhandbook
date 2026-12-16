@@ -1,0 +1,118 @@
+{
+  "slug": "selling-a-house-capital-gains-30m-deduction-kanto",
+  "title": "Selling a Home in Kanto: ¥30M Tax Deduction, Broker Caps & Mortgage Release",
+  "summary": "How to claim Japan's ¥30 million primary-residence capital gains deduction, check legal brokerage fee caps, navigate short- vs. long-term tax rates, and clear your mortgage lien at closing.",
+  "category": "housing",
+  "region": "kanto",
+  "scope": {
+    "country": "JP",
+    "regions": ["kanto"],
+    "prefectures": ["tokyo", "kanagawa", "saitama", "chiba"],
+    "municipalities": ["tokyo-metro", "yokohama-shi", "saitama-shi", "chiba-shi"],
+    "resident_types": ["long_term_resident", "permanent_resident", "work_visa", "spouse_visa"],
+    "life_stages": ["year_2_to_20", "homeowner", "finance", "exit"]
+  },
+  "topics": ["selling-house", "capital-gains", "30m-deduction", "real-estate-broker", "mortgage-release", "taxes"],
+  "japanese_terms": [
+    {
+      "kanji": "居住用財産の3,000万円特別控除",
+      "reading": "きょじゅうようざいさんのさんぜんまんえんとくべつこうじょ",
+      "romaji": "kyoju-yo zaisan no 3,000-man-en tokubetsu kojo",
+      "english": "¥30 million primary-residence capital gains deduction",
+      "search_query": "国税庁 タックスアンサー 3302 3000万円 特別控除",
+      "counter_phrase": "マイホーム売却の3,000万円特別控除の確定申告に必要な書類を教えてください。",
+      "counter_phrase_english": "Please tell me what documents are required to claim the ¥30 million primary-residence deduction on my tax return after selling my home."
+    },
+    {
+      "kanji": "譲渡所得（短期・長期譲渡）",
+      "reading": "じょうとしょとく（たんき・ちょうきじょうと）",
+      "romaji": "joto shotoku (tanki / choki joto)",
+      "english": "Capital gains (short-term vs. long-term rates)",
+      "search_query": "国税庁 タックスアンサー 3202 譲渡所得 5年 税率",
+      "counter_phrase": "売却年の1月1日時点で所有期間が5年超の長期譲渡になるか確認したいです。",
+      "counter_phrase_english": "I would like to confirm whether my ownership period exceeds five years as of January 1 of the sale year to qualify for long-term capital gains rates."
+    },
+    {
+      "kanji": "仲介手数料の上限（3%＋6万円＋税）",
+      "reading": "ちゅうかいてすうりょうのじょうげん",
+      "romaji": "chukai tesuryo no jogen",
+      "english": "Statutory brokerage fee cap (3% + ¥60k + tax)",
+      "search_query": "国土交通省 宅地建物取引業 報酬 上限 仲介手数料 800万円",
+      "counter_phrase": "仲介手数料の計算根拠と、他社からの買主紹介を拒まないことを確認したいです。",
+      "counter_phrase_english": "I would like to confirm how the brokerage fee is calculated and ensure you will not block buyer introductions from other agencies."
+    },
+    {
+      "kanji": "抵当権抹消登記",
+      "reading": "ていとうけんまっしょうとうき",
+      "romaji": "teitoken massho toki",
+      "english": "Mortgage lien cancellation registration",
+      "search_query": "法務局 住宅ローン 完済 抵当権抹消登記 登録免許税",
+      "counter_phrase": "売却決済と同時に住宅ローンを完済し、抵当権抹消登記を行う手順を確認したいです。",
+      "counter_phrase_english": "I would like to confirm the procedure for paying off my mortgage at closing and registering the cancellation of the mortgage lien."
+    },
+    {
+      "kanji": "媒介契約（一般・専任・専属専任）",
+      "reading": "ばいかいけいやく（いっぱん・せんにん・せんぞくせんにん）",
+      "romaji": "baikai keiyaku (ippan / sennin / senzoku sennin)",
+      "english": "Brokerage agreement (open, exclusive, or sole-agency)",
+      "search_query": "国土交通省 媒介契約 違い レインズ 登録",
+      "counter_phrase": "レインズ（REINS）への登録証明書と問い合わせ状況の定期報告をお願いします。",
+      "counter_phrase_english": "Please provide the REINS listing registration certificate and regular status reports on buyer inquiries."
+    }
+  ],
+  "sections": {
+    "national_framework": "Selling a home in Japan involves strict tax timing, statutory broker fee caps, and title-lien clearance. Under National Tax Agency (NTA) Tax Answer No. 3302, sellers of a primary residence (My Home) can deduct up to ¥30 million from their taxable capital gain—regardless of how long they owned the home—provided they lived there and sell by December 31 of the third calendar year after moving out, do not sell to a close relative, and file an individual tax return (Kakutei Shinkoku) the following spring even if the tax drops to ¥0. Any remaining profit above ¥30 million (or any sale of an investment property) is taxed separately under NTA No. 3202: roughly 39.63% (national + local tax) for short-term ownership of 5 years or less, versus roughly 20.315% for long-term ownership over 5 years—measured strictly as of January 1 of the year you sell (meaning you often must hold for over 5.5 actual years!). For broker fees, the Ministry of Land, Infrastructure, Transport and Tourism (MLIT) legally caps commission on properties above ¥8 million at 3% of the sale price plus ¥60,000 plus 10% consumption tax (for properties priced at ¥8 million or less, a July 2024 MLIT rule allows up to ¥300,000 plus consumption tax with advance agreement). Finally, paying off a mortgage does not erase the bank's lien automatically: a Mortgage Lien Cancellation (Teitoken Massho) must be filed at the Legal Affairs Bureau (¥1,000 registration tax per land parcel and per building), typically handled simultaneously by a judicial scrivener at closing.",
+    "local_lookup_playbook": "When choosing a real estate agency in Kanto, check the license number printed on their business card or agency disclosure—and if you want extra peace of mind, you can verify their license and administrative history in one tap on MLIT's free ETSURAN2 registry (etsuran2.mlit.go.jp/TAKKEN/). Request appraisals from 2 to 3 agencies and ask whether your listing will be posted on REINS (Japan's inter-broker MLS network) without blocking outside buyers. If you are leaving Japan permanently before closing, ask your tax office (Zeimusho) and judicial scrivener about appointing a Tax Representative (Nozei Kanrinin) and preparing notarized signature certificates abroad—because non-resident sellers face a mandatory 10.21% buyer withholding tax on sales above ¥100 million (or to corporate/investment buyers).",
+    "worked_examples": [
+      {
+        "municipality": "Tokyo / Yokohama Home Sale With an Existing Mortgage",
+        "details": "If you still owe ¥35 million on your home loan and sell for ¥55 million, notify your mortgage bank 3 to 4 weeks before closing to arrange full payoff (Zengaku Kuriage Hensai) and release documents. At the closing table, the buyer's bank wires the payoff directly to your lender, the lender hands over lien-release paperwork, and the judicial scrivener files both the mortgage cancellation and ownership transfer at the Tokyo or Yokohama Legal Affairs Bureau the same day."
+      },
+      {
+        "municipality": "Upgrading Within Kanto (Selling One Home to Buy Another)",
+        "details": "Sellers upgrading from a condo in Kawasaki or Tokyo to a house in Kanagawa or Saitama face a major tax choice: Japan forbids claiming BOTH the ¥30 million home-sale deduction on your old home AND the 0.7% Housing Loan Tax Deduction on your new home within the same/adjacent 3-year window. Always ask a tax accountant (Zeirishi) to compare total tax savings before filing."
+      }
+    ],
+    "common_traps": [
+      "Miscalculating the 5-year long-term capital gains rule: Japan measures the 5-year holding period as of January 1 of the year you sell—not the exact sale date. Selling a home bought in June 2021 during August 2026 counts as '5 years or less' (nearly 40% tax) instead of waiting until January 2027 (about 20% tax).",
+      "Skipping the tax return because your gain is under ¥30 million: The ¥30 million deduction is NOT automatic. If you do not file Kakutei Shinkoku between February 16 and March 15 the next year, the tax office can bill full capital gains tax plus late penalties.",
+      "Accidentally forfeiting the new-home mortgage tax credit: Claiming the ¥30 million deduction on your old home disqualifies you from taking the 0.7% Housing Loan Tax Deduction on a replacement home bought around the same time. Compare both numbers first.",
+      "Broker 'walling off' outside buyers (Kakoikomi): Because Japanese brokers can collect commissions from both seller and buyer (dual agency / Ryote Chukai), unscrupulous agents sometimes tell outside brokers 'an offer is already pending' so they can earn both sides. Check your REINS listing status online using the seller ID your broker must provide under an exclusive listing.",
+      "Losing your original purchase contract and closing receipts: Without your original purchase price documents and renovation receipts, the tax office defaults your acquisition cost to just 5% of the sale price—artificially inflating your taxable gain."
+    ],
+    "body_markdown": "### Home-Selling Checklist for Kanto Homeowners\n- **Gather purchase records early**: Locate your original purchase contract, brokerage and registration receipts, and renovation invoices to maximize deductible acquisition costs.\n- **Check the January 1 five-year rule and tax trade-off**: Confirm whether waiting until January 1 cuts your tax rate in half, and compare the ¥30 million sale deduction against any new-home mortgage tax credit.\n- **Vet brokers and confirm legal fee caps**: Verify licenses on MLIT ETSURAN2, confirm commission stays within `3% + ¥60,000 + tax` (or `¥300,000 + tax` for homes ¥8 million or less), and demand REINS seller-portal access.\n- **Schedule mortgage payoff and lien release**: Give your lender 3 to 4 weeks' notice before closing so the judicial scrivener can file *Teitoken Massho* and title transfer smoothly.\n- **File your tax return next spring**: Submit *Kakutei Shinkoku* (Feb 16–Mar 15) with your sale documents to lock in the ¥30 million deduction—and appoint a Tax Representative if you leave Japan before filing."
+  },
+  "citations": [
+    {
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/joto/3302.htm",
+      "title": "National Tax Agency (NTA): ¥30 Million Special Deduction When Selling Your Home (No. 3302)",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/joto/3202.htm",
+      "title": "National Tax Agency (NTA): Calculating Capital Gains Tax on Real Estate Sales (No. 3202)",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.mlit.go.jp/tochi_fudousan_kensetsugyo/const/tochi_fudousan_kensetsugyo_const_tk3_000001_00057.html",
+      "title": "MLIT: Real Estate Brokerage Commission Caps & Low-Value Property Provisions",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://houmukyoku.moj.go.jp/",
+      "title": "Legal Affairs Bureau (MOJ): Mortgage Lien Cancellation (Teitoken Massho) & Registration Guide",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://etsuran2.mlit.go.jp/TAKKEN/",
+      "title": "MLIT ETSURAN2: Official Registry of Licensed Real Estate Brokers",
+      "authority_type": "national_gov",
+      "language": "ja"
+    }
+  ],
+  "last_verified_at": "2026-12-10"
+}

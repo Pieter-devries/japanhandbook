@@ -1,0 +1,141 @@
+{
+  "slug": "maina-card-mynaportal-health-insurance-kanto",
+  "title": "My Number Card, Mynaportal & Health Insurance Card Integration in Kanto",
+  "summary": "Practical everyday uses for your national IC ID card and Mynaportal, using it as your Maina Health Insurance Card, and avoiding the visa-expiry card cancellation trap that catches foreign residents off guard.",
+  "category": "immigration",
+  "region": "kanto",
+  "scope": {
+    "country": "JP",
+    "regions": [
+      "kanto"
+    ],
+    "prefectures": [
+      "tokyo",
+      "kanagawa",
+      "saitama",
+      "chiba"
+    ],
+    "municipalities": [
+      "setagaya-ku",
+      "shinjuku-ku",
+      "yokohama-shi",
+      "saitama-shi"
+    ],
+    "resident_types": [
+      "long_term_resident",
+      "permanent_resident",
+      "work_visa",
+      "spouse_visa",
+      "student_visa"
+    ],
+    "life_stages": [
+      "arrival",
+      "year_2_to_20",
+      "moving",
+      "long_term_settlement"
+    ]
+  },
+  "topics": [
+    "maina-card",
+    "mynaportal",
+    "health-insurance",
+    "digital-certificate",
+    "ward-office",
+    "immigration"
+  ],
+  "japanese_terms": [
+    {
+      "kanji": "マイナ保険証",
+      "reading": "まいなほけんしょう",
+      "romaji": "maina hokensho",
+      "english": "My Number health insurance card",
+      "search_query": "厚生労働省 マイナ保険証 利用登録 資格確認書",
+      "counter_phrase": "カードを健康保険証として利用登録する方法を教えてください。",
+      "counter_phrase_english": "Could you show me how to register my My Number Card for use as a health insurance card?"
+    },
+    {
+      "kanji": "有効期限の延長・変更",
+      "reading": "ゆうこうきげんのえんちょう・へんこう",
+      "romaji": "yuko kigen no encho / henko",
+      "english": "Card expiration date extension or update",
+      "search_query": "市区町村 外国人 在留期間更新 カード 有効期限 延長 特例期間",
+      "counter_phrase": "在留期間を更新したので、カードの有効期限変更をお願いします。",
+      "counter_phrase_english": "I renewed my period of stay, so please update the expiration date on my My Number Card."
+    },
+    {
+      "kanji": "電子証明書",
+      "reading": "でんししょうめいしょ",
+      "romaji": "denshi shomeisho",
+      "english": "Digital certificate on My Number Card",
+      "search_query": "電子証明書 有効期限 5年 更新 市区町村",
+      "counter_phrase": "電子証明書の有効期限の更新手続きをお願いします。",
+      "counter_phrase_english": "Please help me renew the expiration date of the digital certificate on my card."
+    },
+    {
+      "kanji": "資格確認書",
+      "reading": "しかくかくにんしょ",
+      "romaji": "shikaku kakuninsho",
+      "english": "Health insurance eligibility confirmation certificate",
+      "search_query": "厚生労働省 資格確認書 発行 保険証",
+      "counter_phrase": "保険証利用登録をしていない場合の資格確認書について教えてください。",
+      "counter_phrase_english": "Could you explain how the eligibility confirmation certificate works if I have not linked my card to health insurance?"
+    },
+    {
+      "kanji": "マイナポータル",
+      "reading": "まいなぽーたる",
+      "romaji": "mynaportal",
+      "english": "Mynaportal government online portal",
+      "search_query": "デジタル庁 マイナポータル 医療費 転出届 確定申告",
+      "counter_phrase": "マイナポータルで医療費や年金記録を確認する手順を教えてください。",
+      "counter_phrase_english": "Could you show me how to check my medical expenses and pension records on Mynaportal?"
+    }
+  ],
+  "sections": {
+    "national_framework": "Japan's national IC ID card (commonly known as the My Number Card or Maina Card), administered by the Digital Agency and issued through your local municipal office, is optional to apply for but unlocks key everyday services across Kanto: printing official Resident Certificates and tax certificates at convenience stores, submitting online income tax returns (e-Tax), filing online move-out notices, applying for online visa renewals, and checking health and pension records on Mynaportal. Because Japan phased out issuing traditional plastic health insurance cards, most residents now link their IC card as a Maina Health Insurance Card (maina hokensho), which automatically applies the High-Cost Medical Expense cap at hospitals without needing a separate paper certificate and lets you pull annual medical expenses into tax filing; residents without a linked card receive an Eligibility Confirmation Certificate (shikaku kakuninsho) from their insurer so medical access is never interrupted. Crucially for foreign residents (other than Permanent Residents and Highly Skilled Professional Type 2 holders), the physical IC card expires on the exact expiration date of your current period of stay—and renewing your Residence Card at Immigration does NOT update your IC card automatically.",
+    "local_lookup_playbook": "Search \"[市区町村名] 外国人 在留期間更新 カード 有効期限\" before your visa expires, because your city or ward office handles all IC card updates—not Immigration. Check whether your ward requires an online reservation for evening or weekend card-renewal counters, and always bring both your physical IC card, your new Residence Card (or proof of a pending visa renewal for a 2-month temporary extension), and the 4-digit PIN plus alphanumeric signing password you set when first picking up the card.",
+    "worked_examples": [
+      {
+        "municipality": "Setagaya-ku & Shinjuku-ku (Tokyo)",
+        "details": "If your visa renewal is still pending at Shinagawa when your IC card is about to expire, visit your ward office BEFORE the printed expiry date with your Residence Card (showing the pending application stamp or printed ISA online receipt) to request a free 2-month special extension (tokurei kikan encho). Once your new Residence Card arrives, return to the ward office to write the full new expiration date onto the IC card."
+      },
+      {
+        "municipality": "Yokohama-shi (Kanagawa) & Saitama-shi (Saitama)",
+        "details": "Permanent Residents receive cards valid until their 10th birthday after issuance, but the embedded electronic certificates (denshi shomeisho) expire after the 5th birthday. Watch for the renewal letter mailed 2 to 3 months before that 5-year mark—otherwise convenience-store certificate printing, e-Tax, and online Mynaportal logins stop working even though the physical card looks valid."
+      }
+    ],
+    "common_traps": [
+      "Letting your IC card expire when your visa renews: Renewing your Residence Card at Immigration never updates your municipal IC card automatically, and cities do not mail reminders for visa-linked expirations—if you miss the expiration date by even one day, the card is permanently invalidated and you must pay a reissue fee and wait weeks for a new card.",
+      "Waiting for your new Residence Card when screening runs past expiry: If Immigration has not finished your visa renewal before your IC card expires, visit your ward office BEFORE the expiry date to get a temporary 2-month extension—you cannot extend the card retroactively once it expires.",
+      "Forgetting the separate 5-year digital certificate renewal: Even for Permanent Residents whose plastic card lasts 10 years, the internal digital certificates expire every 5 years and must be renewed in person at your municipal office to keep e-Tax, Mynaportal, and convenience-store printing active.",
+      "Locking your PIN or sharing your personal number online: Entering the wrong 4-digit PIN three times (or wrong signing password five times) locks the chip until you reset it at your city office or a supported convenience-store kiosk—and never enter or upload your personal national ID number to private apps, community sites, or unverified web forms."
+    ],
+    "body_markdown": "### Practical IC Card & Health Insurance Checklist (Kanto)\n1. **Link your Maina Health Insurance Card once**: Register your card at a clinic's face-recognition reader, a Seven Bank ATM, or inside the Mynaportal app, and verify your insurer's status online.\n2. **Keep an Eligibility Confirmation Certificate if unlinked**: If you do not hold or link an IC card, make sure your employer or municipal National Health Insurance office has issued your *shikaku kakuninsho* before visiting a clinic.\n3. **Calendar your visa expiry date for a ward office visit**: As soon as you receive a renewed Residence Card—or BEFORE your expiry date if visa screening is still pending—visit your city or ward office to extend your IC card's validity.\n4. **Renew 5-year digital certificates on time**: When your municipal renewal notice arrives (or before your 5th birthday on a Permanent Resident card), update your *denshi shomeisho* so online tax filing and convenience-store printing stay active.\n5. **Protect your personal number**: Only provide your individual number when legally required by government agencies, employers, or regulated financial institutions—never on general consumer websites."
+  },
+  "citations": [
+    {
+      "url": "https://www.digital.go.jp/policies/mynumber",
+      "title": "Digital Agency: Individual Number System & National IC Card Policy Portal",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://myna.go.jp/",
+      "title": "Digital Agency: Mynaportal Official Online Government Services Portal",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/stf/newpage_08277.html",
+      "title": "Ministry of Health, Labour and Welfare: Maina Health Insurance Card & Eligibility Confirmation Certificate",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.city.setagaya.lg.jp/01045/186.html",
+      "title": "Setagaya City: My Number Card Application Procedures",
+      "authority_type": "municipal_gov",
+      "language": "ja"
+    }
+  ],
+  "last_verified_at": "2026-12-10"
+}

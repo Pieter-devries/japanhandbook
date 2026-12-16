@@ -1,0 +1,141 @@
+/* ==========================================================================
+   JapanHandbook — Design Tokens (single source of visual truth)
+   Theme: Warm Cream Civic Handbook
+   Swap the entire look (colour, type, spacing, radii, elevation) by editing
+   ONLY this file. web/handbook.css consumes these variables exclusively.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* ---- Paper & surfaces ------------------------------------------------- */
+  --bg-paper: #f7f4ed;          /* washi cream page */
+  --bg-paper-subtle: #efeae0;   /* recessed wells, hover on paper */
+  --bg-paper-deep: #e8e2d4;     /* pressed / selected on paper */
+  --bg-surface: #ffffff;        /* cards, panels, inputs */
+  --bg-surface-hover: #fbfaf6;
+  --bg-overlay: rgba(247, 244, 237, 0.92); /* sticky header glass */
+
+  /* ---- Lines ------------------------------------------------------------ */
+  --border-stone: #e4dfd3;      /* hairlines, card borders */
+  --border-strong: #cfc8b8;     /* inputs, buttons */
+  --border-ink: #1c1b18;        /* emphatic rules */
+
+  /* ---- Ink -------------------------------------------------------------- */
+  --ink-primary: #1c1b18;       /* sumi ink */
+  --ink-secondary: #4a463f;
+  --ink-muted: #6c675e;         /* AA on paper & white */
+  --ink-inverse: #ffffff;
+
+  /* ---- Brand: Japanese indigo (ai-iro) ---------------------------------- */
+  --accent-indigo: #1f3a5f;
+  --accent-indigo-hover: #172c48;
+  --accent-indigo-soft: #eaf0f7;
+  --accent-indigo-line: rgba(31, 58, 95, 0.22);
+  --focus-ring: 0 0 0 3px rgba(31, 58, 95, 0.22);
+  --focus-outline: #1f3a5f;
+
+  /* ---- Semantic: traps & critical (restrained vermilion) ---------------- */
+  --accent-vermilion: #b93829;
+  --accent-vermilion-hover: #9c2e21;
+  --accent-vermilion-soft: #fbf1ee;
+  --accent-vermilion-line: rgba(185, 56, 41, 0.24);
+
+  /* ---- Semantic: safe / verified (sage) --------------------------------- */
+  --accent-sage: #22543d;
+  --accent-sage-soft: #eaf2ed;
+  --accent-sage-line: rgba(34, 84, 61, 0.22);
+
+  /* ---- Semantic: caution (amber) ---------------------------------------- */
+  --accent-amber: #8a5210;
+  --accent-amber-soft: #fcf5e8;
+  --accent-amber-line: rgba(138, 82, 16, 0.26);
+
+  /* ---- Typography ------------------------------------------------------- */
+  /* Swap --font-heading to a serif (e.g. "Source Serif 4", "Noto Serif JP")
+     for an editorial print look. System stacks only: no web-font requests. */
+  --font-heading: "Inter", "Noto Sans JP", "Hiragino Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-body: "Inter", "Noto Sans JP", "Hiragino Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-jp: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", "JetBrains Mono", Menlo, Consolas, monospace;
+
+  /* Type scale (mobile base; headings grow fluidly to desktop) */
+  --text-tab: 0.6875rem;  /* 11px — 5-tab mobile bottom nav labels */
+  --text-2xs: 0.75rem;    /* 12px — pills, eyebrow, metadata */
+  --text-xs: 0.8125rem;   /* 13px — meta */
+  --text-sm: 0.9375rem;   /* 15px — UI text */
+  --text-base: 1rem;      /* 16px — body (never below on inputs: no iOS zoom) */
+  --text-lg: 1.125rem;    /* 18px — lead */
+  --text-xl: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);     /* h3 / section */
+  --text-2xl: clamp(1.5rem, 1.25rem + 1vw, 2rem);        /* h2 / guide h1 */
+  --text-3xl: clamp(1.875rem, 1.4rem + 2vw, 2.75rem);    /* hero */
+  --text-display: clamp(1.625rem, 1rem + 3vw, 3rem);    /* counter phrase */
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  --leading-tight: 1.2;
+  --leading-snug: 1.35;
+  --leading-body: 1.65;
+  --leading-jp: 1.75;
+  --tracking-tight: -0.02em;
+  --tracking-eyebrow: 0.06em;
+
+  /* ---- Spacing (4px base) ----------------------------------------------- */
+  --space-1: 0.25rem;  /* 4  */
+  --space-2: 0.5rem;   /* 8  */
+  --space-3: 0.75rem;  /* 12 */
+  --space-4: 1rem;     /* 16 */
+  --space-5: 1.25rem;  /* 20 */
+  --space-6: 1.5rem;   /* 24 */
+  --space-8: 2rem;     /* 32 */
+  --space-10: 2.5rem;  /* 40 */
+  --space-12: 3rem;    /* 48 */
+  --space-16: 4rem;    /* 64 */
+
+  /* ---- Radii ------------------------------------------------------------ */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-pill: 999px;
+
+  /* ---- Elevation & craft atmosphere ------------------------------------ */
+  --shadow-subtle: 0 1px 2px rgba(28, 27, 24, 0.05);
+  --shadow-card: 0 1px 2px rgba(28, 27, 24, 0.04), 0 2px 8px rgba(28, 27, 24, 0.04);
+  --shadow-raised: 0 4px 14px rgba(28, 27, 24, 0.08), 0 1px 3px rgba(28, 27, 24, 0.05);
+  --shadow-popover: 0 12px 32px rgba(28, 27, 24, 0.10), 0 2px 6px rgba(28, 27, 24, 0.05);
+  --shadow-nav: 0 -1px 0 rgba(28, 27, 24, 0.06), 0 -6px 18px rgba(28, 27, 24, 0.05);
+  --shadow-topbar-scrolled: 0 4px 16px rgba(28, 27, 24, 0.07), 0 1px 2px rgba(28, 27, 24, 0.04);
+  --focus-halo: 0 0 0 4px rgba(31, 58, 95, 0.13), 0 8px 24px rgba(31, 58, 95, 0.08);
+  --hero-glow-indigo: rgba(31, 58, 95, 0.055);
+  --hero-glow-warm: rgba(185, 56, 41, 0.032);
+  --hero-glow-ivory: rgba(255, 255, 255, 0.68);
+  --hanko-bg: rgba(185, 56, 41, 0.05);
+  --hanko-border: rgba(185, 56, 41, 0.52);
+  --hanko-indigo-bg: rgba(31, 58, 95, 0.05);
+  --hanko-indigo-border: rgba(31, 58, 95, 0.44);
+
+  /* ---- Motion ----------------------------------------------------------- */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 120ms;
+  --dur-base: 180ms;
+  --dur-slow: 260ms;
+
+  /* ---- Layout ----------------------------------------------------------- */
+  --max-width: 1240px;
+  --narrow-width: 760px;        /* forms, flows, hero */
+  --reading-width: 68ch;        /* guide prose measure */
+  --sidebar-width: 240px;
+  --rail-width: 260px;
+  --flow-width: 640px;          /* GOV.UK two-thirds column for questions */
+  --gutter: var(--space-4);     /* page side padding (mobile) */
+  --gutter-desktop: var(--space-8);
+  --header-height: 60px;
+  --mobile-nav-height: 62px;
+  --tap-min: 44px;              /* minimum touch target */
+}

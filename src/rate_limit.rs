@@ -1,0 +1,116 @@
+use std::collections::HashMap;
+use std::sync::Mutex;
+use std::time::{SystemTime, UNIX_EPOCH};
+
+use crate::error::{ApiError, ApiResult};
+
+#[derive(Debug, Clone)]
+struct BucketEntry {
+    count: u32,
+    reset_at_ms: u64,
+}
+
+#[derive(Debug, Clone)]
+pub struct RateLimitInfo {
+    pub limit: u32,
+    pub remaining: u32,
+    pub reset_epoch_secs: u64,
+}
+
+/// Lightweight, bounded in-memory per-IP fixed-window rate limiter.
+/// Executes strictly before JSON body buffering, scrypt hashing, or SQLite reads.
+pub struct RateLimiter {
+    window_ms: u64,
+    max_requests: u32,
+    max_entries: usize,
+    trust_proxy: bool,
+    buckets: Mutex<HashMap<String, BucketEntry>>,
+}
+
+impl RateLimiter {
+    pub fn new(window_ms: u64, max_requests: u32, trust_proxy: bool) -> Self {
+        Self {
+            window_ms: window_ms.max(100),
+            max_requests: max_requests.max(1),
+            max_entries: 10_000,
+            trust_proxy,
+            buckets: Mutex::new(HashMap::new()),
+        }
+    }
+
+    pub fn extract_ip(&self, remote_ip: &str, x_forwarded_for: Option<&str>) -> String {
+        let fallback = remote_ip
+            .trim()
+            .parse::<std::net::IpAddr>()
+            .map(|ip| ip.to_string())
+            .unwrap_or_else(|_| remote_ip.trim().to_string());
+        if self.trust_proxy {
+            if let Some(xff) = x_forwarded_for {
+                if let Some(rightmost) = xff
+                    .rsplit(',')
+                    .map(str::trim)
+                    .find(|s| !s.is_empty())
+                    .and_then(|s| s.parse::<std::net::IpAddr>().ok())
+                {
+                    return rightmost.to_string();
+                }
+            }
+        }
+        fallback
+    }
+
+    pub fn check(&self, ip: &str) -> ApiResult<RateLimitInfo> {
+        let now_ms = SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .unwrap_or_default()
+            .as_millis() as u64;
+
+        let mut map = self.buckets.lock().unwrap_or_else(|e| e.into_inner());
+        if map.len() >= self.max_entries {
+            map.retain(|_, v| v.reset_at_ms > now_ms);
+            if !map.contains_key(ip) && map.len() >= self.max_entries {
+                // Evict oldest low-count buckets (10% of table) instead of clearing all active lockouts.
+                let evict_count = (self.max_entries / 10).max(1);
+                let mut candidates: Vec<(String, u32, u64)> = map
+                    .iter()
+                    .map(|(k, v)| (k.clone(), v.count, v.reset_at_ms))
+                    .collect();
+                candidates.sort_by_key(|(_, count, reset_at)| (*count, *reset_at));
+                for (k, _, _) in candidates.into_iter().take(evict_count) {
+                    map.remove(&k);
+                }
+            }
+        }
+
+        let entry = map.entry(ip.to_string()).or_insert_with(|| BucketEntry {
+            count: 0,
+            reset_at_ms: now_ms.saturating_add(self.window_ms),
+        });
+
+        if now_ms >= entry.reset_at_ms {
+            entry.count = 0;
+            entry.reset_at_ms = now_ms.saturating_add(self.window_ms);
+        }
+
+        let reset_epoch_secs = entry.reset_at_ms.div_ceil(1000);
+
+        if entry.count >= self.max_requests {
+            let remaining_ms = entry.reset_at_ms.saturating_sub(now_ms);
+            let retry_after = remaining_ms.div_ceil(1000).max(1);
+            return Err(ApiError::rate_limited(
+                retry_after,
+                self.max_requests,
+                reset_epoch_secs,
+            ));
+        }
+
+        entry.count += 1;
+        let remaining = self.max_requests.saturating_sub(entry.count);
+
+        Ok(RateLimitInfo {
+            limit: self.max_requests,
+            remaining,
+            reset_epoch_secs,
+        })
+    }
+}

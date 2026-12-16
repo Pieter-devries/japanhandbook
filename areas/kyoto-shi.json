@@ -1,0 +1,107 @@
+{
+  "slug": "kyoto-shi",
+  "name": "Kyoto City",
+  "japanese_name": "京都市",
+  "prefecture": "Kyoto",
+  "summary": "Japan's historic cultural capital, organized into 11 wards with multilingual resident support through kokoka (Kyoto City International Foundation), designated municipal garbage bags, and the lowest FY2026 Kyokai Kenpo health-insurance rate in Kansai (9.89%).",
+  "city_hall": {
+    "name": "Kyoto City Hall (Main Office; resident procedures handled at each of the 11 Ward Offices & branch offices)",
+    "address": "488 Kamionoji-cho, Teramachi-dori Oike-agaru, Nakagyo-ku, Kyoto, Kyoto 604-8571",
+    "hours": "Main City Hall weekdays 8:45–17:30; local Ward Offices weekdays 9:00–17:00 (closed weekends and national holidays; lunch-hour rotating service at resident counters)",
+    "phone": "075-222-3111"
+  },
+  "english_support": {
+    "name": "kokoka — Kyoto City International Foundation (Multilingual Consultation Desk)",
+    "details": "Call 075-752-3511 (Tue–Sun 9:00–21:00, closed Mondays & New Year) or the dedicated interpretation/consultation line 075-752-1166 (English Tue–Thu 9:00–17:00) for daily life, visa, and municipal procedure guidance.",
+    "phone": "075-752-3511"
+  },
+  "highlights": [
+    {
+      "topic": "Daycare & Babysitters",
+      "summary": "Kyoto City handles licensed hoikuen and certified kodomoen applications via each ward's Health and Welfare Center Childcare Support division; verify autumn filing windows and ward capacity early.",
+      "guide_slug": "daycare-hoikuen-kanto"
+    },
+    {
+      "topic": "Solar & Eco Subsidies",
+      "summary": "Kyoto City offers residential self-consumption solar and storage battery/V2H grants (strictly subject to annual budget caps and historic-district scenic regulations—check pre-approval and Keikan landscape rules before ordering).",
+      "guide_slug": "solar-panels-subsidies-kanto"
+    },
+    {
+      "topic": "Garbage & Oversized Trash",
+      "summary": "Kyoto City strictly requires official paid municipal garbage bags (yellow for burnables, clear designated bags for plastics) sold at supermarkets and convenience stores; oversized trash (ogata gomi) requires booking at 0120-100-530 or online plus stickers.",
+      "guide_slug": "utilities-garbage-sodai-gomi-disaster-prep-kanto"
+    },
+    {
+      "topic": "Moving & Ward Office",
+      "summary": "File moving-in notices within 14 days at your local ward office (weekdays 9:00–17:00; no regular weekend ward hours). Kyoto's strict landscape and rental rules also apply to renovations and exterior changes.",
+      "guide_slug": "ward-office-juminhyo-inkan-moving-kanto"
+    },
+    {
+      "topic": "Disaster & Evacuation",
+      "summary": "Inland basin rivers (Kamo, Katsura, Uji) create flood and inland-water risks while surrounding mountains carry landslide hazards; consult the Kyoto City Web Hazard Map before signing a lease.",
+      "guide_slug": "neighborhood-disputes-noise-earthquakes-evacuation-kanto"
+    }
+  ],
+  "citations": [
+    {
+      "url": "https://www.city.kyoto.lg.jp/",
+      "title": "City of Kyoto Official Website",
+      "authority_type": "municipal_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.city.kyoto.lg.jp/menu1/index.html",
+      "title": "City of Kyoto: Resident Living Information Portal",
+      "authority_type": "municipal_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.city.kyoto.lg.jp/menu1/category/1-0-0-0-0-0-0-0-0-0.html",
+      "title": "City of Kyoto: Household Garbage, Designated Bags, and Oversized Trash",
+      "authority_type": "municipal_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.city.kyoto.lg.jp/menu1/category/2-0-0-0-0-0-0-0-0-0.html",
+      "title": "City of Kyoto: Resident Registration (Juminhyo), Koseki, and Seal Registration",
+      "authority_type": "municipal_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.city.kyoto.lg.jp/menu1/category/10-7-0-0-0-0-0-0-0-0.html",
+      "title": "City of Kyoto: Official Disaster & Flood/Landslide Hazard Maps",
+      "authority_type": "municipal_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.pref.kyoto.jp/",
+      "title": "Kyoto Prefectural Government Official Website",
+      "authority_type": "prefectural_gov",
+      "language": "ja"
+    }
+  ],
+  "last_verified_at": "2026-12-11",
+  "compare_facts": {
+    "structure": "11 wards",
+    "registration_office": "Local Ward Office / Branch",
+    "weekday_hours": "09:00–17:00 (wards)",
+    "extra_hours": "Weekdays only (lunch rotating counter)",
+    "english_tier": "kokoka desk (Tue–Sun)",
+    "english_schedule": "kokoka Tue–Sun 9:00–21:00; EN interp Tue–Thu 9:00–17:00",
+    "daycare_tags": [
+      "Hoikuen",
+      "Kodomoen"
+    ],
+    "daycare_note": "Ward Health & Welfare Childcare Support",
+    "solar_stacking": "City + Kyoto Pref",
+    "solar_items": "Solar · Battery · V2H (scenic rules apply)",
+    "trash_bags": "Paid designated bags",
+    "trash_note": "Yellow burnables bag · Ogata Gomi 0120-100-530",
+    "hazards": [
+      "River flood",
+      "Landslide",
+      "Earthquake"
+    ],
+    "hazard_note": "Kamo/Katsura basins & mountain slopes"
+  }
+}

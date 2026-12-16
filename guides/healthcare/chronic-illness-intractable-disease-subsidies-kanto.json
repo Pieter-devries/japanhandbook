@@ -1,0 +1,112 @@
+{
+  "slug": "chronic-illness-intractable-disease-subsidies-kanto",
+  "title": "Chronic Illness Care, Intractable Disease Subsidies & Municipal Screening Vouchers in Kanto",
+  "summary": "How to lower ongoing treatment costs through Japan's Designated Intractable Disease subsidy (Shitei Nanbyo), how to use municipal cancer screening coupons (Gan Kenshin) and age 40–74 health checkup vouchers, and what Kanto residents must renew each year.",
+  "category": "healthcare",
+  "region": "kanto",
+  "scope": {
+    "country": "JP",
+    "regions": ["kanto"],
+    "prefectures": ["tokyo", "kanagawa", "saitama", "chiba"],
+    "municipalities": ["tokyo-metro", "yokohama-shi", "saitama-shi", "chiba-shi"],
+    "resident_types": ["long_term_resident", "permanent_resident", "work_visa", "spouse_visa", "student_visa"],
+    "life_stages": ["year_2_to_20", "healthcare", "family", "retirement"]
+  },
+  "topics": ["healthcare", "chronic-illness", "shitei-nanbyo", "intractable-diseases", "cancer-screening", "gan-kenshin", "tokutei-kenshin"],
+  "japanese_terms": [
+    {
+      "kanji": "指定難病（医療費助成制度）",
+      "reading": "していなんびょう（いりょうひじょせいせいど）",
+      "romaji": "shitei nanbyo (iryohi josei seido)",
+      "english": "Designated intractable disease medical subsidy",
+      "search_query": "厚生労働省 指定難病 医療費助成 自己負担上限額",
+      "counter_phrase": "指定難病の医療費助成（特定医療費受給者証）の申請方法を教えてください。",
+      "counter_phrase_english": "Could you please explain how to apply for the designated intractable disease medical subsidy (Specified Medical Expenses Beneficiary Certificate)?"
+    },
+    {
+      "kanji": "特定医療費（指定難病）受給者証",
+      "reading": "とくていいりょうひ（していなんびょう）じゅきゅうしゃしょう",
+      "romaji": "tokutei iryohi (shitei nanbyo) jukyushasho",
+      "english": "Designated intractable disease beneficiary certificate",
+      "search_query": "東京都保健医療局 難病医療費助成 申請 書類 更新",
+      "counter_phrase": "特定医療費受給者証の新規申請・更新に必要な書類をください。",
+      "counter_phrase_english": "Please give me the required documents for a new application or renewal of the Specified Medical Expenses Beneficiary Certificate."
+    },
+    {
+      "kanji": "臨床調査個人票",
+      "reading": "りんしょうちょうさこじんひょう",
+      "romaji": "rinsho chosa kojinhyo",
+      "english": "Clinical personal record form",
+      "search_query": "指定難病 難病指定医 臨床調査個人票",
+      "counter_phrase": "指定難病の申請に必要な臨床調査個人票を作成していただけますか。",
+      "counter_phrase_english": "Could you please prepare the clinical personal record form required for a designated intractable disease application?"
+    },
+    {
+      "kanji": "がん検診受診券・無料クーポン",
+      "reading": "がんけんしんじゅしんけん・むりょうくーぽん",
+      "romaji": "gan kenshin jushinken / muryo kupon",
+      "english": "Cancer screening voucher and free coupon",
+      "search_query": "区市町村 がん検診 クーポン 乳がん 子宮頸がん 胃がん 大腸がん",
+      "counter_phrase": "今年度のがん検診の受診券を紛失したので再発行できますか。",
+      "counter_phrase_english": "I lost my cancer screening voucher for this fiscal year. Can it be reissued?"
+    },
+    {
+      "kanji": "特定健康診査（特定健診）",
+      "reading": "とくていけんこうしんさ（とくていけんしん）",
+      "romaji": "tokutei kenko shinsa (tokutei kenshin)",
+      "english": "Specific health checkup (ages 40–74)",
+      "search_query": "特定健診 受診券 40歳 74歳 国民健康保険",
+      "counter_phrase": "40歳以上の特定健診の受診券はいつ届きますか。",
+      "counter_phrase_english": "When will the specific health checkup voucher for residents aged 40 and older arrive?"
+    }
+  ],
+  "sections": {
+    "national_framework": "Foreign residents enrolled in Japanese public health insurance have full access to national chronic-care safety nets and preventive screening programs. For severe or rare chronic illnesses, the Ministry of Health, Labour and Welfare designates over 340 Designated Intractable Diseases (Shitei Nanbyo), including conditions such as ulcerative colitis, Crohn's disease, systemic lupus erythematosus, Parkinson's disease, and multiple sclerosis. If a Designated Intractable Disease Doctor (Nanbyo Shitei-i) certifies that your condition meets the severity threshold—or that you have incurred high ongoing medical costs (Keisho Kogaku, where total monthly insured costs exceed ¥33,330 in at least three months within the past year)—your copay drops from 30% to 20%, and your combined monthly out-of-pocket spending across approved clinics, hospitals, pharmacies, and visiting nursing is capped by household resident tax bracket (typically ¥2,500 to ¥30,000 per month). On the preventive side, municipalities across Japan run low-cost or free cancer screenings (Gan Kenshin) for five major cancers—stomach, colorectal, lung, breast, and cervical—and mail free milestone-age coupons (such as cervical cancer at age 20 and breast cancer at age 40) plus annual Specific Health Checkup vouchers (Tokutei Kenshin) for National Health Insurance members aged 40 to 74.",
+    "local_lookup_playbook": "For Designated Intractable Disease subsidies, check your prefecture or ordinance-designated city's health bureau portal (in Tokyo, search 東京都保健医療局 難病医療費助成; in Yokohama, Kawasaki, Saitama City, or Chiba City, contact your ward Health and Welfare Center / Public Health Center). You must verify two things before applying: that your doctor is registered as a Nanbyo Shitei-i (Designated Doctor) to issue the medical certificate, and that the clinics and pharmacies you use are registered Designated Medical Institutions (Shitei Iryo Kikan) so they can apply the reduced 20% rate and monthly cap. For cancer screenings and annual checkups, watch your physical mailbox between April and July for city-hall envelopes labeled 検診 (Kenshin) or 受診券 (Jushinken), or search your municipality's website with your city name plus がん検診 to book an approved local clinic before the fiscal-year cutoff (usually January to March).",
+    "worked_examples": [
+      {
+        "municipality": "Tokyo Metropolis (Designated Intractable Disease & Tokyo-Only Diseases)",
+        "details": "Tokyo administers both the national Designated Intractable Disease list and Tokyo's own supplemental Tokyo-designated intractable diseases for Tokyo residents. Applications are submitted through your local ward or city public health center (Hokenjo) with your Designated Doctor's certificate (Rinsho Chosa Kojinhyo), resident record, and tax certificate; once approved, you can also claim reimbursement for eligible costs paid back to the certified severity onset date (within statutory retroactivity limits)."
+      },
+      {
+        "municipality": "Yokohama, Saitama & Chiba (Municipal Cancer Screening Vouchers)",
+        "details": "Municipalities in Kanagawa, Saitama, and Chiba subsidize cervical screenings (ages 20+, every 2 years), colorectal stool tests and lung X-rays (ages 40+, annually), breast mammograms (ages 40+, every 2 years), and stomach screenings (ages 50+, every 2 years) for roughly ¥0 to ¥2,000 per test—far below the ¥5,000 to ¥20,000 private-pay cost. Employees whose workplace checkup omits cancer screenings can still use their city's municipal cancer screening vouchers."
+      }
+    ],
+    "common_traps": [
+      "Assuming workplace checkups cover all cancers: Standard annual company health checkups often omit mammograms, cervical exams, or stomach endoscopies—check your city's municipal Gan Kenshin program, which is open to company employees too.",
+      "Visiting a non-designated pharmacy for intractable disease care: The Shitei Nanbyo 20% copay and monthly cap only apply at Designated Medical Institutions and Designated Pharmacies; picking up prescriptions at an unregistered pharmacy bills the full 30%.",
+      "Missing the annual intractable disease renewal window: Your Specific Medical Expense Recipient Certificate (Jukyushasho) must be renewed every year with an updated doctor's form—late renewal creates a coverage gap where you pay normal 30% rates.",
+      "Throwing away Japanese envelopes from city hall: Free cancer screening coupons and age 40–74 Specific Health Checkup vouchers arrive in plain municipal envelopes each spring and expire before March 31.",
+      "Overlooking the high-cost mild-case rule: Even if your Designated Intractable Disease symptoms are well controlled by medication, you may still qualify under Keisho Kogaku if your total insured medical fees for that disease exceeded ¥33,330 in at least three months of the past 12 months."
+    ],
+    "body_markdown": "### Action Checklist for Chronic Care & Municipal Screenings\n1. **Check whether your chronic condition is on the Shitei Nanbyo list**: Ask your specialist if your diagnosis qualifies as a Designated Intractable Disease or a Tokyo-specific subsidized disease.\n2. **Verify Designated Doctor and Designated Clinic status**: Confirm your doctor is a Nanbyo Shitei-i who can write the Rinsho Chosa Kojinhyo, and list every hospital, clinic, and pharmacy you use on your application.\n3. **Track receipts during review**: Keep all itemized medical and pharmacy receipts while your prefectural health bureau reviews your application (often 2 to 3 months) so you can request retroactive reimbursement.\n4. **Open spring mail from city hall for screening coupons**: Look for Gan Kenshin (cancer screening) and Tokutei Kenshin (ages 40–74 checkup) vouchers between April and July, and ask city hall to reissue lost vouchers.\n5. **Book screenings well before winter**: Municipal clinic slots fill up rapidly in January through March; schedule your checkup by autumn so your vouchers do not expire unused."
+  },
+  "citations": [
+    {
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/kenkou/nanbyou/index.html",
+      "title": "MHLW: Designated Intractable Disease (Shitei Nanbyo) Medical Expense Subsidy Framework",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.hokeniryo.metro.tokyo.lg.jp/kenkou/nanbyo/portal/seido",
+      "title": "Tokyo Bureau of Public Health: Intractable Disease Medical Expense Subsidy Portal",
+      "authority_type": "prefectural_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000059490.html",
+      "title": "MHLW: Municipal Cancer Screening Programs (Gan Kenshin)",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iryouhoken/hokenjigyou/index.html",
+      "title": "MHLW: Specific Health Checkups (Tokutei Kenshin) for Ages 40 to 74",
+      "authority_type": "national_gov",
+      "language": "ja"
+    }
+  ],
+  "last_verified_at": "2026-12-10"
+}

@@ -1,0 +1,474 @@
+{
+  "schema_version": "1.0",
+  "verified_at": "2026-12-11",
+  "disclaimer": "Paper layouts vary slightly by ward office, city hall, and regional immigration bureau, but the core kanji field labels below are standardized across Japan. Never enter real personal IDs into this website — use these examples only as a guide when filling out your official paper or portal form.",
+  "eras": [
+    {
+      "id": "reiwa",
+      "kanji": "令和",
+      "reading": "れいわ",
+      "romaji": "Reiwa",
+      "abbr": "R",
+      "start_date": "2019-05-01",
+      "end_date": null,
+      "start_year": 2019,
+      "max_year": 82
+    },
+    {
+      "id": "heisei",
+      "kanji": "平成",
+      "reading": "へいせい",
+      "romaji": "Heisei",
+      "abbr": "H",
+      "start_date": "1989-01-08",
+      "end_date": "2019-04-30",
+      "start_year": 1989,
+      "max_year": 31
+    },
+    {
+      "id": "showa",
+      "kanji": "昭和",
+      "reading": "しょうわ",
+      "romaji": "Showa",
+      "abbr": "S",
+      "start_date": "1926-12-25",
+      "end_date": "1989-01-07",
+      "start_year": 1926,
+      "max_year": 64
+    },
+    {
+      "id": "taisho",
+      "kanji": "大正",
+      "reading": "たいしょう",
+      "romaji": "Taisho",
+      "abbr": "T",
+      "start_date": "1912-07-30",
+      "end_date": "1926-12-24",
+      "start_year": 1912,
+      "max_year": 15
+    },
+    {
+      "id": "meiji",
+      "kanji": "明治",
+      "reading": "めいじ",
+      "romaji": "Meiji",
+      "abbr": "M",
+      "start_date": "1868-01-25",
+      "end_date": "1912-07-29",
+      "start_year": 1868,
+      "max_year": 45
+    }
+  ],
+  "forms": [
+    {
+      "id": "tennyu-todoke",
+      "title": "Move-In Notification",
+      "japanese_title": "転入届（住民異動届）",
+      "where_used": "New municipal ward office / city hall Resident Affairs desk (住民課・戸籍住民課) within 14 days of moving in.",
+      "related_guide_slug": "ward-office-juminhyo-inkan-moving-kanto",
+      "related_packet_slug": "moving-in-ward-office",
+      "fields": [
+        {
+          "japanese": "異動年月日（住み始めた日）",
+          "reading": "いどうねんがっぴ（すみはじめたひ）",
+          "romaji": "ido nengappi (sumihajimeta hi)",
+          "english": "Move-in date (day you started living at the new address)",
+          "example": "令和8年 4月 1日",
+          "tip": "Must be a date on or before today (you cannot file Tennyu-todoke in advance) and within 14 days of moving in."
+        },
+        {
+          "japanese": "届出日",
+          "reading": "とどけでび",
+          "romaji": "todokedebi",
+          "english": "Date of filing (today's date)",
+          "example": "令和8年 4月 6日",
+          "tip": "Write today's date in Wareki (令和) or Western year — check the box printed beside 年."
+        },
+        {
+          "japanese": "新しい住所・方書（マンション名・部屋番号）",
+          "reading": "あたらしいじゅうしょ・かたがき",
+          "romaji": "atarashii jusho / katagaki",
+          "english": "New address & building/apartment room number",
+          "example": "東京都世田谷区太子堂1-1-1 ○○マンション 302号室",
+          "tip": "Copy the exact chome-ban-go format from your lease; building name and room number go in 方書."
+        },
+        {
+          "japanese": "世帯主の氏名・続柄",
+          "reading": "せたいぬしのしめい・ぞくがら",
+          "romaji": "setainushi no shimei / zokugara",
+          "english": "Head of household name & relationship",
+          "example": "YAMADA HANAKO ／ 本人 (self) or 妻・夫 (spouse)",
+          "tip": "If living alone, you are the head of household (本人). If joining a spouse's household, write their name and your relationship (夫 husband / 妻 wife)."
+        },
+        {
+          "japanese": "氏名（アルファベット・フリガナ）",
+          "reading": "しめい（あるふぁべっと・ふりがな）",
+          "romaji": "shimei",
+          "english": "Full legal name (exactly as printed on Residence Card)",
+          "example": "YAMADA HANAKO （ヤマダ ハナコ）",
+          "tip": "Match your Residence Card character-for-character (ALL CAPS surname first, including middle names if printed on your card)."
+        },
+        {
+          "japanese": "生年月日",
+          "reading": "せいねんがっぴ",
+          "romaji": "seinengappi",
+          "english": "Date of birth",
+          "example": "平成4年 (1992) 7月 15日",
+          "tip": "Circle the printed era (昭 Showa / 平 Heisei / 令 Reiwa) or write the Western year if the form allows 西暦."
+        },
+        {
+          "japanese": "旧住所（これまでの住所）",
+          "reading": "きゅうじゅうしょ",
+          "romaji": "kyu-jusho",
+          "english": "Previous address (or previous country if arriving from abroad)",
+          "example": "神奈川県横浜市西区... (or アメリカ合衆国)",
+          "tip": "Moving within Japan: match your Tenshutsu-shomeisho (Moving-Out Certificate). Arriving from overseas: write the country name and bring your passport with landing stamp."
+        },
+        {
+          "japanese": "国籍・地域／在留資格／在留期間満了日",
+          "reading": "こくせき・ちいき／ざいりゅうしかく／ざいりゅうきかんまんりょうび",
+          "romaji": "kokuseki / zairyu shikaku / manryobi",
+          "english": "Nationality, status of residence & visa expiry date",
+          "example": "Copy directly from the front of your Residence Card",
+          "tip": "Staff will update the back of your Residence Card and your Maina Card IC chip at the same visit — bring your 4-digit Maina Card PIN."
+        }
+      ],
+      "citations": [
+        {
+          "url": "https://www.digital.go.jp/policies/moving_onestop_service",
+          "title": "Digital Agency: Online Moving-Out Notification (Hikkoshi Onestop Service)",
+          "authority_type": "national_gov",
+          "language": "ja"
+        },
+        {
+          "url": "https://www.moj.go.jp/isa/applications/procedures/nyuukokukanri10_00010.html",
+          "title": "Immigration Services Agency: Notification of Place of Residence After Moving",
+          "authority_type": "national_gov",
+          "language": "ja"
+        }
+      ]
+    },
+    {
+      "id": "tax-certificate",
+      "title": "Resident Tax & Payment Certificate Request",
+      "japanese_title": "課税・納税証明書 交付申請書",
+      "where_used": "Tax desk (税務課・課税課) at the city/ward where you lived on January 1 of the requested fiscal year (or convenience store printer with Maina Card).",
+      "related_guide_slug": "taxes-kakutei-shinkoku-banking-kanto",
+      "related_packet_slug": "getting-tax-certificates",
+      "fields": [
+        {
+          "japanese": "申請者（窓口に来た人）の住所・氏名・電話番号",
+          "reading": "しんせいしゃのじゅうしょ・しめい・でんわばんごう",
+          "romaji": "shinseisha no jusho / shimei / denwa bango",
+          "english": "Applicant's current address, name, and phone number",
+          "example": "YAMADA HANAKO · 090-0000-0000",
+          "tip": "Write your current address even if you lived in another ward on January 1."
+        },
+        {
+          "japanese": "必要な人（納税義務者）",
+          "reading": "ひつようなひと（のうぜいぎむしゃ）",
+          "romaji": "hitsuyo na hito (nozei gimusha)",
+          "english": "Person whose tax record is requested (Taxpayer)",
+          "example": "Check 本人と同じ (Same as applicant)",
+          "tip": "If requesting for yourself, simply check 'Same as applicant'. If requesting for a spouse, bring a signed Letter of Attorney (委任状)."
+        },
+        {
+          "japanese": "1月1日現在の住所",
+          "reading": "いちがつついたちげんざいのじゅうしょ",
+          "romaji": "ichigatsu tsuitachi genzai no jusho",
+          "english": "Address as of January 1 of the requested tax year",
+          "example": "東京都世田谷区...",
+          "tip": "Tax certificates are always issued by the municipality where your Juminhyo was registered on January 1 — NOT where you moved later in the year."
+        },
+        {
+          "japanese": "証明書の種類（課税証明書／非課税証明書／納税証明書）",
+          "reading": "しょうめいしょのしゅるい（かぜい／ひかぜい／のうぜい）",
+          "romaji": "kazei / hikazei / nozei shomeisho",
+          "english": "Certificate type: Tax Assessment (income) vs. Tax Payment (paid status)",
+          "example": "Check BOTH 課税（所得）証明書 AND 納税証明書",
+          "tip": "Immigration (PR / visa renewal) and mortgages require BOTH Kazei (shows income & tax assessed) and Nozei (proves you paid on time)."
+        },
+        {
+          "japanese": "必要な年度（令和○年度）",
+          "reading": "ひつようなねんど",
+          "romaji": "hitsuyo na nendo",
+          "english": "Fiscal year (Nendo) needed — NOTE: 1 year ahead of income year!",
+          "example": "令和8年度 (FY2026 certificate = 2025 calendar-year income)",
+          "tip": "Biggest trap on this form: FY2026 (令和8年度) certificates are released in June 2026 and report your 2025 income. For PR, request the latest 5 fiscal years (or 1-3 years for HSP)."
+        },
+        {
+          "japanese": "使用目的（提出先）",
+          "reading": "しようもくてき（ていしゅつさき）",
+          "romaji": "shiyo mokuteki (teishutsusaki)",
+          "english": "Purpose / where you will submit it",
+          "example": "在留期間更新 (Visa renewal) / 永住申請 (PR) / 住宅ローン (Mortgage)",
+          "tip": "Tell the clerk if it is for Immigration so they do not omit deduction details or payment status."
+        },
+        {
+          "japanese": "必要通数",
+          "reading": "ひつようつうすう",
+          "romaji": "hitsuyo tsusu",
+          "english": "Number of copies needed per fiscal year",
+          "example": "各 1 通 (1 copy each — typically ¥200-¥300 per sheet)",
+          "tip": "Convenience store kiosks (with a Maina Card) usually only print the most recent fiscal year; go to city hall for multi-year PR bundles."
+        }
+      ],
+      "citations": [
+        {
+          "url": "https://www.soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/czaisei_seido/150790_06.html",
+          "title": "Ministry of Internal Affairs and Communications: Individual Resident Tax (Juminzei)",
+          "authority_type": "national_gov",
+          "language": "ja"
+        },
+        {
+          "url": "https://www.city.kawasaki.jp/230/page/0000168441.html",
+          "title": "Kawasaki City: Individual Resident Tax and Tax Certificates",
+          "authority_type": "municipal_gov",
+          "language": "ja"
+        }
+      ]
+    },
+    {
+      "id": "mental-health-support",
+      "title": "10% Psychiatric Copay & Mental Disability Certificate",
+      "japanese_title": "自立支援医療（精神通院）・精神障害者保健福祉手帳 申請書",
+      "where_used": "Disability Welfare desk (障害福祉課) at your local ward office or city hall.",
+      "related_guide_slug": "disability-certificate-mental-health-benefits-kanto",
+      "related_packet_slug": "applying-mental-health-support-disability-certificate",
+      "fields": [
+        {
+          "japanese": "申請区分（新規・再認定／更新・変更）",
+          "reading": "しんせいくぶん（しんき・こうしん・へんこう）",
+          "romaji": "shinsei kubun (shinki / koshin / henko)",
+          "english": "Application type: New / Renewal / Change of clinic or pharmacy",
+          "example": "Circle 新規 (New) — or check 同時申請 if filing both together",
+          "tip": "You can apply for 10% copay (Jiritsu Shien Iryo) immediately with NO 6-month wait; the Disability Certificate (Techo) requires 6 months since first psychiatric visit."
+        },
+        {
+          "japanese": "受診者（本人）氏名・生年月日・住所",
+          "reading": "じゅしんしゃしめい・せいねんがっぴ・じゅうしょ",
+          "romaji": "jushinsha shimei / seinengappi / jusho",
+          "english": "Patient's legal name, birth date, and registered address",
+          "example": "YAMADA HANAKO · 平成4年 7月 15日",
+          "tip": "Match your health insurance card and Juminhyo address exactly."
+        },
+        {
+          "japanese": "加入している医療保険（保険者名・記号・番号）",
+          "reading": "かにゅうしているいりょうほけん",
+          "romaji": "kanyu shite iru iryo hoken",
+          "english": "Health insurance details (insurer name, symbol & number)",
+          "example": "Copy from your Health Insurance Card or Qualification Confirmation Notice",
+          "tip": "Monthly out-of-pocket caps (¥2,500 / ¥5,000 / ¥10,000 / ¥20,000) are calculated using your same-insurance 'household' resident tax."
+        },
+        {
+          "japanese": "指定自立支援医療機関（病院・診療所名）",
+          "reading": "していじりつしえんいりょうきかん（びょういん・しんりょうじょ）",
+          "romaji": "shitei jiritsu shien iryo kikan (clinic)",
+          "english": "Designated psychiatric clinic (1 clinic locked in)",
+          "example": "○○メンタルクリニック（東京都世田谷区...）",
+          "tip": "The 10% copay ONLY applies at the single clinic and single pharmacy you name here — confirm they accept 自立支援医療 before filing."
+        },
+        {
+          "japanese": "指定自立支援医療機関（薬局名）",
+          "reading": "していじりつしえんいりょうきかん（やっきょく）",
+          "romaji": "shitei jiritsu shien iryo kikan (pharmacy)",
+          "english": "Designated dispensing pharmacy (1 pharmacy locked in)",
+          "example": "○○調剤薬局（クリニック隣接）",
+          "tip": "If you take Concerta, make sure this named pharmacy is ALSO a Concerta-registered pharmacy (登録薬局)."
+        },
+        {
+          "japanese": "所得区分・重度かつ継続の確認欄",
+          "reading": "しょとくくぶん・じゅうどかつけいぞく",
+          "romaji": "shotoku kubun / judo katsu keizoku",
+          "english": "Income bracket & 'Severe and Continuous' monthly cap check",
+          "example": "Check the doctor's sealed Shindansho (診断書) box",
+          "tip": "High-income households (resident tax >=¥235,000) still qualify for the 10% copay and ¥20,000/mo cap if the psychiatrist checks 重度かつ継続."
+        },
+        {
+          "japanese": "手帳の様式（カード型／紙型）と顔写真",
+          "reading": "てちょうのようしき（かーどがた／かみがた）",
+          "romaji": "techo no yoshiki (card vs. paper booklet)",
+          "english": "Disability Certificate format (plastic card vs. paper) + 4x3 cm photo",
+          "example": "Circle カード型 (Card type — easiest to carry and register in Mirairo ID)",
+          "tip": "Valid for 2 years (Jiritsu Shien Iryo renews yearly; diagnostic certificate needed every 2 years). Filing both together (同時申請) saves paying for two doctor certificates."
+        }
+      ],
+      "citations": [
+        {
+          "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/hukushi_kaigo/shougaishahukushi/jiritsu/index.html",
+          "title": "MHLW: Self-Support Medical Care (Jiritsu Shien Iryo — 10% Psychiatric Copay & Monthly Caps)",
+          "authority_type": "national_gov",
+          "language": "ja"
+        },
+        {
+          "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/hukushi_kaigo/shougaishahukushi/techou.html",
+          "title": "MHLW: Official Guide to Disability Certificates (Seishin Shogaisha Hoken Fukushi Techo)",
+          "authority_type": "national_gov",
+          "language": "ja"
+        }
+      ]
+    },
+    {
+      "id": "visa-extension",
+      "title": "Application for Extension of Period of Stay",
+      "japanese_title": "在留期間更新許可申請書",
+      "where_used": "Regional Immigration Services Bureau (e.g. Tokyo / Shinagawa, Yokohama, Saitama, Chiba) or ISA Online Residence System, from 3 months before expiry.",
+      "related_guide_slug": "visa-renewal-change-status-switching-jobs-kanto",
+      "related_packet_slug": "visa-renewal-job-change",
+      "fields": [
+        {
+          "japanese": "1 国籍・地域 ／ 2 生年月日",
+          "reading": "こくせき・ちいき ／ せいねんがっぴ",
+          "romaji": "kokuseki / seinengappi",
+          "english": "Nationality/Region & Date of birth (YYYY / MM / DD)",
+          "example": "USA ／ 1992 年 07 月 15 日",
+          "tip": "ISA forms use Western years (西暦) — match your passport and Residence Card exactly."
+        },
+        {
+          "japanese": "3 氏名（Family name / Given name）",
+          "reading": "しめい",
+          "romaji": "shimei",
+          "english": "Full legal name in passport order",
+          "example": "YAMADA HANAKO",
+          "tip": "Include your middle name exactly as it appears in the machine-readable zone of your passport."
+        },
+        {
+          "japanese": "8 住居地・電話番号",
+          "reading": "じゅうきょち・でんわばんごう",
+          "romaji": "jukyochi / denwa bango",
+          "english": "Registered Japan address & reachable phone number",
+          "example": "Exact address printed on your Residence Card",
+          "tip": "If you moved recently, update your address at city hall first before filing at Immigration."
+        },
+        {
+          "japanese": "9 旅券番号・有効期限 ／ 10 現に有する在留資格・期間・満了日",
+          "reading": "りょけんばんごう ／ げんにゆうするざいりゅうしかく",
+          "romaji": "ryoken bango / genni yusuru zairyu shikaku",
+          "english": "Passport number & expiry / Current visa status, length & expiry date",
+          "example": "技術・人文知識・国際業務 · 3年 · 2026-09-30",
+          "tip": "Copy the exact Japanese visa name from the front of your Residence Card."
+        },
+        {
+          "japanese": "11 在留カード番号",
+          "reading": "ざいりゅうかーどばんごう",
+          "romaji": "zairyu kado bango",
+          "english": "12-character Residence Card number (2 letters + 8 digits + 2 letters)",
+          "example": "AB12345678CD",
+          "tip": "Located at the top-right corner of your Residence Card — this is NOT your Maina Card number."
+        },
+        {
+          "japanese": "12 希望する在留期間",
+          "reading": "きぼうするざいりゅうきかん",
+          "romaji": "kibo suru zairyu kikan",
+          "english": "Desired period of stay",
+          "example": "5年 (5 years)",
+          "tip": "Always write 5年 (or 3年) if you plan to apply for Permanent Residency later; ISA decides the actual granted length."
+        },
+        {
+          "japanese": "13 更新の理由",
+          "reading": "こうしんのりゆう",
+          "romaji": "koshin no riyu",
+          "english": "Reason for extension (concise 1-line summary)",
+          "example": "現在の会社で引き続き就労するため (To continue employment at current company)",
+          "tip": "Keep it factual and consistent with your employer's Part 2 ('For Organization') pages."
+        },
+        {
+          "japanese": "14 犯罪を理由とする処分を受けたことの有無",
+          "reading": "はんざいをりゆうとするしょぶんをうけたことのうむ",
+          "romaji": "hanzai shobun no umu",
+          "english": "Any criminal record (in Japan or abroad)?",
+          "example": "Check 無 (No) if none; disclose honestly if applicable",
+          "tip": "Minor administrative parking/traffic blue tickets are not criminal convictions, but serious offenses or red tickets must be verified carefully."
+        },
+        {
+          "japanese": "15 所属機関等作成用（別紙 1・2）",
+          "reading": "しょぞくきかんとうさくせいよう",
+          "romaji": "shozoku kikan to sakuseiyo",
+          "english": "Employer / Organization section (Pages 4-5)",
+          "example": "Completed and signed/stamped by your company HR",
+          "tip": "Hand these pages to HR early (2-4 weeks before filing) so you can submit smoothly once the 3-month window opens."
+        }
+      ],
+      "citations": [
+        {
+          "url": "https://www.moj.go.jp/isa/applications/procedures/16-3.html",
+          "title": "Immigration Services Agency: Application for Extension of Period of Stay (Procedure 16-3)",
+          "authority_type": "national_gov",
+          "language": "ja"
+        },
+        {
+          "url": "https://www.moj.go.jp/isa/applications/online/onlineshinsei.html",
+          "title": "Immigration Services Agency: Online Residence Application System",
+          "authority_type": "national_gov",
+          "language": "ja"
+        }
+      ]
+    },
+    {
+      "id": "furusato-one-stop",
+      "title": "Furusato Nozei One-Stop Exception Application",
+      "japanese_title": "寄附金税額控除に係る申告特例申請書（ワンストップ特例）",
+      "where_used": "Mailed to each municipality you donated to (must arrive by January 10 of the following year) or filed online via supported Maina Card apps.",
+      "related_guide_slug": "furusato-nozei-medical-deductions-gift-tax-kanto",
+      "related_packet_slug": "filing-kakutei-shinkoku",
+      "fields": [
+        {
+          "japanese": "提出先（○○市長・町長・村長 殿）",
+          "reading": "ていしゅつさき",
+          "romaji": "teishutsusaki",
+          "english": "Recipient municipality (usually pre-printed)",
+          "example": "Pre-printed on the form sent by the town you donated to",
+          "tip": "You must submit ONE form per individual donation — even if you donated twice to the same town."
+        },
+        {
+          "japanese": "住所・氏名・フリガナ・電話番号",
+          "reading": "じゅうしょ・しめい・ふりがな・でんわばんごう",
+          "romaji": "jusho / shimei / furigana / denwa bango",
+          "english": "Registered address (as of Jan 1 next year), legal name & phone",
+          "example": "Match your Juminhyo / Maina Card exactly",
+          "tip": "If you move between donating and January 1, you must send a Change Notification (変更届出書) to every town by January 10."
+        },
+        {
+          "japanese": "生年月日・性別",
+          "reading": "せいねんがっぴ・せいべつ",
+          "romaji": "seinengappi / seibetsu",
+          "english": "Date of birth (Wareki era circle) & sex",
+          "example": "平 4年 7月 15日",
+          "tip": "Use the Wareki converter above if the form only shows 明治・大正・昭和・平成・令和 boxes."
+        },
+        {
+          "japanese": "12桁の番号欄（用紙上部の本人確認欄）",
+          "reading": "じゅうにけたのばんごうらん",
+          "romaji": "juni-keta no bango ran",
+          "english": "12-digit resident ID box + Maina Card photocopy attachment",
+          "example": "Fill directly on the paper form at home; attach front & back copies of your Maina Card",
+          "tip": "Never type your 12-digit ID into third-party websites. If you have a Maina Card, many towns let you complete One-Stop online via smartphone NFC instead of mailing paper copies."
+        },
+        {
+          "japanese": "寄附年月日・寄附金額",
+          "reading": "きふねんがっぴ・きふきんがく",
+          "romaji": "kifu nengappi / kifu kingaku",
+          "english": "Donation date & yen amount",
+          "example": "令和8年 11月 20日 ／ 30,000円",
+          "tip": "Verify pre-printed figures against your Donation Receipt Certificate (寄附金受領証明書)."
+        },
+        {
+          "japanese": "特例適用チェック欄（2つのチェックボックス）",
+          "reading": "とくれいてきようちぇっくらん",
+          "romaji": "tokurei tekiyo check ran",
+          "english": "Two mandatory eligibility checkboxes at the bottom",
+          "example": "Check BOTH boxes: (1) No Kakutei Shinkoku required, (2) <=5 municipalities this year",
+          "tip": "Leaving either checkbox blank invalidates the form! If you later file a Kakutei Shinkoku tax return (e.g. for medical deductions or side income), ALL One-Stop forms are voided and you must re-enter every donation on your tax return."
+        }
+      ],
+      "citations": [
+        {
+          "url": "https://www.soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/czaisei_seido/furusato/about/",
+          "title": "Ministry of Internal Affairs and Communications (MIC): Furusato Nozei Official Portal",
+          "authority_type": "national_gov",
+          "language": "ja"
+        }
+      ]
+    }
+  ]
+}

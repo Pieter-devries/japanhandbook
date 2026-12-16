@@ -1,0 +1,79 @@
+{
+  "slug": "applying-mental-health-support-disability-certificate",
+  "title": "Applying for 10% mental health copay & Disability Certificate",
+  "japanese_title": "自立支援医療（精神通院）・精神障害者保健福祉手帳の申請",
+  "where_to_go": "Your ward or city hall — Disability Welfare Desk (障害福祉課 / 障がい福祉課)",
+  "deadline": "10% copay (Jiritsu Shien Iryo): apply anytime after starting care (renew yearly starting 3 months before expiry). Mental Disability Certificate: apply >= 6 months after your first clinic visit (renew every 2 years starting 3 months before expiry).",
+  "typical_fee": "City hall filing is free; psychiatrist's official diagnosis certificate (診断書) costs roughly ¥5,000–¥10,000 out of pocket (apply for both together — 同時申請 — to pay only once).",
+  "estimated_time": "20–40 minutes at City Hall; 10% copay takes effect from filing receipt date, while Disability Certificate screening takes 1.5–3 months.",
+  "what_to_bring": [
+    "Residence Card (在留カード) and Health Insurance Card / Maina Card",
+    "Official municipal doctor's diagnosis certificate (診断書) completed by your psychiatrist on your city hall's exact form (NOT a generic clinic note)",
+    "Exact name and address of BOTH your designated psychiatric clinic (指定医療機関) AND your designated dispensing pharmacy (指定薬局)",
+    "1 ID photo (4cm × 3cm, taken within 1 year) — include a photo even if optional, because a photo is required for JR 50% fare discounts and plastic card format",
+    "Previous year's Resident Tax Certificate (課税証明書) ONLY if you moved to your current city after January 1 (used to calculate your monthly copay ceiling)",
+    "Your current Jiritsu Shien Iryo certificate or old Disability Certificate if renewing or requesting the JR Class 1 / Class 2 stamp (第一種・第二種)"
+  ],
+  "steps": [
+    "Visit your ward or city hall Disability Welfare desk (障害福祉課) FIRST (or download their exact PDF) to pick up the official blank diagnosis certificate form before asking your doctor to write anything.",
+    "Confirm with your psychiatrist AND regular dispensing pharmacy that both are registered designated providers (指定医療機関 / 指定薬局) for Jiritsu Shien Iryo.",
+    "If at least 6 months have passed since your first clinic visit (初診日), ask your psychiatrist to complete the single combined certificate for Simultaneous Application (同時申請) covering BOTH the 10% copay and the Mental Disability Certificate.",
+    "Submit the signed medical form, ID photo (4cm × 3cm), and application at your city hall Disability Welfare desk; ask whether a wallet-sized plastic card is available and confirm the JR Class 1 / Class 2 stamp (第一種・第二種) will be included.",
+    "Take your stamped filing receipt copy (申請書控え) straight to your designated clinic and pharmacy—your 10% copay applies from the filing date while you wait for the official certificate.",
+    "Set calendar reminders 3 months before your 1-year Jiritsu Shien Iryo expiry and 2-year Mental Disability Certificate expiry so your benefits never lapse."
+  ],
+  "counter_phrases": [
+    {
+      "situation": "Picking up the exact official forms before visiting your doctor",
+      "japanese": "自立支援医療（精神通院）と精神障害者保健福祉手帳の申請書と、医師に渡す診断書様式をください。",
+      "reading": "じりつしえんいりょう（せいしんつういん）とせいしんしょうがいしゃほけんふくしてちょうのしんせいしょと、いしにわたすしんだんしょようしきをください。",
+      "romaji": "Jiritsu shien iryo (seishin tsuin) to seishin shogaisha hoken fukushi techo no shinseisho to, ishi ni watasu shindansho yoshiki wo kudasai."
+    },
+    {
+      "situation": "Asking your psychiatrist for Simultaneous Application (1 form instead of 2)",
+      "japanese": "自立支援医療と精神障害者保健福祉手帳を同時申請したいので、手帳用の診断書1通で作成していただけますか。",
+      "reading": "じりつしえんいりょうとせいしんしょうがいしゃほけんふくしてちょうをどうじしんせいしたいので、てちょうようのしんだんしょいっつうでさくせいしていただけますか。",
+      "romaji": "Jiritsu shien iryo to seishin shogaisha hoken fukushi techo wo doji shinsei shitai node, techo-yo no shindansho ittsu de sakusei shite itadakemasu ka."
+    },
+    {
+      "situation": "Requesting plastic card format & JR Class 1/2 transit discount stamp at City Hall",
+      "japanese": "カード形式での発行は可能ですか。また、JRの運賃割引に使う第一種・第二種の記載もお願いします。",
+      "reading": "かーどけいしきでのはっこうはかのうですか。また、じぇいあーるのうんちんわりびきにつかうだいいっしゅ・だいにしゅのきさいもおねがいします。",
+      "romaji": "Kado keishiki de no hakko wa kano desu ka. Mata, JR no unchin waribiki ni tsukau dai-isshu / dai-nishu no kisai mo onegai shimasu."
+    },
+    {
+      "situation": "Asking your pharmacy if they are a registered Jiritsu Shien & Concerta pharmacy",
+      "japanese": "こちらの薬局は自立支援医療の指定薬局ですか。また、コンサータの登録薬局でしょうか。",
+      "reading": "こちらのやっきょくはじりつしえんいりょうのしていやっきょくですか。また、こんさーたのとうろくやっきょくでしょうか。",
+      "romaji": "Kochira no yakkyoku wa jiritsu shien iryo no shitei yakkyoku desu ka. Mata, Konsata no toroku yakkyoku desho ka."
+    }
+  ],
+  "watch_out": [
+    "Never switch pharmacies without updating City Hall first: Your 10% Jiritsu Shien Iryo copay works ONLY at the exact clinic and pharmacy printed on your certificate—if you move or switch pharmacies, file a provider-change form at City Hall before filling your next prescription.",
+    "Always include a photo on your Mental Disability Certificate: Without a photo and the municipal Class 1 / Class 2 stamp (第一種・第二種), JR Group stations will not apply the 50% disability fare discount.",
+    "Bring your filing receipt copy (控え) to your next clinic visit: You do not have to wait 2 months for the official certificate to arrive before receiving the 10% copay—show the stamped city-hall receipt at your clinic and pharmacy.",
+    "Do not worry about employer HR or visa renewals: Applying for these programs does NOT notify your employer, and you can claim the ¥270,000/¥400,000 tax deduction privately on Kakutei Shinkoku if you prefer."
+  ],
+  "related_guide_slug": "disability-certificate-mental-health-benefits-kanto",
+  "citations": [
+    {
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/hukushi_kaigo/shougaishahukushi/jiritsu/index.html",
+      "title": "MHLW: Self-Support Medical Care (Jiritsu Shien Iryo)",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/hukushi_kaigo/shougaishahukushi/techou.html",
+      "title": "MHLW: Disability Certificates (Shogaisha Techo) Official Guide",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.fukushi.metro.tokyo.lg.jp/shougai/",
+      "title": "Tokyo Bureau of Social Welfare: Disability Support & Certificates",
+      "authority_type": "prefectural_gov",
+      "language": "ja"
+    }
+  ],
+  "last_verified_at": "2026-12-11"
+}

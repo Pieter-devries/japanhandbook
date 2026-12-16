@@ -1,0 +1,85 @@
+{
+  "slug": "registering-newborn-baby",
+  "title": "Registering a newborn baby (Ward Office + 30-Day Visa)",
+  "japanese_title": "出生届・児童手当・在留資格取得の手続き",
+  "where_to_go": "Part 1: Ward/City Hall — Family Registry (戸籍課) & Child Support (子育て支援課). Part 2: Regional Immigration Bureau (出入国在留管理局)",
+  "deadline": "Birth Notice within 14 days (counting the birth date as Day 1); Child Allowance within 15 days; Immigration Status Acquisition within 30 days of birth",
+  "typical_fee": "Free for Birth Notice, Child Allowance, and Immigration Status Acquisition (¥350 per Birth Acceptance Certificate; ¥200–¥300 per Juminhyo)",
+  "estimated_time": "60–90 minutes at Ward Office; 1–3 hours at Regional Immigration Bureau",
+  "what_to_bring": [
+    "Hospital-signed Birth Notification Form (出生届 — right half completed and stamped by the delivering doctor or midwife)",
+    "Mother and Child Health Handbook (母子健康手帳)",
+    "Both parents' Residence Cards (在留カード), Passports, and My Number Cards",
+    "Bank book or cash card of the higher-earning parent (for Child Allowance 児童手当 direct deposit)",
+    "Health insurance card or Eligibility Confirmation Certificate of the parent adding the baby (if enrolling in company Shakai Hoken, contact HR separately too)",
+    "For the Immigration visit within 30 days: Certificate of Acceptance of Birth Notification (出生届受理証明書), full household Juminhyo (世帯全員の住民票), parent's employment & tax certificates (在職証明書・課税証明書・納税証明書), and completed Application for Acquisition of Status of Residence (在留資格取得許可申請書)"
+  ],
+  "steps": [
+    "Within 14 days of birth, take the hospital-signed Birth Notification (出生届) and Boshi Techo to the ward office Family Registry counter (戸籍課).",
+    "Immediately request 2 copies of the Certificate of Acceptance of Birth Notification (出生届受理証明書) — you need one for Immigration and one for your embassy/passport application.",
+    "Walk to the Child Support counter (子育て支援課) on the same day to apply for Child Allowance (児童手当) and your municipality's free Child Medical Expense Subsidy Card (子ども医療費助成医療証).",
+    "Request a full household Juminhyo (住民票の写し — 世帯全員) showing the newborn once the birth is entered (some wards issue it same-day; others take 1–2 business days).",
+    "Enroll the baby in health insurance: go to the National Health Insurance desk if you are on NHI, or submit the Birth Acceptance Certificate to your employer's HR if you are on Shakai Hoken.",
+    "Within 30 days of birth (if neither parent is Japanese and the baby will stay over 60 days), visit the Regional Immigration Bureau to file the Application for Acquisition of Status of Residence (在留資格取得許可申請) — you do NOT need the baby's foreign passport yet to file."
+  ],
+  "counter_phrases": [
+    {
+      "situation": "Submitting the Birth Notification at Ward Office",
+      "japanese": "出生届を出したいです。出生届受理証明書も二通お願いします。",
+      "reading": "しゅっしょうとどけをだしたいです。しゅっしょうとどけじゅりしょうめいしょもにつうおねがいします。",
+      "romaji": "Shussho todoke wo dashitai desu. Shussho todoke juri shomeisho mo nitsu onegai shimasu."
+    },
+    {
+      "situation": "Applying for Child Allowance and Child Medical Card right after",
+      "japanese": "児童手当と子どもの医療証の申請も今日手続きできますか。",
+      "reading": "じどうてあてとこどものいりょうしょうのしんせいもきょうてつづきできますか。",
+      "romaji": "Jido teate to kodomo no iryosho no shinsei mo kyo tetsuzuki dekimasu ka."
+    },
+    {
+      "situation": "Requesting the full household Juminhyo for Immigration",
+      "japanese": "入管の手続き用に、赤ちゃんを含めた世帯全員の住民票をください。",
+      "reading": "にゅうかんのてつづきように、あかちゃんをふくめたせたいぜんいんのじゅうみんひょうをください。",
+      "romaji": "Nyukan no tetsuzuki-yo ni, akachan wo fukumeta setai zen'in no juminhyo wo kudasai."
+    },
+    {
+      "situation": "At Regional Immigration Bureau for the 30-day baby visa",
+      "japanese": "日本で生まれた子どもの在留資格取得許可を申請したいです。",
+      "reading": "にほんでうまれたこどものざいりゅうしかくしゅとくきょかをしんせいしたいです。",
+      "romaji": "Nihon de umareta kodomo no zairyu shikaku shutoku kyoka wo shinsei shitai desu."
+    }
+  ],
+  "watch_out": [
+    "Never wait for the baby's passport before visiting Immigration: Foreign embassies often take 4–8 weeks to issue a passport, but Immigration's 30-day deadline is strict. File on time without the passport and explain the passport is pending.",
+    "Day 1 is the day of birth: If your baby is born on the 1st of the month, the 14-day Birth Notice deadline is the 14th (extended to the next business day only if the 14th falls on a weekend or holiday).",
+    "Do not miss the 15-day Child Allowance window: Applying within 15 days of birth guarantees payment starting the next month; filing late forfeits missed months permanently.",
+    "Check Tokyo 018 Support and local baby gifts: Tokyo residents can also claim ¥5,000/month under Tokyo's 018 Support program, and most Kanto wards offer pregnancy/birth support grants once you register."
+  ],
+  "related_guide_slug": "registering-newborn-baby-30-day-visa-kanto",
+  "citations": [
+    {
+      "url": "https://www.moj.go.jp/isa/applications/procedures/16-10.html",
+      "title": "Immigration Services Agency: Acquisition of Status of Residence for Newborn Foreign Children (30-Day Rule)",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.cfa.go.jp/policies/kokoseido/jidouteate/",
+      "title": "Children and Families Agency: Child Allowance (Jido Teate) Application Rules",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.fukushi.metro.tokyo.lg.jp/kodomo/kosodate/018",
+      "title": "Tokyo Metropolitan Government: 018 Support Program for Children Aged 0–18",
+      "authority_type": "prefectural_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.city.setagaya.lg.jp/kurashi/kosekijuumin/11531.html",
+      "title": "Setagaya City: Birth Registration & Resident Record Procedures",
+      "authority_type": "municipal_gov",
+      "language": "ja"
+    }
+  ],
+  "last_verified_at": "2026-12-10"
+}

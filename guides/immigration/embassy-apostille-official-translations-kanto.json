@@ -1,0 +1,141 @@
+{
+  "slug": "embassy-apostille-official-translations-kanto",
+  "title": "Apostilles, Official Seal Authentication, Notaries & Certified Translations in Kanto",
+  "summary": "How to legalize Japanese documents for overseas use through MOFA Apostille or official seal authentication (koin kakunin), use Tokyo and Kanagawa notary one-stop services (kosho yakuba), and prepare accepted translations for marriages, births, and visas.",
+  "category": "immigration",
+  "region": "kanto",
+  "scope": {
+    "country": "JP",
+    "regions": [
+      "kanto"
+    ],
+    "prefectures": [
+      "tokyo",
+      "kanagawa",
+      "saitama",
+      "chiba"
+    ],
+    "municipalities": [
+      "chiyoda-ku",
+      "minato-ku",
+      "yokohama-shi",
+      "saitama-shi"
+    ],
+    "resident_types": [
+      "work_visa",
+      "permanent_resident",
+      "spouse_visa",
+      "student_visa",
+      "long_term_resident"
+    ],
+    "life_stages": [
+      "arrival",
+      "year_2_to_20",
+      "family",
+      "life_transition"
+    ]
+  },
+  "topics": [
+    "apostille",
+    "notary",
+    "translations",
+    "embassy",
+    "authentication",
+    "immigration"
+  ],
+  "japanese_terms": [
+    {
+      "kanji": "アポスティーユ",
+      "reading": "あぽすてぃーゆ",
+      "romaji": "aposutiyu (Apostille)",
+      "english": "Hague Apostille authentication",
+      "search_query": "外務省 アポスティーユ 申請 必要書類 予約",
+      "counter_phrase": "海外提出用の公文書にアポスティーユを取得したいです。",
+      "counter_phrase_english": "I would like to obtain an Apostille for an official document to be submitted overseas."
+    },
+    {
+      "kanji": "公印確認",
+      "reading": "こういんかくにん",
+      "romaji": "koin kakunin",
+      "english": "Official seal verification",
+      "search_query": "外務省 公印確認 アポスティーユ 違い 領事認証",
+      "counter_phrase": "ハーグ条約非締約国へ提出するため、公印確認を申請したいです。",
+      "counter_phrase_english": "I would like to apply for official seal verification to submit this document to a non-Hague Convention country."
+    },
+    {
+      "kanji": "公証役場・ワンストップサービス",
+      "reading": "こうしょうやくば・わんすとっぷさーびす",
+      "romaji": "kosho yakuba / one-stop service",
+      "english": "Notary office one-stop authentication service",
+      "search_query": "東京 公証役場 ワンストップサービス アポスティーユ",
+      "counter_phrase": "私文書の認証とアポスティーユをワンストップサービスでお願いできますか。",
+      "counter_phrase_english": "Can I get private document notarization and an Apostille together through the one-stop service?"
+    },
+    {
+      "kanji": "公証人押印証明",
+      "reading": "こうしょうにんおういんしょうめい",
+      "romaji": "koshonin oin shomei",
+      "english": "Certification of notary seal",
+      "search_query": "法務局 公証人押印証明 外国文認証",
+      "counter_phrase": "公証人の認証を受けた書類に法務局長の押印証明が必要です。",
+      "counter_phrase_english": "I need the Legal Affairs Bureau director's seal certification on this notarized document."
+    },
+    {
+      "kanji": "翻訳者署名・翻訳証明書",
+      "reading": "ほんやくしゃしょめい・ほんやくしょうめいしょ",
+      "romaji": "honyakusha shomei / honyaku shomeisho",
+      "english": "Translator signature and certificate of translation",
+      "search_query": "婚姻届 ビザ 外国語書類 翻訳 記載事項",
+      "counter_phrase": "翻訳文に翻訳者の氏名と住所を記載して提出すればよろしいでしょうか。",
+      "counter_phrase_english": "Is it sufficient to submit the translation with the translator's name and address written on it?"
+    }
+  ],
+  "sections": {
+    "national_framework": "When you submit a Japanese public document—such as a Family Register (koseki tohon), Certificate of Acceptance of Marriage or Birth (juri shomeisho), or police clearance—to a foreign government, embassy, or overseas university, you must usually authenticate it through the Ministry of Foreign Affairs (MOFA). Which stamp you need depends on the destination country: if the country is a member of the Hague Apostille Convention, request an Apostille (free from MOFA), which skips the embassy legalization step; if the country is NOT a Hague member, request Official Seal Authentication (koin kakunin, also free from MOFA) and then bring the stamped document to that country's embassy or consulate in Japan for consular legalization. Public documents must be originals issued within the past 3 months with an official wet seal (convenience-store printouts are NOT accepted). Private documents—such as translated certificates, diplomas, or powers of attorney—cannot go directly to MOFA; they must first be notarized at a Japanese Notary Office (kosho yakuba) and verified by the Legal Affairs Bureau. For documents submitted inside Japan (ward offices and Immigration), self-translations or third-party translations are widely accepted without notarization as long as the translator signs their full name, date, and address—though foreign embassies often insist on a professional or sworn translator.",
+    "local_lookup_playbook": "Confirm with the receiving country or embassy whether it accepts a Hague Apostille or requires koin kakunin plus consular legalization before ordering certificates. In Tokyo and Kanagawa, search \"東京都 公証役場 ワンストップ\" or \"神奈川県 公証役場 ワンストップ\" when legalizing private documents or translations, because notary offices in Tokyo and Kanagawa offer MOFA's One-Stop Service that completes notarization, Legal Affairs Bureau verification, and Apostille in a single visit. For public documents sent directly to MOFA in Kasumigaseki (Tokyo), note that counter visits require advance online booking and documents are normally returned by mail.",
+    "worked_examples": [
+      {
+        "municipality": "Tokyo (Kasumigaseki MOFA & Central Tokyo Notary Offices)",
+        "details": "For an original ward-office marriage or birth certificate (juri shomeisho), mail it directly to MOFA Tokyo (Chiyoda-ku) with a pre-addressed trackable return envelope (such as Letter Pack) and the free application form, or book an online counter slot. For private documents like a translated diploma or corporate power of attorney, visit a central Tokyo notary office (such as Marunouchi, Shibuya, or Shinjuku) using the One-Stop Service to get notarization and Apostille together on the same day."
+      },
+      {
+        "municipality": "Yokohama-shi (Kanagawa) & Saitama / Chiba",
+        "details": "Kanagawa notary offices (including Yokohama) also participate in the MOFA One-Stop Service for private documents, saving a separate trip into central Tokyo. Residents in Saitama and Chiba—where notary one-stop Apostille is not available at local notary desks—can either use a Tokyo notary office or mail notarized documents after obtaining Legal Affairs Bureau verification."
+      }
+    ],
+    "common_traps": [
+      "Submitting convenience-store printouts to MOFA: Resident Certificates and Family Registers printed at a convenience-store kiosk lack the municipal mayor's physical wet seal and are automatically rejected by MOFA—always request an original counter-issued paper certificate at your city or ward office.",
+      "Waiting past the 3-month freshness window: MOFA only authenticates Japanese public certificates issued within the past 3 months, so do not order certificates too early before an overseas filing deadline.",
+      "Requesting an Apostille for a non-Hague country (or vice versa): Always verify your destination country on MOFA's official Hague Convention list first—getting the wrong certification forces you to re-order original certificates and start over.",
+      "Assuming Japanese ward offices require expensive sworn translations: For most Japanese ward-office marriage or birth filings and Immigration packets, a clear, accurate Japanese translation signed with the translator's name and address is accepted; confirm with your local counter before paying for a notarized translation."
+    ],
+    "body_markdown": "### Document Legalization & Translation Checklist (Kanto)\n1. **Confirm destination requirements**: Ask the receiving embassy, foreign city hall, or overseas agency whether it requires an Apostille (Hague member country) or Official Seal Authentication (koin kakunin) plus consular legalization.\n2. **Get fresh counter-issued originals**: Obtain paper certificates directly from your Kanto city or ward office counter (issued within the past 3 months, never convenience-store printouts).\n3. **For Japanese public documents**: Submit directly to MOFA Tokyo by mail (with a trackable return envelope like Letter Pack) or by pre-booked online counter appointment—MOFA's authentication fee is free.\n4. **For private documents or certified translations**: Book an appointment at a Tokyo or Kanagawa Notary Office (kosho yakuba) offering the One-Stop Service so notarization, Legal Affairs Bureau verification, and Apostille happen in one visit.\n5. **For documents filed inside Japan**: Prepare a complete Japanese translation with the translator's printed name, signature, and address, and ask your ward office or Immigration counter to check formatting before your deadline."
+  },
+  "citations": [
+    {
+      "url": "https://www.mofa.go.jp/ca/cs/page22e_000416.html",
+      "title": "Ministry of Foreign Affairs (MOFA): Certification (Apostille and Official Seal Authentication)",
+      "authority_type": "national_gov",
+      "language": "en"
+    },
+    {
+      "url": "https://www.mofa.go.jp/mofaj/toko/todoke/shomei/",
+      "title": "Ministry of Foreign Affairs (MOFA): Apostille, Koin Kakunin & One-Stop Notary Service Guide",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.moj.go.jp/MINJI/minji30.html",
+      "title": "Ministry of Justice: Overview of Japan's Notary Public (Kosho) System",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.moj.go.jp/EN/MINJI/koushou.html",
+      "title": "Ministry of Justice (MOJ): Civil Affairs Bureau — Notary & Authentication Information (English)",
+      "authority_type": "national_gov",
+      "language": "en"
+    }
+  ],
+  "last_verified_at": "2026-12-10"
+}

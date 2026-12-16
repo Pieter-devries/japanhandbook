@@ -1,0 +1,140 @@
+{
+  "slug": "registering-newborn-baby-30-day-visa-kanto",
+  "title": "Registering a Newborn Baby & the 30-Day Immigration Deadline in Kanto",
+  "summary": "The exact post-birth timeline for foreign and international-couple parents in Kanto: 14-day ward birth registration (shussho todoke), 15-day Child Allowance, health insurance enrollment, and the critical 30-day newborn visa filing.",
+  "category": "family",
+  "region": "kanto",
+  "scope": {
+    "country": "JP",
+    "regions": [
+      "kanto"
+    ],
+    "prefectures": [
+      "tokyo",
+      "kanagawa",
+      "saitama",
+      "chiba"
+    ],
+    "municipalities": [
+      "setagaya-ku",
+      "minato-ku",
+      "yokohama-shi",
+      "saitama-shi"
+    ],
+    "resident_types": [
+      "work_visa",
+      "spouse_visa",
+      "permanent_resident",
+      "dependent_visa",
+      "long_term_resident"
+    ],
+    "life_stages": [
+      "expecting_parents",
+      "family",
+      "year_2_to_20"
+    ]
+  },
+  "topics": [
+    "newborn",
+    "birth-registration",
+    "30-day-visa",
+    "child-allowance",
+    "health-insurance",
+    "family"
+  ],
+  "japanese_terms": [
+    {
+      "kanji": "出生届",
+      "reading": "しゅっしょうとどけ",
+      "romaji": "shussho todoke",
+      "english": "Birth registration notice",
+      "search_query": "市区町村 出生届 14日以内 外国籍 必要書類",
+      "counter_phrase": "出生届の提出と出生届受理証明書の発行をお願いします。",
+      "counter_phrase_english": "I would like to submit this birth registration and request a Certificate of Acceptance of Birth Notification."
+    },
+    {
+      "kanji": "出生届受理証明書",
+      "reading": "しゅっしょうとどけじゅりしょうめいしょ",
+      "romaji": "shussho todoke juri shomeisho",
+      "english": "Certificate of Acceptance of Birth Notification",
+      "search_query": "出生届受理証明書 入管 大使館 申請",
+      "counter_phrase": "出入国在留管理局と大使館用に、出生届受理証明書を2通発行してください。",
+      "counter_phrase_english": "Please issue two copies of the Certificate of Acceptance of Birth Notification for Immigration and our embassy."
+    },
+    {
+      "kanji": "在留資格取得許可申請",
+      "reading": "ざいりゅうしかくしゅとくきょかしんせい",
+      "romaji": "zairyu shikaku shutoku kyoka shinsei",
+      "english": "Application for acquisition of residence status",
+      "search_query": "出入国在留管理庁 在留資格取得許可申請 出生 30日以内",
+      "counter_phrase": "日本で生まれた子どもの30日以内の在留資格取得許可申請を出したいです。",
+      "counter_phrase_english": "I would like to apply within 30 days for status of residence for my child born in Japan."
+    },
+    {
+      "kanji": "児童手当認定請求書",
+      "reading": "じどうてあてにんていせいきゅうしょ",
+      "romaji": "jido teate nintei seikyusho",
+      "english": "Child allowance certification claim form",
+      "search_query": "こども家庭庁 児童手当 出生 15日以内 申請",
+      "counter_phrase": "出生に伴う児童手当の認定請求書を提出したいです。",
+      "counter_phrase_english": "I would like to submit the child allowance certification claim following our baby's birth."
+    },
+    {
+      "kanji": "乳幼児・小児医療証",
+      "reading": "にゅうようじ・しょうにいりょうしょう",
+      "romaji": "nyuyoji / shoni iryosho",
+      "english": "Infant and child medical expense card",
+      "search_query": "市区町村 乳幼児医療証 小児医療費助成 出生 申請",
+      "counter_phrase": "赤ちゃんの健康保険加入後の医療証の申請方法を教えてください。",
+      "counter_phrase_english": "Could you explain how to apply for our baby's medical subsidy card after enrolling in health insurance?"
+    }
+  ],
+  "sections": {
+    "national_framework": "When a baby is born in Japan, parents face three strict, separate statutory clocks—none of which happen automatically at the hospital: (1) Under the Family Register Act, you must submit the hospital-signed Birth Registration (shussho todoke) at a municipal office within 14 days of birth (counting the day of birth as Day 1); (2) under the Child Allowance Act, you must file your Child Allowance claim (jido teate) within 15 days of birth (counting from the day after birth) so you do not lose the first month's payment, while also enrolling the baby in either employer social insurance (shakai hoken) or municipal National Health Insurance and applying for a Child Medical Subsidy Card; and (3) under Japan's Immigration Control Act, if NEITHER parent is a Japanese citizen and the baby will remain in Japan past 60 days, you MUST file an Application for Permission to Acquire Status of Residence (zairyu shikaku shutoku kyoka, Procedure 16-10) at your Regional Immigration Bureau within 30 days of birth. Crucially, you do NOT need to wait for your baby's foreign passport to file this 30-day Immigration application—submit first with your municipal birth registration proof, then bring the passport later once your embassy issues it.",
+    "local_lookup_playbook": "Search \"[市区町村名] 出生届 外国人\" and \"出入国在留管理庁 在留資格取得許可申請 16-10\" before your due date so one parent can handle the paperwork smoothly right after delivery. Ask your ward office counter on Day 1 for two extra copies of the Certificate of Acceptance of Birth Registration (shussho todoke juri shomeisho) and an updated household Resident Certificate (juminhyo) showing the newborn—you will need these immediately for Immigration, employer human resources, and your home embassy.",
+    "worked_examples": [
+      {
+        "municipality": "Tokyo (Setagaya-ku & Shinagawa Immigration Bureau)",
+        "details": "After filing shussho todoke at Setagaya's ward office or branch office within 14 days, submit Child Allowance and the Maru-Nyu infant medical subsidy card at the same visit, then file separately online for Tokyo's 018 Support (¥5,000/month). For two foreign parents, head to the Tokyo Regional Immigration Bureau in Shinagawa before Day 30 with the baby's updated juminhyo, shussho todoke juri shomeisho, parent Residence Cards, and employment/tax proof—Shinagawa issues a Residence Card for the newborn (typically Dependent or Child of Permanent Resident status, or Permanent Resident directly if a parent is already a Permanent Resident)."
+      },
+      {
+        "municipality": "Yokohama-shi (Kanagawa)",
+        "details": "Yokohama lets parents submit the birth registration at their ward office's Family Registry counter (koseki-ka) within 14 days and complete follow-up applications for Yokohama's free Child Medical Subsidy Card (shoni iryosho) and welcome-baby nurse visits online through the city's Pamatoko parenting portal. Two foreign parents file the baby's 30-day visa acquisition at the Yokohama District Immigration Office in Shin-Sugita."
+      }
+    ],
+    "common_traps": [
+      "Waiting for your baby's home-country passport before going to Immigration: Embassy passports often take 4 to 8 weeks, which will blow past Japan's strict 30-day Immigration deadline—file Procedure 16-10 within 30 days using your ward birth certificate and explain that the passport is in progress.",
+      "Missing the 14-day birth registration or 15-day Child Allowance clock: Late shussho todoke filings can trigger a family court fine, and missing the 15-day Child Allowance window forfeits retroactive monthly payments (especially when a baby is born near the end of a month).",
+      "Assuming a Permanent Resident parent's newborn gets PR automatically: Even if you hold Permanent Residency, your newborn only receives Permanent Resident status directly if you apply for Acquisition of Status of Residence within 30 days of birth—missing the window forces a much slower standard Dependent-to-PR path later.",
+      "Leaving the baby's health insurance until the first clinic visit: Hospitals require proof of insurance for the baby's 1-month checkup or any unexpected ER visit—notify your employer's human resources (for shakai hoken) or ward office (for National Health Insurance) right after filing shussho todoke."
+    ],
+    "body_markdown": "### Newborn Paperwork Timeline in Kanto (Days 1 to 30)\n1. **At the hospital (Days 1–5)**: Obtain the doctor- or midwife-signed *shussho todoke* form (birth certificate half), confirm exact spelling of the baby's name, and notify your employer human resources.\n2. **Ward or city office (Within 14 days)**: Submit *shussho todoke* with your *Boshi Techo*, pick up 2+ copies of *shussho todoke juri shomeisho* and an updated household *juminhyo*, and file **Child Allowance (*jido teate*) within 15 days**.\n3. **Health insurance & medical card (Weeks 1–3)**: Add your newborn to employer *shakai hoken* or municipal National Health Insurance, then apply for the municipal Child Medical Subsidy Card (*nyuyoji* / *shoni iryosho*) and Tokyo **018 Support** (if in Tokyo).\n4. **Immigration Bureau (Within 30 days, two foreign parents)**: File Procedure 16-10 (*zairyu shikaku shutoku kyoka*) at Shinagawa, Yokohama, Saitama, or Chiba Immigration—do **not** wait for your embassy passport.\n5. **Home embassy (Month 1–2)**: Submit your translated *shussho todoke juri shomeisho* to register citizenship and apply for your baby's passport."
+  },
+  "citations": [
+    {
+      "url": "https://www.moj.go.jp/isa/applications/procedures/16-10.html",
+      "title": "Immigration Services Agency: Acquisition of Status of Residence for Newborn Foreign Children (30-Day Rule)",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.cfa.go.jp/policies/kokoseido/jidouteate/",
+      "title": "Children and Families Agency: Child Allowance (Jido Teate) Application Rules",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.fukushi.metro.tokyo.lg.jp/kodomo/kosodate/018",
+      "title": "Tokyo Metropolitan Government: 018 Support Program for Children Aged 0–18",
+      "authority_type": "prefectural_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.city.setagaya.lg.jp/kurashi/kosekijuumin/11531.html",
+      "title": "Setagaya City: Birth Registration & Resident Record Procedures",
+      "authority_type": "municipal_gov",
+      "language": "ja"
+    }
+  ],
+  "last_verified_at": "2026-12-10"
+}

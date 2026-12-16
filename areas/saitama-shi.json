@@ -1,0 +1,99 @@
+{
+  "slug": "saitama-shi",
+  "name": "Saitama City",
+  "japanese_name": "さいたま市",
+  "prefecture": "Saitama",
+  "summary": "A major commuter hub north of Tokyo spanning 10 wards including Omiya and Urawa, featuring a 7-day multilingual city call center, an English garbage-sorting app, and last-Sunday ward office openings.",
+  "city_hall": {
+    "name": "Saitama City Hall (Main Office; resident procedures handled at each of the 10 Ward Offices)",
+    "address": "6-4-4 Tokiwa, Urawa-ku, Saitama, Saitama 330-9588",
+    "hours": "Weekdays 8:30–17:15; local Ward Offices open the last Sunday of each month 8:30–17:15 for select resident procedures",
+    "phone": "048-829-1111"
+  },
+  "english_support": {
+    "name": "Saitama Call Center & Foreign Resident Consultation Counters",
+    "details": "Call the Saitama Call Center (048-835-3156, daily 8:00–21:00) for general city inquiries in English, or use English consultation counters at Omiya Ward Office (Mon/Wed 9:00–12:00, 048-646-3097) and Saitama Information & Support (weekdays 9:00–16:00, 048-833-3296).",
+    "phone": "048-835-3156"
+  },
+  "highlights": [
+    {
+      "topic": "Daycare & Babysitters",
+      "summary": "Apply for certified daycare (ninka hoikusho) through your local ward office's Support Division; Saitama's English guide notes that facility interviews are conducted in Japanese, so arrange interpretation if needed.",
+      "guide_slug": "daycare-hoikuen-kanto"
+    },
+    {
+      "topic": "Solar & Eco Subsidies",
+      "summary": "Saitama City's Smart Home Promotion Subsidy supports residential solar panels, stationary storage batteries, and HEMS equipment and can often be paired with Saitama Prefecture incentives—apply before contracting.",
+      "guide_slug": "solar-panels-subsidies-kanto"
+    },
+    {
+      "topic": "Garbage & Oversized Trash",
+      "summary": "Use clear or semi-transparent bags by 8:30 AM and install Saitama City's English Garbage Separation App to track burnable, non-burnable, and recyclable pickup days; reserve oversized items (sodai gomi) in advance.",
+      "guide_slug": "utilities-garbage-sodai-gomi-disaster-prep-kanto"
+    },
+    {
+      "topic": "Moving & Ward Office",
+      "summary": "Submit moving-in notices within 14 days at your local ward office (such as Omiya, Urawa, or Minami); last-Sunday openings handle select domestic procedures, while overseas arrivals should go on weekdays.",
+      "guide_slug": "ward-office-juminhyo-inkan-moving-kanto"
+    },
+    {
+      "topic": "Disaster & Evacuation",
+      "summary": "Western and southern wards near the Arakawa River carry notable flood risk during major typhoons; check Saitama City's English flood hazard map overview to verify safe evacuation buildings and routes.",
+      "guide_slug": "neighborhood-disputes-noise-earthquakes-evacuation-kanto"
+    }
+  ],
+  "citations": [
+    {
+      "url": "https://www.city.saitama.lg.jp/",
+      "title": "Saitama City Official Website",
+      "authority_type": "municipal_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.city.saitama.lg.jp/en/",
+      "title": "Saitama City Official English Website",
+      "authority_type": "municipal_gov",
+      "language": "en"
+    },
+    {
+      "url": "https://www.city.saitama.lg.jp/006/014/008/003/014/001/p120055.html",
+      "title": "Saitama City: Energy-Saving & Insulated Housing Promotion Subsidy",
+      "authority_type": "municipal_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.pref.saitama.lg.jp/",
+      "title": "Saitama Prefectural Government Official Website",
+      "authority_type": "prefectural_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.clair.or.jp/tabunka/portal/",
+      "title": "CLAIR Multilingual Living Information Portal",
+      "authority_type": "quasi_gov_primary",
+      "language": "bilingual"
+    }
+  ],
+  "last_verified_at": "2026-12-10",
+  "compare_facts": {
+    "structure": "10 wards",
+    "registration_office": "Local Ward Office (Omiya, Urawa, Minami, etc.)",
+    "weekday_hours": "08:30–17:15",
+    "extra_hours": "Last Sunday of month 8:30–17:15 (domestic)",
+    "english_tier": "Daily call center",
+    "english_schedule": "Daily 8:00–21:00 + Omiya Mon/Wed & Info Desk",
+    "daycare_tags": [
+      "Hoikuen",
+      "English guide"
+    ],
+    "daycare_note": "Facility interviews are in Japanese",
+    "solar_stacking": "City Smart Home + Pref.",
+    "solar_items": "Solar · Battery · HEMS",
+    "trash_bags": "Clear bags (by 8:30 AM)",
+    "trash_note": "English Garbage App · Advance Sodai Gomi",
+    "hazards": [
+      "River flood"
+    ],
+    "hazard_note": "Arakawa River west & south wards"
+  }
+}

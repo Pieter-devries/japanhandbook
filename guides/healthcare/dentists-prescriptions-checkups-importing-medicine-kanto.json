@@ -1,0 +1,118 @@
+{
+  "slug": "dentists-prescriptions-checkups-importing-medicine-kanto",
+  "title": "Annual Checkups, Dental Costs, Pharmacies & Importing Medicine in Kanto",
+  "summary": "How annual health checkups work through employers and city hall, what public insurance covers at Japanese dentists, how the 4-day prescription rule and Medicine Notebook work, and how to bring personal medicine into Japan legally.",
+  "category": "healthcare",
+  "region": "kanto",
+  "scope": {
+    "country": "JP",
+    "regions": ["kanto"],
+    "prefectures": ["tokyo", "kanagawa", "saitama", "chiba"],
+    "municipalities": ["tokyo-metro", "yokohama-shi", "saitama-shi", "chiba-shi"],
+    "resident_types": ["long_term_resident", "permanent_resident", "work_visa", "spouse_visa", "student_visa"],
+    "life_stages": ["arrival", "year_2_to_20", "healthcare", "family"]
+  },
+  "topics": ["healthcare", "dentist", "prescriptions", "health-checkup", "medicine-import", "pharmacy", "yunyu-kakuninsho"],
+  "japanese_terms": [
+    {
+      "kanji": "特定健康診査（特定健診）・定期健康診断",
+      "reading": "とくていけんこうしんさ・ていきけんこうしんだん",
+      "romaji": "tokutei kenko shinsa / teiki kenko shindan",
+      "english": "Specific and routine health checkups",
+      "search_query": "市区町村 特定健康診査 受診券 申し込み",
+      "counter_phrase": "今年度の特定健康診査（健康診断）の受診券と対象医療機関を教えてください。",
+      "counter_phrase_english": "Could you tell me about this year's specific health checkup voucher and eligible clinics?"
+    },
+    {
+      "kanji": "保険診療・自由診療（歯科）",
+      "reading": "ほけんしんりょう・じゆうしんりょう",
+      "romaji": "hoken shinryo / jiyu shinryo (dental)",
+      "english": "Insurance-covered vs. self-pay dental treatment",
+      "search_query": "歯科 保険診療 自由診療 違い 費用",
+      "counter_phrase": "保険診療の範囲で治療をお願いしたいです。自由診療になる場合は事前に費用を教えてください。",
+      "counter_phrase_english": "I would like treatment covered by health insurance. If any treatment is self-pay, please tell me the cost in advance."
+    },
+    {
+      "kanji": "お薬手帳（電子版お薬手帳）",
+      "reading": "おくすりてちょう",
+      "romaji": "okusuri techo",
+      "english": "Medication notebook (paper or digital)",
+      "search_query": "厚生労働省 電子版お薬手帳 調剤薬局",
+      "counter_phrase": "お薬手帳を持っています。飲み合わせも確認していただけますか。",
+      "counter_phrase_english": "I have my medication notebook. Could you also check for drug interactions?"
+    },
+    {
+      "kanji": "輸入確認証（旧・薬監証明）",
+      "reading": "ゆにゅうかくにんしょう",
+      "romaji": "yunyu kakuninsho (import confirmation)",
+      "english": "Import confirmation certificate for personal medicine",
+      "search_query": "厚生労働省 輸入確認証 オンライン申請 医薬品 持ち込み",
+      "counter_phrase": "個人使用の処方薬を日本へ持ち込むため、輸入確認証の申請手順を確認したいです。",
+      "counter_phrase_english": "I want to check the application steps for an import confirmation certificate to bring prescription medicine for personal use into Japan."
+    },
+    {
+      "kanji": "処方箋の有効期限（4日以内）",
+      "reading": "しょほうせんのゆうこうきげん",
+      "romaji": "shohosen no yuko kigen",
+      "english": "Prescription validity period (within 4 days)",
+      "search_query": "処方箋 有効期限 4日間 土日祝 含む",
+      "counter_phrase": "処方箋を本日発行していただいたので、4日以内に調剤薬局へ持って行きます。",
+      "counter_phrase_english": "Since my prescription was issued today, I will take it to a dispensing pharmacy within four days."
+    }
+  ],
+  "sections": {
+    "national_framework": "Preventive care and everyday prescriptions follow clear national rules in Japan. Full-time employees receive a mandatory annual health checkup (Teiki Kenko Shindan) paid by their employer, while National Health Insurance members and dependent spouses aged 40 to 74 receive subsidized municipal Specific Health Checkups (Tokutei Kenshin) and age-based cancer screening vouchers from city hall. Public health insurance covers 70% of standard dental treatment (cleanings, exams, fillings, root canals, and standard resin or metal crowns), while cosmetic or premium options—such as ceramic crowns, teeth whitening, implants, and most adult orthodontics—are self-paid private care (Jiyu Shinryo). Prescriptions are usually filled at an external dispensing pharmacy (Chozai Yakkyoku) rather than the clinic, and every prescription expires strictly 4 calendar days after issue (including the issue day, weekends, and holidays). Bringing a paper or app Medicine Notebook (Okusuri Techo) helps pharmacists prevent dangerous drug interactions and slightly lowers dispensing fees. Finally, if you travel to Japan or order medicine from abroad, you may bring up to a 1-month supply of general prescription medicine or a 2-month supply of over-the-counter medicine without prior paperwork; exceeding those limits—or bringing syringes, self-injection kits, or certain medical devices—requires an advance Import Confirmation certificate (Yunyu Kakuninsho) from the Ministry of Health, Labour and Welfare, while narcotics, stimulants, and psychotropics face strict separate approval or total bans.",
+    "local_lookup_playbook": "For annual checkups if you are on National Health Insurance, watch your mailbox in spring for municipal vouchers or search your city or ward name with \"特定健診 予約\" or \"がん検診\". For English-friendly dentists, filter dental clinics (Shika) by language on the national Medical Information Net, and ask upfront whether a proposed treatment is covered by insurance (Hoken Shinryo) or private self-pay (Jiyu Shinryo). Before flying into Haneda or Narita with more than a one-month supply of prescription medication, apply online through the Ministry of Health's Import Confirmation portal (impconf.mhlw.go.jp) at least two to three weeks before travel, and check the Narcotics Control Department's English ingredient list for any painkillers, sleeping pills, or ADHD medications.",
+    "worked_examples": [
+      {
+        "municipality": "Tokyo 23 Wards & Yokohama (Municipal Checkups & Dental Screenings)",
+        "details": "Most Tokyo wards, Yokohama, Saitama, and Chiba mail Specific Health Checkup vouchers to eligible National Health Insurance residents aged 40 and over, and also offer low-cost or free periodontal dental checkup vouchers (Shishubyo Kenshin) at milestone ages such as 20, 30, 40, 50, 60, and 70. Participating neighborhood clinics are listed on the voucher insert."
+      },
+      {
+        "municipality": "Arriving at Haneda or Narita Airport With Prescription Medicine",
+        "details": "Flights into Haneda and Narita fall under the Kanto-Shin'etsu Regional Bureau of Health and Welfare. If you carry a 3-month supply of routine blood-pressure or thyroid medication, submit your doctor's prescription, product details, and flight itinerary through the online Import Confirmation portal before departure, print the approved Yunyu Kakuninsho certificate, and declare it at airport Customs."
+      }
+    ],
+    "common_traps": [
+      "Letting a Japanese prescription expire after 4 days: Standard prescriptions are valid for only 4 calendar days including the day the doctor wrote them—weekends and public holidays count—so fill yours right after your appointment.",
+      "Expecting one-visit full dental cleanings: Under Japanese insurance billing rules, dentists often split plaque scaling, gum checks, and cavity treatment across two or more short visits rather than doing everything in a single hour.",
+      "Agreeing to private dental materials without a price quote: Standard fillings and crowns are covered at 30% copay, but ceramic crowns, implants, and whitening are uninsured private care costing tens or hundreds of thousands of yen—always ask for a written estimate before agreeing.",
+      "Bringing banned over-the-counter or prescription drugs into Japan: Common overseas items such as Adderall (amphetamines), certain codeine or tramadol painkillers, and pseudoephedrine-heavy cold medicines can be restricted or illegal even with a foreign doctor's note. Always check the ingredient list with the Ministry of Health before packing.",
+      "Skipping the Medicine Notebook at pharmacies: Showing an up-to-date paper or smartphone Medicine Notebook (Okusuri Techo) helps emergency doctors and pharmacists spot drug interactions and lowers your pharmacy dispensing fee."
+    ],
+    "body_markdown": "### Checkups, Dental, Pharmacy & Medicine Import Checklist\n1. **Book your annual checkup**: Full-time employees use their company's annual *Kenko Shindan*; National Health Insurance members and spouses should watch for city hall's *Tokutei Kenshin* and cancer screening vouchers each spring.\n2. **Clarify dental coverage upfront**: At a Japanese dentist, say you prefer insured care (*Hoken Shinryo*) unless you specifically want a private upgrade (*Jiyu Shinryo*), and ask for a written cost estimate for any self-paid option.\n3. **Fill prescriptions within 4 days**: Take your paper prescription to any dispensing pharmacy (*Chozai Yakkyoku*) within 4 calendar days (including the appointment day) and hand over your *Okusuri Techo*.\n4. **Check every medication before flying into Kanto**:\n   - **1-month prescription / 2-month over-the-counter limit**: No advance certificate needed for non-controlled general medicines.\n   - **Larger supplies or medical devices**: Apply online for a *Yunyu Kakuninsho* at `impconf.mhlw.go.jp` at least 2 to 3 weeks before arrival.\n   - **ADHD meds, sleep aids, painkillers, or inhalers**: Verify every active ingredient on the Ministry of Health Narcotics Control Department English site before packing."
+  },
+  "citations": [
+    {
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/kojinyunyu/topics/tp010401-1_00001.html",
+      "title": "MHLW: Information for Those Bringing Medicines for Personal Use into Japan (Yunyu Kakunin-sho)",
+      "authority_type": "national_gov",
+      "language": "en"
+    },
+    {
+      "url": "https://impconf.mhlw.go.jp/aicpte/page/login.jsp?lang=en",
+      "title": "MHLW: Online Application Portal for Medicine Import Confirmation (Yunyu Kakunin-sho)",
+      "authority_type": "national_gov",
+      "language": "en"
+    },
+    {
+      "url": "https://www.ncd.mhlw.go.jp/en/application2.html",
+      "title": "MHLW Narcotics Control Department: Bringing Controlled Medications into Japan (English)",
+      "authority_type": "national_gov",
+      "language": "en"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iryouhoken/hokenjigyou/index.html",
+      "title": "MHLW: Specific Health Checkups and Health Guidance (Tokutei Kenshin)",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/e-okusuritecho.html",
+      "title": "MHLW: Electronic Medicine Notebook (Okusuri Techo) Official Guide",
+      "authority_type": "national_gov",
+      "language": "ja"
+    }
+  ],
+  "last_verified_at": "2026-12-10"
+}

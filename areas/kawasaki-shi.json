@@ -1,0 +1,100 @@
+{
+  "slug": "kawasaki-shi",
+  "name": "Kawasaki City",
+  "japanese_name": "川崎市",
+  "prefecture": "Kanagawa",
+  "summary": "A well-connected commuter city stretching between Tokyo and Yokohama across 7 wards, featuring bilingual online guides, Thank You Call Kawasaki multilingual inquiries, and Saturday consultation support.",
+  "city_hall": {
+    "name": "Kawasaki City Hall (Main Office; resident procedures handled at each of the 7 Ward Offices)",
+    "address": "1 Miyamotocho, Kawasaki-ku, Kawasaki, Kanagawa 210-8577",
+    "hours": "Weekdays 8:30–17:00; local Ward Offices open 2nd and 4th Saturdays 8:30–12:30 for select resident and insurance counters",
+    "phone": "044-200-2111"
+  },
+  "english_support": {
+    "name": "Thank You Call Kawasaki & Kawasaki International Association Consultation Desk",
+    "details": "Call Thank You Call Kawasaki (044-200-3939) for multilingual municipal inquiries, or reach the Kawasaki International Association consultation desk (044-455-8811, Mon–Sat 9:00–17:00) for free English daily life advice.",
+    "phone": "044-200-3939"
+  },
+  "highlights": [
+    {
+      "topic": "Daycare & Babysitters",
+      "summary": "Kawasaki publishes licensed daycare guides with English instructions and runs local childcare support centers across all 7 wards; check point criteria early if you live in high-demand areas like Musashi-Kosugi.",
+      "guide_slug": "daycare-hoikuen-kanto"
+    },
+    {
+      "topic": "Solar & Eco Subsidies",
+      "summary": "Kawasaki offers dedicated municipal installation subsidies for residential solar panels and storage batteries that can coordinate with Kanagawa Prefecture bulk-purchase campaigns—submit applications before contracting.",
+      "guide_slug": "solar-panels-subsidies-kanto"
+    },
+    {
+      "topic": "Garbage & Oversized Trash",
+      "summary": "Sort ordinary trash, mixed paper, plastic packaging, and bottles according to Kawasaki's multilingual pamphlets; reserve oversized garbage (sodai gomi) collection in advance and attach Kawasaki processing tickets.",
+      "guide_slug": "utilities-garbage-sodai-gomi-disaster-prep-kanto"
+    },
+    {
+      "topic": "Moving & Ward Office",
+      "summary": "Register moves within 14 days at your local ward office (Kawasaki, Saiwai, Nakahara, Takatsu, Miyamae, Tama, or Asao); you can pre-fill moving forms online, though overseas arrivals must complete registration on weekdays.",
+      "guide_slug": "ward-office-juminhyo-inkan-moving-kanto"
+    },
+    {
+      "topic": "Disaster & Evacuation",
+      "summary": "Low-lying neighborhoods along the Tama River carry significant river and inland flood risk; check Kawasaki's disaster portal and multilingual hazard guides before typhoon season.",
+      "guide_slug": "neighborhood-disputes-noise-earthquakes-evacuation-kanto"
+    }
+  ],
+  "citations": [
+    {
+      "url": "https://www.city.kawasaki.jp/",
+      "title": "Kawasaki City Official Website",
+      "authority_type": "municipal_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.city.kawasaki.jp/en/",
+      "title": "Kawasaki City Official English Website",
+      "authority_type": "municipal_gov",
+      "language": "en"
+    },
+    {
+      "url": "https://www.city.kawasaki.jp/230/page/0000168288.html",
+      "title": "Kawasaki City: Individual Resident Tax and Tax Certificates",
+      "authority_type": "municipal_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.pref.kanagawa.jp/",
+      "title": "Kanagawa Prefectural Government Official Website",
+      "authority_type": "prefectural_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.clair.or.jp/tabunka/portal/",
+      "title": "CLAIR Multilingual Living Information Portal",
+      "authority_type": "quasi_gov_primary",
+      "language": "bilingual"
+    }
+  ],
+  "last_verified_at": "2026-12-10",
+  "compare_facts": {
+    "structure": "7 wards",
+    "registration_office": "Local Ward Office (Nakahara, Takatsu, etc.)",
+    "weekday_hours": "08:30–17:00",
+    "extra_hours": "2nd & 4th Sat 8:30–12:30 (select counters)",
+    "english_tier": "Mon–Sat desk + call ctr",
+    "english_schedule": "Int'l Assoc. Mon–Sat 9:00–17:00 + Thank You Call",
+    "daycare_tags": [
+      "Hoikuen",
+      "English guide"
+    ],
+    "daycare_note": "High demand around Musashi-Kosugi",
+    "solar_stacking": "City + Kanagawa bulk-buy",
+    "solar_items": "Solar · Battery",
+    "trash_bags": "Standard sorting",
+    "trash_note": "Multilingual guides · Kawasaki Sodai Gomi tickets",
+    "hazards": [
+      "River flood",
+      "Inland flood"
+    ],
+    "hazard_note": "Low-lying Tama River districts"
+  }
+}

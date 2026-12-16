@@ -1,0 +1,85 @@
+{
+  "slug": "calling-consumer-hotline-188",
+  "title": "Calling Consumer Hotline 188 for a contract or scam dispute",
+  "japanese_title": "消費者ホットライン「188」への相談準備",
+  "where_to_go": "Dial 188 (no area code) from any phone in Japan to connect to your municipal Consumer Affairs Center (消費生活センター) — or visit your ward/city Consumer Center in person. For English legal referrals, also check Houterasu (Japan Legal Support Center)",
+  "deadline": "CALL IMMEDIATELY: Door-to-door sales, telemarketing, and unsolicited home-repair contracts have a strict 8-day Cooling-Off window (20 days for multi-level marketing / business-opportunity traps), counting the day you received the legal contract document as Day 1",
+  "typical_fee": "Consultation is completely FREE (standard Navi-Dial phone call charges apply — note that mobile unlimited-call plans usually do NOT cover 188; calling your local Consumer Center's direct landline number avoids Navi-Dial charges)",
+  "estimated_time": "15–30 minutes on the phone (open weekdays during local center hours, plus weekends/holidays 10:00–16:00 via the National Consumer Affairs Center backup desk)",
+  "what_to_bring": [
+    "Your 7-digit Japanese postal code (郵便番号) — the automated voice prompt asks you to punch it in to route your call to your local Consumer Affairs Center",
+    "The signed contract, quote, receipt, or screenshots of the website/app checkout screen (plus the exact date you received the written contract)",
+    "The company's exact legal name, address, phone number, website URL, and sales representative's name/business card",
+    "A short chronological timeline (when they contacted you, what they promised, how much you paid, and how you paid — credit card, bank transfer, cash, or loan)",
+    "Copies of any emails, LINE messages, text messages, or call logs with the seller/contractor",
+    "A Japanese-speaking friend, colleague, or interpreter if you are not comfortable explaining details in Japanese (many local 188 counters operate primarily in Japanese; Tokyo and major wards offer multilingual interpretation on designated days)"
+  ],
+  "steps": [
+    "Do NOT pay any more money, do NOT let a pushy contractor start work, and do NOT open/use sealed consumables while checking whether Cooling-Off applies.",
+    "Write down your 7-digit postal code, exact contract date, total yen amount, payment method, and a 3-bullet summary before dialing.",
+    "Dial 188 (iyaya!), enter your 7-digit postal code at the voice prompt, listen to the call-rate announcement, and wait to be connected to a certified Consumer Counselor (消費生活相談員).",
+    "Ask the counselor two direct questions: (1) Does statutory Cooling-Off (クーリング・オフ) or the Consumer Contract Act apply? (2) Exactly how should I send the written/electronic cancellation notice today (by certified postcard 特定記録郵便 / 内容証明 or email/form)?",
+    "If you paid by credit card or shopping loan, send the same Cooling-Off or dispute notice simultaneously to BOTH the merchant AND the credit card company (抗弁権の接続 / chargeback stop-payment).",
+    "Keep dated screenshots, photocopies of both sides of any postcard, and post-office receipts — if the dispute involves a large sum or legal threat, ask the counselor or Houterasu (法テラス) for a lawyer referral."
+  ],
+  "counter_phrases": [
+    {
+      "situation": "Opening the call to explain a high-pressure contract or scam dispute",
+      "japanese": "契約トラブルについて相談したいです。クーリング・オフができるか確認していただけますか。",
+      "reading": "けいやくとらぶるについてそうだんしたいです。くーりんぐ・おふができるかかくにんしていただけますか。",
+      "romaji": "Keiyaku toraburu ni tsuite sodan shitai desu. Kuringu-ofu ga dekiru ka kakunin shite itadakemasu ka."
+    },
+    {
+      "situation": "Asking if English interpretation or multilingual consultation is available",
+      "japanese": "日本語が少し難しいのですが、英語で相談できる窓口や通訳サービスはありますか。",
+      "reading": "にほんごがすこしむずかしいのですが、えいごでそうだんできるまどぐちやつうやくさーびすはありますか。",
+      "romaji": "Nihongo ga sukoshi muzukashii no desu ga, eigo de sodan dekiru madoguchi ya tsuyaku sabisu wa arimasu ka."
+    },
+    {
+      "situation": "Asking how to properly send a Cooling-Off notice so it is legally valid",
+      "japanese": "クーリング・オフの通知をメールや書面で送る正しい手順と記載内容を教えてください。",
+      "reading": "くーりんぐ・おふのつうちをめーるやしょめんでおくるただしいてじゅんときさいないようをおしえてください。",
+      "romaji": "Kuringu-ofu no tsuchi wo meru ya shomen de okuru tadashii tejun to kisai naiyo wo oshiete kudasai."
+    },
+    {
+      "situation": "Asking how to notify your credit card company to halt payment",
+      "japanese": "クレジットカードで支払ったのですが、カード会社にも同時に通知すべきですか。",
+      "reading": "くれじっとかーどでしはらったのですが、かーどがいしゃにもどうじにつうちすべきですか。",
+      "romaji": "Kurejitto kado de shiharatta no desu ga, kado gaisha ni mo doji ni tsuchi subeki desu ka."
+    }
+  ],
+  "watch_out": [
+    "Cooling-Off works by email or web form too (not just postcards): Since June 2022, Japan allows electronic Cooling-Off notices — always screenshot the sent email or web-form confirmation screen with the date clearly visible.",
+    "Day 1 is the day you received the contract, NOT the day after: Counting carelessly can make you miss the 8-day deadline by 24 hours; if the seller never gave you a legally compliant contract document, the 8-day clock has not even started yet.",
+    "Online shopping has NO automatic 8-day Cooling-Off: Standard e-commerce purchases follow the shop's stated return policy — however, misleading 'trial-to-subscription' dark-pattern screens can still be voided under the Specified Commercial Transactions Act, so call 188 anyway.",
+    "Call 188 even if the company threatens cancellation fees: Under Cooling-Off, you owe ¥0 in cancellation penalties, return shipping, or already-performed work — and Consumer Center counselors can even mediate directly with the company on your behalf."
+  ],
+  "related_guide_slug": "consumer-rights-cooling-off-leaving-japan-kanto",
+  "citations": [
+    {
+      "url": "https://www.caa.go.jp/policies/policy/local_cooperation/local_consumer_administration/hotline/",
+      "title": "Consumer Affairs Agency (CAA): Consumer Hotline 188 Official Guide",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.kokusen.go.jp/soudan_now/data/coolingoff.html",
+      "title": "National Consumer Affairs Center (NCAC / Kokusen): Cooling-Off System & Electronic Notice Guide",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.no-trouble.caa.go.jp/",
+      "title": "Consumer Affairs Agency (CAA): Specified Commercial Transactions Act Guide",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.houterasu.or.jp/site/english/",
+      "title": "Houterasu (Japan Legal Support Center): Multilingual Legal Consultation",
+      "authority_type": "quasi_gov_primary",
+      "language": "en"
+    }
+  ],
+  "last_verified_at": "2026-12-10"
+}

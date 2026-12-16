@@ -1,0 +1,138 @@
+{
+  "slug": "visas-permanent-residency-hsp-kanto",
+  "title": "Work Visas, Skilled-Worker Points & Permanent Residency in Kanto",
+  "summary": "How standard 10-year Permanent Residency, 70- and 80-point Highly Skilled Professional fast-track residency, visa renewals, and mandatory 14-day employer notifications work across Kanto.",
+  "category": "immigration",
+  "region": "kanto",
+  "scope": {
+    "country": "JP",
+    "regions": [
+      "kanto"
+    ],
+    "prefectures": [
+      "tokyo",
+      "kanagawa",
+      "saitama",
+      "chiba"
+    ],
+    "municipalities": [
+      "minato-ku",
+      "yokohama-shi",
+      "saitama-shi"
+    ],
+    "resident_types": [
+      "long_term_resident",
+      "permanent_resident",
+      "work_visa",
+      "hsp_visa"
+    ],
+    "life_stages": [
+      "year_2_to_20",
+      "employment",
+      "long_term_settlement"
+    ]
+  },
+  "topics": [
+    "visas",
+    "immigration",
+    "permanent-residency",
+    "hsp",
+    "isa",
+    "notifications"
+  ],
+  "japanese_terms": [
+    {
+      "kanji": "永住許可申請",
+      "reading": "えいじゅうきょかしんせい",
+      "romaji": "eiju kyoka shinsei",
+      "english": "Permanent Residency (PR) application",
+      "search_query": "出入国在留管理庁 永住許可申請 必要書類",
+      "counter_phrase": "永住許可申請の必要書類と受付窓口を確認したいです。",
+      "counter_phrase_english": "I would like to confirm the required documents and submission counter for a Permanent Residency application."
+    },
+    {
+      "kanji": "高度人材ポイント計算表",
+      "reading": "こうどじんざいぽいんとけいさんひょう",
+      "romaji": "kodo jinzai pointo keisanhyo",
+      "english": "Highly Skilled Professional (HSP) points sheet",
+      "search_query": "出入国在留管理庁 高度人材ポイント計算表 70点 80点",
+      "counter_phrase": "高度人材ポイント80点での永住申請について相談したいです。",
+      "counter_phrase_english": "I would like to ask about applying for Permanent Residency with 80 HSP points."
+    },
+    {
+      "kanji": "所属機関等に関する届出",
+      "reading": "しょぞくきかんとうにかんするとどけで",
+      "romaji": "shozoku kikan to ni kansuru todokede",
+      "english": "Notification of change in contracting organization",
+      "search_query": "出入国在留管理庁 所属機関に関する届出 14日以内 オンライン",
+      "counter_phrase": "転職に伴う所属機関に関する届出を提出したいです。",
+      "counter_phrase_english": "I would like to submit the employer notification after changing jobs."
+    },
+    {
+      "kanji": "在留期間更新許可申請",
+      "reading": "ざいりゅうきかんこうしんきょかしんせい",
+      "romaji": "zairyu kikan koshin kyoka shinsei",
+      "english": "Application for extension of period of stay",
+      "search_query": "出入国在留管理庁 在留期間更新 オンライン申請",
+      "counter_phrase": "在留期間の更新申請を3か月前から手続きしたいです。",
+      "counter_phrase_english": "I would like to apply to renew my period of stay starting three months before expiration."
+    },
+    {
+      "kanji": "ねんきんネット",
+      "reading": "ねんきんねっと",
+      "romaji": "nenkin net",
+      "english": "Japan Pension Service online portal (Nenkin Net)",
+      "search_query": "日本年金機構 ねんきんネット 各月の年金記録 印刷",
+      "counter_phrase": "永住申請用に過去2年分の年金納付記録を確認したいです。",
+      "counter_phrase_english": "I would like to check my past two years of pension payment records for my Permanent Residency application."
+    }
+  ],
+  "sections": {
+    "national_framework": "Under Japan's Immigration Control and Refugee Recognition Act, administered by the Immigration Services Agency (ISA), the standard route to Permanent Residency (eijuken) requires 10 consecutive years of living in Japan (including at least 5 years on an eligible work or residence status), holding the maximum period of stay (3 or 5 years in practice), strictly on-time payment of income tax, resident tax (juminzei), health insurance, and pension premiums, and a Japanese citizen or Permanent Resident guarantor. Under the Highly Skilled Professional points system, residents who score 70 or more points can apply for Permanent Residency after 3 years, and those scoring 80 or more points can apply after just 1 year—even without holding a physical Highly Skilled Professional visa card—provided they hold an eligible work status and prove they maintained those points throughout the lookback period. Work-visa holders must also notify Immigration within 14 days whenever they leave or join an employer.",
+    "local_lookup_playbook": "Confirm which regional immigration office covers your address: Tokyo residents apply at the Tokyo Regional Immigration Services Bureau in Konan (Shinagawa), Kanagawa residents at the Yokohama District Immigration Office (Shin-Sugita), Saitama residents at the Saitama Branch Office (Yono-Honmachi), and Chiba residents at the Chiba Branch Office. Search \"東京出入国在留管理局 管轄\" and \"出入国在留管理庁 永住許可に関するガイドライン\" before gathering your ward office tax certificates (kazei shomeisho and nozei shomeisho) and National Tax Agency Tax Certificate No. 3 (nozei shomeisho sono 3).",
+    "worked_examples": [
+      {
+        "municipality": "Tokyo (Shinagawa Regional Bureau)",
+        "details": "Handles all 23 wards and western Tokyo cities. Permanent Residency processing at Shinagawa routinely takes 12 to 18 months or longer due to application volume, so keep renewing your underlying work visa while waiting. Free multilingual consultations are also available at the Foreign Residents Support Center (FRESC) in Yotsuya."
+      },
+      {
+        "municipality": "Yokohama-shi (Kanagawa) & Saitama-shi (Saitama)",
+        "details": "The Yokohama District Office and Saitama Branch Office accept local Permanent Residency and visa renewal applications for residents in their prefectures, often with shorter counter lines than Shinagawa, though final Permanent Residency screening still routes through the Tokyo Regional Bureau."
+      }
+    ],
+    "common_traps": [
+      "Late tax, pension, or health insurance payments: Paying even a single National Health Insurance, National Pension, or self-paid resident tax slip one day past its printed due date during the 2-year review window frequently triggers a Permanent Residency denial.",
+      "Forgetting the 14-day job-change notice: Skipping the mandatory online Immigration notification when leaving or joining an employer leaves a compliance gap that officers check during Permanent Residency and visa renewals.",
+      "Assuming 80-point fast-track status covers family automatically: An 80-point Permanent Residency approval does not automatically grant Permanent Residency to a spouse or child at the same time—dependents must meet their own eligibility windows or switch to Spouse or Child of Permanent Resident status.",
+      "Letting your current work visa expire while waiting: Filing for Permanent Residency does not extend your current period of stay, so you must still renew your existing work visa before it expires."
+    ],
+    "body_markdown": "### Pre-Filing Permanent Residency Checklist (Kanto)\n1. **Check your eligibility track**: Confirm whether you qualify under the 10-year standard route, Spouse route (3 years married plus 1 year in Japan), 70-point skilled-worker route (3 years), or 80-point skilled-worker route (1 year) using the official Immigration points sheet.\n2. **Audit at least 2 years of on-time payments**: Print monthly pension records from *Nenkin Net*, collect municipal taxation and tax-payment certificates (*kazei* and *nozei shomeisho* for 5 years standard, or 1 to 3 years under the points route), obtain National Tax Agency Tax Certificate No. 3 (*nozei shomeisho sono 3*), and gather health insurance receipts.\n3. **Confirm 14-day compliance**: Verify that every past job change and address change was reported on time through the Immigration Electronic Notification System.\n4. **Keep your current visa valid**: File a regular work-visa renewal up to 3 months before expiry if your Permanent Residency decision is still pending."
+  },
+  "citations": [
+    {
+      "url": "https://www.moj.go.jp/isa/applications/procedures/16-4.html",
+      "title": "Immigration Services Agency: Application for Permanent Residence",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.moj.go.jp/isa/publications/materials/newimmiact_3_index.html",
+      "title": "Immigration Services Agency: Points-Based Preferential Treatment for Highly Skilled Foreign Professionals",
+      "authority_type": "national_gov",
+      "language": "bilingual"
+    },
+    {
+      "url": "https://www.moj.go.jp/isa/applications/procedures/nyuukokukanri10_00014.html",
+      "title": "Immigration Services Agency: Notification Concerning the Accepting Organization (14-Day Rule)",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.moj.go.jp/isa/support/fresc/fresc01.html",
+      "title": "Immigration Services Agency: Foreign Residents Support Center (FRESC) in Yotsuya, Tokyo",
+      "authority_type": "national_gov",
+      "language": "bilingual"
+    }
+  ],
+  "last_verified_at": "2026-12-10"
+}

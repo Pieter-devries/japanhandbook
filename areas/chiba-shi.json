@@ -1,0 +1,100 @@
+{
+  "slug": "chiba-shi",
+  "name": "Chiba City",
+  "japanese_name": "千葉市",
+  "prefecture": "Chiba",
+  "summary": "The prefectural capital on Tokyo Bay—covering Makuhari, Chuo, and Inage across 6 wards—with a dedicated Easy Japanese and multilingual living guide plus local and prefectural foreign resident advice lines.",
+  "city_hall": {
+    "name": "Chiba City Hall (Main Office; resident procedures handled at each of the 6 Ward Offices)",
+    "address": "1-1 Chibaminato, Chuo-ku, Chiba, Chiba 260-8722",
+    "hours": "City Hall weekdays 9:00–17:00; local Ward Offices weekdays 8:30–17:30 (closed weekends and holidays; check holiday opening schedules)",
+    "phone": "043-245-5111"
+  },
+  "english_support": {
+    "name": "Chiba City International Association (CCIA) Foreign Resident Advice Counter",
+    "details": "Free daily life and municipal procedure consultation in English and other languages via phone or counter (043-306-1034), backed by the Chiba Prefectural Foreign Resident Consultation line (043-297-2966, weekdays 9:00–16:00).",
+    "phone": "043-306-1034"
+  },
+  "highlights": [
+    {
+      "topic": "Daycare & Babysitters",
+      "summary": "Apply for licensed hoikuen through your local ward office's Health and Welfare Center and register with the Chiba City Family Support Center for affordable local babysitting and pick-up assistance.",
+      "guide_slug": "daycare-hoikuen-kanto"
+    },
+    {
+      "topic": "Solar & Eco Subsidies",
+      "summary": "Chiba City homeowners installing residential solar panels, storage batteries, or energy-saving equipment can check city zero-carbon grants alongside Chiba Prefecture joint-purchase campaigns before signing contracts.",
+      "guide_slug": "solar-panels-subsidies-kanto"
+    },
+    {
+      "topic": "Garbage & Oversized Trash",
+      "summary": "Chiba City requires designated municipal garbage bags for burnable and non-burnable waste; book oversized trash (sodai gomi) collection in advance online or by phone and attach Chiba fee stickers.",
+      "guide_slug": "utilities-garbage-sodai-gomi-disaster-prep-kanto"
+    },
+    {
+      "topic": "Moving & Ward Office",
+      "summary": "Register moving-in notices within 14 days at your local ward office (Chuo, Hanamigawa, Inage, Wakaba, Midori, or Mihama); plan weekday visits because ward counters are normally closed on weekends.",
+      "guide_slug": "ward-office-juminhyo-inkan-moving-kanto"
+    },
+    {
+      "topic": "Disaster & Evacuation",
+      "summary": "Reclaimed bayfront areas like Kaihin-Makuhari and Chibaminato carry earthquake liquefaction and storm-surge risk; check Chiba City's web hazard maps to verify your nearest shelter and flood depth.",
+      "guide_slug": "neighborhood-disputes-noise-earthquakes-evacuation-kanto"
+    }
+  ],
+  "citations": [
+    {
+      "url": "https://www.city.chiba.jp/",
+      "title": "Chiba City Official Website",
+      "authority_type": "municipal_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.city.chiba.jp/easyjapanese/",
+      "title": "Chiba City Living Guide in Easy Japanese and Foreign Languages",
+      "authority_type": "municipal_gov",
+      "language": "bilingual"
+    },
+    {
+      "url": "https://www.city.chiba.jp/kodomomirai/yojikyoiku/shien/familysupport.html",
+      "title": "Chiba City: Family Support Center Childcare Assistance",
+      "authority_type": "municipal_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.pref.chiba.lg.jp/kokusai/",
+      "title": "Chiba Prefectural Government: International Affairs & Foreign Resident Support",
+      "authority_type": "prefectural_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.clair.or.jp/tabunka/portal/",
+      "title": "CLAIR Multilingual Living Information Portal",
+      "authority_type": "quasi_gov_primary",
+      "language": "bilingual"
+    }
+  ],
+  "last_verified_at": "2026-12-10",
+  "compare_facts": {
+    "structure": "6 wards",
+    "registration_office": "Local Ward Office (Chuo, Inage, Mihama, etc.)",
+    "weekday_hours": "08:30–17:30 (wards)",
+    "extra_hours": "Closed weekends & holidays",
+    "english_tier": "Phone & counter",
+    "english_schedule": "CCIA + Pref. line (weekdays 9:00–16:00)",
+    "daycare_tags": [
+      "Hoikuen",
+      "Family Support"
+    ],
+    "daycare_note": "Apply at ward Health & Welfare Center",
+    "solar_stacking": "City + Chiba bulk-buy",
+    "solar_items": "Solar · Battery · Eco",
+    "trash_bags": "Paid designated bags",
+    "trash_note": "Advance Sodai Gomi · Chiba stickers",
+    "hazards": [
+      "Liquefaction",
+      "Storm surge"
+    ],
+    "hazard_note": "Kaihin-Makuhari & Chibaminato bayfront"
+  }
+}

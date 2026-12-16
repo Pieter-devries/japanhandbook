@@ -1,0 +1,71 @@
+name: Deploy JapanHandbook to GCP Tokyo
+
+on:
+  workflow_run:
+    workflows: ["JapanHandbook CI"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: deploy-gcp-tokyo
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Build & Deploy to Tokyo VM (IAP + OIDC)
+    runs-on: ubuntu-latest
+    # Auto-deploy only after JapanHandbook CI succeeds on push to main, or on manual dispatch on main.
+    # Gracefully skips on forks that have not configured GCP_* repository variables.
+    if: >-
+      vars.GCP_PROJECT_ID != '' &&
+      vars.GCP_WIF_PROVIDER != '' &&
+      vars.GCP_DEPLOYER_SA != '' &&
+      (
+        (github.event_name == 'workflow_run' &&
+         github.event.workflow_run.conclusion == 'success' &&
+         github.event.workflow_run.event == 'push' &&
+         github.event.workflow_run.head_branch == 'main') ||
+        (github.event_name == 'workflow_dispatch' &&
+         github.ref == 'refs/heads/main')
+      )
+    steps:
+      - name: Checkout verified commit
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || github.sha }}
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v4
+
+      - name: Build linux/amd64 image (cached via GHA)
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          platforms: linux/amd64
+          load: true
+          tags: japanhandbook:latest
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Authenticate to GCP via Workload Identity Federation (OIDC)
+        uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
+          service_account: ${{ vars.GCP_DEPLOYER_SA }}
+
+      - name: Set up gcloud CLI
+        uses: google-github-actions/setup-gcloud@v3
+
+      - name: Roll out container & verify health/CSP over IAP SSH
+        env:
+          GCP_PROJECT: ${{ vars.GCP_PROJECT_ID }}
+          GCP_ZONE: ${{ vars.GCP_ZONE || 'asia-northeast1-a' }}
+          GCP_VM_NAME: ${{ vars.GCP_VM_NAME || 'japanhandbook-prod' }}
+          SKIP_DOCKER_BUILD: "true"
+          GCP_SSH_KEY_EXPIRE: "15m"
+        run: ./ops/gcp/deploy.sh

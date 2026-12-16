@@ -1,0 +1,150 @@
+{
+  "slug": "defamation-privacy-cyber-scams-online-harassment-kanto",
+  "title": "Defamation Law, Online Harassment, Takedowns & Cyber Scams in Kanto",
+  "summary": "Why Japan's strict defamation law (Meiyo Kison) penalizes even TRUE negative reviews or posts, how to request rapid takedowns and poster-identity disclosure under Japan's Information Distribution Platform Act, and how to report phishing and SNS investment or romance scams to Kanto police.",
+  "category": "legal-exit",
+  "region": "kanto",
+  "scope": {
+    "country": "JP",
+    "regions": [
+      "kanto"
+    ],
+    "prefectures": [
+      "tokyo",
+      "kanagawa",
+      "saitama",
+      "chiba"
+    ],
+    "municipalities": [
+      "tokyo-metro",
+      "yokohama-shi",
+      "saitama-shi",
+      "chiba-shi"
+    ],
+    "resident_types": [
+      "long_term_resident",
+      "permanent_resident",
+      "work_visa",
+      "spouse_visa",
+      "student_visa"
+    ],
+    "life_stages": [
+      "arrival",
+      "year_2_to_20",
+      "legal_protection",
+      "work"
+    ]
+  },
+  "topics": [
+    "legal-exit",
+    "defamation",
+    "meiyo-kison",
+    "online-harassment",
+    "cybercrime",
+    "sns-scams",
+    "privacy",
+    "takedown"
+  ],
+  "japanese_terms": [
+    {
+      "kanji": "名誉毀損・侮辱罪",
+      "reading": "めいよきそん・ぶじょくざい",
+      "romaji": "meiyo kison / bujokuzai",
+      "english": "Defamation and criminal insult",
+      "search_query": "刑法 名誉毀損 事実摘示 公益性 侮辱罪 厳罰化",
+      "counter_phrase": "インターネット上の名誉毀損やプライバシー侵害の投稿について相談したいです。",
+      "counter_phrase_english": "I would like to consult about online posts involving defamation or invasion of privacy."
+    },
+    {
+      "kanji": "情報流通プラットフォーム対処法（旧プロバイダ責任制限法）",
+      "reading": "じょうほうりゅうつうぷらっとふぉーむたいしょほう",
+      "romaji": "joho ryutsu purattofomu taishoho",
+      "english": "Information Distribution Platform Act (takedown law)",
+      "search_query": "総務省 情報流通プラットフォーム対処法 削除 迅速化 発信者情報開示",
+      "counter_phrase": "情報流通プラットフォーム対処法に基づき、権利侵害情報の削除と発信者情報開示の手続きを確認したいです。",
+      "counter_phrase_english": "I want to check the procedure for removing rights-infringing content and requesting sender disclosure under the Information Distribution Platform Act."
+    },
+    {
+      "kanji": "発信者情報開示命令",
+      "reading": "はっしんしゃじょうほうかいじめいれい",
+      "romaji": "hasshinsha joho kaiji meirei",
+      "english": "Court order for poster identity disclosure",
+      "search_query": "総務省 発信者情報開示命令 裁判手続 ログ保存期間",
+      "counter_phrase": "アクセスログが消える前に、発信者情報開示命令を申し立てたいです。",
+      "counter_phrase_english": "I want to petition for a sender information disclosure order before the access logs are deleted."
+    },
+    {
+      "kanji": "サイバー事案に関する相談窓口",
+      "reading": "さいばーじあんにかんするそうだんまどぐち",
+      "romaji": "saiba jian ni kansuru sodan madoguchi",
+      "english": "Police cybercrime consultation desk",
+      "search_query": "警察庁 警視庁 サイバー犯罪相談窓口 オンライン通報",
+      "counter_phrase": "SNS型投資詐欺（またはフィッシング詐欺・不正アクセス）の被害について警察に相談したいです。",
+      "counter_phrase_english": "I would like to consult the police about being a victim of a social-media investment scam (or phishing or unauthorized access)."
+    },
+    {
+      "kanji": "SNS型投資詐欺・ロマンス詐欺",
+      "reading": "えすえぬえすがたとうしさぎ・ろまんすさぎ",
+      "romaji": "SNS-gata toshi sagi / romansu sagi",
+      "english": "Social-media investment and romance scams",
+      "search_query": "警察庁 SOS47 SNS型投資詐欺 ロマンス詐欺 対策",
+      "counter_phrase": "SNS経由で案内された投資アプリに振り込んでしまったため、口座凍結と被害届の相談をしたいです。",
+      "counter_phrase_english": "I transferred money to an investment app introduced via social media, so I want to consult about freezing the account and filing a damage report."
+    }
+  ],
+  "sections": {
+    "national_framework": "Foreign residents are frequently caught off guard by how differently Japan treats online speech and defamation compared to the United States or Europe. Under Article 230 of Japan's Penal Code and Japanese civil tort law, criminal and civil Defamation (Meiyo Kison) can apply EVEN WHEN YOUR STATEMENT IS 100% TRUE, if publicly posting a specific fact lowers a person's or business's social reputation—unless all three strict defenses are met simultaneously: the issue is of genuine public interest, your sole motive was public benefit, and the facts are provably true. Even name-calling without stating facts can trigger criminal Insult (Bujokuzai, strengthened in 2022 to carry up to 1 year imprisonment or a ¥300,000 fine). Posting angry 1-star Google Maps reviews naming an individual clinic doctor or landlord, or exposing a former employer or partner on social media, routinely triggers legal demands and sender-disclosure lawsuits in Japan. Conversely, if YOU are the target of online harassment, doxxing, non-consensual photo sharing, or defamation, Japan's Information Distribution Platform Act (effective April 2025, replacing the old Provider Liability Limitation Act) obligates large social media and forum platforms to maintain clear Japanese takedown channels, respond quickly (typically within days), and disclose removal standards. Victims can also use the streamlined court Sender Information Disclosure Order (Hasshinsha Joho Kaiji Meirei) to identify anonymous posters for civil damages or criminal complaints—and the Ministry of Justice Human Rights Bureau can issue official deletion requests to site operators for free. For cyber financial crimes—especially surging SNS Investment Scams, Romance Scams (crypto/FX apps pitched via LINE groups or dating apps), and SMS phishing impersonating Japanese banks, delivery firms, or tax offices—the National Police Agency and prefectural cybercrime desks handle urgent reports and bank-account freezing referrals.",
+    "local_lookup_playbook": "If you are hit by a phishing transfer, unauthorized credit card use, or an SNS investment/romance scam in Kanto, act immediately: (1) contact your bank and the recipient bank's fraud desk to request an account freeze under the Criminal Accounts Damage Recovery Act, and (2) report to your prefectural police cyber desk—in Tokyo, use the Tokyo Metropolitan Police (Keishicho) Cyber Incident Consultation Desk online or call #9110 / visit your nearest police station; in Kanagawa, Saitama, or Chiba, call #9110 or check the National Police Agency Cybercrime Portal for your prefecture's online report form. If you are the victim of online defamation, doxxing, or revenge images, contact the Ministry of Internal Affairs and Communications (MIC)-commissioned Illegal and Harmful Information Consultation Center for free takedown guidance, or call the Ministry of Justice Human Rights Hotline (0570-003-110 or foreign-language human rights line 0570-090911) to request formal Legal Affairs Bureau takedown intervention. Because internet service providers typically purge IP access logs within 3 to 6 months, consult a Japanese internet-law attorney (via Houterasu or your local bar association) immediately if you intend to unmask an anonymous harasser.",
+    "worked_examples": [
+      {
+        "municipality": "Tokyo & Kanto (Posting Critical Reviews vs. Legal Risk)",
+        "details": "A resident who had a bad experience with a Tokyo clinic or real estate agent posts a public review naming a specific staff member and accusing them of fraud. Even if the resident believes the claim is true, the clinic can file a Sender Information Disclosure Order against the platform and mobile carrier to obtain the poster's real name and address, then demand ¥300,000 to ¥1,000,000+ in civil settlement damages. Sticking strictly to verified, calm consumer facts without naming individuals or using criminal accusations avoids most legal exposure."
+      },
+      {
+        "municipality": "Keishicho & Kanto Prefectural Police (Responding to an SNS Investment or Phishing Scam)",
+        "details": "A resident in Kanagawa or Saitama transfers money via furikomi to a personal or shell corporate Japanese bank account after a LINE investment group shows fake profits on a slick trading app. By saving every chat log, bank transfer slip, URL, and wallet address and reporting immediately to both the receiving bank and #9110 / local police station, the victim creates a formal police report that enables bank-account freezing and potential partial pro-rata recovery if funds remain in the fraudster's account."
+      }
+    ],
+    "common_traps": [
+      "Assuming truth is an automatic defense to defamation in Japan: Under Japanese law, publicly sharing true private facts or naming individuals in harsh reviews can still be illegal defamation (Meiyo Kison) if it harms reputation and lacks strict public-interest justification.",
+      "Waiting months before seeking poster disclosure: Japanese mobile carriers and ISPs commonly delete IP connection logs after 3 to 6 months; if you want to identify an anonymous harasser through court disclosure orders, act within weeks.",
+      "Failing to preserve full-page URL evidence: Screenshots cropped to just a message without the full browser URL, account ID, and capture date are often rejected by courts and platforms—save full-screen captures with URLs and timestamps before reporting.",
+      "Paying a tax or withdrawal fee to unlock a fake investment app: SNS investment and romance scammers always invent a 20% tax, AML verification fee, or withdrawal deposit once you try to cash out—never send extra money, because the profits shown on the app are completely fabricated.",
+      "Replying to SMS phishing links from fake delivery or bank alerts: Japanese delivery companies (Yamato, Sagawa, Japan Post) and Japanese banks never send SMS links asking for your bank PIN, credit card CVV, or My Number; always check status inside the official app or bookmarked website."
+    ],
+    "body_markdown": "### Action Checklist for Online Harassment, Defamation & Cyber Scams\n1. **Freeze evidence before anything is deleted**: Save full screenshots showing the exact URL, username/handle, posting timestamp, and full text—plus every bank transfer receipt, chat log, and phone number in scam cases.\n2. **Stop money losses immediately on cyber scams**: Call your bank and the recipient bank's fraud desk to request a freeze, cancel compromised cards, change reused passwords, and file a report with Keishicho or your Kanto prefectural police (`#9110`).\n3. **Use official takedown channels for harassment or doxxing**: Submit the platform's Japanese Information Distribution Platform Act removal form first; if ignored, seek free assistance from the MOJ Legal Affairs Bureau Human Rights line (`0570-090911` for foreign languages) or MIC's Illegal and Harmful Information Consultation Center.\n4. **Act fast if unmasking an anonymous poster**: Consult a lawyer via Houterasu (`0570-078377`) within weeks—not months—so a Sender Information Disclosure Order can preserve carrier IP logs before they expire.\n5. **Protect yourself before posting public reviews**: Never name individual staff, accuse businesses of crimes without a conviction, or share private photos/messages online, even when your frustration is genuine."
+  },
+  "citations": [
+    {
+      "url": "https://www.soumu.go.jp/main_sosiki/joho_tsusin/d_syohi/ihoyugai.html",
+      "title": "MIC: Information Distribution Platform Act, Illegal Content Takedowns and Disclosure Rules",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.npa.go.jp/bureau/cyber/",
+      "title": "National Police Agency (NPA): Cybercrime Consultation and Reporting Portal",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.npa.go.jp/bureau/safetylife/sos47/case/sns-romance/investment/",
+      "title": "National Police Agency (NPA): SOS47 Alerts on SNS Investment and Romance Scams",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.keishicho.metro.tokyo.lg.jp/kurashi/cyber/sodan_tsuho/cyber_sodan.html",
+      "title": "Tokyo Metropolitan Police (Keishicho): Cyber Incident Reporting and Consultation Desk",
+      "authority_type": "prefectural_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.moj.go.jp/JINKEN/jinken88.html",
+      "title": "Ministry of Justice (MOJ): Online Human Rights Violations, Defamation and Deletion Guide",
+      "authority_type": "national_gov",
+      "language": "ja"
+    }
+  ],
+  "last_verified_at": "2026-12-10"
+}

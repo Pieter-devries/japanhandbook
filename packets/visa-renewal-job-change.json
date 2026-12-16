@@ -1,0 +1,86 @@
+{
+  "slug": "visa-renewal-job-change",
+  "title": "Renewing a visa or switching jobs at Immigration",
+  "japanese_title": "在留期間更新・変更・転職時の入管手続き",
+  "where_to_go": "Your Regional Immigration Bureau (e.g., Tokyo Regional Immigration Bureau in Shinagawa / Yokohama Branch) — OR online via the ISA Online Residence Application System",
+  "deadline": "Visa renewal opens 3 months before your Residence Card expiry date; Job-change notification (契約機関に関する届出) is mandatory within 14 days of leaving or joining an employer",
+  "typical_fee": "Tiered ISA fee schedule effective Oct 1, 2026 (payable ONLY upon approval, based on granted period: e.g., 1-year ¥33,000 counter / ¥27,000 online; 3-year ¥64,000 counter / ¥56,000 online; 5-year ¥75,000 counter / ¥65,000 online). Job-change notification is free",
+  "estimated_time": "1.5–4 hours in person at Shinagawa Immigration (arrive before 9:00 AM); 2–8 weeks processing time",
+  "what_to_bring": [
+    "Completed Application for Extension of Period of Stay (在留期間更新許可申請書) or Change of Status (在留資格変更許可申請書) — including the pages filled out by your employer",
+    "Current Residence Card (在留カード) and valid Passport (パスポート)",
+    "1 ID photo (4cm × 3cm, taken within 6 months, plain background, name written on the back)",
+    "Employer documents matching your company's ISA Category (1–4): e.g., annual Withholding Tax Summary (法定調書合計表), Certificate of Employment (在職証明書), or offer/contract copy if you changed jobs",
+    "Latest year's Resident Tax Taxation & Payment Certificates (課税証明書・納税証明書) — required for Category 3–4 companies and job switchers",
+    "Self-addressed stamped postcard (葉書 — sold at the ground-floor convenience store inside Shinagawa Immigration) if applying at the counter",
+    "On pickup day ONLY: Approval postcard, Residence Card, Passport, and fee payment (revenue stamps 収入印紙 bought on-site for counter applications, or convenience-store/bank payment for online applications)"
+  ],
+  "steps": [
+    "If you changed jobs within the SAME visa category (e.g., Engineer/Specialist in Humanities), file the free Notification Concerning the Contracting Organization (契約機関に関する届出) online via the ISA Notification System within 14 days of leaving your old job and within 14 days of starting your new job.",
+    "Check whether your new role still matches your current visa category — if unsure, consider applying for a Certificate of Authorized Employment (就労資格証明書) before renewal, or file a Change of Status (在留資格変更) if your role switched categories.",
+    "Gather both applicant pages and employer-completed pages of the renewal/change form plus supporting tax and company documents (or file online with a My Number Card and IC reader/smartphone to avoid the queue and pay the lower online fee).",
+    "At Shinagawa Immigration, go to the 2nd-floor Application Counter (申請受付), get your documents pre-checked at the ticket desk, and take a numbered queue ticket.",
+    "Submit your packet and keep the Application Receipt Slip (申請受付票) stapled to your passport — once accepted before your expiry date, you automatically receive a 2-month grace period (特例期間) while awaiting a decision.",
+    "When your approval postcard (通知はがき) arrives, return to the pickup counter (or complete online payment) before the deadline on the card to receive your new Residence Card — then visit Ward Office to extend your My Number Card expiry too!"
+  ],
+  "counter_phrases": [
+    {
+      "situation": "At the pre-check desk to submit a visa renewal application",
+      "japanese": "在留期間更新許可の申請に来ました。書類を確認していただけますか。",
+      "reading": "ざいりゅうきかんこうしんきょかのしんせいにきました。しょるいをかくにんしていただけますか。",
+      "romaji": "Zairyu kikan koshin kyoka no shinsei ni kimashita. Shorui wo kakunin shite itadakemasu ka."
+    },
+    {
+      "situation": "Explaining that you switched employers since your last renewal",
+      "japanese": "前回の更新から転職しましたが、契約機関に関する届出は提出済みです。",
+      "reading": "ぜんかいのこうしんからてんしょくしましたが、けいやくきかんにかんするとどけではていしゅつずみです。",
+      "romaji": "Zenkai no koshin kara tenshoku shimashita ga, keiyaku kikan ni kansuru todokede wa teishutsu-zumi desu."
+    },
+    {
+      "situation": "Returning with your approval postcard to pick up the new Residence Card",
+      "japanese": "許可のハガキが届いたので、新しい在留カードを受け取りに来ました。",
+      "reading": "きょかのはがきがとどいたので、あたらしいざいりゅうかーどをうけとりにきました。",
+      "romaji": "Kyoka no hagaki ga todoita node, atarashii zairyu kado wo uketori ni kimashita."
+    },
+    {
+      "situation": "Asking if you can travel overseas during the 2-month grace period",
+      "japanese": "審査中の特例期間に一時出国しても大丈夫でしょうか。",
+      "reading": "しんさちゅうのとくれいきかんにいちじしゅっこくしてもだいじょうぶでしょうか。",
+      "romaji": "Shinsachu no tokurei kikan ni ichiji shukkoku shite mo daijobu desho ka."
+    }
+  ],
+  "watch_out": [
+    "Do not skip the 14-day job-change notification: Forgetting to report leaving or joining an employer to ISA within 14 days can shorten your next visa renewal to 1 year or complicate a future Permanent Residency application.",
+    "Budget for the Oct 2026 ISA tiered fees: Effective October 1, 2026, renewal and status-change fees are tiered by granted length of stay rather than a flat rate, and filing online via the ISA system saves ¥6,000–¥10,000 compared to counter filing.",
+    "Never let your Residence Card expire before filing: As long as ISA accepts your renewal on or before your expiry date, you get an automatic 2-month grace period; overstaying even 1 day without filing turns you into an overstayer.",
+    "Extend your My Number Card after receiving your new Residence Card: Your My Number Card expires on your old visa expiry date unless you take your new Residence Card (or application receipt during the grace period) to Ward Office before expiry."
+  ],
+  "related_guide_slug": "visa-renewal-change-status-switching-jobs-kanto",
+  "citations": [
+    {
+      "url": "https://www.moj.go.jp/isa/applications/procedures/16-3.html",
+      "title": "Immigration Services Agency: Application for Extension of Period of Stay (Procedure 16-3)",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.moj.go.jp/isa/applications/procedures/16-2.html",
+      "title": "Immigration Services Agency: Application for Change of Status of Residence (Procedure 16-2)",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.moj.go.jp/isa/applications/procedures/nyuukokukanri10_00015.html",
+      "title": "Immigration Services Agency: Notification Concerning the Contracting Organization (14-Day Rule)",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.moj.go.jp/isa/applications/online/onlineshinsei.html",
+      "title": "Immigration Services Agency: Online Residence Application System",
+      "authority_type": "national_gov",
+      "language": "ja"
+    }
+  ],
+  "last_verified_at": "2026-12-10"
+}

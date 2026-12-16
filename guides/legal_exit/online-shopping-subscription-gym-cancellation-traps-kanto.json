@@ -1,0 +1,118 @@
+{
+  "slug": "online-shopping-subscription-gym-cancellation-traps-kanto",
+  "title": "Online Shopping Subscriptions, Dark-Pattern Refunds & Gym/Salon Cancellation Rules in Kanto",
+  "summary": "How Japan's Specified Commercial Transactions Act lets you cancel misleading online subscription traps, how credit-card payment stops (Kobenken no Setsuzoku) actually work, and the strict legal caps on esthetic, cosmetic clinic, language school, and gym cancellation fees.",
+  "category": "legal-exit",
+  "region": "kanto",
+  "scope": {
+    "country": "JP",
+    "regions": ["kanto"],
+    "prefectures": ["tokyo", "kanagawa", "saitama", "chiba"],
+    "municipalities": ["tokyo-metro", "yokohama-shi", "saitama-shi", "chiba-shi"],
+    "resident_types": ["long_term_resident", "permanent_resident", "work_visa", "spouse_visa", "student_visa"],
+    "life_stages": ["arrival", "year_2_to_20", "legal_protection", "daily_life"]
+  },
+  "topics": ["legal-exit", "online-shopping", "subscriptions", "dark-patterns", "gym-cancellation", "esthetics", "chargeback", "consumer-rights"],
+  "japanese_terms": [
+    {
+      "kanji": "最終確認画面（定期購入の取消権）",
+      "reading": "さいしゅうかくにんがめん（ていきこうにゅうのとりけしけん）",
+      "romaji": "saishu kakunin gamen (teiki konyu no torikeshiken)",
+      "english": "Final checkout screen (subscription cancellation right)",
+      "search_query": "消費者庁 特定商取引法 最終確認画面 定期購入 取消権",
+      "counter_phrase": "最終確認画面に定期購入や解約条件の明確な表示がなかったため、特定商取引法に基づき申込みを取り消します。",
+      "counter_phrase_english": "Because the final checkout screen did not clearly display subscription or cancellation terms, I am rescinding my order under the Specified Commercial Transactions Act."
+    },
+    {
+      "kanji": "特定継続的役務提供（中途解約）",
+      "reading": "とくていけいぞくてきえきむていきょう（ちゅうとかいやく）",
+      "romaji": "tokutei keizokuteki ekimu teikyo (chuto kaiyaku)",
+      "english": "Specified continuous services (mid-term cancellation)",
+      "search_query": "消費者庁 特定継続的役務提供 エステ 美容医療 語学教室 中途解約 上限",
+      "counter_phrase": "特定商取引法に基づく中途解約を申し入れます。法定上限を超える違約金はお支払いできません。",
+      "counter_phrase_english": "I am requesting mid-term cancellation under the Specified Commercial Transactions Act. I cannot pay any cancellation penalty above the legal cap."
+    },
+    {
+      "kanji": "支払停止の抗弁権（抗弁権の接続）",
+      "reading": "しはらいていしのこうべんけん（こうべんけんのせつぞく）",
+      "romaji": "shiharai teishi no kobenken (kobenken no setsuzoku)",
+      "english": "Right to suspend installment payments",
+      "search_query": "割賦販売法 支払停止の抗弁権 クレジットカード 分割払い 翌月一括払い",
+      "counter_phrase": "販売業者と解約トラブルが発生しているため、割賦販売法に基づく支払停止の抗弁書を提出したいです。",
+      "counter_phrase_english": "Because I have a cancellation dispute with the merchant, I want to submit a notice to suspend installment payments under the Installment Sales Act."
+    },
+    {
+      "kanji": "消費者ホットライン 188（消費生活センター）",
+      "reading": "しょうひしゃほっとらいん 188",
+      "romaji": "shohisha hotto rain 188",
+      "english": "Consumer Hotline 188 (Consumer Affairs Center)",
+      "search_query": "消費者庁 消費者ホットライン 188 消費生活センター 相談",
+      "counter_phrase": "ネット通販の定期購入・ジムやエステの解約トラブルについて相談したいです。",
+      "counter_phrase_english": "I would like to consult about an online subscription trap or a gym or salon cancellation dispute."
+    },
+    {
+      "kanji": "消費者契約法（平均的な損害）",
+      "reading": "しょうひしゃけいやくほう（へいきんてきなそんがい）",
+      "romaji": "shohisha keiyakuho (heikinteki na songai)",
+      "english": "Consumer Contract Act (average damages cap)",
+      "search_query": "消費者契約法 9条 違約金 スポーツジム 解約",
+      "counter_phrase": "この解約違約金は事業者の平均的な損害を超えており、消費者契約法上無効ではないでしょうか。",
+      "counter_phrase_english": "This cancellation fee exceeds the business's average damages, so isn't it invalid under the Consumer Contract Act?"
+    }
+  ],
+  "sections": {
+    "national_framework": "Online shopping in Japan has NO automatic 8-day cooling-off right, which is why Consumer Affairs Agency (CAA) rules on Final Confirmation Screens (Saishu Kakunin Gamen) under the Specified Commercial Transactions Act are so important. Every e-commerce checkout page must clearly and prominently display six items right before you click Order: quantity, total price (including all future subscription deliveries), payment timing and method, delivery timing, contract duration, and exact cancellation or return conditions. If an ad promised a ¥500 one-time trial (Shokai Otameshi) while hiding a multi-month subscription (Teiki Konyu) in tiny text, vague checkboxes, or pop-up upsells, the law gives you a statutory right to rescind (cancel) the contract (Torikeshiken). For long-term service contracts, Japan sets strict statutory caps for seven Designated Continuous Services (Tokutei Keizokuteki Ekimu Teikyo)—esthetic salons, cosmetic medical clinics (such as hair removal), language schools, cram schools, private tutors, PC schools, and matchmaking services—when contracts exceed 1 to 2 months and ¥50,000: you get an 8-day full cooling-off right AND a statutory right to cancel mid-term (Chuto Kaiyaku) with tightly capped penalties (for example, up to ¥20,000 or 10% of the unused balance for esthetics, and up to ¥50,000 or 20% of the unused balance for language schools and cosmetic medical clinics). Regular fitness gyms and sports clubs are NOT on that 7-service list; gym cancellations follow your written membership contract, EXCEPT that excessively punitive cancellation fees or unfair automatic-renewal traps can still be challenged under Article 9 of the Consumer Contract Act. For credit card disputes, Japan's Payment Stop Defense (Shiharai Teishi no Kobenken / Kobenken no Setsuzoku) under the Installment Sales Act lets you freeze payments to the card company when a merchant breaches a contract—but legally it applies to multi-month installments, revolving payments, or 2-month-plus deferred payments, NOT standard single-lump-sum next-month billing (Yokugetsu Ikkatsu-barai), where you must instead request a voluntary card-network chargeback investigation from your issuer.",
+    "local_lookup_playbook": "If a merchant ignores your cancellation request, refuses a refund on a deceptive subscription, or demands an unlawful penalty, dial the national Consumer Hotline 188 (no area code) to connect straight to your local Kanto municipal Consumer Affairs Center (Shohi Seikatsu Senta). In Tokyo, the Tokyo Metropolitan Comprehensive Consumer Center (Iidabashi) also handles complex negotiations and publishes alerts on recurring subscription scams. In Yokohama, Kawasaki, Saitama, and Chiba, municipal Consumer Affairs Centers can review your checkout screenshots, draft legally grounded cancellation notices citing the Specified Commercial Transactions Act, and mediate directly with Japanese merchants on your behalf (ask a Japanese-speaking friend or municipal interpreter to join if needed, or call the National Consumer Affairs Center Visitors Hotline / local international desk for language guidance).",
+    "worked_examples": [
+      {
+        "municipality": "Tokyo & Kanto Online Shoppers (Fighting a Hidden Supplement/Cosmetics Subscription)",
+        "details": "A resident clicks a social-media ad for a ¥980 skincare trial and receives a ¥12,000 second shipment a month later. Instead of simply refusing the parcel (which does NOT cancel the contract), the resident screenshots the checkout page showing the subscription terms were buried or unclear, calls 188 for Consumer Center advice, and emails the company citing the Specified Commercial Transactions Act final-screen misrepresentation rules to rescind the order and stop future deliveries."
+      },
+      {
+        "municipality": "Kanto Fitness Gyms vs. Esthetic/Hair-Removal Clinics (Knowing Which Cap Applies)",
+        "details": "A Yokohama resident canceling an unused ¥240,000 laser hair-removal package at a cosmetic clinic benefits from statutory Specified Continuous Services caps (maximum ¥50,000 or 20% of unused sessions, whichever is lower). By contrast, a Tokyo resident leaving a 24-hour fitness gym after joining on a zero-join-fee 6-month campaign must check the gym's monthly cutoff date (often the 10th of the prior month, requiring an in-person keycard return) and cannot use the esthetic cap—though they can still challenge disproportionate penalties through 188 under the Consumer Contract Act."
+      }
+    ],
+    "common_traps": [
+      "Assuming online shopping has an 8-day cooling-off right: Standard Japanese online shopping (Tsushin Hanbai) does NOT have statutory cooling-off; if a site clearly displays No Returns on its checkout screen, you can only cancel if the screen violated CAA clarity rules or the item is defective.",
+      "Refusing delivery or blocking your card without canceling in writing: Simply rejecting parcels at your door or canceling your credit card does not legally terminate a Japanese subscription and can lead to collection agencies or late-fee invoices—always send a dated written cancellation or rescission notice.",
+      "Expecting automatic chargebacks on single-payment card bills: Japan's statutory Payment Stop Defense (Kobenken no Setsuzoku) covers installment and revolving plans, not standard next-month single-lump-sum card bills—report fraud or non-delivery immediately to your card issuer and Consumer Center 188.",
+      "Missing a gym's strict mid-month in-person cancellation cutoff: Many Japanese gyms require canceling in person at your home branch by the 10th of the month to stop billing on the 1st of the following month; missing the 10th by one day charges another full month.",
+      "Not taking screenshots before clicking Order: Deceptive merchants frequently alter their landing pages after complaints start; screenshot every promo offer and the Final Confirmation Screen before pressing the buy button on unfamiliar Japanese sites."
+    ],
+    "body_markdown": "### Consumer Protection Checklist for Online Orders & Memberships\n1. **Inspect and screenshot the Final Confirmation Screen**: Before clicking Order on any trial offer, check for words like 定期購入 (subscription), 縛り (minimum term), or 解約期限 (cancellation deadline), and save a screenshot.\n2. **Cancel in writing and keep proof**: Send cancellation notices by email, contact form (screenshot the confirmation screen), or postal mail; never rely on verbal phone calls or refusing parcel deliveries.\n3. **Invoke statutory caps for covered multi-month services**: For esthetics, cosmetic medical clinics, language schools, cram schools, tutors, PC schools, or matchmaking contracts over ¥50,000, use your 8-day cooling-off right or statutory mid-term cancellation cap.\n4. **Check gym notice cutoffs and campaign clawbacks early**: Read your gym's membership terms (Kiyaku) at least 6 weeks before moving or quitting, return physical security keys in person before the monthly cutoff (often the 10th), and collect a stamped cancellation receipt.\n5. **Escalate to Consumer Hotline 188 and your card issuer**: Call `188` with your screenshots, order emails, and billing dates; if you paid via multi-month installments or revolving credit, ask your card issuer for a Payment Stop Defense form (Shiharai Teishi no Kobensho)."
+  },
+  "citations": [
+    {
+      "url": "https://www.no-trouble.caa.go.jp/",
+      "title": "Consumer Affairs Agency (CAA): Specified Commercial Transactions Act Official Guide",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.caa.go.jp/policies/policy/consumer_transaction/specified_commercial_transactions/on_line_shopping/",
+      "title": "Consumer Affairs Agency (CAA): Online Shopping Final Confirmation Screen Rules and Rescission Rights",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.no-trouble.caa.go.jp/what/continuousservices/",
+      "title": "Consumer Affairs Agency (CAA): Specified Continuous Services Cooling-Off and Mid-Term Cancellation Caps",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.kokusen.go.jp/news/data/n-20240131_1.html",
+      "title": "National Consumer Affairs Center (NCAC): Final Confirmation Screen Checklist for Subscription Traps",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.caa.go.jp/policies/policy/local_cooperation/local_consumer_administration/hotline/",
+      "title": "Consumer Affairs Agency (CAA): National Consumer Hotline 188 Directory",
+      "authority_type": "national_gov",
+      "language": "ja"
+    }
+  ],
+  "last_verified_at": "2026-12-10"
+}

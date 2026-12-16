@@ -1,0 +1,102 @@
+{
+  "slug": "furusato-nozei-medical-deductions-gift-tax-kanto",
+  "title": "Hometown Tax (Furusato Nozei), Medical Expense Deductions, Overseas Dependents & Gift/Inheritance Tax",
+  "summary": "How to maximize Hometown Tax donations, claim family medical expense deductions, document overseas dependents properly, and avoid Japan's strict gift and inheritance tax traps.",
+  "category": "finance",
+  "region": "kanto",
+  "scope": {
+    "country": "JP",
+    "regions": ["kanto"],
+    "prefectures": ["tokyo", "kanagawa", "saitama", "chiba"],
+    "municipalities": ["tokyo-metro", "yokohama-shi", "saitama-shi"],
+    "resident_types": ["long_term_resident", "permanent_resident", "work_visa", "spouse_visa"],
+    "life_stages": ["year_2_to_20", "family", "finance", "long_term_settlement"]
+  },
+  "topics": ["furusato-nozei", "taxes", "medical-deduction", "gift-tax", "inheritance-tax", "deductions"],
+  "japanese_terms": [
+    {
+      "kanji": "ふるさと納税（ワンストップ特例制度）",
+      "reading": "ふるさとのうぜい（わんすとっぷとくれいせいど）",
+      "romaji": "furusato nozei (one-stop tokurei seido)",
+      "english": "Hometown tax donation (One-Stop Exception)",
+      "search_query": "総務省 ふるさと納税 ポータルサイト 上限額 ワンストップ特例",
+      "counter_phrase": "ふるさと納税のワンストップ特例申請と確定申告の扱いを確認したいです。",
+      "counter_phrase_english": "I would like to confirm how the Hometown Tax One-Stop Exception application interacts with filing an income tax return."
+    },
+    {
+      "kanji": "医療費控除・セルフメディケーション税制",
+      "reading": "いりょうひこうじょ・せるふめでぃけーしょんぜいせい",
+      "romaji": "iryohi kojo / self-medication zeisei",
+      "english": "Medical expense deduction and self-medication tax break",
+      "search_query": "国税庁 医療費控除 10万円 明細書 提出",
+      "counter_phrase": "医療費控除の明細書に必要な領収書の保管期間を確認したいです。",
+      "counter_phrase_english": "I would like to confirm how long I must keep receipts for the medical expense deduction statement."
+    },
+    {
+      "kanji": "国外居住親族に係る扶養控除",
+      "reading": "こくがいきょじゅうしんぞくにかかるふようこうじょ",
+      "romaji": "kokugai kyoju shinzoku fuyo kojo",
+      "english": "Dependent deduction for overseas relatives",
+      "search_query": "国税庁 国外居住親族 扶養控除 38万円 送金関係書類",
+      "counter_phrase": "国外居住親族の扶養控除に必要な親族関係書類と送金関係書類を確認したいです。",
+      "counter_phrase_english": "I would like to confirm the relationship and remittance documents required to claim a dependent deduction for relatives living overseas."
+    },
+    {
+      "kanji": "贈与税・相続税（基礎控除110万円）",
+      "reading": "ぞうよぜい・そうぞくぜい",
+      "romaji": "zoyozei / sozokuzei",
+      "english": "Gift and inheritance tax (1.1M yen exemption)",
+      "search_query": "国税庁 贈与税 110万円 制限納税義務者 無制限納税義務者",
+      "counter_phrase": "海外からの贈与や相続に対する日本の課税範囲を確認したいです。",
+      "counter_phrase_english": "I would like to confirm the scope of Japanese taxation on gifts and inheritances received from overseas."
+    }
+  ],
+  "sections": {
+    "national_framework": "Four high-impact rules from the National Tax Agency (NTA) and Ministry of Internal Affairs and Communications (MIC) affect settled foreign residents: (1) Hometown Tax (Furusato Nozei): You can redirect part of next year's municipal resident tax to regional municipalities for a ¥2,000 flat out-of-pocket cost. Salaried employees who donate to five or fewer municipalities can use the simplified One-Stop Exception (due January 10), EXCEPT filing an annual income tax return (Kakutei Shinkoku) for any reason—such as medical deductions, stock awards, or a first-year mortgage credit—automatically cancels One-Stop, requiring you to re-enter every donation receipt on your tax return; (2) Medical Expense Deduction (Iryohi Kojo): You can deduct household medical, dental, and public-transit-to-clinic expenses exceeding ¥100,000 in a calendar year (or 5% of income if your income is under ¥2 million), after subtracting insurance reimbursements such as the childbirth lump-sum grant, and must retain receipts for five years; (3) Overseas Dependent Deductions: Strict tax rules require official proof of family relationship plus individual bank transfer receipts—with an annual remittance threshold of ¥380,000 or more for adult dependents aged 30 to 69 unless studying abroad or living with a disability; and (4) Gift and Inheritance Tax: Japan taxes the recipient, with an annual gift tax basic exemption of only ¥1.1 million. Holders of Table 2 family/residency visas (Permanent Residents, Spouses of Japanese nationals or Permanent Residents, and Long-Term Residents)—as well as Table 1 work-visa holders who have lived in Japan for more than 10 of the past 15 years—are Unlimited Taxpayers (Museigen Nozei Gimusha) subject to Japanese tax on worldwide gifts and inheritances.",
+    "local_lookup_playbook": "Use the Ministry of Internal Affairs and Communications official Hometown Tax portal to estimate your annual donation ceiling from your prior-year withholding slip (Gensen Choshuhyo) and resident tax notice (Juminzei). Keep in mind that individual retirement contributions (iDeCo), mortgage tax credits, and medical expense deductions lower your Hometown Tax limit. Before accepting large family gifts—such as overseas parents helping with a Kanto home down payment—or receiving a foreign inheritance, review the National Tax Agency visa-category domicile rules and consult a licensed tax accountant (Zeirishi).",
+    "worked_examples": [
+      {
+        "municipality": "Tokyo & Kanto Salaried Residents (One-Stop Cancellation Trap)",
+        "details": "If you live in Tokyo, Yokohama, or Saitama, file One-Stop Exception forms for four Hometown Tax donations in December, and then file an annual tax return (Kakutei Shinkoku) in February to claim medical expenses or a first-year mortgage credit, your municipal office automatically invalidates your One-Stop filings. You must attach every Hometown Tax donation certificate to your tax return or forfeit the entire tax credit."
+      },
+      {
+        "municipality": "Spouse & Permanent Resident Visa Holders Receiving Overseas Family Help",
+        "details": "Unlike standard work-visa holders in their first 10 years in Japan, Spouse Visa and Permanent Resident holders are taxed on overseas gifts exceeding ¥1.1 million per year—even when transferring large funds between spouses or receiving home-purchase help from parents abroad. Check Japan's statutory Residential Property Acquisition Gift Exemption (Jutaku Shutoku-to Shikin Zoyo) before moving funds."
+      }
+    ],
+    "common_traps": [
+      "Losing Hometown Tax credits after filing an income tax return: Filing an annual tax return (Kakutei Shinkoku) for any reason automatically cancels One-Stop Exception submissions, so failing to re-declare every donation on your return wipes out the entire tax credit.",
+      "Undocumented large transfers between spouses: Moving more than ¥1.1 million per year between a husband's and wife's separate bank accounts in Japan without documentation can be reclassified by tax authorities as a taxable gift.",
+      "Worldwide gift and inheritance tax from day one on family visas: Permanent Residents, Spouses of Japanese nationals or Permanent Residents, and Long-Term Residents are subject to Japanese tax on overseas gifts and inheritances immediately—not after 10 years.",
+      "Missing individual remittance proofs for overseas dependents: Claiming overseas dependents without separate bank transfer receipts addressed to each individual dependent—such as hand-carrying cash or combining money into one transfer to a single relative—fails National Tax Agency audits."
+    ],
+    "body_markdown": "### Annual Deduction & Wealth Protection Checklist\n- **Hometown Tax (by December 31)**: Estimate your donation limit conservatively *after* accounting for retirement contributions, mortgage credits, and medical deductions, and save all donation certificates in case you file an annual tax return (*Kakutei Shinkoku*).\n- **Medical expenses (January–December)**: Save clinic, pharmacy, medically necessary dental, and public-transit-to-hospital receipts all year, and file *Iryohi Kojo* if net household spending exceeds ¥100,000.\n- **Overseas dependents**: Keep translated proof of kinship and individual per-person bank transfer receipts showing at least ¥380,000 per year for non-student dependents aged 30–69.\n- **Gift and inheritance planning**: Before accepting more than ¥1.1 million from parents or transferring large sums between spouses, confirm your visa tax status and statutory housing-gift exemptions."
+  },
+  "citations": [
+    {
+      "url": "https://www.soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/czaisei_seido/furusato/about/",
+      "title": "Ministry of Internal Affairs and Communications (MIC): Furusato Nozei Official Portal",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1120.htm",
+      "title": "National Tax Agency: Medical Expense Deduction (Iryohi Kojo — No. 1120)",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1180.htm",
+      "title": "National Tax Agency: Dependent Deductions & Overseas Dependents Rules (No. 1180)",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/zoyo/4432.htm",
+      "title": "National Tax Agency: Scope of Gift Tax Liability for Foreign Nationals (No. 4432)",
+      "authority_type": "national_gov",
+      "language": "ja"
+    }
+  ],
+  "last_verified_at": "2026-12-10"
+}

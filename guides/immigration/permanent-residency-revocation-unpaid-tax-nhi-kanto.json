@@ -1,0 +1,161 @@
+{
+  "slug": "permanent-residency-revocation-unpaid-tax-nhi-kanto",
+  "title": "Permanent Residency Revocation & Visa Renewal Scrutiny for Unpaid Tax, NHI, or Pension",
+  "summary": "How unpaid resident tax (juminzei), National Health Insurance (NHI), and late pension payments affect Permanent Residency revocation under the amended Immigration Act (effective April 1, 2027), visa renewals, and Permanent Residency applications across Japan and Kanto.",
+  "category": "immigration",
+  "region": "kanto",
+  "scope": {
+    "country": "JP",
+    "regions": [
+      "kanto"
+    ],
+    "prefectures": [
+      "tokyo",
+      "kanagawa",
+      "saitama",
+      "chiba"
+    ],
+    "municipalities": [
+      "tokyo-metro",
+      "minato-ku",
+      "setagaya-ku",
+      "yokohama-shi",
+      "kawasaki-shi",
+      "saitama-shi"
+    ],
+    "resident_types": [
+      "new_arrival",
+      "long_term_resident",
+      "permanent_resident",
+      "work_visa",
+      "spouse_visa",
+      "hsp_visa"
+    ],
+    "life_stages": [
+      "first_year",
+      "year_2_to_20",
+      "employment",
+      "finance",
+      "long_term_settlement"
+    ]
+  },
+  "topics": [
+    "permanent-residency",
+    "pr-revocation",
+    "visa-renewal",
+    "juminzei",
+    "resident-tax",
+    "national-health-insurance",
+    "nhi",
+    "pension",
+    "tax-compliance",
+    "immigration"
+  ],
+  "japanese_terms": [
+    {
+      "kanji": "永住者の在留資格の取消し",
+      "reading": "えいじゅうしゃのざいりゅうしかくのとりけし",
+      "romaji": "eijusha no zairyu shikaku no torikeshi",
+      "english": "Revocation of Permanent Resident status",
+      "search_query": "出入国在留管理庁 永住者の在留資格の取消しに関するガイドライン",
+      "counter_phrase": "公租公課の納付状況と在留資格への影響について確認したいです。",
+      "counter_phrase_english": "I would like to confirm how my tax and social insurance payment status affects my status of residence."
+    },
+    {
+      "kanji": "公租公課（住民税・国民健康保険料・年金）",
+      "reading": "こうそこうか（じゅうみんぜい・こくみんけんこうほけんりょう・ねんきん）",
+      "romaji": "koso koka (juminzei / kokumin kenko hokenryo / nenkin)",
+      "english": "Public taxes and social insurance premiums",
+      "search_query": "出入国在留管理庁 永住許可に関するガイドライン 公的義務 納税 公的年金",
+      "counter_phrase": "過去数年分の住民税と国民健康保険料に未納や延滞がないか確認したいです。",
+      "counter_phrase_english": "I would like to verify whether I have any unpaid balances or late payments for resident tax or National Health Insurance over the past several years."
+    },
+    {
+      "kanji": "納税証明書・課税証明書",
+      "reading": "のうぜいしょうめいしょ・かぜいしょうめいしょ",
+      "romaji": "nozei shomeisho / kazei shomeisho",
+      "english": "Tax payment and taxation certificates",
+      "search_query": "市区町村 住民税 課税証明書 納税証明書 在留期間更新 永住申請",
+      "counter_phrase": "在留資格の手続き用に住民税の課税証明書と納税証明書を発行してください。",
+      "counter_phrase_english": "Please issue my resident tax taxation certificate and tax payment certificate for my immigration procedure."
+    },
+    {
+      "kanji": "納税の猶予・分割納付（分納相談）",
+      "reading": "のうぜいのゆうよ・ぶんかつのうふ（ぶんのうそうだん）",
+      "romaji": "nozei no yuyo / bunkatsu nofu (bunno sodan)",
+      "english": "Tax payment deferral and installment consultation",
+      "search_query": "国税庁 納税の猶予 市区町村 住民税 国民健康保険料 分納相談",
+      "counter_phrase": "一時的に支払いが難しいため、納税の猶予または分割納付の相談をしたいです。",
+      "counter_phrase_english": "Because I am temporarily unable to pay in full, I would like to consult about a payment deferral or installment plan."
+    },
+    {
+      "kanji": "国民年金保険料の免除・納付猶予制度",
+      "reading": "こくみんねんきんほけんりょうのめんじょ・のうふゆうよせいど",
+      "romaji": "kokumin nenkin hokenryo no menjo / nofu yuyo seido",
+      "english": "National Pension exemption and payment postponement",
+      "search_query": "日本年金機構 国民年金保険料 免除制度 納付猶予制度 申請",
+      "counter_phrase": "収入減のため、国民年金保険料の免除または納付猶予を申請したいです。",
+      "counter_phrase_english": "Due to reduced income, I would like to apply for a National Pension exemption or payment postponement."
+    }
+  ],
+  "sections": {
+    "national_framework": "Unpaid or late resident tax (juminzei), National Health Insurance (NHI / Kokumin Kenko Hoken), or public pension premiums create serious but legally distinct risks across three immigration stages in Japan, all administered by the Immigration Services Agency (ISA). (1) Revocation of Permanent Residency (Effective April 1, 2027): Under the 2024 amendment to the Immigration Control and Refugee Recognition Act (Article 22-4(1)(viii)-(ix)) and the ISA Guidelines on Revocation of Status of Residence of Permanent Resident, taking effect on April 1, 2027, Permanent Residency can be revoked for intentional non-payment of public taxes and social insurance premiums (koso koka, covering income tax, resident tax, NHI, and public pension), failure to comply with statutory Immigration Act notification duties, or certain criminal imprisonment sentences. Crucially, revocation targets willful refusal to pay—such as ignoring repeated collection notices, hiding assets, or breaking installment commitments without valid reason—not accidental one-off slips or unavoidable hardship like illness, disaster, or unemployment where the resident communicates in good faith and arranges official deferral or installment plans. Even when revocation applies, the Minister of Justice generally changes the person's status ex officio to another appropriate status (such as Long-Term Resident or a work status) unless continued stay in Japan is deemed inappropriate. (2) Visa Renewals & Status Changes: Under the ISA Guidelines for Change of Status of Residence and Permission to Extend Period of Stay, officers evaluate compliance with tax and social insurance duties. Large or prolonged unpaid balances of resident tax, NHI, or pension premiums—even without criminal prosecution—are treated as negative factors that can shorten your renewal period (for example, dropping from 3 or 5 years to 1 year) or trigger a denial. (3) New Permanent Residency Applications: Under the ISA Guidelines for Permission for Permanent Residence, scrutiny is strictest of all. Applicants must prove not only zero unpaid balances, but strictly on-time payment by the original statutory due date across the required lookback period (typically 2 years for pension and health insurance, and 1 to 5 years for resident tax depending on track). Paying overdue slips right before filing does not erase a late-payment record.",
+    "local_lookup_playbook": "If you live in Tokyo, Kanagawa, Saitama, or Chiba and have missed a resident tax, NHI, or National Pension payment—or anticipate hardship—visit your municipal tax collection counter (Shuno-ka) and NHI counter (Kokumin Kenko Hoken-ka) immediately rather than ignoring payment notices. Search your municipality name plus \"住民税 分納相談\" or \"国民健康保険料 減免 納付相談\" to bring required income or unemployment proof. For national taxes (income or consumption tax), contact your local Tax Office (Zeimusho) for an official grace period (Nozei no Yuyo). For National Pension, check your month-by-month payment history on Nenkin Net and file an official exemption or postponement application (Menjo / Nofu Yuyo) before the due date—officially approved exemptions count as compliant, whereas ignored bills count as delinquency. Always keep stamped receipts, bank transfer records, and written deferral agreements for future Immigration filings; verify current screening criteria directly with the Immigration Services Agency before submitting.",
+    "worked_examples": [
+      {
+        "municipality": "Tokyo Work-Visa Holder Facing Renewal After a Job-Change Gap",
+        "details": "A foreign engineer in Minato-ku switches employers with a 2-month gap between jobs. During the gap, resident tax switches from payroll deduction (Special Collection) to direct municipal bills (Ordinary Collection), and they must briefly enroll in NHI and National Pension. By enrolling at the ward office within 14 days, paying every slip by its printed due date, and keeping the stamped receipts alongside their ward taxation and tax-payment certificates (kazei and nozei shomeisho), their next visa renewal and future Permanent Residency screening remain clean."
+      },
+      {
+        "municipality": "Yokohama Permanent Resident Experiencing Temporary Job Loss",
+        "details": "A Permanent Resident in Yokohama-shi loses their job and cannot pay a quarterly resident tax bill and NHI installment in full. Instead of letting notices pile up—which risks being flagged as willful non-payment once the April 1, 2027 revocation rules take effect—they visit the ward tax and NHI counters immediately, apply for NHI income-based reduction and a written installment schedule, and submit a National Pension exemption application. Maintaining the agreed schedule documents good-faith compliance."
+      }
+    ],
+    "common_traps": [
+      "Assuming paying late bills in full resets Permanent Residency eligibility: For a new Permanent Residency application, Immigration checks whether each resident tax, NHI, and pension bill was paid by its original statutory due date—paying a lump sum after the deadline still leaves a late-payment mark that often causes denial.",
+      "Ignoring municipal notices during temporary financial hardship: Under the April 1, 2027 Permanent Residency revocation framework and visa renewal guidelines, ignoring repeated demands or breaking payment promises is treated as willful non-payment, whereas proactive municipal deferral or installment agreements show good faith.",
+      "Missing the switch to Ordinary Collection after leaving a job: When you resign from a Japanese company, unpaid resident tax, health insurance, and pension stop being withheld from payroll and convert to self-paid bills—missing a single transfer deadline creates an immediate compliance gap.",
+      "Leaving National Pension unpaid instead of applying for an official exemption: Simply not paying National Pension during unemployment or low income records a delinquency (Mino), whereas applying for an official Japan Pension Service exemption or postponement (Menjo or Nofu Yuyo) keeps your record legally compliant.",
+      "Assuming Permanent Residency guarantees permanent immunity from tax enforcement: Starting April 1, 2027, intentional non-payment of taxes or social insurance premiums becomes an explicit statutory ground for revoking Permanent Resident status and downgrading or ending residency."
+    ],
+    "body_markdown": "### Tax, NHI & Pension Compliance Checklist for Visa Holders and Permanent Residents\n1. **Audit every payment channel**: Confirm whether your resident tax, health insurance, and pension are deducted via employer payroll (Shakai Hoken and Special Collection) or billed directly to your home address (NHI, National Pension, and Ordinary Collection).\n2. **Enable automatic bank transfer (Koza Furikae)**: Set up automatic debit at your ward office and pension office for any self-paid resident tax, NHI, or National Pension bills so a single missed convenience-store slip never ruins a 2-year Permanent Residency lookback window.\n3. **Check Nenkin Net and ward certificates before applying**: Pull your monthly pension payment log via Nenkin Net and obtain municipal kazei shomeisho and nozei shomeisho before filing any visa renewal or Permanent Residency application.\n4. **Request official relief before a bill becomes delinquent**: If you face illness, job loss, or income drop, apply in advance for municipal tax/NHI installment plans, National Tax Agency payment deferral, or Japan Pension Service exemption/postponement and keep all written approval notices.\n5. **Verify your 14-day Immigration notifications**: Keep address changes and employer notifications up to date, as statutory reporting duties are reviewed alongside tax and social insurance compliance."
+  },
+  "citations": [
+    {
+      "url": "https://www.moj.go.jp/isa/applications/resources/nyukan_nyukan50.html",
+      "title": "Immigration Services Agency (ISA): Guidelines for Permission for Permanent Residence (Tax, Pension & Health Insurance Duties)",
+      "authority_type": "national_gov",
+      "language": "ja",
+      "verified_at": "2026-12-13"
+    },
+    {
+      "url": "https://www.moj.go.jp/isa/applications/resources/nyuukokukanri07_00058.html",
+      "title": "Immigration Services Agency (ISA): Guidelines for Change of Status of Residence and Permission to Extend Period of Stay",
+      "authority_type": "national_gov",
+      "language": "ja",
+      "verified_at": "2026-12-13"
+    },
+    {
+      "url": "https://www.moj.go.jp/isa/applications/procedures/16-4.html",
+      "title": "Immigration Services Agency (ISA): Application for Permanent Residence & Required Tax and Social Insurance Documents",
+      "authority_type": "national_gov",
+      "language": "ja",
+      "verified_at": "2026-12-13"
+    },
+    {
+      "url": "https://www.nenkin.go.jp/service/kokunen/menjo/20150428.html",
+      "title": "Japan Pension Service: National Pension Premium Exemption and Payment Postponement System",
+      "authority_type": "national_gov",
+      "language": "ja",
+      "verified_at": "2026-12-13"
+    },
+    {
+      "url": "https://www.nta.go.jp/taxes/nozei/nofu_konnan.htm",
+      "title": "National Tax Agency (NTA): Tax Payment Deferral and Relief Procedures for Financial Hardship",
+      "authority_type": "national_gov",
+      "language": "ja",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "last_verified_at": "2026-12-13"
+}

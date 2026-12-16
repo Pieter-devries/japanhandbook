@@ -1,0 +1,103 @@
+{
+  "slug": "health-insurance-high-cost-medical-kanto",
+  "title": "Health Insurance, Monthly Medical Bill Caps & Finding English Doctors in Kanto",
+  "summary": "How Employer Health Insurance and National Health Insurance work in Japan, how to cap big hospital bills automatically each month, how to claim paid sick leave, and how to find English-speaking clinics across Kanto.",
+  "category": "healthcare",
+  "region": "kanto",
+  "scope": {
+    "country": "JP",
+    "regions": ["kanto"],
+    "prefectures": ["tokyo", "kanagawa", "saitama", "chiba"],
+    "municipalities": ["tokyo-metro", "yokohama-shi", "saitama-shi"],
+    "resident_types": ["long_term_resident", "permanent_resident", "work_visa", "spouse_visa", "student_visa"],
+    "life_stages": ["arrival", "year_2_to_20", "healthcare", "family"]
+  },
+  "topics": ["healthcare", "health-insurance", "hospitals", "kogaku-ryoyohi", "sick-leave", "english-doctors"],
+  "japanese_terms": [
+    {
+      "kanji": "高額療養費制度・限度額適用認定証",
+      "reading": "こうがくりょうようひせいど・げんどがくてきようにんていしょう",
+      "romaji": "kogaku ryoyohi seido / gendogaku tekiyo ninteisho",
+      "english": "High-cost medical benefit and eligibility certificate",
+      "search_query": "厚生労働省 高額療養費制度 限度額適用認定証 上限額",
+      "counter_phrase": "高額療養費制度の限度額適用認定証を事前に申請したいです。",
+      "counter_phrase_english": "I would like to apply in advance for the Eligibility Certificate for Ceiling-Amount Application under the high-cost medical expense system."
+    },
+    {
+      "kanji": "傷病手当金",
+      "reading": "しょうびょうてあてきん",
+      "romaji": "shobyo teatekin",
+      "english": "Sickness and injury allowance",
+      "search_query": "協会けんぽ 傷病手当金 2/3 1年6か月 申請",
+      "counter_phrase": "病気やけがで休職する場合の傷病手当金の申請書をください。",
+      "counter_phrase_english": "Please give me the application form for the sickness and injury allowance when taking medical leave."
+    },
+    {
+      "kanji": "紹介状（診療情報提供書）",
+      "reading": "しょうかいじょう（しんりょうじょうほうていきょうしょ）",
+      "romaji": "shokaijo (shinryo joho teikyosho)",
+      "english": "Medical referral letter",
+      "search_query": "大病院 紹介状 選定療養費 7000円",
+      "counter_phrase": "大学病院を受診するための紹介状を書いていただけますか。",
+      "counter_phrase_english": "Could you write me a referral letter to visit a university hospital?"
+    },
+    {
+      "kanji": "医療情報ネット（ナビイ）",
+      "reading": "いりょうじょうほうねっと（なびい）",
+      "romaji": "iryo joho net (navi)",
+      "english": "Medical Information Net (Navii clinic search)",
+      "search_query": "厚生労働省 医療情報ネット 英語対応 病院検索",
+      "counter_phrase": "英語で受診できる近隣のクリニックを探しています。",
+      "counter_phrase_english": "I am looking for a nearby clinic where I can be seen in English."
+    }
+  ],
+  "sections": {
+    "national_framework": "Everyone living in Japan for more than three months must join public health insurance: either Employer Health Insurance (Shakai Hoken, where your company pays about half the premium) or municipal National Health Insurance (Kokumin Kenko Hoken, billed by city hall based on your prior-year income). Both plans cover 70% of standard medical, dental, and prescription costs, leaving you with a 30% copay. Both plans also include the High-Cost Medical Expense Benefit (Kogaku Ryoyohi Seido), which caps your total monthly out-of-pocket spending for insured care based on income—around ¥80,100 plus 1% of excess costs for an average middle-income earner. If you verify your insurance with a Myna Health Insurance Card at hospital reception, or bring a pre-issued Eligibility Certificate for Ceiling-Amount Application (Gendogaku Tekiyo Ninteisho), the hospital applies the cap right at checkout so you do not have to pay a huge bill upfront. In addition, employees on Employer Health Insurance who cannot work for four or more days due to a non-work illness or injury can claim Sickness and Injury Allowance (Shobyo Teatekin), paying roughly two-thirds of their standard wage for up to 18 months.",
+    "local_lookup_playbook": "Use the national Medical Information Net (Iryo Joho Net / Navi), run by the Ministry of Health, Labour and Welfare, to search Kanto clinics and hospitals by English support, medical specialty, and evening or weekend hours. For non-emergency care, always visit a local neighborhood clinic first rather than a large hospital with 200 or more beds. If you need a specialist at a major hospital, ask the local clinic for a referral letter (Shokaijo) to avoid paying an uninsured first-visit surcharge of ¥7,000 or more.",
+    "worked_examples": [
+      {
+        "municipality": "Tokyo Metropolis (Himawari Multilingual Medical Info)",
+        "details": "The Tokyo Metropolitan Government runs the Himawari multilingual medical phone line (03-5285-8181, daily 9:00–20:00) in English and other languages. Staff can help you locate nearby English-speaking clinics, explain how Japanese clinics handle appointments, and point you to the right listings on Medical Information Net."
+      },
+      {
+        "municipality": "Kanagawa, Saitama & Chiba Residents Leaving a Company Job",
+        "details": "When leaving a job that provided Employer Health Insurance, compare Voluntary Continuation (Nin'i Keizoku) against your city hall's National Health Insurance rate before switching. You must apply for Voluntary Continuation within 20 days of your last day of employment; because its monthly premium is capped, it often saves hundreds of thousands of yen during your first year after a high-income year."
+      }
+    ],
+    "common_traps": [
+      "Walking into a large hospital without a referral: Visiting a major hospital (200 or more beds) for a non-emergency without a referral letter from a local clinic adds an uninsured first-visit surcharge of ¥7,000 to ¥11,000.",
+      "Expecting the monthly cap to cover hospital extras: The High-Cost Medical Expense cap covers insured treatment only; private room fees (Sagaku Beddai) and hospital meal charges are billed separately.",
+      "Splitting a planned hospital stay across month-end: The monthly cap resets on the 1st of every calendar month, so scheduling a planned surgery from the 28th to the 4th can make you pay up to two monthly caps instead of one.",
+      "Missing the 20-day Voluntary Continuation deadline: If you quit a company job and wait past 20 days to apply for Voluntary Continuation, you lose that option and must join municipal National Health Insurance.",
+      "Assuming National Health Insurance pays sick leave: Wage replacement during extended illness (Shobyo Teatekin) is only available through Employer Health Insurance, not municipal National Health Insurance."
+    ],
+    "body_markdown": "### Healthcare Action Checklist for Kanto Residents\n1. **Find a local clinic first**: Search the national Medical Information Net (*Iryo Joho Net*) by English support and specialty, or call Tokyo Himawari (`03-5285-8181`, 9:00–20:00) for help.\n2. **Get a referral before major hospitals**: Ask your local clinic for a referral letter (*Shokaijo*) before going to a university or 200-bed hospital to skip the ¥7,000+ walk-in fee.\n3. **Cap planned hospital bills upfront**: Bring your Myna Health Insurance Card to hospital reception—or request a Ceiling-Amount Certificate (*Gendogaku Tekiyo Ninteisho*) from your insurer—and keep planned admissions within one calendar month when medically safe.\n4. **Claim sick-leave pay if on Employer Insurance**: If a non-work illness or injury keeps you off work for four or more days, ask HR or your insurer for the *Shobyo Teatekin* form and have your doctor complete the medical section.\n5. **Compare insurance within 14 to 20 days of leaving a job**: Ask city hall for a National Health Insurance estimate and compare it with your former insurer's Voluntary Continuation rate before the 20-day cutoff."
+  },
+  "citations": [
+    {
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iryouhoken/juuyou/kougakuiryou/index.html",
+      "title": "MHLW: High-Cost Medical Expense Benefit (Kogaku Ryoyohi Seido)",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.iryou.teikyouseido.mhlw.go.jp/",
+      "title": "MHLW: Medical Information Net (Navi) — Nationwide Hospital & Foreign-Language Clinic Finder",
+      "authority_type": "national_gov",
+      "language": "bilingual"
+    },
+    {
+      "url": "https://www.kyoukaikenpo.or.jp/g3/sb3040/r139/",
+      "title": "Kyokai Kenpo (Japan Health Insurance Association): Sickness and Injury Allowance (Shobyo Teatekin)",
+      "authority_type": "quasi_gov_primary",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.hokeniryo.metro.tokyo.lg.jp/iryo/iryo_hoken/gaikokujin/",
+      "title": "Tokyo Metropolitan Government Bureau of Public Health: Foreign Resident Medical Information (Himawari)",
+      "authority_type": "prefectural_gov",
+      "language": "bilingual"
+    }
+  ],
+  "last_verified_at": "2026-12-10"
+}

@@ -1,0 +1,590 @@
+{
+  "schema_version": "1.0",
+  "verified_at": "2026-12-10",
+  "disclaimer": "All lender criteria, interest rates, and Loan-to-Value (LTV) limits reflect official product disclosures verified on 2026-12-10 and are subject to individual credit screening and monthly bank rate updates. Always confirm current terms directly with each lender before signing any purchase or loan agreement.",
+  "statutory_rules": {
+    "interest_rate_restriction_act": {
+      "under_100k_jpy_max_apr_pct": 20.0,
+      "from_100k_to_999k_jpy_max_apr_pct": 18.0,
+      "from_1m_jpy_max_apr_pct": 15.0,
+      "summary": "Japan's Interest Rate Restriction Act caps annual interest at 20% (principal under ¥100,000), 18% (¥100,000–¥999,999), and 15% (¥1,000,000 and above). Credit card revolving balances (ribo-barai) typically sit near 15%–18% APR.",
+      "source_url": "https://www.fsa.go.jp/policy/kashikin/kihon.html"
+    },
+    "money_lending_total_cap": {
+      "cap_fraction_of_annual_income": "1/3",
+      "excluded_loan_types": [
+        "Bank loans (regulated under the Banking Act, not the Money Lending Business Act)",
+        "Housing loans (mortgages)",
+        "Auto purchase loans (excluded from the 1/3 cap)"
+      ],
+      "summary": "Under the Money Lending Business Act (Soryo Kisei), consumer finance firms and credit card cash advances cannot lend more than one-third of your annual income combined. Bank loans, housing mortgages, and car purchase loans are outside this 1/3 statutory cap, though lenders still enforce strict debt-to-income screening.",
+      "source_url": "https://www.fsa.go.jp/policy/kashikin/kihon.html"
+    }
+  },
+  "loan_categories": [
+    {
+      "purpose": "house_buy",
+      "label": "Buying a Home (Mortgage)",
+      "japanese_name": "住宅ローン（購入）",
+      "illustrative_benchmark_apr_pct": 0.9,
+      "illustrative_comparison_apr_pct": 2.2,
+      "typical_apr_range_note": "Variable mortgages typically offer the lowest initial rates while 35-year fixed plans (such as Flat 35) sit higher; verify current monthly campaign rates directly with each lender.",
+      "collateral_and_title": "First-priority mortgage lien (Teitoken) registered on the land and building; borrower holds property title and enrolls in Group Credit Life Insurance (Dantan).",
+      "key_traps": [
+        "Flat 35 strictly requires Permanent Residency: Even if married to a Japanese citizen, a foreign main borrower without Permanent Residency is ineligible for JHF Flat 35.",
+        "Above-90% LTV rate penalty on Flat 35: Borrowing over 90% of the property price on Flat 35 triggers a higher fixed interest rate tier and stricter repayment screening.",
+        "Taking new car or solar loans before closing: Any monthly installment contract taken prior to mortgage closing shrinks your approved mortgage limit and can void final approval."
+      ],
+      "official_gov_urls": [
+        {
+          "url": "https://www.jhf.go.jp/loan/yushi/info/flat35/",
+          "title": "Japan Housing Finance Agency (JHF): Flat 35 Official Portal",
+          "authority_type": "national_gov",
+          "language": "ja"
+        },
+        {
+          "url": "https://www.fsa.go.jp/user/livinginjapan.html",
+          "title": "Financial Services Agency (FSA): Financial Services Guide for Foreign Residents (English)",
+          "authority_type": "national_gov",
+          "language": "en"
+        }
+      ]
+    },
+    {
+      "purpose": "house_build_exterior",
+      "label": "Building a House & Exterior Work (Gaiko)",
+      "japanese_name": "注文住宅・外構工事ローン",
+      "illustrative_benchmark_apr_pct": 1.0,
+      "illustrative_comparison_apr_pct": 3.5,
+      "typical_apr_range_note": "Bundling land, house construction, and exterior (Gaiko) into one primary mortgage yields mortgage-level rates; bridge loans (Tsunagi Yushi) during construction and separate post-closing exterior loans carry higher rates. Verify current terms directly with lender.",
+      "collateral_and_title": "Mortgage lien registered on land and completed building; interim construction payouts may require split disbursement (Bunkatsu Jikko) or an unsecured short-term bridge loan (Tsunagi Yushi) before handover.",
+      "key_traps": [
+        "Leaving exterior work (Gaiko) out of the initial mortgage estimate: If you finance fences, paving, or carports separately after closing, you lose mortgage-level rates and face higher unsecured reform-loan APRs.",
+        "Overlooking bridge-loan fees on custom builds: Buying land before the house is finished often requires a short-term Tsunagi Yushi bridge loan with separate origination fees and higher interim interest.",
+        "Paying contractors before loan approval: Major banks and JHF generally refuse to finance construction or exterior work that has already been completed or paid for out of pocket."
+      ],
+      "official_gov_urls": [
+        {
+          "url": "https://www.jhf.go.jp/loan/yushi/info/flat35/",
+          "title": "Japan Housing Finance Agency (JHF): Flat 35 for New Home Construction",
+          "authority_type": "national_gov",
+          "language": "ja"
+        },
+        {
+          "url": "https://www.jhf.go.jp/loan/yushi/info/green/",
+          "title": "Japan Housing Finance Agency (JHF): Green Reform Loan",
+          "authority_type": "national_gov",
+          "language": "ja"
+        }
+      ]
+    },
+    {
+      "purpose": "solar_reform",
+      "label": "Solar Panels, Batteries & Home Renovation",
+      "japanese_name": "ソーラーローン・リフォームローン",
+      "illustrative_benchmark_apr_pct": 1.5,
+      "illustrative_comparison_apr_pct": 4.2,
+      "typical_apr_range_note": "Lowest rates come from bundling into an initial home mortgage or JHF Green Reform Loan (fixed, zero origination fee); standalone bank reform loans sit in the middle; contractor/shinpan solar loans often run higher. Verify current rates directly with lender.",
+      "collateral_and_title": "Bundled mortgage additions use the home as collateral; JHF Green Reform Loans and most bank/contractor reform loans up to ¥10M are unsecured with no property lien.",
+      "key_traps": [
+        "Standalone solar is ineligible for JHF Green Reform Loan: JHF requires solar systems (1kW+, primarily self-consumption) to be paired with qualifying insulation or energy-saving work.",
+        "Door-to-door solar pitches promising zero net cost: National Consumer Affairs Center warns against contractor solar-loan pitches claiming feed-in tariff revenue will fully cover monthly loan bills.",
+        "Applying after work is already paid: Bank reform loans require pre-construction quotes and contracts and will not reimburse already-paid renovation invoices."
+      ],
+      "official_gov_urls": [
+        {
+          "url": "https://www.jhf.go.jp/loan/yushi/info/green/",
+          "title": "Japan Housing Finance Agency (JHF): Green Reform Loan Eligibility & Solar Rules",
+          "authority_type": "national_gov",
+          "language": "ja"
+        },
+        {
+          "url": "https://www.kokusen.go.jp/ncac_index_e.html",
+          "title": "National Consumer Affairs Center of Japan (NCAC): Consumer Advisory & Dispute Support (English)",
+          "authority_type": "national_gov",
+          "language": "en"
+        }
+      ]
+    },
+    {
+      "purpose": "car",
+      "label": "Car Purchase (Bank My Car vs. Dealer / Zan-kure)",
+      "japanese_name": "マイカーローン・ディーラーローン・残クレ",
+      "illustrative_benchmark_apr_pct": 2.5,
+      "illustrative_comparison_apr_pct": 5.9,
+      "typical_apr_range_note": "Bank My Car loans generally offer lower variable or fixed rates than dealer loans or residual-value balloon plans (Zan-kure), which often range several percentage points higher. Verify exact effective APR directly with lender.",
+      "collateral_and_title": "Bank My Car loans are unsecured and place legal vehicle title (Shoyusha) in the buyer's name immediately. Dealer loans and Zan-kure retain legal title in the dealer or finance company's name (Shoyuken Ryuho) until paid in full.",
+      "key_traps": [
+        "Retention of Title (Shoyuken Ryuho) on dealer loans: Until every yen is paid off, the dealer or finance company remains legal owner on your vehicle registration, blocking private resale or export.",
+        "Zan-kure balloon loan charges interest on the full vehicle price: Even though monthly bills look small, interest accrues on the deferred residual balloon too—and excess mileage or scratches trigger steep end-of-term fees.",
+        "Ignoring bank pre-approval before visiting the showroom: Comparing a bank My Car loan quote against a dealer's financing sheet often saves hundreds of thousands of yen in interest."
+      ],
+      "official_gov_urls": [
+        {
+          "url": "https://www.kokusen.go.jp/ncac_index_e.html",
+          "title": "National Consumer Affairs Center of Japan (NCAC): Consumer Warnings on Auto & Balloon Credit",
+          "authority_type": "national_gov",
+          "language": "en"
+        },
+        {
+          "url": "https://www.fsa.go.jp/policy/kashikin/kihon.html",
+          "title": "Financial Services Agency (FSA): Money Lending Business Act & Auto Loan Exclusions",
+          "authority_type": "national_gov",
+          "language": "ja"
+        }
+      ]
+    },
+    {
+      "purpose": "education_personal",
+      "label": "Education, Personal & Credit Card Revolving Debt",
+      "japanese_name": "教育ローン・カードローン・リボ払い",
+      "illustrative_benchmark_apr_pct": 2.5,
+      "illustrative_comparison_apr_pct": 15.0,
+      "typical_apr_range_note": "JFC National Education Loans offer low government fixed rates; unsecured bank personal loans sit mid-range; consumer finance and credit card revolving debt (Ribo-barai) commonly charge 15%–18% APR up to statutory caps. Verify current rates directly.",
+      "collateral_and_title": "Unsecured; JFC National Education Loans use either the Japan Educational Exchanges guarantee fund or a guarantor, while personal loans and revolving cards require no collateral.",
+      "key_traps": [
+        "Credit card Auto-Ribo (revolving payment) at 15%–18% APR: Small fixed monthly payments hide rapid interest compounding; check every card setting to keep lump-sum payment (Ikkatsu-barai) active.",
+        "Money Lending Business Act 1/3 income cap (Soryo Kisei): Combined consumer-finance loans and credit-card cash advances cannot exceed one-third of annual income.",
+        "Household income limits on JFC National Education Loan: JFC caps household income by number of children (with relaxation rules for overseas study or living away from home), so verify eligibility early."
+      ],
+      "official_gov_urls": [
+        {
+          "url": "https://www.jfc.go.jp/n/finance/search/ippan.html",
+          "title": "Japan Finance Corporation (JFC): National Education Loan Official Guide",
+          "authority_type": "national_gov",
+          "language": "ja"
+        },
+        {
+          "url": "https://www.fsa.go.jp/policy/kashikin/kihon.html",
+          "title": "Financial Services Agency (FSA): Interest Rate Restriction Act & 1/3 Income Cap",
+          "authority_type": "national_gov",
+          "language": "ja"
+        }
+      ]
+    },
+    {
+      "purpose": "business_startup",
+      "label": "Business & Startup Financing",
+      "japanese_name": "創業融資・新規開業支援資金",
+      "illustrative_benchmark_apr_pct": 2.4,
+      "illustrative_comparison_apr_pct": 6.0,
+      "typical_apr_range_note": "Japan Finance Corporation (JFC) startup programs provide public base and special fixed rates with unsecured/guarantor-waiver tracks; commercial unsecured business loans typically cost more. Verify current monthly JFC rates directly.",
+      "collateral_and_title": "JFC New Startup Support Financing offers unsecured and guarantor-waiver tracks depending on business plan, self-funding, and eligibility; larger or collateralized tranches may secure business real estate or assets.",
+      "key_traps": [
+        "Applying on a work visa that prohibits running a business: Standard employee visas do not permit independent company management; JFC verifies that your visa (PR, Business Manager, Spouse, or Long-Term Resident) legally permits running the business.",
+        "Short remaining visa period vs. loan term: JFC reviews visa stability and repayment feasibility across your business plan, so pair strong self-funding and realistic cash-flow projections.",
+        "Confusing maximum statutory cap (¥72M) with realistic first-time approval: Actual startup approval depends heavily on documented own capital, industry track record, and concrete customer pipeline."
+      ],
+      "official_gov_urls": [
+        {
+          "url": "https://www.jfc.go.jp/n/finance/search/01_sinkikaigyou_m.html",
+          "title": "Japan Finance Corporation (JFC): New Startup Support Financing Official Page",
+          "authority_type": "national_gov",
+          "language": "ja"
+        },
+        {
+          "url": "https://www.startup-support.metro.tokyo.lg.jp/onestop/en/",
+          "title": "Tokyo Metropolitan Government: Tokyo One-Stop Business Establishment Center (English)",
+          "authority_type": "prefectural_gov",
+          "language": "en"
+        }
+      ]
+    }
+  ],
+  "lenders": [
+    {
+      "id": "prestia_housing",
+      "lender_name": "SMBC Trust Bank PRESTIA",
+      "product_name": "PRESTIA Housing Loan",
+      "purposes": [
+        "house_buy",
+        "house_build_exterior"
+      ],
+      "source_url": "https://www.smbctb.co.jp/en/product/loan/housing/",
+      "verified_at": "2026-12-10",
+      "pr_required": false,
+      "eligible_visas": [
+        "pr",
+        "spouse_jp_or_pr",
+        "work_visa_3plus",
+        "work_visa_under3"
+      ],
+      "non_pr_pathway": "Foreign residents holding a valid residency visa (excluding short-term visas) may apply without Permanent Residency, subject to individual credit and collateral screening.",
+      "max_ltv_note": "Loan amount ¥10M–¥500M based on purchase price (or bank collateral appraisal for refinancing) and individual credit screening; non-PR applicants should prepare for stricter down-payment/LTV requirements — verify current LTV terms directly with lender.",
+      "english_support": "full_bilingual",
+      "english_support_note": "Full English consultation and English reference translations available; legally binding loan contracts remain in Japanese.",
+      "min_income_note": "Official non-Japanese applicant guidelines cite over ¥10 million annual income (verify exact current income and tenure criteria directly with PRESTIA).",
+      "typical_apr_range_note": "Variable and fixed plans with ¥0 guarantee fee and Group Credit Life Insurance up to ¥200M; verify current monthly rates directly with lender.",
+      "collateral_and_title": "First-priority mortgage lien on property; no guarantor generally required; borrower holds title.",
+      "key_traps": [
+        "Minimum loan size is ¥10 million and income screening targets higher earners.",
+        "Final legally binding mortgage contracts are executed in Japanese even though English guidance and reference translations are provided.",
+        "Verify current LTV and down-payment expectations early before signing a real estate purchase contract."
+      ]
+    },
+    {
+      "id": "tokyo_star_non_pr",
+      "lender_name": "Tokyo Star Bank",
+      "product_name": "Star Mortgage for Non-Permanent Residents",
+      "purposes": [
+        "house_buy",
+        "house_build_exterior"
+      ],
+      "source_url": "https://www.tokyostarbank.co.jp/products/loan/homeloan_homestar/",
+      "verified_at": "2026-12-10",
+      "pr_required": false,
+      "eligible_visas": [
+        "pr",
+        "spouse_jp_or_pr",
+        "work_visa_3plus",
+        "work_visa_under3"
+      ],
+      "non_pr_pathway": "Dedicated housing loan product expressly designed for foreign residents living in Japan without Permanent Residency.",
+      "max_ltv_note": "¥5M–¥100M (1–35 years), capped at the property purchase price; exact LTV and required down payment are determined by collateral appraisal and individual screening — verify current terms directly with lender.",
+      "english_support": "japanese_required",
+      "english_support_note": "Requires independent Japanese reading and verbal comprehension of loan contracts and explanations (foreign-customer info portal also available at tokyostarbank.co.jp/foreign/).",
+      "min_income_note": "Standard ¥4 million+ gross annual income (or ¥3 million+ for permanent employees age 40 or under meeting collateral criteria); 1+ year permanent employment tenure or 3+ fiscal years for directors/self-employed.",
+      "typical_apr_range_note": "Variable and fixed options with zero guarantee fee and optional salary-deposit rate discounts; verify current rates directly with lender.",
+      "collateral_and_title": "First-priority mortgage lien on property; borrower holds title.",
+      "key_traps": [
+        "Independent Japanese reading and comprehension of contract explanations is a core requirement.",
+        "Loan ceiling is capped at the purchase price—closing costs (typically 6%–10%) must be budgeted separately.",
+        "Verify current LTV ratio and rate-discount conditions directly with Tokyo Star Bank before applying."
+      ]
+    },
+    {
+      "id": "sbi_shinsei_powersmart",
+      "lender_name": "SBI Shinsei Bank",
+      "product_name": "PowerSmart Housing Loan",
+      "purposes": [
+        "house_buy",
+        "house_build_exterior"
+      ],
+      "source_url": "https://www.sbishinseibank.co.jp/retail/housing/",
+      "verified_at": "2026-12-10",
+      "pr_required": false,
+      "eligible_visas": [
+        "pr",
+        "spouse_jp_or_pr"
+      ],
+      "non_pr_pathway": "Non-PR foreign nationals are eligible ONLY if married to a Japanese citizen or Permanent Resident AND that spouse acts as joint guarantor (Rentai Hoshonin). Single non-PR applicants are not eligible.",
+      "max_ltv_note": "Up to 100% of property price subject to screening and PowerFlex account terms; verify current LTV limits and closing-cost inclusion directly with lender.",
+      "english_support": "partial_bilingual",
+      "english_support_note": "Offers English general banking services, but formal housing loan applications and binding contracts are primarily handled in Japanese; verify current English mortgage support directly with lender.",
+      "min_income_note": "Stable income and employment history required under PowerSmart screening rules; verify current minimum annual income directly with lender.",
+      "typical_apr_range_note": "Competitive variable and fixed plans with optional SBI deposit-linked rate preferences; verify current monthly rates directly with lender.",
+      "collateral_and_title": "First-priority mortgage lien on property; qualifying Japanese or PR spouse must serve as joint guarantor when applicant lacks PR.",
+      "key_traps": [
+        "Non-PR eligibility strictly requires a Japanese or PR spouse to sign as joint guarantor—other relatives or third parties cannot substitute.",
+        "Single applicants without Permanent Residency do not meet SBI Shinsei's housing loan eligibility rules.",
+        "Verify upfront administrative fee structure versus interest rate before comparing against other banks."
+      ]
+    },
+    {
+      "id": "jhf_flat35",
+      "lender_name": "Japan Housing Finance Agency (JHF)",
+      "product_name": "Flat 35 (Full-Term Fixed Housing Loan)",
+      "purposes": [
+        "house_buy",
+        "house_build_exterior"
+      ],
+      "source_url": "https://www.jhf.go.jp/loan/yushi/info/flat35/",
+      "verified_at": "2026-12-10",
+      "pr_required": true,
+      "eligible_visas": [
+        "pr"
+      ],
+      "non_pr_pathway": "None — Permanent Residency (Eiju Kyoka) or Special Permanent Residency is strictly mandatory for foreign nationals; marriage to a Japanese citizen does NOT waive this rule for a non-PR main borrower.",
+      "max_ltv_note": "Up to 100% of purchase or construction price, but LTV above 90% carries a higher fixed interest rate tier and stricter screening than LTV of 90% or less.",
+      "english_support": "japanese_required",
+      "english_support_note": "Administered through Japanese partner lenders with Japanese documentation and contracts.",
+      "min_income_note": "No fixed minimum income yen floor, but total annual debt repayments must stay within JHF's statutory repayment-to-income ratio (30% under ¥4M income, 35% at ¥4M+).",
+      "typical_apr_range_note": "Full-term fixed rate (up to 35 years) with initial interest discounts via Flat 35 S (ZEH/solar/energy-saving) and Child-Rearing Plus points; verify monthly JHF rates directly.",
+      "collateral_and_title": "First-priority mortgage lien on property meeting JHF technical inspection standards; borrower holds title.",
+      "key_traps": [
+        "Strict PR mandate: If a borrower is found after signing to lack Permanent Residency, JHF requires immediate lump-sum repayment.",
+        "Borrowing over 90% LTV permanently raises the fixed rate tier compared to bringing a 10% down payment.",
+        "Property must pass JHF technical conformity inspection, which can exclude some older or non-conforming used homes."
+      ]
+    },
+    {
+      "id": "smbc_housing",
+      "lender_name": "Sumitomo Mitsui Banking Corporation (SMBC)",
+      "product_name": "SMBC Housing Loan",
+      "purposes": [
+        "house_buy",
+        "house_build_exterior"
+      ],
+      "source_url": "https://www.smbc.co.jp/kojin/jutaku_loan/",
+      "verified_at": "2026-12-10",
+      "pr_required": false,
+      "eligible_visas": [
+        "pr",
+        "spouse_jp_or_pr",
+        "work_visa_3plus"
+      ],
+      "non_pr_pathway": "Official SMBC FAQ indicates non-PR foreign residents may be accepted for individual screening if they can independently communicate in Japanese and fully understand contract terms (case-by-case; verify directly with SMBC).",
+      "max_ltv_note": "Verify current LTV, down-payment, and bundled exterior/reform limits directly with SMBC (stricter screening applies without PR).",
+      "english_support": "japanese_required",
+      "english_support_note": "Applicant must independently communicate in Japanese and understand all Japanese loan documents.",
+      "min_income_note": "Stable employment and income required; verify current minimum income and tenure criteria directly with SMBC.",
+      "typical_apr_range_note": "Megabank variable and fixed housing loan plans; verify current monthly campaign rates directly with lender.",
+      "collateral_and_title": "First-priority mortgage lien on property; exterior and simultaneous renovation costs may be bundled if included in pre-closing estimates.",
+      "key_traps": [
+        "Independent Japanese fluency is mandatory—interpreters are generally not accepted for contract comprehension.",
+        "Non-PR applications are evaluated case-by-case and may require stronger down payment or tenure than PR applicants.",
+        "Confirm upfront whether separate exterior or solar quotes can be bundled into the main mortgage estimate."
+      ]
+    },
+    {
+      "id": "mufg_mizuho_boy_housing",
+      "lender_name": "MUFG Bank / Mizuho Bank / Bank of Yokohama",
+      "product_name": "Megabank & Kanto Regional Housing Loans",
+      "purposes": [
+        "house_buy",
+        "house_build_exterior"
+      ],
+      "source_url": "https://www.bk.mufg.jp/kariru/jutaku/",
+      "verified_at": "2026-12-10",
+      "pr_required": true,
+      "eligible_visas": [
+        "pr"
+      ],
+      "non_pr_pathway": "None for standard housing loans — official eligibility rules at MUFG, Mizuho, and Bank of Yokohama require Japanese nationality or Permanent Residency for foreign nationals.",
+      "max_ltv_note": "Up to 100% of purchase price (plus eligible closing costs and bundled pre-closing exterior/reform work subject to screening); verify current terms directly with lender.",
+      "english_support": "japanese_required",
+      "english_support_note": "Applications, screening calls, and binding contracts are conducted in Japanese.",
+      "min_income_note": "Stable income and employment tenure required (Bank of Yokohama also requires residence or workplace in its Kanto service area); verify exact minimum income directly with lender.",
+      "typical_apr_range_note": "Among Japan's lowest variable and fixed mortgage rates (MUFG also offers up to 40-year repayment terms); verify current monthly rates directly with lender.",
+      "collateral_and_title": "First-priority mortgage lien on property; borrower holds title.",
+      "key_traps": [
+        "Permanent Residency is strictly required for foreign applicants on standard product terms.",
+        "Full Japanese-language ability is required throughout web screening and contract execution.",
+        "Verify whether custom-build bridge financing (Tsunagi Yushi) is handled in-house or via a partner lender."
+      ]
+    },
+    {
+      "id": "jhf_green_reform",
+      "lender_name": "Japan Housing Finance Agency (JHF)",
+      "product_name": "Green Reform Loan (and Green Reform Loan S)",
+      "purposes": [
+        "solar_reform"
+      ],
+      "source_url": "https://www.jhf.go.jp/loan/yushi/info/green/",
+      "verified_at": "2026-12-10",
+      "pr_required": true,
+      "eligible_visas": [
+        "pr"
+      ],
+      "non_pr_pathway": "Verify current foreign-resident eligibility directly with JHF (JHF residential programs generally require Permanent Residency or Special PR for foreign nationals).",
+      "max_ltv_note": "Up to ¥10 million (¥100,000 minimum); general renovation work can be bundled up to an amount equal to the qualifying energy-saving work cost.",
+      "english_support": "japanese_required",
+      "english_support_note": "Online application and electronic contracts are conducted in Japanese.",
+      "min_income_note": "Stable repayment capacity required; verify current JHF income-ratio criteria directly.",
+      "typical_apr_range_note": "Full-term fixed rate with ¥0 origination fee (further rate reduction under Green Reform Loan S for ZEH-level upgrades); verify current monthly JHF fixed rate directly.",
+      "collateral_and_title": "Unsecured and no guarantor required (except the senior age-60+ interest-only non-recourse option, which takes property collateral).",
+      "key_traps": [
+        "Cannot finance standalone solar panels alone: solar (1kW+, primarily self-consumption, no full-feed-in systems) MUST be combined with qualifying insulation or energy-saving work.",
+        "Already-completed or paid renovations are ineligible—apply before work starts.",
+        "Confirm Permanent Residency eligibility with JHF before committing to a contractor quote."
+      ]
+    },
+    {
+      "id": "major_bank_reform_loan",
+      "lender_name": "MUFG Bank / Mizuho Bank / Bank of Yokohama",
+      "product_name": "Bank Unsecured Reform Loans (Net DE Reform Loan, etc.)",
+      "purposes": [
+        "solar_reform",
+        "house_build_exterior"
+      ],
+      "source_url": "https://www.bk.mufg.jp/kariru/reform/",
+      "verified_at": "2026-12-10",
+      "pr_required": true,
+      "eligible_visas": [
+        "pr"
+      ],
+      "non_pr_pathway": "None — official product terms for MUFG Net DE Reform Loan and Bank of Yokohama Reform Loan explicitly require Permanent Residency for foreign nationals.",
+      "max_ltv_note": "Unsecured up to product cap (commonly up to ¥10 million depending on bank and income); verify current cap directly with lender.",
+      "english_support": "japanese_required",
+      "english_support_note": "Japanese web application, screening, and contract documentation.",
+      "min_income_note": "Must own or live in the property with stable income; verify exact minimum income directly with lender.",
+      "typical_apr_range_note": "Higher than primary mortgages but often lower than contractor installment loans; verify current variable/fixed rates directly with lender.",
+      "collateral_and_title": "Unsecured (no mortgage lien added to property); requires pre-work contractor quote and home ownership/occupancy.",
+      "key_traps": [
+        "Permanent Residency is explicitly required on MUFG and Bank of Yokohama reform loan terms.",
+        "Cannot be used for work already completed or already paid for.",
+        "If buying or building a home, bundling reform/exterior/solar into the initial mortgage is almost always much cheaper than a separate reform loan."
+      ]
+    },
+    {
+      "id": "contractor_shinpan_solar",
+      "lender_name": "Solar Contractor / Shinpan Installment Credit",
+      "product_name": "Dealer-Arranged Solar & Reform Installment Loan",
+      "purposes": [
+        "solar_reform"
+      ],
+      "source_url": "https://www.kokusen.go.jp/ncac_index_e.html",
+      "verified_at": "2026-12-10",
+      "pr_required": false,
+      "eligible_visas": [
+        "pr",
+        "spouse_jp_or_pr",
+        "work_visa_3plus"
+      ],
+      "non_pr_pathway": "Some credit-company (Shinpan) installment plans screen work-visa homeowners without requiring PR, depending on tenure, property ownership, and credit history; verify directly with the credit provider.",
+      "max_ltv_note": "Typically covers up to 100% of quoted installation price subject to credit-company screening under the Installment Sales Act; verify exact terms directly.",
+      "english_support": "japanese_required",
+      "english_support_note": "Contracts and statutory disclosure sheets are in Japanese (some bilingual installers provide informal summaries).",
+      "min_income_note": "Subject to credit bureau (CIC) and repayment-capacity screening; verify directly with credit provider.",
+      "typical_apr_range_note": "Often higher than bundled mortgages or JHF Green Reform Loans; verify exact Jisshitsu Nenritsu (effective APR) and total repayment yen amount on the contract.",
+      "collateral_and_title": "Unsecured installment credit reported to CIC; missed payments damage your credit file for five years after payoff.",
+      "key_traps": [
+        "High-pressure door-to-door solar pitches claiming power sales will pay off the loan for free are a top NCAC consumer complaint—remember the 8-day cooling-off right for unsolicited door-to-door sales.",
+        "Installment fees and interest can silently add ¥500,000+ over 10–15 years compared with a bundled mortgage or JHF Green Reform Loan.",
+        "Never sign a standalone solar installment contract before an active home mortgage finishes closing."
+      ]
+    },
+    {
+      "id": "bank_mycar_loan",
+      "lender_name": "MUFG Bank / SMBC / Mizuho Bank / Bank of Yokohama",
+      "product_name": "Bank My Car Loans (Net DE My Car, etc.)",
+      "purposes": [
+        "car"
+      ],
+      "source_url": "https://www.bk.mufg.jp/kariru/mycar/",
+      "verified_at": "2026-12-10",
+      "pr_required": true,
+      "eligible_visas": [
+        "pr"
+      ],
+      "non_pr_pathway": "Bank of Yokohama explicitly requires PR, and major megabank web auto loans typically require Japanese nationality or PR; verify directly with your existing salary-deposit bank for any case-by-case exceptions.",
+      "max_ltv_note": "Covers up to 100% of vehicle price, registration fees, and even refinancing of higher-rate dealer loans (typically up to ¥10 million depending on bank); verify current cap directly with lender.",
+      "english_support": "japanese_required",
+      "english_support_note": "Online application and screening conducted in Japanese.",
+      "min_income_note": "Stable employment and annual income required; excluded from the Money Lending Business Act 1/3 income cap (Soryo Kisei).",
+      "typical_apr_range_note": "Generally the lowest auto-loan rates in Japan (often lower than dealer financing); verify current variable/fixed rates directly with lender.",
+      "collateral_and_title": "Unsecured — legal vehicle title (Shoyusha) is registered directly in YOUR name from Day 1, allowing you to sell or trade the car freely.",
+      "key_traps": [
+        "Many megabanks and regional banks require Permanent Residency and Japanese web-form completion.",
+        "Bank screening takes several days—get pre-approved BEFORE visiting the dealership so you are not rushed into dealer financing.",
+        "Confirm whether rates are variable or fixed and whether early repayment carries any fee."
+      ]
+    },
+    {
+      "id": "dealer_and_zankure_auto",
+      "lender_name": "Auto Dealers & Captive Finance Companies",
+      "product_name": "Dealer Auto Loan & Residual-Value Balloon Loan (Zan-kure)",
+      "purposes": [
+        "car"
+      ],
+      "source_url": "https://www.kokusen.go.jp/ncac_index_e.html",
+      "verified_at": "2026-12-10",
+      "pr_required": false,
+      "eligible_visas": [
+        "pr",
+        "spouse_jp_or_pr",
+        "work_visa_3plus",
+        "work_visa_under3"
+      ],
+      "non_pr_pathway": "Captive automaker finance arms and dealer-affiliated Shinpan firms often approve work-visa residents without PR, especially with a down payment or loan term aligned to residency stability; verify directly with dealer.",
+      "max_ltv_note": "Often up to 100% of vehicle price (or reduced monthly payments via a 3- to 5-year residual balloon on Zan-kure), subject to CIC screening; verify exact down-payment rules directly.",
+      "english_support": "japanese_required",
+      "english_support_note": "Contracts are in Japanese (some Kanto import-car or bilingual dealers assist verbally in English).",
+      "min_income_note": "Screened via CIC and income verification; auto purchase loans are generally excluded from the 1/3 consumer-finance cap.",
+      "typical_apr_range_note": "Often higher than bank My Car loans (except occasional automaker promotional campaigns); always check exact effective APR (Jisshitsu Nenritsu) on the disclosure sheet.",
+      "collateral_and_title": "Retention of Title (Shoyuken Ryuho): the dealer or finance company remains listed as legal owner on the vehicle registration (Shakensho) until final payoff.",
+      "key_traps": [
+        "Retention of Title (Shoyuken Ryuho) prevents selling, transferring, or exporting the car until the entire remaining balance is settled and title release paperwork is filed.",
+        "Zan-kure charges interest on the ENTIRE price including the huge deferred final balloon payment.",
+        "Exceeding monthly mileage caps (commonly 1,000 km/month), accident damage, or scratches trigger steep end-of-term settlement charges if returning the vehicle."
+      ]
+    },
+    {
+      "id": "jfc_education_loan",
+      "lender_name": "Japan Finance Corporation (JFC)",
+      "product_name": "National Education Loan (Kuni no Kyoiku Ron)",
+      "purposes": [
+        "education_personal"
+      ],
+      "source_url": "https://www.jfc.go.jp/n/finance/search/ippan.html",
+      "verified_at": "2026-12-10",
+      "pr_required": false,
+      "eligible_visas": [
+        "pr",
+        "spouse_jp_or_pr",
+        "work_visa_3plus",
+        "work_visa_under3"
+      ],
+      "non_pr_pathway": "No statutory nationality or PR ban; foreign parents living in Japan with stable income and repayment feasibility within their residency status may apply, subject to JFC screening.",
+      "max_ltv_note": "Up to ¥3.5 million per child (up to ¥4.5 million for overseas study, graduate school, 5+ year university programs, or living away from home).",
+      "english_support": "japanese_required",
+      "english_support_note": "Application forms and consultations are conducted in Japanese.",
+      "min_income_note": "Subject to maximum household income caps based on number of children (e.g., ¥8.9 million for two children, with relaxations for overseas study or living away from home); verify current cap table directly with JFC.",
+      "typical_apr_range_note": "Government fixed interest rate (plus guarantee fee if using the Educational Loan Guarantee Foundation); verify current monthly JFC rate directly.",
+      "collateral_and_title": "Unsecured; uses either the public Educational Loan Guarantee Foundation or an individual guarantor.",
+      "key_traps": [
+        "Household income caps disqualify higher-earning households unless a relaxation condition applies.",
+        "Verify visa-duration repayment screening early with your local JFC branch if you do not hold Permanent Residency.",
+        "Apply 2–3 months before school enrollment tuition deadlines since document screening takes several weeks."
+      ]
+    },
+    {
+      "id": "card_revolving_warning",
+      "lender_name": "Credit Card Revolving (Ribo-barai) & Consumer Card Loans",
+      "product_name": "Unsecured Revolving Credit / Cash Advance (High-Cost Warning)",
+      "purposes": [
+        "education_personal"
+      ],
+      "source_url": "https://www.fsa.go.jp/policy/kashikin/kihon.html",
+      "verified_at": "2026-12-10",
+      "pr_required": false,
+      "eligible_visas": [
+        "pr",
+        "spouse_jp_or_pr",
+        "work_visa_3plus",
+        "work_visa_under3",
+        "student_dependent"
+      ],
+      "non_pr_pathway": "Available to existing Japanese credit card holders (subject to issuer credit limits and Money Lending Business Act 1/3 income cap for cash advances).",
+      "max_ltv_note": "Capped by card shopping/cash-advance limit and the statutory 1/3 annual income ceiling (Soryo Kisei) for consumer lenders and card cash advances.",
+      "english_support": "japanese_required",
+      "english_support_note": "Most Japanese card statements and revolving-change menus are in Japanese.",
+      "min_income_note": "Requires regular income for cash advances under the Money Lending Business Act (no-income borrowers generally cannot borrow via cash advances).",
+      "typical_apr_range_note": "Typically 15%–18% APR (statutory maximum 20% under ¥100k, 18% ¥100k–¥999k, 15% ¥1M+); avoid for any purchase that can be paid in lump sum or financed via a purpose loan.",
+      "collateral_and_title": "Unsecured; reported monthly to CIC/JICC credit bureaus.",
+      "key_traps": [
+        "Auto-Ribo trap: Some Japanese credit cards default to automatic revolving payment or incentivize enabling it with points—causing every purchase to accrue 15%–18% APR.",
+        "Fixed low monthly payments stretch repayment over years so total interest can rival the original principal.",
+        "Carrying high revolving balances hurts future mortgage and car-loan screening even if never late."
+      ]
+    },
+    {
+      "id": "jfc_startup_loan",
+      "lender_name": "Japan Finance Corporation (JFC)",
+      "product_name": "New Startup Support Financing (Shinki Kaigyo / Startup Shien Shikin)",
+      "purposes": [
+        "business_startup"
+      ],
+      "source_url": "https://www.jfc.go.jp/n/finance/search/01_sinkikaigyou_m.html",
+      "verified_at": "2026-12-10",
+      "pr_required": false,
+      "eligible_visas": [
+        "pr",
+        "spouse_jp_or_pr",
+        "work_visa_3plus"
+      ],
+      "non_pr_pathway": "No blanket nationality ban — eligible for foreign founders holding a visa that legally permits business management (Permanent Resident, Business Manager, Spouse of Japanese/PR, or Long-Term Resident); standard employee visas do not permit independent company management.",
+      "max_ltv_note": "Up to ¥72 million total (working capital up to ¥48 million); actual approved amount is determined by business plan, self-funding, and cash-flow screening.",
+      "english_support": "japanese_required",
+      "english_support_note": "JFC interviews and business-plan submissions are conducted in Japanese (founders in Tokyo can get free multilingual startup prep via Tokyo One-Stop Business Establishment Center).",
+      "min_income_note": "Evaluated on business plan credibility, documented self-capital, founder industry experience, and repayment feasibility across visa horizon rather than a fixed personal salary floor.",
+      "typical_apr_range_note": "Public base and special fixed rates (including discounts for young/female/senior founders or municipal Specified Startup Support completion); verify current monthly JFC rate table directly.",
+      "collateral_and_title": "Unsecured and guarantor-waiver tracks available for qualifying startups; verify exact guarantor-exemption terms directly with JFC.",
+      "key_traps": [
+        "Standard employer-sponsored work visas cannot run an independent company—confirm your visa legally permits management before applying.",
+        "JFC scrutinizes whether your remaining visa period and renewal prospects support the repayment schedule.",
+        "Weak own-capital savings or vague revenue projections lead to rejection even though formal self-funding ratios were relaxed."
+      ]
+    }
+  ]
+}

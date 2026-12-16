@@ -1,0 +1,111 @@
+{
+  "slug": "driving-license-conversion-car-ownership-kanto",
+  "title": "Converting a Foreign Driver's License & Owning a Car in Kanto",
+  "summary": "How to convert your foreign driver's license at Kanto centers (Samezu, Fuchu, Futamatagawa, Konosu, Makuhari), prove 3 months' stay, obtain a garage certificate (Shako Shomeisho), pass Shaken inspections, and insure a car properly.",
+  "category": "mobility",
+  "region": "kanto",
+  "scope": {
+    "country": "JP",
+    "regions": ["kanto"],
+    "prefectures": ["tokyo", "kanagawa", "saitama", "chiba"],
+    "municipalities": ["tokyo-metro", "yokohama-shi", "saitama-shi", "chiba-shi"],
+    "resident_types": ["long_term_resident", "permanent_resident", "work_visa", "spouse_visa"],
+    "life_stages": ["arrival", "year_2_to_20", "mobility", "family"]
+  },
+  "topics": ["driving", "drivers-license", "cars", "shaken", "insurance", "mobility"],
+  "japanese_terms": [
+    {
+      "kanji": "外国免許切替（外免切替）",
+      "reading": "がいこくめんきょきりかえ（がいめんきりかえ）",
+      "romaji": "gaikoku menkyo kirikae (gaimen kirikae)",
+      "english": "Foreign driver's license conversion",
+      "search_query": "警視庁 外国で取得した運転免許証を日本の免許証に切り替える",
+      "counter_phrase": "外国免許から日本の運転免許への切替手続きを予約したいです。",
+      "counter_phrase_english": "I would like to book an appointment to convert my foreign driver's license to a Japanese license."
+    },
+    {
+      "kanji": "車庫証明書（自動車保管場所証明書）",
+      "reading": "しゃこしょうめいしょ",
+      "romaji": "shako shomeisho",
+      "english": "Parking space certificate (Shako Shomeisho)",
+      "search_query": "警視庁 車庫証明 必要書類 保管場所使用承諾証明書",
+      "counter_phrase": "普通自動車購入のための車庫証明書を申請したいです。",
+      "counter_phrase_english": "I would like to apply for a parking space certificate to purchase a regular passenger car."
+    },
+    {
+      "kanji": "車検（自動車検査登録制度）",
+      "reading": "しゃけん",
+      "romaji": "shaken",
+      "english": "Mandatory vehicle inspection (Shaken)",
+      "search_query": "国土交通省 車検 2年 自賠責保険 自動車重量税",
+      "counter_phrase": "継続車検の有効期限と自賠責保険の更新手続きを確認したいです。",
+      "counter_phrase_english": "I would like to check my vehicle inspection expiration date and the renewal process for mandatory liability insurance."
+    },
+    {
+      "kanji": "自賠責保険・任意保険",
+      "reading": "じばいせきほけん・にんいほけん",
+      "romaji": "jibaiseki hoken / nin'i hoken",
+      "english": "Mandatory vs. voluntary auto insurance",
+      "search_query": "国土交通省 自賠責保険 任意保険 違い 対人対物無制限",
+      "counter_phrase": "自賠責保険に加えて対人・対物無制限の任意保険に加入したいです。",
+      "counter_phrase_english": "In addition to mandatory liability insurance, I want to enroll in voluntary insurance with unlimited bodily injury and property damage coverage."
+    },
+    {
+      "kanji": "チャイルドシート着用義務",
+      "reading": "ちゃいるどしーとちゃくようぎむ",
+      "romaji": "child seat chakuyo gimu",
+      "english": "Mandatory child car seat requirement",
+      "search_query": "警察庁 チャイルドシート 6歳未満 義務",
+      "counter_phrase": "6歳未満の子ども用の安全基準適合チャイルドシートを確認したいです。",
+      "counter_phrase_english": "I would like to check safety-certified child car seats for children under age six."
+    }
+  ],
+  "sections": {
+    "national_framework": "Under Japan's Road Traffic Act overseen by the National Police Agency (NPA), long-term residents cannot keep driving on an International Driving Permit (IDP). An IDP is valid for at most 1 year from arrival in Japan, and short trips abroad do not reset the clock—you must be outside Japan for at least 3 continuous months for a new IDP to be valid. Following the October 1, 2025 nationwide NPA overhaul, converting a valid foreign license (Gaimen Kirikae / Gaiten Kirikae) requires three core items regardless of nationality: (1) proof that you physically stayed in the issuing country for at least 3 cumulative months after the license was issued (using old and current passports, entry/exit stamps, or employment/school records), (2) an official Japanese translation from the Japan Automobile Federation (JAF), your embassy, or another authorized body (self-translations are rejected), and (3) a Residence Certificate (Juminhyo) listing your nationality (ending conversions for short-term visitors staying at hotels). Drivers from roughly 29 exempt countries and select US states (including the UK, Germany, France, Australia, Canada, Taiwan, South Korea, and US states such as Maryland, Washington, Hawaii, Virginia, Ohio, Oregon, and Colorado) skip the written and driving tests; others must pass a stricter 50-question text-based knowledge check (30 minutes, 90% or 45/50 passing score, replacing the old 10-question illustrated quiz) and a stricter closed-course driving skills exam. Owning a standard white-plate car also requires a police-issued Garage Certificate (Shako Shomeisho) for a parking spot within 2 kilometers of home, a Shaken safety inspection every 2 years (3 years for brand-new cars), compulsory Jibaiseki liability insurance plus voluntary comprehensive insurance (Nin'i Hoken), annual Automobile Tax billed every May, and certified child seats for children under age 6.",
+    "local_lookup_playbook": "Foreign license conversion is handled only at your prefecture's main Driver's License Center, and online booking slots often fill weeks ahead. Tokyo uses Fuchu, Samezu, and Koto Centers (Tokyo Metropolitan Police / Keishicho); Kanagawa uses Futamatagawa (Yokohama); Saitama uses Konosu; Chiba uses Makuhari or Nagareyama. Search \"[都道府県警察] 外国免許 切替 予約\" before ordering your JAF translation so you know current appointment rules.",
+    "worked_examples": [
+      {
+        "municipality": "Tokyo (Fuchu, Samezu & Koto Driver's License Centers)",
+        "details": "Tokyo Metropolitan Police require advance online appointments for foreign license conversion due to heavy demand. Bring every passport covering your 3-month stay—plus backup proof such as an official driving record, payslips, tax statements, or university transcripts if your home country uses automated e-gates without passport stamps."
+      },
+      {
+        "municipality": "Kanagawa (Futamatagawa), Saitama (Konosu) & Chiba (Makuhari)",
+        "details": "Applicants from non-exempt jurisdictions should budget 1 to 2 hours at a local driving school (Kyoshujo) to practice Japan's exact mirror checks, tight left turns, and S-curve procedures. Experienced foreign drivers commonly fail their first test strictly on exaggerated visual-check habits."
+      }
+    ],
+    "common_traps": [
+      "Overstaying an International Driving Permit (IDP): Driving past 1 year of residency—or assuming a 2-week trip home resets your IDP—is legally unlicensed driving (Mumenkyo Unten), which can lead to criminal charges and visa or Permanent Residency refusal.",
+      "Missing proof of 3 months' stay abroad: Arriving at Samezu, Fuchu, or Futamatagawa with an e-gate passport that lacks entry/exit stamps will get your application turned away. Bring official travel records, utility bills, payslips, or school transcripts showing you lived there after your license was issued.",
+      "Relying only on mandatory Jibaiseki insurance: Compulsory Jibaiseki covers zero property damage (such as other cars or guardrails) and caps injury payouts. Always carry voluntary insurance (Nin'i Hoken) with unlimited bodily injury and unlimited property liability.",
+      "Buying a car before confirming landlord parking consent: To register a white-plate car in Tokyo or nearby cities, your landlord or parking operator must sign a Parking Space Use Consent Form (Hokan Basho Shiyo Shodakusho) for your police Garage Certificate."
+    ],
+    "body_markdown": "### License Conversion & Car Ownership Checklist\n- **Start license conversion months before Year 1 ends**: Collect your valid foreign license, official Japan Automobile Federation (JAF) Japanese translation, all passports and 3-month stay proofs, and a nationality-included *Juminhyo*, then book your prefectural License Center slot online.\n- **Secure parking and insurance before buying**: Arrange a parking contract and police Garage Certificate (*Shako Shomeisho* for white-plate cars, or local parking notification for yellow-plate *Kei* cars), check remaining *Shaken* validity, and activate **unlimited** voluntary insurance (*Nin'i Hoken*) before driving.\n- **Stay on top of renewals**: Pay annual Automobile Tax every May, renew *Shaken* every 2 years, use a child seat for children under age 6, and update your driver's license address at your local police station whenever you move."
+  },
+  "citations": [
+    {
+      "url": "https://www.keishicho.metro.tokyo.lg.jp/menkyo/menkyo/kokugai/kokugai05.html",
+      "title": "Tokyo Metropolitan Police Department (Keishicho): Switching a Foreign Driver's License to a Japanese License",
+      "authority_type": "prefectural_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.npa.go.jp/policies/application/license_renewal/have_DL_issed_another_country.html",
+      "title": "National Police Agency (NPA): Driving in Japan & Foreign License Rules",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.mlit.go.jp/jidosha/jibaiseki/",
+      "title": "MLIT: Compulsory Automobile Liability Insurance (Jibaiseki) & Inspection Portal",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.police.pref.kanagawa.jp/tetsuzuki/menkyo/mes83037.html",
+      "title": "Kanagawa Prefectural Police (Futamatagawa): Foreign Driver's License Conversion",
+      "authority_type": "prefectural_gov",
+      "language": "ja"
+    }
+  ],
+  "last_verified_at": "2026-12-16"
+}

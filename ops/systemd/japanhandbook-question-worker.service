@@ -1,0 +1,22 @@
+[Unit]
+Description=JapanHandbook Resident Question to GitHub Draft PR Worker
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+Environment=PATH=%h/.local/bin:%h/.cargo/bin:/usr/local/bin:/usr/bin:/bin
+WorkingDirectory=%h/Projects/japanhandbook
+ExecStart=/usr/bin/python3 %h/Projects/japanhandbook/scripts/question_pr_worker.py
+Nice=10
+IOSchedulingClass=best-effort
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+LockPersonality=yes
+RestrictRealtime=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+ReadWritePaths=%h/Projects/japanhandbook %h/.local/state %h/.gemini %h/.cache

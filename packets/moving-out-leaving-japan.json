@@ -1,0 +1,85 @@
+{
+  "slug": "moving-out-leaving-japan",
+  "title": "Moving out or leaving Japan permanently",
+  "japanese_title": "転出届・国外転出の手続き",
+  "where_to_go": "Your current ward or city hall — Resident Affairs Counter (市民課 / 住民課), plus Tax & Health Insurance desks",
+  "deadline": "From 14 days before your move-out or flight date up to the day before you leave",
+  "typical_fee": "Free (plus any remaining pro-rated National Health Insurance or Resident Tax payments)",
+  "estimated_time": "30–60 minutes (longer if settling Resident Tax and NHI on the same visit)",
+  "what_to_bring": [
+    "Residence Card (在留カード) and Passport (パスポート)",
+    "My Number Card (マイナンバーカード) — required for card return/invalidation when moving overseas, or for paperless domestic transfer",
+    "National Health Insurance card or Eligibility Confirmation Certificate (資格確認書) if enrolled in municipal NHI",
+    "Seal Registration Card (印鑑登録証) if you registered an official seal (it automatically cancels when you move out)",
+    "New address (for domestic moves) or destination country name and exact departure date (for overseas moves)",
+    "Tax Agent Appointment Form (納税管理人届出書) details — name and address of your Japan-based tax representative if you will still have Resident Tax bills or a final income tax return after leaving"
+  ],
+  "steps": [
+    "Visit your current ward office 1–14 days before leaving (for domestic moves with a My Number Card, you can skip this visit by filing online on Mynaportal).",
+    "Submit the Moving-Out Notice (転出届): for domestic moves you receive a Moving-Out Certificate (転出証明書); for leaving Japan permanently, select Overseas Move-Out (国外転出).",
+    "If leaving Japan permanently, surrender or invalidate your My Number Card at the counter (staff punch/stamp it and usually hand it back with your number visible in case you need it for pension withdrawal).",
+    "Walk to the National Health Insurance counter (国民健康保険) to end municipal coverage as of your departure date and settle any remaining balance.",
+    "Visit the Resident Tax counter (住民税 / 税務課) to pay remaining installments in a lump sum or register your Tax Agent (納税管理人) so unpaid tax bills do not block future Japanese visas.",
+    "At airport immigration on departure day, tell the officer you are leaving permanently so they punch a hole in your Residence Card (do NOT check the Special Re-entry Permit box if you intend to claim the Pension Lump-Sum Withdrawal)."
+  ],
+  "counter_phrases": [
+    {
+      "situation": "Filing a domestic move-out notice to another city",
+      "japanese": "別の市区町村へ引っ越すので、転出届を出したいです。",
+      "reading": "べつのしくちょうそんへひっこすので、てんしゅつとどけをだしたいです。",
+      "romaji": "Betsu no shikuchoson e hikkosu node, tenshutsu todoke wo dashitai desu."
+    },
+    {
+      "situation": "Filing an overseas departure notice when leaving Japan permanently",
+      "japanese": "海外へ帰国するため、国外転出の手続きをしたいです。",
+      "reading": "かいがいへきこくするため、こくがいてんしゅつのてつづきをしたいです。",
+      "romaji": "Kaigai e kikoku suru tame, kokugai tenshutsu no tetsuzuki wo shitai desu."
+    },
+    {
+      "situation": "Settling National Health Insurance before departure",
+      "japanese": "出国日までの国民健康保険料を精算したいです。",
+      "reading": "しゅっこくびまでのこくみんけんこうほけんりょうをせいさんしたいです。",
+      "romaji": "Shukkokubi made no kokumin kenko hokenryo wo seisan shitai desu."
+    },
+    {
+      "situation": "Asking how to handle remaining Resident Tax or appoint a Tax Agent",
+      "japanese": "残りの住民税の支払い方法と、納税管理人の手続きを教えてください。",
+      "reading": "のこりのじゅうみんぜいのしはらいほうほうと、のうぜいかんりにんのてつづきをおしえてください。",
+      "romaji": "Nokori no juminzei no shiharai hoho to, nozei kanrinin no tetsuzuki wo oshiete kudasai."
+    }
+  ],
+  "watch_out": [
+    "January 1 Resident Tax rule: If you are still registered as a resident on January 1, you owe the full previous year's Resident Tax even if you leave Japan in January or February.",
+    "Leaving without filing Overseas Move-Out keeps bills running: Your ward office will continue charging National Health Insurance and Resident Tax, and you cannot claim your Pension Lump-Sum Withdrawal while registered as a resident.",
+    "Check the right airport embarkation box: Checking the 1-year Special Re-entry Permit box when leaving permanently delays your Pension Lump-Sum Withdrawal until your visa expires.",
+    "Keep a copy of your My Number and Pension Number: Take photos of your invalidated My Number Card and Blue Pension Book/Basic Pension Number Notice before leaving Japan — you will need them for tax refunds and pension claims."
+  ],
+  "related_guide_slug": "consumer-rights-cooling-off-leaving-japan-kanto",
+  "citations": [
+    {
+      "url": "https://www.digital.go.jp/policies/moving_onestop_service",
+      "title": "Digital Agency: Online Moving-Out Notification (Hikkoshi Onestop Service)",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1923.htm",
+      "title": "National Tax Agency: Appointing a Tax Agent (Nozei Kanrinin) When Leaving Japan (No. 1923)",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1478.htm",
+      "title": "National Tax Agency: Exit Tax (Kokugai Tenshutsuji Kazei Seido — No. 1478)",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.city.setagaya.lg.jp/kurashi/kosekijuumin/11531.html",
+      "title": "Setagaya City: Resident Registration, Moving & Seal Registration Portal",
+      "authority_type": "municipal_gov",
+      "language": "ja"
+    }
+  ],
+  "last_verified_at": "2026-12-10"
+}

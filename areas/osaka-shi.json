@@ -1,0 +1,101 @@
+{
+  "slug": "osaka-shi",
+  "name": "Osaka City",
+  "japanese_name": "大阪市",
+  "prefecture": "Osaka",
+  "summary": "Kansai's economic hub, organized into 24 wards with Friday evening and 4th Sunday resident counters, dedicated multilingual consultation via the Osaka International House Foundation, and river/bay flood hazard maps.",
+  "city_hall": {
+    "name": "Osaka City Hall (Main Office; resident procedures handled at each of the 24 Ward Offices)",
+    "address": "1-3-20 Nakanoshima, Kita-ku, Osaka, Osaka 530-8201",
+    "hours": "Local Ward Offices weekdays 9:00–17:30, Fridays extended until 19:00, plus 4th Sunday 9:00–17:30 for select resident filings (verify exclusions for elections/maintenance)",
+    "phone": "06-6208-8181"
+  },
+  "english_support": {
+    "name": "Osaka City Information Plaza for Foreign Residents (Osaka International House Foundation)",
+    "details": "Call 06-6773-6533 (Mon–Thu & Sat 9:00–17:30, Fri 9:00–19:00; closed Sundays, holidays, Aug 13–15, New Year) for free multilingual daily-life guidance, city-procedure help, and legal/visa referrals.",
+    "phone": "06-6773-6533"
+  },
+  "highlights": [
+    {
+      "topic": "Daycare & Babysitters",
+      "summary": "Osaka City administers licensed hoikuen, certified nurseries, and child-rearing support through each ward's Health and Welfare Center; check autumn enrollment deadlines and point schedules early.",
+      "guide_slug": "daycare-hoikuen-kanto"
+    },
+    {
+      "topic": "Solar & Eco Subsidies",
+      "summary": "Homeowners can check Osaka City's Zero-Carbon residential solar and battery incentives alongside Osaka Prefecture's Smart Energy Center guidance—always confirm current fiscal-year budgets and pre-approval before signing.",
+      "guide_slug": "solar-panels-subsidies-kanto"
+    },
+    {
+      "topic": "Garbage & Oversized Trash",
+      "summary": "Osaka City allows clear or translucent bags for regular household trash (no paid municipal bag fee); oversized trash (sodai gomi) requires advance online booking or phone reservation (0120-79-0053 / 06-6530-1530) plus Osaka disposal stickers.",
+      "guide_slug": "utilities-garbage-sodai-gomi-disaster-prep-kanto"
+    },
+    {
+      "topic": "Moving & Ward Office",
+      "summary": "File moving-in notices within 14 days at your local ward office (not main City Hall); all 24 wards extend resident counters until 19:00 on Fridays and open on the 4th Sunday 9:00–17:30 for selected filings.",
+      "guide_slug": "ward-office-juminhyo-inkan-moving-kanto"
+    },
+    {
+      "topic": "Disaster & Evacuation",
+      "summary": "Low-lying wards along the Yodo River and Osaka Bay face flood, storm-surge, and Nankai Trough tsunami risks; review your ward's official flood/tsunami hazard map and high-ground evacuation buildings.",
+      "guide_slug": "neighborhood-disputes-noise-earthquakes-evacuation-kanto"
+    }
+  ],
+  "citations": [
+    {
+      "url": "https://www.city.osaka.lg.jp/",
+      "title": "City of Osaka Official Website",
+      "authority_type": "municipal_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.city.osaka.lg.jp/contents/wdu020/enjoy/en/",
+      "title": "City of Osaka: Official Living Information for Foreign Residents (English)",
+      "authority_type": "municipal_gov",
+      "language": "en"
+    },
+    {
+      "url": "https://www.city.osaka.lg.jp/kankyo/page/0000369355.html",
+      "title": "City of Osaka: Household Garbage and Oversized Trash (Sodai Gomi)",
+      "authority_type": "municipal_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.city.osaka.lg.jp/kodomo/",
+      "title": "City of Osaka: Childcare and Licensed Daycare (Hoikuen) Portal",
+      "authority_type": "municipal_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.pref.osaka.lg.jp/",
+      "title": "Osaka Prefectural Government Official Website",
+      "authority_type": "prefectural_gov",
+      "language": "ja"
+    }
+  ],
+  "last_verified_at": "2026-12-11",
+  "compare_facts": {
+    "structure": "24 wards",
+    "registration_office": "Local Ward Office (not Main City Hall)",
+    "weekday_hours": "09:00–17:30 (wards)",
+    "extra_hours": "Fri until 19:00 & 4th Sun 9:00–17:30",
+    "english_tier": "Mon–Sat info plaza",
+    "english_schedule": "Mon–Thu & Sat 9:00–17:30, Fri 9:00–19:00 (06-6773-6533)",
+    "daycare_tags": [
+      "Hoikuen",
+      "Ward Health & Welfare"
+    ],
+    "daycare_note": "24 ward Health & Welfare Centers",
+    "solar_stacking": "City + Osaka Pref",
+    "solar_items": "Solar · Battery · Verify FY budget",
+    "trash_bags": "Clear / translucent (free)",
+    "trash_note": "Sodai Gomi 0120-79-0053 / 06-6530-1530 + stickers",
+    "hazards": [
+      "River flood",
+      "Tsunami",
+      "Storm surge"
+    ],
+    "hazard_note": "Yodo River & Osaka Bay low-lying wards"
+  }
+}

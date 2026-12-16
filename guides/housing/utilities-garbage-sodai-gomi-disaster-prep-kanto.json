@@ -1,0 +1,108 @@
+{
+  "slug": "utilities-garbage-sodai-gomi-disaster-prep-kanto",
+  "title": "Utilities, Oversized Trash (Sodai Gomi), Appliance Recycling & Disaster Prep in Kanto",
+  "summary": "Setting up electricity, gas, and water accounts in Kanto, booking municipal oversized trash pickups, following the 4-appliance recycling law, and preparing for earthquakes and floods.",
+  "category": "housing",
+  "region": "kanto",
+  "scope": {
+    "country": "JP",
+    "regions": ["kanto"],
+    "prefectures": ["tokyo", "kanagawa", "saitama", "chiba"],
+    "municipalities": ["setagaya-ku", "yokohama-shi", "saitama-shi"],
+    "resident_types": ["long_term_resident", "permanent_resident", "work_visa", "spouse_visa", "student_visa"],
+    "life_stages": ["arrival", "year_2_to_20", "daily_life"]
+  },
+  "topics": ["utilities", "garbage", "sodai-gomi", "recycling", "disaster-prep", "earthquake"],
+  "japanese_terms": [
+    {
+      "kanji": "粗大ごみ処理券",
+      "reading": "そだいごみしょりけん",
+      "romaji": "sodai gomi shoriken",
+      "english": "Oversized garbage disposal fee sticker",
+      "search_query": "市区町村 粗大ごみ 受付センター 処理券 コンビニ",
+      "counter_phrase": "粗大ごみ処理券（A券・B券）を購入したいです。",
+      "counter_phrase_english": "I would like to buy oversized garbage disposal stickers (Type A / Type B)."
+    },
+    {
+      "kanji": "家電リサイクル法（4品目）",
+      "reading": "かでんりさいくるほう",
+      "romaji": "kaden risaikuru-ho",
+      "english": "Home Appliance Recycling Act (4 appliance types)",
+      "search_query": "経済産業省 家電リサイクル法 エアコン テレビ 冷蔵庫 洗濯機",
+      "counter_phrase": "家電リサイクル対象品目の引き取り方法を確認したいです。",
+      "counter_phrase_english": "I would like to check how to arrange pickup for items covered by the Home Appliance Recycling Act."
+    },
+    {
+      "kanji": "避難場所・避難所",
+      "reading": "ひなんばしょ・ひなんじょ",
+      "romaji": "hinan basho / hinanjo",
+      "english": "Emergency evacuation site vs. evacuation shelter",
+      "search_query": "市区町村 ハザードマップ 避難所 一覧",
+      "counter_phrase": "自宅の最寄りの指定避難所と水害ハザードマップを教えてください。",
+      "counter_phrase_english": "Please tell me the nearest designated evacuation shelter to my home and show me the flood hazard map."
+    },
+    {
+      "kanji": "開栓・閉栓立会い（ガス）",
+      "reading": "かいせん・へいせんたちあい",
+      "romaji": "kaisen / heisen tachiai",
+      "english": "In-person gas turn-on and shut-off appointment",
+      "search_query": "都市ガス プロパンガス 開栓 立会い 予約",
+      "counter_phrase": "引っ越しに伴うガスの開栓立会いを予約したいです。",
+      "counter_phrase_english": "I would like to book an in-person gas turn-on appointment for my move."
+    }
+  ],
+  "sections": {
+    "national_framework": "Japan's electricity and piped city gas markets are fully open to competition under the Ministry of Economy, Trade and Industry (METI), meaning residents can choose among retail providers—while tap water remains a municipal or prefectural utility (such as the Tokyo Metropolitan Bureau of Waterworks). Each city sets its own household trash sorting calendar and oversized trash (Sodai Gomi) booking rules, except for four major appliances regulated by the national Home Appliance Recycling Law (Kaden Risaikuru-ho): air conditioners, televisions, refrigerators and freezers, and washing machines and dryers (personal computers also follow separate manufacturer recycling rules). City garbage trucks will not collect these four appliances as oversized trash; you must arrange haul-away through an electronics retailer or drop them at an authorized collection point with a recycling fee ticket. For emergencies, the Japan Meteorological Agency (JMA), the Fire and Disaster Management Agency (FDMA), and local governments publish hazard maps separating immediate evacuation areas (Hinan Basho—open grounds to escape fire or collapse) from evacuation shelters (Hinanjo—schools and halls for overnight stays).",
+    "local_lookup_playbook": "Search \"[市区町村名] ごみ分別 アプリ\" (many Kanto cities offer multilingual sorting apps), \"[市区町村名] 粗大ごみ インターネット受付\" for online oversized trash pickup, and \"[市区町村名] ハザードマップ\" for local flood and earthquake risk maps. Check early whether your home uses piped City Gas (Toshi Gas) or bottled Propane Gas (LP Gas—which costs more and uses different stove burners), and save your nearest evacuation shelter address before typhoon season.",
+    "worked_examples": [
+      {
+        "municipality": "Tokyo 23 Wards (e.g., Setagaya-ku & Tokyo Bousai)",
+        "details": "Book oversized trash (generally items larger than 30 centimeters) online via the Tokyo 23-Ward Sodai Gomi Reception Center, buy ward-specific stickers (A-ticket ¥200 / B-ticket ¥300) at a convenience store inside your own ward, write your reservation number on each sticker, and place the item outside by 8:00 AM on pickup day. Download Tokyo's English 'Tokyo Bousai' handbook and check the metropolitan flood and earthquake risk map."
+      },
+      {
+        "municipality": "Yokohama-shi (Kanagawa)",
+        "details": "Yokohama publishes a multilingual waste-sorting dictionary and accepts oversized trash bookings online, by phone, or via messaging app. Yokohama oversized trash stickers are valid only within Yokohama—stickers bought in neighboring cities will be rejected."
+      }
+    ],
+    "common_traps": [
+      "Buying oversized trash stickers in the wrong ward or city: Convenience stores only sell stickers for the municipality they sit in. Putting a Shibuya sticker on furniture in Setagaya means the truck will leave it behind.",
+      "Putting major appliances out as oversized trash: Air conditioners, televisions, refrigerators/freezers, and washing machines/dryers are barred from regular Sodai Gomi pickup under the Home Appliance Recycling Law.",
+      "Forgetting to book an in-person gas appointment: Unlike electricity and water, turning on gas (Kaisen) legally requires an adult to be physically present in the apartment for a technician's safety check—book at least a week before move-in.",
+      "Waiting until March to book move-out trash pickups: During Japan's peak spring moving season (March and April), oversized trash pickup slots in Tokyo and Yokohama fill up 3 to 5 weeks in advance."
+    ],
+    "body_markdown": "### Practical Utilities, Trash & Disaster Checklist\n- **Set up utilities before move-in**: Activate electricity (remote start) and municipal water online, and book your gas turn-on appointment (*kaisen tachiai*) at least 1 week ahead so someone is home to meet the technician.\n- **Plan trash and appliance disposal early**: Book oversized trash (*Sodai Gomi*) 3 to 4 weeks early during spring moving season, buy stickers inside your own ward or city, and use retailer haul-away or recycling tickets for air conditioners, televisions, fridges, and washers.\n- **Build a 3-to-7-day disaster kit**: Store 3 liters of drinking water per person per day, shelf-stable food, portable toilet bags, a charged power bank, small-denomination cash, and copies of your passport and Residence Card.\n- **Save local emergency info**: Bookmark your municipality's designated shelter (*Hinanjo*), *Tokyo Bousai*, and Japan Meteorological Agency alert pages."
+  },
+  "citations": [
+    {
+      "url": "https://www.bousai.metro.tokyo.lg.jp/",
+      "title": "Tokyo Metropolitan Government: Tokyo Bousai Disaster Preparedness Portal (Multilingual)",
+      "authority_type": "prefectural_gov",
+      "language": "bilingual"
+    },
+    {
+      "url": "https://www.meti.go.jp/policy/it_policy/kaden_recycle/index.html",
+      "title": "METI: Home Appliance Recycling Law (4 Mandatory Categories)",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.waterworks.metro.tokyo.lg.jp/tetsuduki/suidoapp/eng",
+      "title": "Bureau of Waterworks, Tokyo Metropolitan Government: English Start & Cancel Guide",
+      "authority_type": "prefectural_gov",
+      "language": "en"
+    },
+    {
+      "url": "https://www.city.yokohama.lg.jp/kurashi/sumai-kurashi/gomi-recycle/",
+      "title": "Yokohama City: Garbage Sorting & Sodai Gomi Collection",
+      "authority_type": "municipal_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.clair.or.jp/tabunka/portal/",
+      "title": "CLAIR: Multilingual Living Information & Disaster Preparedness Toolkits",
+      "authority_type": "quasi_gov_primary",
+      "language": "bilingual"
+    }
+  ],
+  "last_verified_at": "2026-12-10"
+}

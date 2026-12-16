@@ -1,0 +1,138 @@
+{
+  "slug": "public-schools-education-kanto",
+  "title": "Public Elementary & Junior High Schools, Language Support & After-School Care in Kanto",
+  "summary": "How to enroll foreign children in Kanto public elementary and junior high schools, access Japanese language support (nihongo shido), apply for after-school clubs (gakudo), and compare preschool options.",
+  "category": "family",
+  "region": "kanto",
+  "scope": {
+    "country": "JP",
+    "regions": [
+      "kanto"
+    ],
+    "prefectures": [
+      "tokyo",
+      "kanagawa",
+      "saitama",
+      "chiba"
+    ],
+    "municipalities": [
+      "setagaya-ku",
+      "yokohama-shi",
+      "kawasaki-shi"
+    ],
+    "resident_types": [
+      "long_term_resident",
+      "permanent_resident",
+      "work_visa",
+      "spouse_visa"
+    ],
+    "life_stages": [
+      "year_2_to_20",
+      "family",
+      "school_age"
+    ]
+  },
+  "topics": [
+    "schools",
+    "education",
+    "yochien",
+    "gakudo",
+    "nihongo-shido",
+    "family"
+  ],
+  "japanese_terms": [
+    {
+      "kanji": "就学案内・入学手続",
+      "reading": "しゅうがくあんない・にゅうがくてつづき",
+      "romaji": "shugaku annai / nyugaku tetsuzuki",
+      "english": "School enrollment notice and registration",
+      "search_query": "市区町村 教育委員会 外国人 公立小学校 入学手続",
+      "counter_phrase": "外国籍の子どもの公立小学校への就学手続きについて相談したいです。",
+      "counter_phrase_english": "I would like to ask about enrolling a foreign-national child in a public elementary school."
+    },
+    {
+      "kanji": "日本語指導",
+      "reading": "にほんごしどう",
+      "romaji": "nihongo shido",
+      "english": "Japanese language support classes",
+      "search_query": "市区町村 教育委員会 日本語指導 外国人児童",
+      "counter_phrase": "日本語指導が必要な児童向けの支援学級や通訳派遣はありますか。",
+      "counter_phrase_english": "Are there support classes or interpreter dispatch services for students who need Japanese language assistance?"
+    },
+    {
+      "kanji": "学童保育（放課後児童クラブ）",
+      "reading": "がくどうほいく（ほうかごじどうくらぶ）",
+      "romaji": "gakudo hoiku (hokago jido kurabu)",
+      "english": "After-school childcare club",
+      "search_query": "市区町村 学童保育 申し込み 期間",
+      "counter_phrase": "新1年生向けの学童保育の申込時期と就労証明書を確認したいです。",
+      "counter_phrase_english": "I would like to check the after-school care application dates and employment certificate requirements for incoming first-graders."
+    },
+    {
+      "kanji": "就学援助制度",
+      "reading": "しゅうがくえんじょせいど",
+      "romaji": "shugaku enjo seido",
+      "english": "School expense financial assistance program",
+      "search_query": "市区町村 就学援助 給食費 学用品",
+      "counter_phrase": "就学援助制度の対象基準と申請方法を教えてください。",
+      "counter_phrase_english": "Could you explain the eligibility criteria and application process for the school financial assistance program?"
+    },
+    {
+      "kanji": "認定こども園",
+      "reading": "にんていこどもえん",
+      "romaji": "nintei kodomoen",
+      "english": "Certified integrated daycare and kindergarten",
+      "search_query": "市区町村 認定こども園 幼稚園 違い",
+      "counter_phrase": "認定こども園と公立幼稚園の募集スケジュールを教えてください。",
+      "counter_phrase_english": "Could you tell me the application schedule for certified integrated childcare centers and public kindergartens?"
+    }
+  ],
+  "sections": {
+    "national_framework": "While Japan's compulsory education requirement legally applies only to Japanese citizens, the Ministry of Education, Culture, Sports, Science and Technology (MEXT) guarantees foreign children living in Japan the right to attend public elementary schools (shogakko, grades 1 to 6) and junior high schools (chugakko, grades 7 to 9) tuition-free with free textbooks on the same basis as Japanese children. Because enrollment is not automatic for foreign nationals, parents must submit a School Enrollment Application (shugaku shinseisho) to their municipal Board of Education (kyoiku iinkai). MEXT's Castanet portal lists Japanese language instruction (nihongo shido) and multilingual school guides, while working parents with elementary schoolers rely on municipal after-school clubs (gakudo hoiku) that require separate autumn or winter applications.",
+    "local_lookup_playbook": "Search \"[市区町村名] 教育委員会 外国人 就学案内\" and \"[市区町村名] 学童保育 申込\" in the autumn before your child turns 6 by April 1. Check four practical items: (1) your assigned school district (gakku) and whether school choice exists, (2) pull-out Japanese language classes or bilingual school interpreters, (3) after-school club deadlines and summer-vacation hours, and (4) free school lunch policies (now widely offered across Tokyo wards).",
+    "worked_examples": [
+      {
+        "municipality": "Setagaya-ku (Tokyo)",
+        "details": "Setagaya's Board of Education provides public school enrollment guides, Japanese language support classes (nihongo gakkyu) at designated host schools, and combined after-school playground and working-parent childcare programs (BOP and Shin-BOP)."
+      },
+      {
+        "municipality": "Yokohama-shi & Kawasaki-shi (Kanagawa)",
+        "details": "Both cities operate dedicated international support classrooms (kokusai kyoshitsu) and dispatch multilingual interpreters for parent-teacher meetings, alongside municipal after-school programs (Hokago Kids Club in Yokohama and Wakuwaku Plaza in Kawasaki)."
+      }
+    ],
+    "common_traps": [
+      "Waiting passively for an automatic school assignment: Foreign children typically receive only an inquiry postcard (shugaku annai), so you must actively submit an enrollment application to your municipal Board of Education.",
+      "Underestimating the '1st-Grade Wall' (sho-ichi no kabe): Elementary school finishes around 14:00 to 15:00 with long school holidays, so missing autumn after-school club (gakudo) deadlines leaves working parents without afternoon care.",
+      "Assuming every international school counts toward Japanese public high school eligibility: Before choosing a private international school, verify whether it holds Japanese Article 1 school (ichijo-ko) accreditation or equivalent recognition if your child may later enter Japanese high schools.",
+      "Being surprised by school supply checklists in February: Public elementary schools distribute strict supply lists (backpack, indoor shoes, gym uniform, lunch cloth) at the February orientation (nyugaku setsumeikai) with short turnaround times."
+    ],
+    "body_markdown": "### School Enrollment & After-School Checklist (Kanto)\n1. **September to November (Year before entry)**: Contact your municipal Board of Education (*kyoiku iinkai*) to file your enrollment application and visit your assigned elementary school.\n2. **October to December**: Apply for municipal after-school care (*gakudo hoiku*) using updated employer work certificates (*shuro shomeisho*).\n3. **January to February**: Attend the school orientation (*nyugaku setsumeikai*), request Japanese language support (*nihongo shido*) or interpreters if needed, and order required school supplies.\n4. **April**: Start the school year and confirm whether your municipality covers school lunches automatically or offers Financial Aid (*shugaku enjo*)."
+  },
+  "citations": [
+    {
+      "url": "https://www.mext.go.jp/a_menu/shotou/clarinet/main7_a2.htm",
+      "title": "MEXT: Guidebook for Starting School for Foreign Children (Multilingual)",
+      "authority_type": "national_gov",
+      "language": "bilingual"
+    },
+    {
+      "url": "https://casta-net.mext.go.jp/",
+      "title": "MEXT Castanet: Comprehensive Portal for Education & Japanese Language Support for Foreign Students",
+      "authority_type": "national_gov",
+      "language": "bilingual"
+    },
+    {
+      "url": "https://www.city.yokohama.lg.jp/kosodate-kyoiku/kyoiku/sesaku/nihongo/seido.html",
+      "title": "Yokohama City Board of Education: International Student & Nihongo Support",
+      "authority_type": "municipal_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.city.setagaya.lg.jp/kyouikuiinkai/gakkou/category/13071.html",
+      "title": "Setagaya City: Public Elementary & Junior High School Enrollment Portal",
+      "authority_type": "municipal_gov",
+      "language": "ja"
+    }
+  ],
+  "last_verified_at": "2026-12-10"
+}

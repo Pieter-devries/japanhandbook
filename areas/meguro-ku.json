@@ -1,0 +1,99 @@
+{
+  "slug": "meguro-ku",
+  "name": "Meguro Ward",
+  "japanese_name": "目黒区",
+  "prefecture": "Tokyo",
+  "summary": "A quiet, centrally located residential ward spanning Nakameguro, Jiyugaoka, and Gakugei-daigaku, with a walk-in weekday English consultation desk inside the main ward office and monthly weekend counters.",
+  "city_hall": {
+    "name": "Meguro City Office (General Government Building)",
+    "address": "2-19-15 Kamimeguro, Meguro-ku, Tokyo 153-8573",
+    "hours": "Weekdays 8:30–17:00; holiday counter open 4th Saturday and 2nd Sunday 10:00–16:30 for select domestic procedures",
+    "phone": "03-3715-1111"
+  },
+  "english_support": {
+    "name": "Meguro Foreign Residents Information Desk (Main Building 1F)",
+    "details": "Free walk-in and telephone consultations in English on weekdays (9:00–12:00 and 13:00–17:00) covering municipal procedures, insurance, taxes, childcare, and daily living with no appointment required.",
+    "phone": "03-5722-9187"
+  },
+  "highlights": [
+    {
+      "topic": "Daycare & Babysitters",
+      "summary": "Meguro offers licensed hoikuen, certified nurseries, and access to Tokyo's babysitter support program; consult the 1F Foreign Residents Information Desk early if you need help preparing Japanese daycare application forms.",
+      "guide_slug": "daycare-hoikuen-kanto"
+    },
+    {
+      "topic": "Solar & Eco Subsidies",
+      "summary": "Meguro homeowners can combine ward environmental equipment grants with Tokyo Metropolitan Cool Net Tokyo subsidies for solar generation, storage batteries, and energy-saving renovations before signing installation contracts.",
+      "guide_slug": "solar-panels-subsidies-kanto"
+    },
+    {
+      "topic": "Garbage & Oversized Trash",
+      "summary": "Meguro provides English sorting pamphlets covering burnable, non-burnable, and recyclable collections; oversized trash (sodai gomi over 30 cm) requires prior booking and Meguro fee stickers.",
+      "guide_slug": "utilities-garbage-sodai-gomi-disaster-prep-kanto"
+    },
+    {
+      "topic": "Moving & Ward Office",
+      "summary": "Submit moving-in notices within 14 days at the Kamimeguro main office (near Nakameguro Station); holiday windows on the 4th Saturday and 2nd Sunday handle select domestic moves, while overseas arrivals require weekday visits.",
+      "guide_slug": "ward-office-juminhyo-inkan-moving-kanto"
+    },
+    {
+      "topic": "Disaster & Evacuation",
+      "summary": "Neighborhoods along the Meguro River have designated flood zones; check Meguro's bilingual flood hazard maps and Tokyo's English disaster portal to confirm your local evacuation shelter.",
+      "guide_slug": "neighborhood-disputes-noise-earthquakes-evacuation-kanto"
+    }
+  ],
+  "citations": [
+    {
+      "url": "https://www.city.meguro.tokyo.jp/",
+      "title": "Meguro City Official Website",
+      "authority_type": "municipal_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.city.meguro.tokyo.jp/kurashi/",
+      "title": "Meguro City: Daily Life, Moving, Garbage & Resident Procedures",
+      "authority_type": "municipal_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.tokyo-co2down.jp/subsidy",
+      "title": "Cool Net Tokyo: Residential Solar & Storage Battery Subsidies",
+      "authority_type": "quasi_gov_primary",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.bousai.metro.tokyo.lg.jp/",
+      "title": "Tokyo Metropolitan Government: Disaster Prevention Information (English)",
+      "authority_type": "prefectural_gov",
+      "language": "en"
+    },
+    {
+      "url": "https://tabunka.tokyo-tsunagari.or.jp/guide_eng/",
+      "title": "Tokyo Intercultural Portal Site: Living Information in English",
+      "authority_type": "quasi_gov_primary",
+      "language": "en"
+    }
+  ],
+  "last_verified_at": "2026-12-10",
+  "compare_facts": {
+    "structure": "1 main ward office",
+    "registration_office": "Kamimeguro Main Office (near Nakameguro)",
+    "weekday_hours": "08:30–17:00",
+    "extra_hours": "4th Sat & 2nd Sun 10:00–16:30 (domestic)",
+    "english_tier": "Walk-in 1F desk",
+    "english_schedule": "Weekdays 9:00–12:00 & 13:00–17:00 (no appt)",
+    "daycare_tags": [
+      "Hoikuen",
+      "Tokyo babysitter"
+    ],
+    "daycare_note": "1F English desk helps with forms",
+    "solar_stacking": "Ward + Cool Net Tokyo",
+    "solar_items": "Solar · Battery · Eco-reno",
+    "trash_bags": "Standard sorting",
+    "trash_note": "English guides · Meguro Sodai Gomi >30cm",
+    "hazards": [
+      "River flood"
+    ],
+    "hazard_note": "Meguro River designated flood zones"
+  }
+}

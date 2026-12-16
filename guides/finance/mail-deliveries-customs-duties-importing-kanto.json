@@ -1,0 +1,118 @@
+{
+  "slug": "mail-deliveries-customs-duties-importing-kanto",
+  "title": "Mail, Parcel Deliveries, Customs Duties (¥16,666 Rule) & Moving Forwarding in Kanto",
+  "summary": "How Japan Customs calculates the ¥16,666 personal-import duty threshold, prohibited food and goods rules, handling missed-delivery slips (Fuzai-hyo), and setting up one-year postal forwarding when moving.",
+  "category": "finance",
+  "region": "kanto",
+  "scope": {
+    "country": "JP",
+    "regions": ["kanto"],
+    "prefectures": ["tokyo", "kanagawa", "saitama", "chiba"],
+    "municipalities": ["tokyo-metro", "yokohama-shi", "kawasaki-shi", "saitama-shi"],
+    "resident_types": ["long_term_resident", "permanent_resident", "work_visa", "spouse_visa", "student_visa"],
+    "life_stages": ["arrival", "year_2_to_20", "moving", "daily_life"]
+  },
+  "topics": ["mail", "deliveries", "customs", "importing", "moving", "redelivery"],
+  "japanese_terms": [
+    {
+      "kanji": "課税価格1万円以下免税（個人輸入16,666円目安）",
+      "reading": "かぜいかかくいちまんえんいかめんぜい",
+      "romaji": "kazei kakaku ichiman-en ika menzei",
+      "english": "Duty-free import threshold (under 10,000 yen value)",
+      "search_query": "税関 1006 課税価格 1万円以下 免税 個人輸入 16666円",
+      "counter_phrase": "個人輸入の課税価格と関税・消費税の計算根拠を確認したいです。",
+      "counter_phrase_english": "I would like to confirm the taxable value and calculation basis for customs duties and consumption tax on this personal import."
+    },
+    {
+      "kanji": "不在連絡票（不在票）・再配達",
+      "reading": "ふざいれんらくひょう（ふざいひょう）・さいはいたつ",
+      "romaji": "fuzai renrakuhyo (fuzai-hyo) / saihaitatsu",
+      "english": "Missed delivery slip and redelivery",
+      "search_query": "国土交通省 宅配便 再配達削減 置き配 宅配ボックス",
+      "counter_phrase": "不在票が入っていたので、希望時間帯で再配達をお願いしたいです。",
+      "counter_phrase_english": "I received a missed delivery slip, so I would like to schedule redelivery during my preferred time window."
+    },
+    {
+      "kanji": "転居届・転送サービス（1年間）",
+      "reading": "てんきょとどけ・てんそうさーびす",
+      "romaji": "tenkyo todoke / tenso service",
+      "english": "Change-of-address notice and 1-year mail forwarding",
+      "search_query": "郵便局 転居届 転送サービス 1年間 転送不要",
+      "counter_phrase": "引っ越しのため郵便物の転居届（転送サービス）を申し込みたいです。",
+      "counter_phrase_english": "I am moving and would like to apply for a change-of-address mail forwarding service."
+    },
+    {
+      "kanji": "転送不要郵便",
+      "reading": "てんそうふようゆうびん",
+      "romaji": "tenso fuyo yubin",
+      "english": "Non-forwardable mail",
+      "search_query": "転送不要 郵便物 銀行カード 住所変更",
+      "counter_phrase": "転送不要郵便が返送されないよう、登録住所を変更したいです。",
+      "counter_phrase_english": "I would like to update my registered address so that non-forwardable mail is not returned to the sender."
+    },
+    {
+      "kanji": "動物検疫・植物防疫（肉製品・果物）",
+      "reading": "どうぶつけんえき・しょくぶつぼうえき",
+      "romaji": "dobutsu keneki / shokubutsu boeki",
+      "english": "Animal and plant quarantine (meat, fruit)",
+      "search_query": "農林水産省 動物検疫所 肉製品 国際郵便 持ち込み禁止",
+      "counter_phrase": "海外から郵送する食品が動物検疫や植物防疫の規制対象か確認したいです。",
+      "counter_phrase_english": "I would like to confirm whether food items mailed from overseas are subject to animal or plant quarantine restrictions."
+    }
+  ],
+  "sections": {
+    "national_framework": "Receiving parcels, ordering from overseas, and moving addresses in Japan are governed by four national frameworks: (1) Japan Customs Small-Parcel Duty Exemption (Customs Answer No. 1006): Imported goods with a total customs value of ¥10,000 or less are generally exempt from customs duty and Japanese consumption tax. For genuine personal-use imports, Customs calculates taxable value at 60% of the overseas retail price—which is why orders totaling up to ¥16,666 (¥16,666 × 0.6 = ¥9,999.6) generally clear tax-free, excluding normal international shipping. However, several protected categories are taxed regardless of low value, including leather bags and gloves, leather-soled shoes, knitted apparel (T-shirts, sweaters, knitwear), alcohol, and tobacco; (2) Prohibited & Quarantined Imports: Japan Customs strictly bans narcotics, counterfeit items, and restricted weapons, while the Ministry of Agriculture, Forestry and Fisheries (MAFF) Animal Quarantine Service prohibits importing almost all foreign meat products—including beef jerky, sausages, ham, and meat-containing instant foods—by mail or luggage without official export inspection certificates, with heavy legal penalties for violations; (3) Parcel Delivery & Redelivery Reduction (Ministry of Land, Infrastructure, Transport and Tourism, MLIT): Carriers leave a missed-delivery slip (Fuzai-hyo) whenever a package cannot be handed over in person, holding parcels for roughly seven days before returning them to the sender. MLIT actively promotes unattended drop-off (Okihai), building parcel lockers (Takuhaibokkusu), convenience-store pickup, and scheduled delivery windows to cut missed deliveries; and (4) Domestic Postal Forwarding (Ministry of Internal Affairs and Communications, MIC postal framework): Filing a free Change-of-Address Forwarding Notice (Tenkyo Todoke) forwards regular domestic postal mail to your new address for one full year from the filing date (renewable for another year), except official mail stamped 'Do Not Forward' (Tenso Fuyo).",
+    "local_lookup_playbook": "Before ordering clothing, food, or supplements from overseas to a Kanto address, check Japan Customs Answer No. 1006 and MAFF's English Animal Quarantine portal—especially before family members mail care packages containing snacks with meat ingredients. When moving within or into Tokyo, Kanagawa, Saitama, or Chiba, file your postal forwarding notice at least one week before moving day (at any local post office counter or online via e-Tenkyo), AND update your address directly with your ward office, banks, credit card issuers, and tax office so 'Do Not Forward' envelopes do not bounce back.",
+    "worked_examples": [
+      {
+        "municipality": "Kanto Overseas Online Shopping (The ¥16,666 Leather & Knitwear Surprise)",
+        "details": "Ordering ¥14,000 of books or kitchenware from abroad for personal use normally arrives in Tokyo or Yokohama with zero customs duty or consumption tax. Ordering a ¥14,000 cotton knit sweater or leather wallet, however, falls outside the ¥10,000 small-value exemption—so the delivery driver or customs broker collects customs duty, 10% consumption tax, and a customs clearance handling fee at your door."
+      },
+      {
+        "municipality": "Tokyo & Kawasaki Apartment Moves (Missed-Delivery Slips & 'Do Not Forward' Mail)",
+        "details": "After moving from Kawasaki to Setagaya, a resident files a one-year Tenkyo Todoke forwarding notice so regular letters arrive at the new apartment. However, a replacement bank card and a municipal tax certificate marked Tenso Fuyo ('Do Not Forward') are automatically returned to the sender until the resident updates their registered address directly with the bank and city hall."
+      }
+    ],
+    "common_traps": [
+      "Assuming every order under ¥16,666 is duty-free: Knitted clothing (including T-shirts and sweaters), leather bags, leather shoes, alcohol, and tobacco are excluded from the ¥10,000 small-value exemption and can incur duty, consumption tax, and brokerage fees even on small orders.",
+      "Receiving meat products in overseas care packages: Mailing sausages, jerky, mooncakes with meat, or meat-flavored soup bases into Japan violates strict MAFF Animal Quarantine rules even when clearly labeled as personal gifts, leading to confiscation and potential penalties.",
+      "Ignoring a missed-delivery slip past seven days: Domestic and international parcels left with a Fuzai-hyo are typically held for only about seven days; if you do not scan the slip's QR code or schedule redelivery in time, international parcels are returned overseas at your expense.",
+      "Relying on postal forwarding for bank cards and government mail: One-year postal forwarding (Tenkyo Todoke) does NOT forward items marked Tenso Fuyo ('Do Not Forward'), such as bank cards, credit cards, and certain municipal or immigration notices, and it never forwards private courier parcels.",
+      "Forgetting that forwarding runs one year from the filing date: The one-year postal forwarding period starts on the date you submit the notice—not necessarily your moving date—and ends silently unless you renew it before expiration."
+    ],
+    "body_markdown": "### Kanto Mail, Delivery & Overseas Import Checklist\n- **Check duty rules before overseas orders**: Keep personal-use orders at ¥16,666 or under for the general duty exemption, and budget extra duty and consumption tax on knitwear, leather goods, alcohol, or tobacco.\n- **Keep meat and fresh produce out of mail**: Warn overseas family and friends never to include jerky, sausages, meat snacks, seeds, or fresh fruit in care packages.\n- **Handle missed-delivery slips immediately**: Scan the QR code on any *Fuzai-hyo* within a few days to pick a two-hour window, or set up building parcel lockers (*Takuhaibokkusu*), convenience-store pickup, or unattended drop-off (*Okihai*).\n- **File postal forwarding early when moving**: Submit *Tenkyo Todoke* at least one week before moving for one year of free domestic mail forwarding, and separately update your address with city hall, banks, credit cards, and utilities for *Tenso Fuyo* mail."
+  },
+  "citations": [
+    {
+      "url": "https://www.customs.go.jp/english/c-answer_e/imtsukan/1006_e.htm",
+      "title": "Japan Customs: Duty Exemption for Goods Valued at ¥10,000 or Less (No. 1006 — English)",
+      "authority_type": "national_gov",
+      "language": "en"
+    },
+    {
+      "url": "https://www.customs.go.jp/english/summary/prohibit.htm",
+      "title": "Japan Customs: Prohibited and Restricted Import Goods (English)",
+      "authority_type": "national_gov",
+      "language": "en"
+    },
+    {
+      "url": "https://www.maff.go.jp/aqs/english/",
+      "title": "MAFF Animal Quarantine Service: Import Restrictions on Meat & Animal Products (English)",
+      "authority_type": "national_gov",
+      "language": "en"
+    },
+    {
+      "url": "https://www.mlit.go.jp/seisakutokatsu/freight/",
+      "title": "MLIT: Parcel Redelivery Reduction, Unattended Drop-Off (Okihai) & Delivery Lockers",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.soumu.go.jp/yusei/",
+      "title": "Ministry of Internal Affairs and Communications (MIC): Postal Administration & Domestic Mail Framework",
+      "authority_type": "national_gov",
+      "language": "ja"
+    }
+  ],
+  "last_verified_at": "2026-12-10"
+}

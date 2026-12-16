@@ -1,0 +1,112 @@
+{
+  "slug": "remote-work-foreign-employer-eor-taxes-kanto",
+  "title": "Working Remotely in Japan for a Foreign Employer: Visas, EOR, Taxes & Insurance",
+  "summary": "Visa limits when working remotely from Kanto for an overseas company with no Japanese entity, comparing an Employer of Record versus sole-proprietor contracting, filing Japanese tax returns yourself, and paying NHI and National Pension.",
+  "category": "work",
+  "region": "kanto",
+  "scope": {
+    "country": "JP",
+    "regions": ["kanto"],
+    "prefectures": ["tokyo", "kanagawa", "saitama", "chiba"],
+    "municipalities": ["tokyo-metro", "shibuya-ku", "minato-ku", "yokohama-shi"],
+    "resident_types": ["long_term_resident", "permanent_resident", "spouse_visa", "work_visa"],
+    "life_stages": ["first_year", "year_2_to_20", "employment", "finance"]
+  },
+  "topics": ["remote-work", "foreign-employer", "eor", "digital-nomad-visa", "kakutei-shinkoku", "nhi", "national-pension", "taxes"],
+  "japanese_terms": [
+    {
+      "kanji": "特定活動（デジタルノマド）",
+      "reading": "とくていかつどう（でじたるのまど）",
+      "romaji": "tokutei katsudo (dejitaru nomado)",
+      "english": "Designated Activities (Digital Nomad visa)",
+      "search_query": "出入国在留管理庁 特定活動 デジタルノマド 1000万円 6か月 要件",
+      "counter_phrase": "海外企業のリモートワークを目的とした特定活動（デジタルノマド）ビザの要件を確認したいです。",
+      "counter_phrase_english": "I would like to confirm the requirements for the Designated Activities (Digital Nomad) visa for working remotely for an overseas company."
+    },
+    {
+      "kanji": "国内源泉所得（国内勤務の給与）",
+      "reading": "こくないげんせんしょとく（こくないきんむのきゅうよ）",
+      "romaji": "kokunai gensen shotoku (kokunai kinmu no kyuyo)",
+      "english": "Japan-source income (salary earned in Japan)",
+      "search_query": "国税庁 2010 1900 国外払い給与 日本国内勤務 確定申告 居住者",
+      "counter_phrase": "海外の会社から国外口座に支払われる給与について、日本国内での勤務分を確定申告する方法を教えてください。",
+      "counter_phrase_english": "Could you explain how to report on my Japanese tax return the portion of salary earned while working in Japan when an overseas employer pays it into a foreign bank account?"
+    },
+    {
+      "kanji": "国民健康保険・国民年金（第1号被保険者）",
+      "reading": "こくみんけんこうほけん・こくみんねんきん",
+      "romaji": "kokumin kenko hoken / kokumin nenkin (dai-ichigo hihokensha)",
+      "english": "National Health Insurance and Category 1 Pension",
+      "search_query": "市区町村 国民健康保険 国民年金 海外企業 リモートワーク 加入手続き",
+      "counter_phrase": "日本の社会保険に加入しない海外企業で働いているため、国民健康保険と国民年金の加入手続きをしたいです。",
+      "counter_phrase_english": "I work for an overseas company that is not enrolled in Japanese social insurance, so I would like to enroll in National Health Insurance and the National Pension."
+    },
+    {
+      "kanji": "開業届・青色申告承認申請書",
+      "reading": "かいぎょうとどけ・あおいろしんこくしょうにんしんせいしょ",
+      "romaji": "kaigyo todoke / aoiro shinkoku shonin shinseisho",
+      "english": "Business opening notice and blue-return application",
+      "search_query": "国税庁 個人事業主 開業届 青色申告 65万円控除 海外クライアント",
+      "counter_phrase": "海外企業との業務委託契約で働くため、開業届と青色申告承認申請書を提出したいです。",
+      "counter_phrase_english": "I am working under an independent contractor agreement with an overseas company, so I would like to submit a business opening notice and Blue Form Tax Return application."
+    },
+    {
+      "kanji": "恒久的施設（PEリスク）",
+      "reading": "こうきゅうてきしせつ（ぴーいーりすく）",
+      "romaji": "kokyuteki shisetsu (PE risuku)",
+      "english": "Permanent Establishment (PE) tax risk",
+      "search_query": "国税庁 恒久的施設 PE 外国法人 リモートワーク 契約締結権限",
+      "counter_phrase": "海外法人の従業員が日本でリモート勤務する場合の恒久的施設（PE）課税リスクについて確認したいです。",
+      "counter_phrase_english": "I would like to confirm the Permanent Establishment (PE) corporate tax risks when an employee of a foreign company works remotely from Japan."
+    }
+  ],
+  "sections": {
+    "national_framework": "Living in Kanto while working remotely for an overseas company with no Japanese branch involves four distinct legal and tax hurdles governed by the Immigration Services Agency (ISA), National Tax Agency (NTA), and municipal offices: (1) Visa Eligibility Limits: Standard Japanese work visas (such as Engineer/Specialist in Humanities or Highly Skilled Professional) legally require a contract with a public or private organization located INSIDE Japan—an overseas company with no Japanese entity cannot directly sponsor a standard work visa. Long-term remote work for a foreign-only employer is therefore generally limited to unrestricted residency statuses (Permanent Resident, Spouse of Japanese National, Spouse of Permanent Resident, or Long-Term Resident), founders sponsoring themselves through a Japanese company (Business Manager Visa), or short stays under Japan's Digital Nomad Visa (Designated Activities for international remote workers: up to six months, non-renewable, requiring ¥10 million+ annual income, private health insurance, and eligible treaty/visa-waiver nationality—without issuing a Residence Card); (2) Employer of Record (EOR) vs. Direct Foreign Employment vs. Sole Proprietor: If you need work-visa sponsorship—or want Japanese payroll withholding, Employees' Health Insurance, Employees' Pension, and Employment Insurance—an overseas employer can hire you through a licensed Japan-based Employer of Record (EOR) company that serves as your legal Japanese employer (charging the overseas company a monthly fee). If you already hold an unrestricted visa (such as Permanent Residency or a Spouse Visa), you can either remain a direct foreign employee (reporting foreign-paid salary yourself) or contract as a Japanese sole proprietor (Kojin Jigyonushi) with Blue Form (Aoiro Shinkoku) expense deductions of up to ¥650,000; (3) Filing NTA Kakutei Shinkoku Yourself (NTA Tax Answers No. 2010 & No. 1900): Under Japanese tax law, pay earned for work physically performed while sitting in Japan is Japan-source income—even if paid in US dollars or euros by a foreign company into an overseas bank account. Because an overseas company does not run Japanese payroll withholding, you MUST convert each paycheck into yen using the payday Telegraphic Transfer Middle (TTM) rate and file an annual income tax return (Kakutei Shinkoku) between February 16 and March 15; and (4) Paying Health Insurance & Pension Yourself: Without a Japanese employer or EOR, you must register directly at your Kanto city or ward office for National Health Insurance (Kokumin Kenko Hoken) and National Pension (Kokumin Nenkin), and pay both out of pocket—plus note that senior executives who sign contracts on behalf of a foreign employer from Japan can inadvertently create a taxable Permanent Establishment (PE) for their employer.",
+    "local_lookup_playbook": "Before moving to or switching to a remote foreign employer in Tokyo, Yokohama, Saitama, or Chiba, first confirm your visa eligibility with the Immigration Services Agency or an immigration specialist (Gyoseishoshi). If you hold an unrestricted visa and will not use an EOR, visit your Kanto ward or city office within 14 days of leaving your previous Japanese employer to enroll in National Health Insurance and National Pension, and visit your local National Tax Office (Zeimusho) if registering as a sole proprietor with Blue Form tax filing.",
+    "worked_examples": [
+      {
+        "municipality": "Tokyo Work-Visa Holder Using an Employer of Record (EOR)",
+        "details": "A software engineer in Shibuya-ku on an Engineer/Specialist in Humanities visa receives a remote job offer from a San Francisco startup with no Tokyo subsidiary. Because their visa requires a Japan-based sponsoring entity, the startup engages a licensed Japanese EOR. The EOR signs a compliant Japanese employment contract, sponsors their visa renewal, deducts Japanese income tax and resident tax automatically, and enrolls them in Employees' Health Insurance, Employees' Pension, and Employment Insurance."
+      },
+      {
+        "municipality": "Yokohama Spouse-Visa Holder Contracting Directly for an Overseas Firm",
+        "details": "A UX designer in Yokohama-shi on a Spouse of Japanese National visa works remotely as an independent contractor for a London agency paying into a UK bank account. Because their visa has no work restrictions, they file a Sole Proprietor Opening Form (Kaigyo Todoke) and Blue Form application at Yokohama Tax Office, enroll in municipal National Health Insurance and National Pension at Yokohama ward office, record every monthly invoice in yen on receipt date, deduct home-office utilities and equipment, and file Kakutei Shinkoku every March."
+      }
+    ],
+    "common_traps": [
+      "Assuming overseas-paid salary is exempt from Japanese tax: Money earned for work physically performed while living in Japan is Japan-source income—it is fully taxable in Japan from Day 1 even for Non-Permanent Residents and even if never remitted to Japan.",
+      "Working remotely on a regular work visa without a Japanese sponsoring entity: Standard work visas require an ongoing contract with a Japan-based organization; switching to an overseas-only employer without an EOR or unrestricted visa puts your next visa renewal at serious risk.",
+      "Forgetting to save cash for next year's lump-sum income tax, resident tax, and NHI bills: Because foreign employers withhold zero Japanese taxes or health insurance, remote workers face steep catch-up bills starting in March (income tax) and June (resident tax and National Health Insurance)—always set aside 30%–40% of gross income.",
+      "Misclassifying an employee as a sole proprietor—or vice versa—on Kakutei Shinkoku: Direct foreign employees claim Japan's statutory Employment Income Deduction (Kyuyo Shotoku Kojo) rather than business expenses, whereas genuine independent contractors file Business Income with Blue Form deductions; mixing the two triggers NTA audits.",
+      "Overlooking employer Permanent Establishment (PE) tax risk: If you are a C-suite executive, country manager, or sales lead habitually signing contracts in Japan for a foreign company with no Japanese subsidiary, NTA may deem your employer to have a taxable Japanese business presence."
+    ],
+    "body_markdown": "### Remote Work for a Foreign Employer Action Checklist\n- **Verify your visa path before starting**: Confirm whether you hold an unrestricted visa (PR, Spouse, Long-Term Resident), qualify for the six-month Digital Nomad Visa, or need a Japan-based Employer of Record to sponsor a work visa.\n- **Choose the right engagement model**: Compare total employer cost and worker benefits (social insurance, paid leave, mortgage friendliness) between a Japanese EOR and direct foreign employment or sole-proprietor contracting.\n- **Enroll in municipal health insurance and pension within 14 days**: If not using an EOR, register at your Kanto city or ward office for National Health Insurance and National Pension so there are zero coverage gaps.\n- **Log every foreign paycheck in yen**: Record the exact receipt date and day's yen exchange rate (TTM) for every overseas transfer, plus save receipts if filing as a Blue Form sole proprietor.\n- **Set aside tax and insurance reserves monthly**: Park 30%–40% of monthly income in a dedicated account to cover annual Kakutei Shinkoku income tax (due March 15) and municipal resident tax and NHI bills starting in June."
+  },
+  "citations": [
+    {
+      "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities10_00001.html",
+      "title": "Immigration Services Agency (ISA): Designated Activities Visa for International Remote Workers (Digital Nomad)",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2010.htm",
+      "title": "National Tax Agency: Resident vs. Non-Resident Individual Tax Scope (No. 2010)",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1900.htm",
+      "title": "National Tax Agency: Filing Annual Income Tax Returns When Overseas Salary Is Not Withheld (No. 1900)",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.nta.go.jp/english/taxes/individual/index.htm",
+      "title": "National Tax Agency: English Guide to Individual Income Tax Filing in Japan",
+      "authority_type": "national_gov",
+      "language": "en"
+    }
+  ],
+  "last_verified_at": "2026-12-10"
+}

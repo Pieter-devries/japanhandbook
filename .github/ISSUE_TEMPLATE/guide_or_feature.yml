@@ -1,0 +1,46 @@
+name: Feature, New Guide, or Content Update
+description: Propose a new guide, calculator, area hub, counter packet, or product feature.
+title: "[Guide/Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Privacy reminder:** Never include personal data, addresses, account numbers, or My Number (`個人番号`) in issues.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Change Type
+      options:
+        - New Guide
+        - Existing Guide Update
+        - Area Hub / Counter Packet
+        - Calculator / Tool (Web + API + CLI)
+        - Core Rust / UI / Ops Feature
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Resident Problem / Goal
+      description: What real difficulty in Japan does this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Primary Sources (.go.jp / .lg.jp / official disclosures)
+      description: Link the official government, municipal, or bank disclosures backing this change (zero hallucination).
+    validations:
+      required: false
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance Criteria
+      placeholder: |
+        - [ ] Primary citations live-verified (HTTP 200)
+        - [ ] docs/DESIGN.md updated
+        - [ ] CHANGELOG.md updated
+        - [ ] Tests pass (`./scripts/dev.sh gate`)
+    validations:
+      required: true

@@ -1,0 +1,111 @@
+{
+  "slug": "rental-contracts-tenant-rights-disputes-kanto",
+  "title": "Rental Leases, Deposit Disputes & Tenant Rights in Kanto",
+  "summary": "Understanding standard vs. fixed-term leases, using official restoration guidelines and the Tokyo Rule ordinance to push back against unfair move-out bills, and protecting your security deposit.",
+  "category": "housing",
+  "region": "kanto",
+  "scope": {
+    "country": "JP",
+    "regions": ["kanto"],
+    "prefectures": ["tokyo", "kanagawa", "saitama", "chiba"],
+    "municipalities": ["tokyo-metro", "shibuya-ku", "kawasaki-shi"],
+    "resident_types": ["long_term_resident", "permanent_resident", "work_visa", "spouse_visa", "student_visa"],
+    "life_stages": ["arrival", "year_2_to_20", "renter"]
+  },
+  "topics": ["renting", "contracts", "leases", "tenant-rights", "deposits", "disputes"],
+  "japanese_terms": [
+    {
+      "kanji": "原状回復をめぐるトラブルとガイドライン",
+      "reading": "げんじょうかいふくをめぐるとらぶるとがいどらいん",
+      "romaji": "genjo kaifuku wo meguru toraburu to gaidorain",
+      "english": "MLIT move-out restoration guidelines",
+      "search_query": "国土交通省 原状回復 ガイドライン 経年劣化 敷金",
+      "counter_phrase": "国土交通省の原状回復ガイドラインと東京ルールに基づき内訳を説明してください。",
+      "counter_phrase_english": "Please explain the itemized move-out charges based on MLIT's restoration guidelines and the Tokyo Rule."
+    },
+    {
+      "kanji": "普通借家契約・定期借家契約",
+      "reading": "ふつうしゃっかけいやく・ていきしゃっかけいやく",
+      "romaji": "futsu shakka / teiki shakka keiyaku",
+      "english": "Standard renewable vs. fixed-term rental lease",
+      "search_query": "借地借家法 普通借家 定期借家 違い 更新",
+      "counter_phrase": "この物件は普通借家契約ですか、定期借家契約ですか。",
+      "counter_phrase_english": "Is this property offered under a standard renewable lease or a fixed-term lease?"
+    },
+    {
+      "kanji": "賃貸住宅紛争防止条例（東京ルール）",
+      "reading": "ちんたいじゅうたくふんそうぼうしじょうれい",
+      "romaji": "chintai jutaku funso boshi jorei (tokyo rule)",
+      "english": "Tokyo Rental Housing Dispute Prevention Ordinance",
+      "search_query": "東京都 賃貸住宅紛争防止条例 東京ルール 退去費用",
+      "counter_phrase": "東京都の賃貸住宅紛争防止条例に基づく説明書面を確認させてください。",
+      "counter_phrase_english": "Please let me review the mandatory disclosure document required under Tokyo's Rental Housing Dispute Prevention Ordinance."
+    },
+    {
+      "kanji": "特約事項",
+      "reading": "とくやくじこう",
+      "romaji": "tokuyaku jiko",
+      "english": "Special lease clauses and move-out terms",
+      "search_query": "賃貸借契約 特約 ハウスクリーニング 消費者契約法",
+      "counter_phrase": "退去時のハウスクリーニングや鍵交換の特約金額を契約前に確認したいです。",
+      "counter_phrase_english": "Before signing, I would like to confirm the exact special-clause fees for move-out house cleaning and lock replacement."
+    },
+    {
+      "kanji": "敷金精算書",
+      "reading": "しききんせいさんしょ",
+      "romaji": "shikikin seisansho",
+      "english": "Itemized security deposit settlement statement",
+      "search_query": "敷金 返還 トラブル 消費生活センター 188",
+      "counter_phrase": "減価償却を考慮した敷金精算書の詳細見積もりを書面でください。",
+      "counter_phrase_english": "Please give me a written, itemized security deposit settlement statement that accounts for depreciation."
+    }
+  ],
+  "sections": {
+    "national_framework": "Under Japan's Act on Land and Building Leases (Shakuchi Shakuya-ho) and the Civil Code, tenants on a Standard Lease (Futsu Shakka) have strong legal protection: a landlord cannot refuse lease renewal or evict you without a legally recognized justifiable reason (Seito Jiyu). By contrast, a Fixed-Term Lease (Teiki Shakka) ends automatically on the stated date with no right to renew unless both sides sign a new contract. When you move out, Civil Code Article 621 and the Ministry of Land, Infrastructure, Transport and Tourism (MLIT) Restoration Guidelines (Genjo Kaifuku Guidelines) make clear that normal everyday wear-and-tear (Tsujo Sonmo) and aging depreciation (Keinen Henka—for instance, wallpaper depreciating to a ¥1 value over 6 years, sun-faded flooring, or light furniture dents) are the landlord's responsibility, not the tenant's. You are only responsible for damage caused by negligence or misuse (such as indoor smoking stains, pet scratches, or unreported water leaks) or clearly written, specifically priced special clauses (Tokuyaku) you agreed to when signing.",
+    "local_lookup_playbook": "In Tokyo, real estate brokers are legally required under the Tokyo Rental Housing Dispute Prevention Ordinance ('Tokyo Rule') to explain wear-and-tear and move-out cost rules in writing before you sign your lease. If a management company hands you an inflated move-out bill anywhere in Kanto, do not sign the move-out acceptance sheet on the spot: ask for an itemized written statement showing depreciation, cite MLIT's Genjo Kaifuku Guidelines, and call Japan's national Consumer Hotline (188) or Tokyo's Real Estate Consultation Desk.",
+    "worked_examples": [
+      {
+        "municipality": "Tokyo Metropolis ('Tokyo Rule' Ordinance)",
+        "details": "Tokyo Metropolitan Government's Bureau of Housing Policy enforces the Rental Housing Dispute Prevention Ordinance (Chintai Jutaku Funso Boshi Jorei) and operates free housing dispute consultation. Save your signed Tokyo Rule booklet and dated move-in defect photos securely until your security deposit (Shikikin) is refunded in full."
+      },
+      {
+        "municipality": "Kawasaki-shi & Kanagawa / Saitama / Chiba",
+        "details": "Outside Tokyo, the national Civil Code and MLIT Restoration Guidelines still protect all residential tenants. Local Consumer Affairs Centers (reached by dialing 188) and the Japan Legal Support Center (Houterasu) help mediate deposit disputes and review questionable special clauses under the Consumer Contract Act."
+      }
+    ],
+    "common_traps": [
+      "Signing a move-out charge sheet under pressure: Management staff often ask you to sign a move-out confirmation (Taikyo Tachiai Kakuninsho) on moving day agreeing to full wallpaper or floor replacement. Never sign a bill you disagree with—ask to review an itemized quote with depreciation first.",
+      "Skipping Move-In Day 1 photos: Without dated photos of pre-existing scratches, scuffs, stains, and appliance wear sent to the management company during your first week, you may be blamed for previous tenants' damage years later.",
+      "Signing a fixed-term lease (Teiki Shakka) by mistake: Fixed-term leases do not renew automatically after 2 years and sometimes restrict early cancellation. Always confirm whether the contract is Standard (Futsu Shakka) or Fixed-Term before paying.",
+      "Missing the written move-out notice deadline: Most Kanto leases require 1 month—and sometimes 2 months—of advance written notice (Kaiyaku Yokoku Kikan). Giving notice even a few days late can cost you an extra month of rent."
+    ],
+    "body_markdown": "### Lease Signing & Move-Out Protection Checklist\n- **Check lease type and special clauses before signing**: Confirm Standard (*Futsu*) vs. Fixed-Term (*Teiki*) lease, renewal fees (*koshinryo*), early-termination penalties, guarantor annual fees, and exact cleaning fees listed under special clauses (*Tokuyaku*).\n- **Document the unit on Move-In Day 1**: Take timestamped photos of every wall, floor, window, and appliance, and email existing flaws to your management company within 7 days.\n- **Stand firm during move-out inspection**: Bring MLIT's *Genjo Kaifuku* guide. Do not sign an inflated or blank charge form on the spot; request a written deposit settlement (*Shikikin Seisansho*) showing depreciation.\n- **Escalate unfair bills before paying**: Call **188** (Consumer Affairs Center) or Tokyo's Real Estate Consultation Desk if you are billed for normal wear-and-tear."
+  },
+  "citations": [
+    {
+      "url": "https://www.mlit.go.jp/jutakukentiku/house/jutakukentiku_house_tk3_000017.html",
+      "title": "MLIT: Support for Foreign Nationals in Rental Housing & Genjo Kaifuku Guides (14 Languages)",
+      "authority_type": "national_gov",
+      "language": "bilingual"
+    },
+    {
+      "url": "https://www.mlit.go.jp/jutakukentiku/house/jutakukentiku_house_tk3_000020.html",
+      "title": "MLIT: Guidelines on Problems Related to Restoration to Original Condition (Genjo Kaifuku)",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.juutakuseisaku.metro.tokyo.lg.jp/juutaku_seisaku/tintai/310-0-jyuutaku.htm",
+      "title": "Tokyo Metropolitan Government: Rental Housing Dispute Prevention Ordinance (Tokyo Rule)",
+      "authority_type": "prefectural_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.kokusen.go.jp/",
+      "title": "National Consumer Affairs Center of Japan (NCAC): Consumer Dispute Support (Hotline 188)",
+      "authority_type": "national_gov",
+      "language": "ja"
+    }
+  ],
+  "last_verified_at": "2026-12-10"
+}

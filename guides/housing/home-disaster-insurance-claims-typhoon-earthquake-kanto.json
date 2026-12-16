@@ -1,0 +1,149 @@
+{
+  "slug": "home-disaster-insurance-claims-typhoon-earthquake-kanto",
+  "title": "Home Disaster Insurance Claims, Victim Certificates & Avoiding Repair Scams in Kanto",
+  "summary": "How to legitimately file typhoon, wind, flood, and earthquake insurance claims in Japan, apply for a municipal Disaster Victim Certificate (Risai Shomeisho), and avoid predatory 'free roof repair via insurance' brokers.",
+  "category": "housing",
+  "region": "kanto",
+  "scope": {
+    "country": "JP",
+    "regions": [
+      "kanto"
+    ],
+    "prefectures": [
+      "tokyo",
+      "kanagawa",
+      "saitama",
+      "chiba"
+    ],
+    "municipalities": [
+      "tokyo-metro",
+      "yokohama-shi",
+      "kawasaki-shi",
+      "chiba-shi"
+    ],
+    "resident_types": [
+      "long_term_resident",
+      "permanent_resident",
+      "work_visa",
+      "spouse_visa",
+      "student_visa"
+    ],
+    "life_stages": [
+      "arrival",
+      "year_2_to_20",
+      "renter",
+      "homeowner"
+    ]
+  },
+  "topics": [
+    "disaster-insurance",
+    "fire-insurance",
+    "earthquake-insurance",
+    "typhoon-claims",
+    "risai-shomeisho",
+    "scam-prevention",
+    "housing"
+  ],
+  "japanese_terms": [
+    {
+      "kanji": "罹災証明書",
+      "reading": "りさいしょうめいしょ",
+      "romaji": "risai shomeisho",
+      "english": "Official disaster victim damage certificate",
+      "search_query": "内閣府 罹災証明書 申請 住家被害認定 調査",
+      "counter_phrase": "台風・地震による自宅の被害について、罹災証明書の申請方法と必要な写真を教えてください。",
+      "counter_phrase_english": "Please explain how to apply for a disaster victim certificate for typhoon or earthquake damage to my home, and what photos are required."
+    },
+    {
+      "kanji": "火災保険（風災・水災補償）",
+      "reading": "かさいほけん（ふうさい・すいさいほしょう）",
+      "romaji": "kasai hoken (fusai / suisai hosho)",
+      "english": "Fire insurance (wind and flood coverage)",
+      "search_query": "金融庁 火災保険 風災 水災 保険金請求",
+      "counter_phrase": "台風による屋根・雨どいの破損について、火災保険の風災補償の請求手続きを教えてください。",
+      "counter_phrase_english": "Please explain the claim procedure under fire insurance wind-damage coverage for typhoon damage to my roof and rain gutters."
+    },
+    {
+      "kanji": "地震保険（全損・大半損・小半損・一部損）",
+      "reading": "じしんほけん",
+      "romaji": "jishin hoken",
+      "english": "Earthquake insurance (four damage assessment tiers)",
+      "search_query": "財務省 地震保険 4段階 認定 請求",
+      "counter_phrase": "地震による基礎や外壁のひび割れについて、地震保険の損害認定調査を依頼したいです。",
+      "counter_phrase_english": "I would like to request an earthquake insurance damage assessment for cracks in the foundation and exterior walls caused by the earthquake."
+    },
+    {
+      "kanji": "住宅修理サービス・保険金請求代行トラブル",
+      "reading": "じゅうたくしゅうりさーびす・ほけんきんせいきゅうだいこうとらぶる",
+      "romaji": "jutaku shuri service / hokenkin seikyu daiko toraburu",
+      "english": "Home-repair and insurance-claim solicitation scams",
+      "search_query": "国民生活センター 保険金が使える 住宅修理 詐欺 クーリングオフ",
+      "counter_phrase": "「保険金で無料修理できる」という勧誘を受けましたが、不審なので消費生活センターに相談したいです。",
+      "counter_phrase_english": "I was approached by someone claiming I can get free repairs using insurance payouts, and it seems suspicious so I want to consult the Consumer Affairs Center."
+    },
+    {
+      "kanji": "被災者生活再建支援制度",
+      "reading": "ひさいしゃせいかつさいけんしえんせいど",
+      "romaji": "hisaisha seikatsu saiken shien seido",
+      "english": "Disaster victim livelihood recovery support program",
+      "search_query": "内閣府 被災者生活再建支援制度 罹災証明書",
+      "counter_phrase": "罹災証明書の判定結果に基づき、受けられる公的支援や税金減免を教えてください。",
+      "counter_phrase_english": "Please tell me what public assistance and tax reductions I qualify for based on the damage rating on my disaster victim certificate."
+    }
+  ],
+  "sections": {
+    "national_framework": "Standard Japanese home fire insurance (Kasai Hoken), overseen by the Financial Services Agency (FSA), typically covers much more than fire—including wind, hail, and snow damage (Fusai, Hyosai, Setsusai) and, if added to your policy, flood and landslide damage (Suisai). Earthquake damage (including fires triggered by earthquakes) is NOT covered by fire insurance; it requires a separate government-backed Earthquake Insurance (Jishin Hoken) rider managed under the Ministry of Finance framework, which pays fixed percentages (100%, 60%, 30%, or 5% of the insured sum) across four standardized damage tiers (Total, Major Half, Minor Half, and Partial Loss). Under Japan's Insurance Act, policyholders generally have up to 3 years to file a legitimate claim, and you must contact your own insurer directly—no paid claims agent is ever required. Separately, after a typhoon, flood, or earthquake damages your residence, your local city or ward office issues an official Disaster Victim Certificate (Risai Shomeisho) based on Cabinet Office inspection standards. This certificate is essential for public disaster relief grants, property and resident tax reductions, temporary housing, and utility waivers—and can also support insurance documentation.",
+    "local_lookup_playbook": "Immediately after a storm or earthquake, photograph all exterior and interior damage (wide shots showing the whole house plus close-ups of broken tiles, gutters, flooded floors, or cracked walls) before cleaning up or starting repairs. First, call your own insurance company or agent directly to verify your coverage, deductible (Menseki Kingaku), and required estimate format. Second, search \"[市区町村名] 罹災証明書 申請\" (for example, Tokyo ward disaster desks or Yokohama's Disaster Victim Certificate page) to apply for your municipal inspection—many Kanto cities accept online applications via Mynaportal after major disasters. If a door-to-door contractor offers 'free repairs using your fire insurance', refuse to sign and call the Consumer Hotline at 188.",
+    "worked_examples": [
+      {
+        "municipality": "Tokyo Wards & Yokohama-shi (Municipal Risai Shomeisho Issuance)",
+        "details": "After typhoons, heavy rain flooding, or earthquakes, wards and cities such as Yokohama inspect homes under national Cabinet Office damage guidelines and issue a Disaster Victim Certificate (Risai Shomeisho) for residential structures—or a Disaster Notification Certificate (Risai Todokede Shomeisho) for non-residential property such as cars, fences, or sheds. Take dated photos of water-line marks inside flooded rooms before drying and cleaning."
+      },
+      {
+        "municipality": "Chiba & Suburban Kanto Detached Homes (Post-Typhoon Scam Hotspots)",
+        "details": "Following major Kanto typhoons, door-to-door 'insurance claim support' brokers aggressively target detached houses in Chiba, Saitama, Kanagawa, and outer Tokyo, offering free roof inspections and claiming fire insurance will cover everything at zero cost. National Consumer Affairs Center (NCAC) warnings confirm these brokers often demand 30% to 50% of your payout as a fee, charge massive cancellation penalties, or coach homeowners into submitting fraudulent claims for old wear-and-tear."
+      }
+    ],
+    "common_traps": [
+      "Signing with a 'free repair using fire insurance' door-to-door broker: NCAC warns that claim-support brokers charge huge contingency fees (often 30%–50%), trap homeowners in harsh cancellation penalties, and sometimes climb onto roofs and intentionally create damage.",
+      "Submitting normal aging or wear-and-tear as storm damage: Fire insurance strictly covers sudden disaster damage, never age-related deterioration. Filing a false claim on a broker's advice constitutes insurance fraud, which can cancel your policy and bring criminal liability.",
+      "Throwing away broken items or cleaning floodwater before taking photos: Both your insurance adjuster and your city hall Risai Shomeisho inspector rely on clear before-cleanup photos showing water levels, damaged rooms, and broken building components.",
+      "Confusing municipal Risai Shomeisho with insurance claim approval: Your city's Disaster Victim Certificate and your private insurer's damage assessment use separate criteria. Apply for both promptly and never delay calling your insurer while waiting for city hall.",
+      "Forgetting renters can claim personal belongings (Kazai Hoken): Apartment tenants carry contents insurance (Kazai Hoken) bundled with their lease—if a typhoon shatters a window or floods your ground-floor apartment and ruins furniture or electronics, call your tenant insurer directly."
+    ],
+    "body_markdown": "### Legitimate Disaster Claim & Scam-Defense Playbook\n1. **Document everything before cleanup**: Take clear wide-angle and close-up photos (with dates) of roof, exterior walls, flood waterlines, and ruined belongings before moving debris or starting temporary fixes.\n2. **Call your own insurance company first**: Contact your fire/earthquake insurer or registered agent directly—filing a claim yourself is free, and your insurer will explain what contractor estimate and photos are needed.\n3. **Apply for a municipal Disaster Victim Certificate (Risai Shomeisho)**: File with your city or ward office (or via Mynaportal after declared disasters) to unlock public relief grants, tax reductions, and temporary housing support.\n4. **Reject door-to-door insurance-claim brokers**: Never let an uninvited inspector onto your roof and never sign a 'claim support' or repair contract on the spot. If you already signed a door-to-door contract, you generally have an **8-day statutory cooling-off period** from receiving the legal contract document—call **188** (Consumer Hotline) immediately for help canceling."
+  },
+  "citations": [
+    {
+      "url": "https://www.kokusen.go.jp/news/data/n-20210902_2.html",
+      "title": "National Consumer Affairs Center (NCAC): Warning Against 'Free Home Repair Using Insurance' Brokers",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.bousai.go.jp/taisaku/unyou.html",
+      "title": "Cabinet Office Disaster Management: Residential Damage Certification & Risai Shomeisho Guidelines",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.mof.go.jp/policy/financial_system/earthquake_insurance/index.html",
+      "title": "Ministry of Finance: Overview of Japan's Earthquake Insurance System",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.fsa.go.jp/user/hoken.html",
+      "title": "Financial Services Agency (FSA): Consumer Information for Insurance Policyholders",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.city.yokohama.lg.jp/bousai-kyukyu-bohan/bousai-saigai/iza/hisaisha/risai.html",
+      "title": "City of Yokohama: Applying for a Disaster Victim Certificate (Risai Shomeisho)",
+      "authority_type": "municipal_gov",
+      "language": "ja"
+    }
+  ],
+  "last_verified_at": "2026-12-10"
+}

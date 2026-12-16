@@ -1,0 +1,143 @@
+{
+  "slug": "real-estate-broker-fees-key-money-negotiation-kanto",
+  "title": "Real Estate Broker Fees, Key Money, Guarantors & Cooling-Off in Kanto",
+  "summary": "Understanding MLIT's legal brokerage fee limits (0.5-month default vs. 1-month consent cap for rentals), negotiating key money and renewal fees, checking registered guarantor companies, and knowing when 8-day cooling-off applies to property purchases.",
+  "category": "housing",
+  "region": "kanto",
+  "scope": {
+    "country": "JP",
+    "regions": [
+      "kanto"
+    ],
+    "prefectures": [
+      "tokyo",
+      "kanagawa",
+      "saitama",
+      "chiba"
+    ],
+    "municipalities": [
+      "tokyo-metro",
+      "yokohama-shi",
+      "kawasaki-shi",
+      "saitama-shi"
+    ],
+    "resident_types": [
+      "long_term_resident",
+      "permanent_resident",
+      "work_visa",
+      "spouse_visa",
+      "student_visa"
+    ],
+    "life_stages": [
+      "arrival",
+      "year_2_to_20",
+      "renter",
+      "homeowner"
+    ]
+  },
+  "topics": [
+    "broker-fees",
+    "key-money",
+    "renewal-fees",
+    "guarantor-company",
+    "cooling-off",
+    "real-estate",
+    "housing"
+  ],
+  "japanese_terms": [
+    {
+      "kanji": "仲介手数料（媒介報酬）",
+      "reading": "ちゅうかいてすうりょう（ばいかいほうしゅう）",
+      "romaji": "chukai tesuryo (baikai hoshu)",
+      "english": "Real estate brokerage commission fee",
+      "search_query": "国土交通省 仲介手数料 0.5ヶ月 承諾 上限 賃貸",
+      "counter_phrase": "居住用賃貸の仲介手数料は原則0.5か月分（税別）と承知していますが、今回の手数料と内訳を確認させてください。",
+      "counter_phrase_english": "I understand residential rental brokerage fees are legally capped at half a month's rent plus tax by default, so please confirm this fee and its breakdown."
+    },
+    {
+      "kanji": "礼金・更新料",
+      "reading": "れいきん・こうしんりょう",
+      "romaji": "reikin / koshinryo",
+      "english": "Non-refundable key money and lease renewal fee",
+      "search_query": "賃貸 礼金 更新料 交渉 初期費用 内訳",
+      "counter_phrase": "礼金や2年ごとの更新料、不要な付帯サービス（消臭・抗菌など）を外せるか相談したいです。",
+      "counter_phrase_english": "I would like to ask whether the key money, biennial renewal fee, or optional add-on services (like deodorizing or antibacterial spray) can be removed."
+    },
+    {
+      "kanji": "家賃債務保証業者登録制度",
+      "reading": "やちんさいむほしょうぎょうしゃとうろくせいど",
+      "romaji": "yachin saimu hosho gyosha toroku seido",
+      "english": "Rent guarantor company government registry",
+      "search_query": "国土交通省 家賃債務保証業者登録制度 登録一覧",
+      "counter_phrase": "指定の家賃保証会社が国土交通省の登録業者かどうかと、初回・年間保証料を確認したいです。",
+      "counter_phrase_english": "I would like to verify whether the designated rent guarantor company is registered with MLIT, and check both the initial and annual guarantee fees."
+    },
+    {
+      "kanji": "宅地建物取引業法 クーリング・オフ",
+      "reading": "たくちたてものとりひきぎょうほう くーりんぐおふ",
+      "romaji": "takuchi tatemono torihikigyoho cooling-off",
+      "english": "Real estate transaction cooling-off cancellation right",
+      "search_query": "宅建業法 37条の2 クーリングオフ 8日 書面",
+      "counter_phrase": "売主が宅建業者で事務所等以外の場所で申し込んだ場合、クーリング・オフの書面告知を受け取れますか。",
+      "counter_phrase_english": "When the seller is a licensed real estate company and I apply outside their office, will I receive written notice of my cooling-off right?"
+    },
+    {
+      "kanji": "重要事項説明書",
+      "reading": "じゅうようじこうせつめいしょ",
+      "romaji": "juyo jiko setsumeisho",
+      "english": "Explanation of Important Matters document",
+      "search_query": "国土交通省 重要事項説明 宅地建物取引士 賃貸 売買",
+      "counter_phrase": "契約前に重要事項説明書と初期費用の見積書を事前にメールで送ってください。",
+      "counter_phrase_english": "Before we sign the contract, please email me the Explanation of Important Matters and the itemized estimate of initial move-in costs in advance."
+    }
+  ],
+  "sections": {
+    "national_framework": "Real estate brokerage fees across Japan are strictly capped under Article 46 of the Real Estate Brokerage Act and Ministry of Land, Infrastructure, Transport and Tourism (MLIT) Notification No. 1552. For residential apartment rentals, the combined commission a broker may collect from landlord and tenant together is capped at 1 month's rent plus 10% consumption tax (1.1 months total), and a broker cannot charge either side more than 0.5 month's rent plus tax (0.55 month) unless that party explicitly consents beforehand. For property purchases over ¥4 million, the standard cap per side is 3% of the sale price plus ¥60,000 plus consumption tax (with special higher flat caps up to ¥330,000 tax-included allowed only for low-priced vacant properties of ¥8 million or less under MLIT's 2024 Akiya revision, with prior agreement). Key money (Reikin) and 2-year renewal fees (Koshinryo) are not legally mandated—they are customary contract terms that can be negotiated or avoided by choosing zero-Reikin listings. Most Kanto landlords now require a rent guarantor company (Hosho-gaisha); MLIT operates a voluntary National Rent Guarantor Registry checking capital strength, complaint handling, and proper written disclosure. For property purchases only (not apartment rentals), Article 37-2 of the Real Estate Brokerage Act grants an 8-day written cooling-off right if the seller is a licensed real estate company, you signed outside their business office or model room (for example, at a cafe or an unsolicited home visit), and you have not both paid in full and taken handover.",
+    "local_lookup_playbook": "Before paying any upfront move-in invoice (Shoki Hiyo), ask your broker for an itemized written estimate and review every line item. Check whether the guarantor company appears on MLIT's Registered Rent Guarantor List (search \"国土交通省 登録家賃債務保証業者一覧\"). If a broker pressures you into unlawful fees, refuses to return an application deposit before contract signing, or violates cooling-off rules on a real estate purchase, contact your prefectural real estate guidance office—such as Tokyo Metropolitan Government's Real Estate Transaction Consultation Desk—or call the Consumer Hotline at 188.",
+    "worked_examples": [
+      {
+        "municipality": "Tokyo Metropolis (23 Wards & Tama Area)",
+        "details": "In Tokyo, 1 month of key money and a 1-month renewal fee every 2 years remain common in popular central wards, while optional agency add-ons (like ¥22,000 antibacterial spray, 24-hour support memberships, or high-margin fire insurance) are frequently padded onto initial quotes. Ask politely which items are landlord-mandatory versus optional agency extras—removing optional items and asking for 0.5-month brokerage fee can save ¥50,000 to ¥150,000."
+      },
+      {
+        "municipality": "Kanagawa, Saitama & Chiba Suburban Markets",
+        "details": "Outside central Tokyo, many landlords offer zero key money, free-rent campaigns (1 month free), or lower renewal fees—especially outside the February to April peak moving season. However, check the fine print on free-rent deals: many include a short-term cancellation penalty (Tanki Kaiyaku Iyaku-kin) of 1 to 2 months' rent if you move out within the first 12 months."
+      }
+    ],
+    "common_traps": [
+      "Signing a 1-month broker fee consent form without noticing: Rental brokers often bundle a 'consent to 1 month + tax commission' box inside the initial rental application form. Read the application before signing if you want to negotiate the legal 0.5-month default.",
+      "Paying padded optional move-in extras: Charges like room sanitizing (Shoshu / Kokin), insect repellent, or agency support clubs are rarely required by the landlord. Ask clearly whether each line item is mandatory for approval.",
+      "Assuming rental leases have an 8-day cooling-off period: Apartment rental leases do NOT have a legal cooling-off period once signed, and property purchases signed inside a broker's office or permanent model room are also excluded from real estate cooling-off.",
+      "Overlooking guarantor company annual renewal fees: Even when upfront guarantor fees look modest (50% of 1 month's rent), check the annual renewal fee (often ¥10,000 per year) and monthly withdrawal fee, and check that the company is registered with MLIT.",
+      "Forgetting renewal fees when comparing two apartments: An apartment with ¥5,000 lower monthly rent but a 1-month renewal fee plus a ¥15,000 guarantor renewal fee every 2 years can cost more over 2 to 4 years than a slightly pricier unit with zero renewal fee."
+    ],
+    "body_markdown": "### Upfront Fee & Contract Negotiation Checklist\n- **Verify the brokerage fee cap**: For residential rentals, MLIT's default cap per side is **0.5 month's rent + tax** unless you explicitly agree to up to **1 month + tax** beforehand. Confirm the fee in writing before applying.\n- **Audit every line on the upfront quote**: Separate mandatory costs (first month's rent, security deposit, landlord-required guarantor) from negotiable or optional extras (key money, antibacterial spray, 24-hour support clubs, overpriced agency fire insurance).\n- **Check the guarantor company**: Confirm upfront fee, annual renewal fee, late-payment collection rules, and registration on MLIT's Rent Guarantor Registry.\n- **Calculate total 2-year cost**: Add rent, management fee, key money, renewal fee, and guarantor renewals over 24 months to compare apartments fairly.\n- **Know property-purchase cooling-off limits**: The 8-day real estate cooling-off rule applies only when buying from a licensed real estate company outside their office or permanent model room—never sign under pressure at an office assuming you can cancel later."
+  },
+  "citations": [
+    {
+      "url": "https://www.mlit.go.jp/notice/noticedata/sgml/1970/26197000/26197000.html",
+      "title": "MLIT: Legal Limits on Real Estate Brokerage Commissions (Real Estate Brokerage Act)",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.mlit.go.jp/jutakukentiku/house/jutakukentiku_house_tk7_000018.html",
+      "title": "MLIT: National Rent Debt Guarantor Company Registration System",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.juutakuseisaku.metro.tokyo.lg.jp/fudosan/torihiki/300soudan",
+      "title": "Tokyo Metropolitan Government Bureau of Housing Policy: Real Estate Transaction Consultation Desk",
+      "authority_type": "prefectural_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.shouhiseikatu.metro.tokyo.lg.jp/sodan/faq/main/134.html",
+      "title": "Tokyo Consumer Affairs Center (Tokyo Kurashi WEB): Key Points Before Signing a Residential Lease",
+      "authority_type": "prefectural_gov",
+      "language": "ja"
+    }
+  ],
+  "last_verified_at": "2026-12-10"
+}

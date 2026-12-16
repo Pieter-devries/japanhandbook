@@ -1,0 +1,13 @@
+# Used only when COMPOSE_PROFILES=caddy in /etc/japanhandbook/prod.env
+{$JAPANHANDBOOK_DOMAIN} {
+    encode zstd gzip
+
+    reverse_proxy japanhandbook:3000 {
+        header_up X-Forwarded-Proto https
+    }
+
+    log {
+        output stdout
+        format console
+    }
+}

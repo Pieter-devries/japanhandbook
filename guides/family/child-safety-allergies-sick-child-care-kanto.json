@@ -1,0 +1,148 @@
+{
+  "slug": "child-safety-allergies-sick-child-care-kanto",
+  "title": "Sick-Child Daycare (Byoji Hoiku), Food Allergy Forms & the #8000 Pediatric Hotline",
+  "summary": "How Kanto parents handle sudden child fevers and medical safety: pre-registering for municipal sick-child daycare (byoji hoiku), filing doctor-signed food allergy plans (kanri shidohyo), and knowing when to dial #8000 versus 119.",
+  "category": "family",
+  "region": "kanto",
+  "scope": {
+    "country": "JP",
+    "regions": [
+      "kanto"
+    ],
+    "prefectures": [
+      "tokyo",
+      "kanagawa",
+      "saitama",
+      "chiba"
+    ],
+    "municipalities": [
+      "shibuya-ku",
+      "minato-ku",
+      "setagaya-ku",
+      "yokohama-shi"
+    ],
+    "resident_types": [
+      "work_visa",
+      "permanent_resident",
+      "spouse_visa",
+      "dependent_visa",
+      "long_term_resident"
+    ],
+    "life_stages": [
+      "family",
+      "school_age",
+      "expecting_parents",
+      "emergency"
+    ]
+  },
+  "topics": [
+    "sick-child-care",
+    "byoji-hoiku",
+    "food-allergies",
+    "pediatric-hotline",
+    "child-safety",
+    "healthcare",
+    "family"
+  ],
+  "japanese_terms": [
+    {
+      "kanji": "病児保育・病後児保育",
+      "reading": "びょうじほいく・びょうごじほいく",
+      "romaji": "byoji hoiku / byogoji hoiku",
+      "english": "Sick-child and recovering-child daycare",
+      "search_query": "市区町村 病児保育 事前登録 医師連絡票",
+      "counter_phrase": "もしもの時に備えて、病児保育の事前登録をしたいです。",
+      "counter_phrase_english": "I would like to pre-register for sick-child daycare just in case we need it."
+    },
+    {
+      "kanji": "医師連絡票（診療情報提供書）",
+      "reading": "いしれんらくひょう",
+      "romaji": "ishi renrakuhyo",
+      "english": "Doctor referral form for sick-child care",
+      "search_query": "市区町村 病児保育 医師連絡票 かかりつけ医",
+      "counter_phrase": "明日の病児保育を利用したいので、医師連絡票を記入していただけますか。",
+      "counter_phrase_english": "I would like to use sick-child daycare tomorrow, so could you please fill out the doctor referral form?"
+    },
+    {
+      "kanji": "アレルギー疾患生活管理指導表",
+      "reading": "あれるぎーしっかんせいかつかんりしどうひょう",
+      "romaji": "arerugi shikkan seikatsu kanri shidohyo",
+      "english": "Allergy medical management guidance form",
+      "search_query": "保育所 アレルギー疾患生活管理指導表 提出 エピペン",
+      "counter_phrase": "保育園と学校に提出するアレルギー疾患生活管理指導表を作成してほしいです。",
+      "counter_phrase_english": "Could you prepare an allergy medical management form to submit to our daycare and school?"
+    },
+    {
+      "kanji": "子ども医療電話相談（#8000）",
+      "reading": "こどもいりょうでんわそうだん",
+      "romaji": "kodomo iryo denwa sodan (#8000)",
+      "english": "Pediatric medical advice hotline (#8000)",
+      "search_query": "厚生労働省 #8000 小児救急電話相談 東京都 受付時間",
+      "counter_phrase": "子どもが夜間に高熱を出したのですが、今すぐ受診すべきか相談したいです。",
+      "counter_phrase_english": "My child developed a high fever tonight, and I would like advice on whether we should see a doctor right away."
+    },
+    {
+      "kanji": "登園許可証・登園届",
+      "reading": "とうえんきょかしょう・とうえんとどけ",
+      "romaji": "toen kyokasho / toen todoke",
+      "english": "Daycare return-to-care clearance form",
+      "search_query": "保育園 感染症 登園許可証 登園届 インフルエンザ",
+      "counter_phrase": "感染症から回復したので、保育園に提出する登園許可証（意見書）をお願いします。",
+      "counter_phrase_english": "My child has recovered from an infectious illness, so could I get a doctor's clearance certificate for returning to daycare?"
+    }
+  ],
+  "sections": {
+    "national_framework": "Regular Japanese daycares (hoikuen) and elementary schools generally send children home once a fever reaches 37.5°C and prohibit attendance during infectious illnesses until a doctor's return-to-school certificate (toen kyokasho) or parent recovery form is submitted. To prevent working parents from losing workdays every time a toddler catches a cold, Japan's Children and Families Agency supports municipal Sick-Child Daycare (byoji hoiku, staffed by pediatric nurses and childcare workers, often attached to clinics) and Convalescent Care (byogoji hoiku) for around ¥2,000 to ¥2,500 per day—or free for low-income households. Crucially, you MUST pre-register your child while they are healthy, and on the day of illness you need a pediatrician's referral slip (ishi renrakuhyo) plus an early-morning reservation. For food allergies, both daycares and schools rely on the standardized physician-signed Allergy Life Management Guidance Form (seikatsu kanri shidohyo), updated every year, detailing exact food exclusions and emergency medication or EpiPen instructions. For after-hours medical uncertainty, the Ministry of Health, Labour and Welfare runs the nationwide #8000 Pediatric Telephone Consultation line, connecting you directly to a pediatric nurse or doctor in your prefecture who advises whether to monitor at home, visit a night clinic, or call 119 for an ambulance.",
+    "local_lookup_playbook": "Do not wait for a 39°C fever at 07:00 on a Monday—search \"[市区町村名] 病児保育 事前登録\" right after your child enters daycare or elementary school, and pre-register at two or three nearby facilities (many Kanto wards now use shared online booking systems like Azukaru-ko). Save two numbers in your phone alongside 119: #8000 (pediatric nurse advice, Japanese) and Tokyo's Himawari foreign-language medical information line (or your prefecture's multilingual night-clinic finder) so you know immediately where the nearest after-hours pediatric urgent care (kyujitsu yakan shinryojo) is open.",
+    "worked_examples": [
+      {
+        "municipality": "Tokyo (Shibuya-ku & Minato-ku — Online Byoji Hoiku & #8000)",
+        "details": "Shibuya and Minato operate nurse-staffed sick-child daycare rooms at multiple pediatric clinics across the wards, with fees typically capped around ¥2,000 per day (plus lunch) for ward residents after annual pre-registration. In Tokyo, dialing #8000 connects to Tokyo's Children's Health Consultation Room (weekday evenings 18:00 to 08:00 next morning, and 24 hours on weekends and holidays); Tokyo also offers #7119 for 24-hour adult/general ambulance triage."
+      },
+      {
+        "municipality": "Yokohama-shi (Kanagawa) & Setagaya-ku (Tokyo)",
+        "details": "Both Yokohama and Setagaya support neighborhood sick-child daycare rooms plus municipal subsidies for home-visit sick-child babysitters when clinic rooms are full during winter flu peaks. Always ask your regular pediatrician during a well-child checkup whether they issue same-day byoji hoiku doctor slips (ishi renrakuhyo) and annual allergy management forms (seikatsu kanri shidohyo)."
+      }
+    ],
+    "common_traps": [
+      "Trying to register for sick-child daycare the morning your child wakes up sick: Almost all Kanto byoji hoiku facilities require advance annual registration—often with an orientation or online profile—before they will accept a booking, and slots fill within minutes of opening each evening or morning.",
+      "Showing up to sick-child daycare without a doctor's referral slip: Even after pre-registering, you normally must visit a clinic first (or book a clinic-attached sick-child room) to obtain a dated ishi renrakuhyo confirming the child's diagnosis and contagiousness.",
+      "Letting your child's allergy management form lapse across school years: Daycares, gakudo clubs, and public schools require a freshly dated physician-signed seikatsu kanri shidohyo every fiscal year (and whenever an EpiPen prescription renews) before staff can enforce meal exclusions or administer emergency medicine.",
+      "Calling #8000 instead of 119 during a true medical emergency: Use #8000 for fevers, rashes, or mild vomiting when unsure whether to wait until morning—never delay calling 119 immediately if a child has trouble breathing, blue lips, a seizure lasting over 5 minutes, unresponsiveness, or suspected anaphylaxis."
+    ],
+    "body_markdown": "### Child Safety, Allergy & Sick-Child Care Checklist (Kanto)\n1. **While your child is healthy (Right after daycare or school entry)**: Pre-register with 2 or 3 local municipal sick-child daycare facilities (byoji hoiku) and check if your ward subsidizes home-visit sick-child babysitters as a backup.\n2. **Annual allergy safety update (February to March)**: Have your pediatrician complete the Allergy Life Management Guidance Form (seikatsu kanri shidohyo) for daycare, school, and gakudo, and verify EpiPen storage and emergency drills with staff.\n3. **Save emergency triage contacts now**: Store 119 (life-threatening emergencies), #8000 (prefectural pediatric nurse advice line), and your nearest municipal night/holiday pediatric clinic (kyujitsu yakan shinryojo) in your phone.\n4. **When your child wakes up with a fever (37.5°C+)**: Notify daycare or school, book a morning pediatric clinic visit to obtain an ishi renrakuhyo if using sick-child care the next day, and ask your doctor when a return-to-daycare certificate (toen kyokasho) will be required.\n5. **Know red-flag 119 symptoms**: Call 119 immediately for breathing difficulty, anaphylaxis, head trauma with vomiting, prolonged seizures, or unresponsiveness—bring your child's health insurance proof, municipal Child Medical Subsidy Card, and medication notebook (okusuri techo)."
+  },
+  "citations": [
+    {
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/newpage_55223.html",
+      "title": "Ministry of Health, Labour and Welfare (MHLW): Pediatric Telephone Consultation (#8000) Program",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://kakarikata.mhlw.go.jp/kakaritsuke/8000.html",
+      "title": "MHLW: When to Call #8000 for Children's Sudden Symptoms",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.cfa.go.jp/policies/hoiku",
+      "title": "Children and Families Agency: Sick-Child Daycare (Byoji Hoiku) & Diverse Childcare Support",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.fukushi.metro.tokyo.lg.jp/kodomo/sodan/k_soudan",
+      "title": "Tokyo Metropolitan Government: Children's Health Consultation Room (#8000 Hours & Access)",
+      "authority_type": "prefectural_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.city.shibuya.tokyo.jp/kodomo/hoiku/hoiku-service/byoji_florence.html",
+      "title": "Shibuya City: Sick-Child & Convalescent Daycare (Byoji / Byogoji Hoiku) Pre-Registration",
+      "authority_type": "municipal_gov",
+      "language": "ja"
+    }
+  ],
+  "last_verified_at": "2026-12-10"
+}

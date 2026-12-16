@@ -1,0 +1,149 @@
+{
+  "slug": "police-lost-property-traffic-accidents-safety-kanto",
+  "title": "Police (110 vs #9110), Carrying Your Residence Card, Lost Property & Traffic Accidents in Kanto",
+  "summary": "When to dial 110 versus the #9110 police advice line, why carrying your physical Residence Card is legally required, how to recover lost items in Kanto, and what you must do at the scene of any car or bicycle accident.",
+  "category": "legal-exit",
+  "region": "kanto",
+  "scope": {
+    "country": "JP",
+    "regions": [
+      "kanto"
+    ],
+    "prefectures": [
+      "tokyo",
+      "kanagawa",
+      "saitama",
+      "chiba"
+    ],
+    "municipalities": [
+      "tokyo-metro",
+      "yokohama-shi",
+      "saitama-shi",
+      "chiba-shi"
+    ],
+    "resident_types": [
+      "long_term_resident",
+      "permanent_resident",
+      "work_visa",
+      "spouse_visa",
+      "student_visa"
+    ],
+    "life_stages": [
+      "arrival",
+      "year_2_to_20",
+      "legal_protection",
+      "daily_life"
+    ]
+  },
+  "topics": [
+    "police",
+    "110",
+    "9110",
+    "lost-property",
+    "traffic-accidents",
+    "residence-card",
+    "safety"
+  ],
+  "japanese_terms": [
+    {
+      "kanji": "警察相談専用電話（#9110）",
+      "reading": "けいさつそうだんせんようでんわ",
+      "romaji": "keisatsu sodan senyo denwa (#9110)",
+      "english": "Non-emergency police consultation line (#9110)",
+      "search_query": "警察庁 #9110 相談窓口 警視庁 03-3501-0110",
+      "counter_phrase": "緊急ではありませんが、防犯やトラブルについて#9110で相談したいです。",
+      "counter_phrase_english": "It is not an emergency, so I would like to consult #9110 about crime prevention or a trouble issue."
+    },
+    {
+      "kanji": "在留カードの常時携帯義務",
+      "reading": "ざいりゅうかーどのじょうじけいたいぎむ",
+      "romaji": "zairyu card no joji keitai gimu",
+      "english": "Requirement to carry Residence Card always",
+      "search_query": "出入国在留管理庁 在留カード 携帯義務 入管法23条",
+      "counter_phrase": "在留カードを提示します。確認をお願いします。",
+      "counter_phrase_english": "Here is my Residence Card. Please go ahead and check it."
+    },
+    {
+      "kanji": "遺失届（落とし物・忘れ物）",
+      "reading": "いしつとどけ",
+      "romaji": "ishitsu todoke",
+      "english": "Lost property report",
+      "search_query": "警視庁 遺失届 オンライン 落とし物検索 遺失物センター",
+      "counter_phrase": "落とし物をしたので遺失届を出したいです。受理番号を教えてください。",
+      "counter_phrase_english": "I lost an item and would like to file a lost property report. Please tell me the receipt number."
+    },
+    {
+      "kanji": "交通事故証明書",
+      "reading": "こうつうじこしょうめいしょ",
+      "romaji": "kotsu jiko shomeisho",
+      "english": "Traffic accident certificate",
+      "search_query": "交通事故 110番 報告義務 交通事故証明書 保険",
+      "counter_phrase": "交通事故が起きました。警察へ報告し、事故証明の手続きをしたいです。",
+      "counter_phrase_english": "A traffic accident has occurred. I want to report it to the police and apply for a traffic accident certificate."
+    },
+    {
+      "kanji": "交番（こうばん）・警察署",
+      "reading": "こうばん・けいさつしょ",
+      "romaji": "koban / keisatsusho",
+      "english": "Police box (Koban) and police station",
+      "search_query": "最寄り 交番 警察署 相談 紛失届",
+      "counter_phrase": "最寄りの交番で落とし物や被害の相談をしたいです。",
+      "counter_phrase_english": "I would like to report a lost item or consult about an incident at the nearest police box."
+    }
+  ],
+  "sections": {
+    "national_framework": "Four everyday safety rules matter most for residents in Japan. First, dial 110 only for urgent crimes, break-ins, active threats, or traffic accidents—police dispatchers can bring an English interpreter onto the line. For non-emergency questions—such as stalking, domestic violence, suspicious phone scams, or neighborhood harassment—dial #9110 to connect to your prefectural police consultation desk. Second, under Article 23 of the Immigration Control Act, every foreign resident aged 16 or older must carry their physical Residence Card (Zairyu Card) at all times and present it if a police or immigration officer asks; leaving it at home carries a fine of up to ¥200,000, and a smartphone photo or passport alone does not satisfy the law. Third, Japan's Lost Property Act gives lost items a very high recovery rate: file a Lost Property Report (Ishitsu Todoke) at any neighborhood police box (Koban), police station, or online police portal so you get a report number needed to replace a Residence Card, driver's license, or claim found items held for three months. Fourth, under Article 72 of the Road Traffic Act, anyone involved in a car, motorcycle, or bicycle accident MUST stop, assist injured people (dial 119 if anyone is hurt), move out of traffic danger, and report the accident to police via 110—even for a minor scratch or single-vehicle bump—because insurers require an official Traffic Accident Certificate (Kotsu Jiko Shomeisho) and leaving the scene is a criminal offense.",
+    "local_lookup_playbook": "If you lose an item on a train, bus, or inside a store in Kanto, check the transit operator's or store's lost-and-found desk first, because items stay there for several days before transfer to police. Simultaneously file an Ishitsu Todoke online via the Tokyo Metropolitan Police (Keishicho) or your prefectural police portal (Kanagawa, Saitama, Chiba)—all linked from the National Police Agency lost-property portal—and search the public found-items database. Save your prefecture's direct non-emergency number in case an IP phone cannot dial #9110 (Tokyo Metropolitan Police General Consultation Center is 03-3501-0110).",
+    "worked_examples": [
+      {
+        "municipality": "Tokyo Metropolis (Keishicho Lost Property Center & #9110)",
+        "details": "Tokyo Metropolitan Police lets residents file online Lost Property Reports (for lost cash under ¥1 million and everyday items) and search found items online for 3 months. Found items transferred from local stations go to the Tokyo Lost and Found Center in Koraku, Bunkyo-ku (phone 0570-550-142, weekday pickup hours 8:30–16:30, with online reservation and locker pickup available). Bring photo ID and your claim number."
+      },
+      {
+        "municipality": "Kanagawa, Saitama & Chiba (Car & Bicycle Collisions)",
+        "details": "Prefectural police across Kanagawa, Saitama, and Chiba treat bicycle-on-pedestrian and bicycle-on-car crashes under the same Road Traffic Act reporting duty as motor vehicles. Always stay on scene until officers arrive, exchange contact and insurance details, and obtain the police station name and officer contact so your auto or mandatory bicycle liability insurer can request the official Traffic Accident Certificate."
+      }
+    ],
+    "common_traps": [
+      "Going for a quick jog or convenience-store run without your Residence Card: Police conduct routine street ID checks (Shokumu Shitsumon) across Kanto. Leaving your physical Residence Card at home—even if you have a photo on your phone or your passport—violates Article 23 and can result in a fine up to ¥200,000 or an arrest.",
+      "Settling a minor car or bicycle scrape privately without calling 110: Agreeing to handle a minor collision privately on the spot leaves you without a police report or Traffic Accident Certificate, which means insurance may refuse to pay and the other party could later allege a hit-and-run.",
+      "Calling 110 to ask about lost items or non-urgent noise: 110 is strictly for active emergencies and accidents; use #9110, a local Koban, or the online lost-property portal for non-urgent reports.",
+      "Waiting to freeze lost cards or report a missing Residence Card: Cancel lost credit, debit, and transit IC cards immediately, file an Ishitsu Todoke to obtain the police receipt number (Juri Bango), and remember you must apply for a replacement Residence Card at Immigration within 14 days of realizing it is lost.",
+      "Forgetting the statutory finder's reward on recovered items: Under Japan's Lost Property Act, a private citizen who turns in your lost wallet or phone may request a reward of 5% to 20% of the item's value (split with the facility if found in a store or train station), though many finders waive it."
+    ],
+    "body_markdown": "### Police, Safety & Lost Property Quick Checklist\n1. **Save the right phone numbers**:\n   - **110**: Active crime, threat, or traffic accident (say *\"English please\"* and give your address or nearest station/vending-machine address sticker).\n   - **#9110**: Non-emergency police advice for stalking, domestic violence, fraud concerns, or safety questions (Tokyo direct line: `03-3501-0110`).\n2. **Carry your physical Residence Card every time you leave home**: Applies to all foreign residents aged 16 and older—keep it in your wallet or phone pouch even on short walks.\n3. **If you lose a wallet, phone, or Residence Card**:\n   - Freeze credit/debit cards and lock your phone immediately.\n   - Check the train line or store lost-and-found desk if lost there.\n   - File a Lost Property Report (*Ishitsu Todoke*) at any *Koban* or online, write down the report number (*Juri Bango*), and search the police found-items site.\n   - If your Residence Card is lost, bring the police report number to Immigration within 14 days for reissuance.\n4. **If you are in any car or bicycle accident**: Stop immediately, check for injuries and dial **119** if anyone is hurt, dial **110** even for minor scrapes, exchange contact and insurance details, and do not admit legal fault before speaking with your insurer."
+  },
+  "citations": [
+    {
+      "url": "https://www.gov-online.go.jp/useful/article/201309/3.html",
+      "title": "Government of Japan Public Relations: Police Consultation Hotline #9110 vs Emergency 110",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.npa.go.jp/bureau/soumu/ishitsubutsu/",
+      "title": "National Police Agency (NPA): Nationwide Lost Property Reporting & Search Portal",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.keishicho.metro.tokyo.lg.jp/sodan/otoshimono/",
+      "title": "Tokyo Metropolitan Police (Keishicho): Lost Property Search, Online Filing & Pickup Center",
+      "authority_type": "prefectural_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.npa.go.jp/bureau/traffic/",
+      "title": "National Police Agency (NPA) Traffic Bureau: Road Traffic Laws, Bicycles & Accident Safety",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.moj.go.jp/isa/applications/procedures/ryoken_00001.html",
+      "title": "Immigration Services Agency (MOJ): Legal Duty to Carry Your Residence Card (Article 23)",
+      "authority_type": "national_gov",
+      "language": "ja"
+    }
+  ],
+  "last_verified_at": "2026-12-10"
+}

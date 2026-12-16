@@ -1,0 +1,150 @@
+{
+  "slug": "neighborhood-disputes-noise-earthquakes-evacuation-kanto",
+  "title": "Earthquake Evacuation, Disaster Prep & Resolving Neighborhood Noise or Civil Disputes in Kanto",
+  "summary": "How to use Kanto disaster maps, know the difference between an Evacuation Site and an Evacuation Shelter, and resolve neighbor noise, trash, or boundary disputes calmly through city hall, Houterasu, and Summary Court Civil Mediation.",
+  "category": "legal-exit",
+  "region": "kanto",
+  "scope": {
+    "country": "JP",
+    "regions": [
+      "kanto"
+    ],
+    "prefectures": [
+      "tokyo",
+      "kanagawa",
+      "saitama",
+      "chiba"
+    ],
+    "municipalities": [
+      "tokyo-metro",
+      "yokohama-shi",
+      "saitama-shi",
+      "chiba-shi"
+    ],
+    "resident_types": [
+      "long_term_resident",
+      "permanent_resident",
+      "work_visa",
+      "spouse_visa",
+      "student_visa"
+    ],
+    "life_stages": [
+      "arrival",
+      "year_2_to_20",
+      "homeowner",
+      "family",
+      "legal_protection"
+    ]
+  },
+  "topics": [
+    "earthquakes",
+    "evacuation",
+    "disaster-prep",
+    "noise-disputes",
+    "neighborhood",
+    "civil-mediation",
+    "houterasu"
+  ],
+  "japanese_terms": [
+    {
+      "kanji": "避難所（ひなんじょ）・避難場所（ひなんばしょ）",
+      "reading": "ひなんじょ・ひなんばしょ",
+      "romaji": "hinanjo (shelter) / hinan basho (evacuation site)",
+      "english": "Evacuation shelter vs. emergency evacuation site",
+      "search_query": "東京都防災マップ 避難所 避難場所 違い ハザードマップ",
+      "counter_phrase": "自宅の住所に指定されている避難所と広域避難場所を確認したいです。",
+      "counter_phrase_english": "I would like to confirm the designated evacuation shelter and wide-area evacuation site for my home address."
+    },
+    {
+      "kanji": "防災ハザードマップ",
+      "reading": "ぼうさいはざーどまっぷ",
+      "romaji": "bosai hazard map",
+      "english": "Disaster prevention hazard map",
+      "search_query": "市区町村 ハザードマップ 洪水 土砂災害 液状化",
+      "counter_phrase": "この地域の洪水・地震ハザードマップをいただけますか。",
+      "counter_phrase_english": "Could I please have the flood and earthquake hazard map for this area?"
+    },
+    {
+      "kanji": "民事調停（簡易裁判所）",
+      "reading": "みんじちょうてい（かんいさいばんしょ）",
+      "romaji": "minji chotei (summary court civil mediation)",
+      "english": "Summary court civil mediation",
+      "search_query": "裁判所 民事調停 申立て 近隣 騒音 費用",
+      "counter_phrase": "近隣トラブルについて簡易裁判所の民事調停の手続きを相談したいです。",
+      "counter_phrase_english": "I would like to consult about the summary court civil mediation process for a neighborhood dispute."
+    },
+    {
+      "kanji": "無料法律相談（市区町村・法テラス）",
+      "reading": "むりょうほうりつそうだん",
+      "romaji": "muryo horitsu sodan",
+      "english": "Free legal consultation (municipal or Houterasu)",
+      "search_query": "市区町村 無料法律相談 予約 外国人 騒音 近隣トラブル",
+      "counter_phrase": "区役所（市役所）の無料法律相談を予約したいです。",
+      "counter_phrase_english": "I would like to book a free legal consultation at the ward (or city) office."
+    },
+    {
+      "kanji": "騒音・生活環境相談窓口",
+      "reading": "そうおん・せいかつかんきょうそうだんまどぐち",
+      "romaji": "soon / seikatsu kankyo sodan madoguchi",
+      "english": "Noise and living-environment consultation desk",
+      "search_query": "市区町村 騒音 相談 生活環境課 マンション 管理会社",
+      "counter_phrase": "近隣の騒音や生活トラブルについて相談できる窓口を教えてください。",
+      "counter_phrase_english": "Could you tell me which office handles consultations about neighborhood noise and living-environment issues?"
+    }
+  ],
+  "sections": {
+    "national_framework": "Living safely and peacefully in Kanto relies on two practical systems: disaster preparedness and structured dispute resolution. For earthquakes, typhoons, and flooding, the Cabinet Office and Japan Meteorological Agency (JMA) issue 5-level evacuation warnings and multilingual real-time alerts. Japanese disaster planning distinguishes sharply between two locations: a Designated Emergency Evacuation Site (Hinan Basho)—such as a large park, river embankment, or university campus where you flee immediate fire, flood, or tsunami danger—and a Designated Evacuation Shelter (Hinanjo)—such as a local public school or community center where residents stay temporarily if their home is damaged or unsafe. If your modern earthquake-resistant apartment or house remains undamaged and outside flood zones, official Tokyo guidance recommends staying home (Zaitaku Hinan) using 3 to 7 days of stored water, food, and portable toilets. For neighborhood disputes—such as late-night noise, shared-wall disturbances, trash rules, boundary trees, or unpaid small claims—Japan favors documented, third-party resolution over direct confrontation. Start with your apartment management company (Kanri Gaisha) or city hall's free legal and environmental consultation desks. If private mediation fails, anyone can file for Summary Court Civil Mediation (Minji Chotei), a private, low-cost court process where a judge and two mediators help both sides reach a legally binding settlement with the same force as a court judgment, backed by multilingual intake support through the Japan Legal Support Center (Houterasu).",
+    "local_lookup_playbook": "For disaster prep, bookmark the Tokyo Disaster Prevention Map (map.bosai.metro.tokyo.lg.jp) or search your city name with \"ハザードマップ\" (for Yokohama, Kawasaki, Saitama, or Chiba) to verify your nearest Hinanjo, Hinan Basho, water supply station, and flood depth risk. Bookmark JMA's multilingual warning portal (data.jma.go.jp/multi/) for English earthquake and typhoon bulletins. For neighborhood noise or civil disputes, search your city or ward name with \"無料法律相談 予約\" for free 30-minute lawyer sessions at city hall, or call Houterasu's multilingual line for guidance before filing Civil Mediation at your local Summary Court (Kani Saibansho).",
+    "worked_examples": [
+      {
+        "municipality": "Tokyo Metropolis (Disaster Preparedness Tokyo & Evacuation Map)",
+        "details": "Tokyo Metropolitan Government publishes the English 'Disaster Preparedness Tokyo' handbook and operates the multilingual Tokyo Disaster Prevention Map, showing exact neighborhood Evacuation Shelters, open Evacuation Sites, emergency water stations, and stranded-commuter facilities. Keep screenshots of your home and workplace routes saved offline on your phone in case mobile networks fail after a major quake."
+      },
+      {
+        "municipality": "Kanto Apartments & Houses (Noise & Neighbor Dispute Escalation Path)",
+        "details": "In Tokyo, Yokohama, Saitama, and Chiba apartments, knocking on a noisy neighbor's door late at night can escalate into a safety incident. Instead, keep a calm 2-to-4 week log of dates, times, and noise types (plus short audio notes), report it in writing to your management company (Kanri Gaisha) so they issue an anonymous building notice, call #9110 for guidance if threats occur, or use city hall's free legal consultation and Summary Court Civil Mediation for persistent unresolved disputes."
+      }
+    ],
+    "common_traps": [
+      "Confusing an Evacuation Site with an Evacuation Shelter: A Hinan Basho is an open area to escape immediate fire or tsunami danger, whereas a Hinanjo (usually a school or civic center) is for overnight shelter if your home is unsafe. Check both for your exact Kanto address before a disaster hits.",
+      "Rushing to a crowded shelter when your home is safe: Modern Japanese apartments built after 1981 (especially after 2000) are designed for major earthquakes; if there is no fire, flood risk, or structural damage, sheltering at home with stored water, food, and emergency toilets is safer and keeps shelters open for displaced neighbors.",
+      "Confronting a noisy neighbor directly late at night: Direct door-knocking can trigger retaliation or counter-complaints. Always log incidents calmly first and work through your building management company, homeowner association, or municipal consultation desk.",
+      "Expecting police to settle ordinary apartment noise or boundary disputes: Police can intervene in immediate disturbances or threats, but ongoing civil issues (footsteps, pets, overhanging branches, or deposit deductions) belong with management companies, city hall legal desks, or Summary Court Civil Mediation.",
+      "Skipping emergency water and portable toilets in your home kit: In Kanto high-rises, power outages can stop water pumps and elevator service even if the building is undamaged—keep at least 3 liters of drinking water per person per day (for 3 to 7 days) plus disposable emergency toilet bags."
+    ],
+    "body_markdown": "### Kanto Disaster Prep & Neighbor Dispute Action Checklist\n1. **Set up your disaster basics today**:\n   - Look up your address on your municipal hazard map and the Tokyo Disaster Prevention Map (`map.bosai.metro.tokyo.lg.jp`), and save screenshots of your nearest *Hinanjo* (shelter) and *Hinan Basho* (evacuation site).\n   - Bookmark JMA's English alert page (`data.jma.go.jp/multi/`) and agree on a family meeting point.\n   - Stock 3 to 7 days of water (3 liters per person per day), ready-to-eat food, emergency toilet bags, a flashlight, mobile battery, cash in small bills, and copies of your Residence Card and passport.\n2. **Resolve neighborhood noise or civil disputes calmly**:\n   - **Step 1 (Document)**: Keep a dated log of times, duration, and impact rather than confronting neighbors at night.\n   - **Step 2 (Building / City Desk)**: Report apartment issues in writing to your *Kanri Gaisha* (management company), or book a free municipal legal consultation (*Muryo Horitsu Sodan*) at city hall.\n   - **Step 3 (Formal Mediation)**: For persistent unresolved disputes, contact **Houterasu** in English or file low-cost, private **Civil Mediation** (*Minji Chotei*) at your local Summary Court (*Kani Saibansho*)."
+  },
+  "citations": [
+    {
+      "url": "https://www.bousai.go.jp/",
+      "title": "Cabinet Office of Japan: National Disaster Management Portal (Bousai)",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.bousai.metro.tokyo.lg.jp/content/e_book_04/guide-english/pdf/guide-english.pdf",
+      "title": "Tokyo Metropolitan Government: Disaster Preparedness Tokyo & Evacuation Information (English)",
+      "authority_type": "prefectural_gov",
+      "language": "en"
+    },
+    {
+      "url": "https://www.data.jma.go.jp/multi/",
+      "title": "Japan Meteorological Agency (JMA): Multilingual Earthquake, Tsunami & Weather Warnings",
+      "authority_type": "national_gov",
+      "language": "bilingual"
+    },
+    {
+      "url": "https://www.courts.go.jp/saiban/syurui/syurui_minzi/",
+      "title": "Courts in Japan: Summary Court Civil Mediation (Minji Chotei) Official Guide",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.houterasu.or.jp/site/english/",
+      "title": "Houterasu (Japan Legal Support Center): Multilingual Legal Consultation & Mediation Guidance",
+      "authority_type": "quasi_gov_primary",
+      "language": "en"
+    }
+  ],
+  "last_verified_at": "2026-12-10"
+}

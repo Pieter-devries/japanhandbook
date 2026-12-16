@@ -1,0 +1,103 @@
+{
+  "slug": "mental-health-emergencies-ambulance-kanto",
+  "title": "Medical Emergencies (119 / #7119 / #8000) & Mental Health Cost Support in Kanto",
+  "summary": "When to call 119 for a free ambulance versus #7119 nurse triage or #8000 pediatric advice across Kanto, plus how to cut ongoing mental health clinic and prescription copays from 30% down to 10%.",
+  "category": "healthcare",
+  "region": "kanto",
+  "scope": {
+    "country": "JP",
+    "regions": ["kanto"],
+    "prefectures": ["tokyo", "kanagawa", "saitama", "chiba"],
+    "municipalities": ["tokyo-metro", "yokohama-shi", "saitama-shi", "chiba-shi"],
+    "resident_types": ["long_term_resident", "permanent_resident", "work_visa", "spouse_visa", "student_visa"],
+    "life_stages": ["arrival", "year_2_to_20", "healthcare", "family"]
+  },
+  "topics": ["emergencies", "ambulance", "mental-health", "7119", "8000", "subsidies", "healthcare"],
+  "japanese_terms": [
+    {
+      "kanji": "救急安心センター（#7119）",
+      "reading": "きゅうきゅうあんしんせんたー",
+      "romaji": "kyukyu anshin center (#7119)",
+      "english": "Emergency medical consultation hotline (#7119)",
+      "search_query": "東京消防庁 #7119 救急相談センター 03-3212-2323",
+      "counter_phrase": "救急車を呼ぶべきか迷っているため、#7119に相談したいです。",
+      "counter_phrase_english": "I am not sure whether to call an ambulance, so I would like to consult #7119."
+    },
+    {
+      "kanji": "子ども医療電話相談（#8000）",
+      "reading": "こどもいりょうでんわそうだん",
+      "romaji": "kodomo iryo denwa sodan (#8000)",
+      "english": "Pediatric after-hours phone consultation (#8000)",
+      "search_query": "厚生労働省 #8000 子ども医療電話相談 夜間",
+      "counter_phrase": "夜間の子どもの発熱について#8000に相談したいです。",
+      "counter_phrase_english": "I would like to consult #8000 about my child's fever at night."
+    },
+    {
+      "kanji": "自立支援医療（精神通院医療）",
+      "reading": "じりつしえんいりょう（せいしんつういんいりょう）",
+      "romaji": "jiritsu shien iryo (seishin tsuin iryo)",
+      "english": "Outpatient psychiatric care medical subsidy",
+      "search_query": "厚生労働省 自立支援医療 精神通院 1割負担 申請",
+      "counter_phrase": "自立支援医療（精神通院）の申請書と指定医療機関の要件を教えてください。",
+      "counter_phrase_english": "Could you please give me the application form for the outpatient psychiatric care subsidy and explain the designated clinic requirements?"
+    },
+    {
+      "kanji": "精神障害者保健福祉手帳",
+      "reading": "せいしんしょうがいしゃほけんふくしてちょう",
+      "romaji": "seishin shogaisha hoken fukushi techo",
+      "english": "Mental disability health and welfare handbook",
+      "search_query": "市区町村 精神障害者保健福祉手帳 申請 税制優遇",
+      "counter_phrase": "精神障害者保健福祉手帳の申請手続きと支援内容を確認したいです。",
+      "counter_phrase_english": "I would like to check the application procedure and support benefits for the Mental Disability Health and Welfare Handbook."
+    }
+  ],
+  "sections": {
+    "national_framework": "For life-threatening medical emergencies—such as chest pain, stroke symptoms, severe bleeding, or trouble breathing—dial 119 for a free public ambulance. Fire departments across Tokyo and Kanto can connect a three-way phone interpreter if you ask for English. When symptoms feel urgent but you are unsure whether to call an ambulance, regional governments run the 24-hour nurse triage and open-clinic line #7119, and the Ministry of Health, Labour and Welfare runs the night and holiday pediatric nurse line #8000. For ongoing mental health care (such as depression, anxiety, ADHD, or bipolar disorder), Japan's Self-Support Medical Care program (Jiritsu Shien Iryo for outpatient psychiatric care) lowers your copay from 30% to 10% for both doctor visits and prescriptions, with a low monthly cap based on household income. Apply at your city or ward welfare desk using a doctor's diagnosis certificate (Shindansho). Keep in mind that public insurance covers psychiatric and psychosomatic clinics (Seishinka and Shinryo Naika), whereas private talk therapy without a physician is usually paid out of pocket.",
+    "local_lookup_playbook": "Save your prefecture's backup phone numbers in your phone before an emergency happens, because some internet-phone apps cannot dial short codes. In Tokyo, #7119 backs up to 03-3212-2323 (23 wards) or 042-521-2323 (Tama area). Yokohama, Kanagawa, Saitama, and Chiba also operate #7119 and #8000 triage lines. To apply for the 10% mental health copay, search your city or ward name together with \"自立支援医療 精神通院 申請\" and verify that both your clinic and your chosen pharmacy are registered as designated providers (Shitei Iryokikan) before submitting your form.",
+    "worked_examples": [
+      {
+        "municipality": "Tokyo Fire Department (#7119) & Tokyo 23 Wards",
+        "details": "Tokyo Fire Department operates #7119 around the clock with nurses and doctors who can assess symptoms or tell you which nearby emergency clinic is open. For ongoing mental health care, Tokyo ward offices issue Self-Support Medical Care certificates valid for one year (renewable annually; a fresh doctor's certificate is needed every two years) and offer multilingual consultation referrals."
+      },
+      {
+        "municipality": "Yokohama, Saitama & Chiba Cities",
+        "details": "All three major Kanto cities provide #7119 adult triage and #8000 pediatric night advice, alongside municipal Mental Health and Welfare Centers (Seishin Hoken Fukushi Center) where residents can receive free initial consultations and help preparing Self-Support Medical Care paperwork."
+      }
+    ],
+    "common_traps": [
+      "Assuming overseas psychiatric prescriptions are legal in Japan: Stimulant ADHD medicines containing amphetamines (such as Adderall) are strictly illegal in Japan even with a foreign prescription; check Ministry of Health import rules before bringing any controlled medication.",
+      "Paying 30% copays for months before applying for support: Ask your psychiatrist early about Self-Support Medical Care (Jiritsu Shien Iryo); once your city office accepts the application, the 10% copay rate takes effect from the filing date.",
+      "Filling prescriptions at an unlisted pharmacy: The 10% mental health copay applies only at the exact clinic and pharmacy printed on your certificate, so notify your city office before switching pharmacies.",
+      "Hesitating to call 119 over ambulance costs: Public municipal ambulances in Japan are free of charge, and dispatchers can patch in an English interpreter during your call.",
+      "Expecting standalone counseling to be insured: Visits to licensed psychiatrists (Seishinka or Shinryo Naika) are covered by Japanese health insurance, while private counseling with a non-physician therapist is normally self-paid."
+    ],
+    "body_markdown": "### Emergency & Mental Health Quick Checklist\n- **Life-threatening emergency**: Dial **119** for a free ambulance or fire response. Say *\"English please\"*, state your address or nearest landmark, and stay on the line.\n- **Urgent symptoms or finding an open night clinic**: Dial **#7119** (24/7 across Tokyo, Yokohama, Saitama, and Chiba; Tokyo direct backup is `03-3212-2323`).\n- **Sick child at night or on a holiday**: Dial **#8000** to speak with a pediatric nurse.\n- **Cut ongoing psychiatric costs to 10%**:\n  1. Ask your *Seishinka* or *Shinryo Naika* doctor for a *Jiritsu Shien Iryo* diagnosis certificate (*Shindansho*).\n  2. Confirm that both your clinic and your regular pharmacy are registered designated providers.\n  3. Submit the application at your city or ward Disability Welfare desk (*Shogai Fukushi-ka*) and renew it every year before it expires."
+  },
+  "citations": [
+    {
+      "url": "https://www.tfd.metro.tokyo.lg.jp/lfe/kyuu_adv/soudan-center.html",
+      "title": "Tokyo Fire Department: Emergency Consultation Center (#7119)",
+      "authority_type": "prefectural_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/topics/2006/10/tp1010-3.html",
+      "title": "MHLW: Pediatric Emergency Telephone Consultation (#8000)",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/hukushi_kaigo/shougaishahukushi/jiritsu/index.html",
+      "title": "MHLW: Self-Support Medical Care (Jiritsu Shien Iryo — 10% Psychiatric Copay)",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.ncd.mhlw.go.jp/en/application2.html",
+      "title": "MHLW Narcotics Control Department: Importing Controlled/Prescription Medications into Japan (English)",
+      "authority_type": "national_gov",
+      "language": "en"
+    }
+  ],
+  "last_verified_at": "2026-12-10"
+}

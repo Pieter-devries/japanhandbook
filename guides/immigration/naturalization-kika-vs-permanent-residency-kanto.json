@@ -1,0 +1,140 @@
+{
+  "slug": "naturalization-kika-vs-permanent-residency-kanto",
+  "title": "Japanese Citizenship (Naturalization) vs. Permanent Residency in Kanto",
+  "summary": "How naturalization (kika) through the Ministry of Justice Legal Affairs Bureau compares with Permanent Residency—including the 5-year rule, citizenship renunciation, Japanese language expectations, and Kanto booking steps.",
+  "category": "immigration",
+  "region": "kanto",
+  "scope": {
+    "country": "JP",
+    "regions": [
+      "kanto"
+    ],
+    "prefectures": [
+      "tokyo",
+      "kanagawa",
+      "saitama",
+      "chiba"
+    ],
+    "municipalities": [
+      "chiyoda-ku",
+      "yokohama-shi",
+      "saitama-shi",
+      "chiba-shi"
+    ],
+    "resident_types": [
+      "long_term_resident",
+      "permanent_resident",
+      "work_visa",
+      "spouse_visa",
+      "hsp_visa"
+    ],
+    "life_stages": [
+      "year_2_to_20",
+      "long_term_settlement",
+      "life_transition"
+    ]
+  },
+  "topics": [
+    "naturalization",
+    "citizenship",
+    "kika",
+    "permanent-residency",
+    "legal-affairs-bureau",
+    "immigration"
+  ],
+  "japanese_terms": [
+    {
+      "kanji": "帰化許可申請",
+      "reading": "きかきょかしんせい",
+      "romaji": "kika kyoka shinsei",
+      "english": "Application for Japanese naturalization",
+      "search_query": "法務省 帰化許可申請 国籍法 条件",
+      "counter_phrase": "帰化許可申請の初回相談を予約したいです。",
+      "counter_phrase_english": "I would like to book an initial consultation for a naturalization application."
+    },
+    {
+      "kanji": "法務局（国籍課）",
+      "reading": "ほうむきょく（こくせきか）",
+      "romaji": "homukyoku (kokuseki-ka)",
+      "english": "Legal Affairs Bureau Nationality Division",
+      "search_query": "東京法務局 国籍課 帰化相談 予約",
+      "counter_phrase": "住所地を管轄する法務局の国籍課の窓口を確認したいです。",
+      "counter_phrase_english": "I would like to confirm which Legal Affairs Bureau Nationality Division office covers my address."
+    },
+    {
+      "kanji": "国籍離脱・喪失",
+      "reading": "こくせきりだつ・そうしつ",
+      "romaji": "kokuseki ridatsu / soshitsu",
+      "english": "Renunciation or loss of prior nationality",
+      "search_query": "法務省 帰化 重国籍防止条件 国籍喪失",
+      "counter_phrase": "帰化に伴う元の国籍の離脱手続きのタイミングを教えてください。",
+      "counter_phrase_english": "Could you tell me the timing for renouncing my original nationality during naturalization?"
+    },
+    {
+      "kanji": "帰化の動機書",
+      "reading": "きかのどうきしょ",
+      "romaji": "kika no dokisho",
+      "english": "Statement of motivation for naturalization",
+      "search_query": "帰化申請 動機書 手書き 日本語",
+      "counter_phrase": "帰化の動機書の記載要件を確認したいです。",
+      "counter_phrase_english": "I would like to check the writing requirements for the naturalization motivation statement."
+    },
+    {
+      "kanji": "官報",
+      "reading": "かんぽう",
+      "romaji": "kanpo",
+      "english": "Official Government Gazette",
+      "search_query": "帰化 許可 官報 告示 戸籍",
+      "counter_phrase": "官報に告示された後の帰化届と戸籍作成の手続きを教えてください。",
+      "counter_phrase_english": "Could you explain the naturalization notification and family registry creation procedures after publication in the Official Gazette?"
+    }
+  ],
+  "sections": {
+    "national_framework": "Unlike Permanent Residency—which is handled by the Immigration Services Agency and lets you keep your original citizenship—naturalization (kika) grants full Japanese citizenship and is handled by the Ministry of Justice Legal Affairs Bureau (homukyoku). Under Article 5 of Japan's Nationality Act, standard naturalization requires: (1) 5 consecutive years of registered residence in Japan (generally including at least 3 years of full-time work, though spouses of Japanese citizens qualify faster after 3 years of residence or 3 years of marriage plus 1 year in Japan), (2) being age 18 or older and an adult under home-country law, (3) good conduct including strict on-time tax, pension, and traffic compliance, (4) stable household livelihood, and (5) preventing dual nationality—meaning you must renounce or lose your prior citizenship upon naturalizing unless home-country law makes renunciation impossible. In return, naturalization grants a Japanese passport, voting rights, your own Japanese family register (koseki), and no more Residence Card renewals or re-entry permits.",
+    "local_lookup_playbook": "Naturalization is strictly jurisdiction-based and appointment-only. Search \"[都道府県名] 法務局 帰化相談 予約\" to locate your assigned office: Tokyo's 23 wards use Tokyo Legal Affairs Bureau in Kudanshita (Chiyoda-ku), western Tokyo uses Hachioji, Fuchu, or Nishitama branches, Kanagawa uses Yokohama District Legal Affairs Bureau, Saitama uses Saitama District Legal Affairs Bureau, and Chiba uses Chiba District Legal Affairs Bureau. Expect a wait of 1 to 3 months just for your first consultation slot in central Tokyo.",
+    "worked_examples": [
+      {
+        "municipality": "Tokyo (Kudanshita Legal Affairs Bureau)",
+        "details": "First-time applicants must book a consultation by phone before gathering documents, because your assigned case officer gives you a customized checklist based on your nationality, family structure, and job type. After you submit your full packet (often 100+ pages including translated home-country birth and parents' marriage certificates), expect a Japanese-language interview and roughly 10 to 16 months of screening before approval is published in the Official Gazette (kanpo)."
+      },
+      {
+        "municipality": "Yokohama-shi (Kanagawa) & Saitama-shi (Saitama)",
+        "details": "Choosing between Permanent Residency and naturalization often comes down to dual citizenship and travel flexibility: Permanent Residency takes 1 to 3 years on the Highly Skilled Professional points track (or 10 years standard) and keeps your original passport, whereas naturalization can be faster than the 10-year Permanent Residency track (5 years) and offers full political rights and easier mortgage access—at the permanent cost of giving up your original citizenship."
+      }
+    ],
+    "common_traps": [
+      "Expecting to keep dual citizenship: Japan's Nationality Act requires relinquishing your existing nationality upon naturalization—if keeping your home passport matters for family, inheritance, or career reasons, apply for Permanent Residency instead.",
+      "Gathering home-country documents before your first Legal Affairs Bureau consultation: Certificates from abroad and municipal tax records often expire after 3 to 6 months, so wait for your case officer's exact tailored checklist before ordering expensive apostilled or translated records.",
+      "Underestimating Japanese language and traffic-ticket screening: Naturalization requires basic everyday Japanese reading and writing (roughly elementary-school level, including handwriting your own statement of motivation in Japanese for non-special-permanent residents), and even minor unpaid parking tickets or speeding violations can delay approval.",
+      "Traveling abroad for long stretches while an application is pending: Extended trips outside Japan (commonly 90+ consecutive days or 150+ days in a year) can break continuous residency, and you must notify your Legal Affairs Bureau case officer before any overseas travel, job change, or address move during screening."
+    ],
+    "body_markdown": "### Naturalization vs. Permanent Residency Decision & Prep Checklist\n1. **Decide on citizenship first**: Confirm whether you are willing to renounce your current nationality—if not, choose Permanent Residency instead of naturalization.\n2. **Check the 5-year residency and tax record**: Verify 5 consecutive years in Japan (with minimal extended absences), on-time resident tax, income tax, pension, and health insurance payments, and a clean recent driving record.\n3. **Book your Legal Affairs Bureau consultation early**: Call your local Legal Affairs Bureau (*homukyoku kokuseki-ka*) 1 to 3 months in advance to reserve your initial review.\n4. **Collect and translate your custom document packet**: After receiving your officer's tailored checklist, gather home-country birth, marriage, and parent records plus full Japanese translations noting the translator's name and address.\n5. **Report all changes during screening**: Inform your case officer promptly of any overseas trips, job changes, or moves until your approval appears in the Official Gazette (*kanpo*) and you file your *kika todoke* at your ward office."
+  },
+  "citations": [
+    {
+      "url": "https://www.moj.go.jp/MINJI/minji78.html",
+      "title": "Ministry of Justice: Official Nationality & Naturalization Q&A",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://houmukyoku.moj.go.jp/tokyo/page000001_00887.html",
+      "title": "Tokyo Legal Affairs Bureau: Guide for First-Time Naturalization Consultations",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.moj.go.jp/MINJI/index.html",
+      "title": "Ministry of Justice Civil Affairs Bureau: Nationality & Family Registry Portal",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.moj.go.jp/isa/applications/procedures/16-4.html",
+      "title": "Immigration Services Agency: Application for Permanent Residence (Comparison Reference)",
+      "authority_type": "national_gov",
+      "language": "ja"
+    }
+  ],
+  "last_verified_at": "2026-12-10"
+}

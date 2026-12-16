@@ -1,0 +1,141 @@
+{
+  "slug": "life-earthquake-insurance-tax-deductions-kanto",
+  "title": "Life & Earthquake Insurance, Tax Deductions & Avoiding Over-Insured Policies in Kanto",
+  "summary": "How to claim Japan's Life Insurance and Earthquake Insurance tax deductions, understand government-backed earthquake coverage, and check public safety nets before buying overlapping private policies.",
+  "category": "finance",
+  "region": "kanto",
+  "scope": {
+    "country": "JP",
+    "regions": [
+      "kanto"
+    ],
+    "prefectures": [
+      "tokyo",
+      "kanagawa",
+      "saitama",
+      "chiba"
+    ],
+    "municipalities": [
+      "tokyo-metro",
+      "yokohama-shi",
+      "saitama-shi",
+      "chiba-shi"
+    ],
+    "resident_types": [
+      "long_term_resident",
+      "permanent_resident",
+      "work_visa",
+      "spouse_visa"
+    ],
+    "life_stages": [
+      "year_2_to_20",
+      "family",
+      "homeowner",
+      "finance"
+    ]
+  },
+  "topics": [
+    "insurance",
+    "earthquake-insurance",
+    "life-insurance",
+    "tax-deductions",
+    "housing",
+    "finance"
+  ],
+  "japanese_terms": [
+    {
+      "kanji": "生命保険料控除",
+      "reading": "せいめいほけんりょうこうじょ",
+      "romaji": "seimei hokenryo kojo",
+      "english": "Life insurance premium deduction",
+      "search_query": "国税庁 生命保険料控除 1140 新制度 上限 12万円",
+      "counter_phrase": "生命保険料控除証明書を年末調整で提出したいのですが、区分を確認できますか。",
+      "counter_phrase_english": "I want to submit my life insurance premium deduction certificate for year-end tax adjustment. Could you confirm which category it falls under?"
+    },
+    {
+      "kanji": "地震保険料控除",
+      "reading": "じしんほけんりょうこうじょ",
+      "romaji": "jishin hokenryo kojo",
+      "english": "Earthquake insurance premium deduction",
+      "search_query": "国税庁 地震保険料控除 1145 5万円 火災保険",
+      "counter_phrase": "火災保険に付帯している地震保険料の控除証明書を発行してもらえますか。",
+      "counter_phrase_english": "Could you issue a tax deduction certificate for the earthquake insurance rider attached to my fire insurance policy?"
+    },
+    {
+      "kanji": "保険料控除証明書",
+      "reading": "ほけんりょうこうじょしょうめいしょ",
+      "romaji": "hokenryo kojo shomeisho",
+      "english": "Insurance premium deduction certificate",
+      "search_query": "保険料控除証明書 10月 再発行 電子データ",
+      "counter_phrase": "今年の保険料控除証明書を紛失したため再発行をお願いしたいです。",
+      "counter_phrase_english": "I lost this year's insurance premium deduction certificate and would like to request a reissue."
+    },
+    {
+      "kanji": "耐震等級割引（地震保険）",
+      "reading": "たいしんとうきゅうわりびき",
+      "romaji": "taishin tokyu waribiki",
+      "english": "Seismic grade discount for earthquake insurance",
+      "search_query": "財務省 地震保険 割引制度 耐震等級 免震建築物",
+      "counter_phrase": "自宅の耐震等級証明書で地震保険料の割引が適用されるか確認したいです。",
+      "counter_phrase_english": "I would like to confirm whether my home's seismic grade certificate qualifies for an earthquake insurance discount."
+    },
+    {
+      "kanji": "公的保険ポータル・高額療養費制度",
+      "reading": "こうてきほけんぽーたる・こうがくりょうようひせいど",
+      "romaji": "koteki hoken portal / kogaku ryoyohi seido",
+      "english": "Public insurance portal and high-cost medical cap",
+      "search_query": "金融庁 公的保険ポータル 民間保険 必要性",
+      "counter_phrase": "公的医療保険や遺族年金でカバーされる範囲を確認したうえで検討したいです。",
+      "counter_phrase_english": "I would like to review what is already covered by public health insurance and survivor pensions before deciding."
+    }
+  ],
+  "sections": {
+    "national_framework": "Private insurance and its tax benefits in Japan are anchored by three national agencies: (1) National Tax Agency (NTA) Life Insurance Premium Deduction (Seimei Hokenryo Kojo, Tax Answer No. 1140): For policies entered into from 2012 onward, deductions are split into three buckets—General Life Insurance (death/survival), Nursing Care and Medical Insurance (hospitalization/care), and Individual Annuity Insurance (meeting statutory annuity rules). Each bucket deducts up to ¥40,000 from taxable income for national income tax (up to ¥120,000 combined; separate municipal resident tax caps of ¥28,000 per bucket and ¥70,000 combined); (2) National Tax Agency Earthquake Insurance Premium Deduction (Jishin Hokenryo Kojo, Tax Answer No. 1145): Premiums paid specifically for residential earthquake insurance are 100% deductible up to ¥50,000 for national income tax (plus up to ¥25,000 for municipal resident tax). Standard fire insurance premiums alone are not deductible; (3) Ministry of Finance (MOF) Earthquake Insurance System: Because ordinary fire insurance excludes damage and fires triggered by earthquakes, volcanic eruptions, or tsunamis, earthquake insurance is operated on a no-profit, government-reinsured basis with standardized coverage across all non-life insurers. It cannot be purchased standalone—it must be attached to a residential fire insurance policy, insuring 30% to 50% of the fire policy amount (capped at ¥50 million for buildings and ¥10 million for household belongings); and (4) Financial Services Agency (FSA) Consumer Insurance Guidance: Through its Public Insurance Portal, the FSA urges residents to review Japan's strong statutory safety nets—including the High-Cost Medical Expense Benefit (which caps monthly public medical bills), Survivors' Pension, and Disability Pension—before purchasing expensive private riders.",
+    "local_lookup_playbook": "Every October, insurance companies mail paper or electronic Insurance Premium Deduction Certificates (Hokenryo Kojo Shomeisho) for your employer's November–December Year-End Adjustment (Nenmatsu Chosei) or February–March tax return. Because Tokyo, Kanagawa, Saitama, and Chiba sit in higher seismic-risk rating zones, homeowners buying earthquake insurance should obtain their building's seismic certification (such as Construction Performance Evaluation or Seismic Grade 1–3 documents) to claim statutory 10% to 50% seismic-resistance premium discounts.",
+    "worked_examples": [
+      {
+        "municipality": "Kanto Homeowners & Condo Owners (Seismic Discounts & Deduction Splits)",
+        "details": "A homeowner in Tokyo or Yokohama who pays ¥180,000 for a five-year fire insurance policy plus ¥90,000 for a five-year earthquake insurance rider cannot deduct the fire portion, but can deduct the annualized earthquake premium (¥18,000 per year) every year using the annual deduction certificate. Providing a Seismic Grade 3 certificate (Taishin Tokyu 3) cuts the earthquake premium by 50%."
+      },
+      {
+        "municipality": "Salaried Families Reviewing Private Insurance (Avoiding Redundant Bundles)",
+        "details": "Before signing up for a ¥15,000/month bundled life-and-medical policy in Kanto, check what you already have: employees enrolled in Japanese public health insurance already have monthly out-of-pocket medical caps, homeowners with Japanese mortgages normally carry Group Credit Life Insurance (Danshin) that pays off the entire loan upon death, and Employees' Pension covers eligible surviving spouses and children—meaning simple, low-cost term life insurance often covers remaining family gaps far more efficiently."
+      }
+    ],
+    "common_traps": [
+      "Assuming standard fire insurance covers earthquake fires: Residential fire insurance in Japan specifically excludes fire, collapse, and tsunami damage caused by earthquakes unless an earthquake insurance rider is attached.",
+      "Trying to deduct fire insurance or renter's liability premiums: Under National Tax Agency rules, only the earthquake insurance portion shown on your deduction certificate qualifies for the Earthquake Insurance Deduction—plain fire or tenant-liability premiums do not.",
+      "Buying savings-linked insurance mainly for the tax deduction: Even maxing out a ¥40,000 life-insurance income deduction typically saves only several thousand yen per year in actual taxes—far less than the high fees or early-cancellation penalties built into foreign-currency or savings-linked life policies.",
+      "Duplicating coverage you already receive through public insurance or a mortgage: Paying for expensive private hospitalization riders or excessive whole-life coverage without first accounting for Japan's High-Cost Medical Expense Benefit, Survivors' Pension, and mortgage Group Credit Life Insurance (Danshin) wastes money every month.",
+      "Throwing away October deduction postcards: Insurers send Hokenryo Kojo Shomeisho postcards in October—months before tax filing—and forgetting to submit them during Year-End Adjustment requires filing your own refund tax return later."
+    ],
+    "body_markdown": "### Smart Insurance & Deduction Checklist for Kanto Residents\n- **Check public safety nets first**: Review your public health insurance monthly cap, Survivors' Pension, and any mortgage credit life insurance (*Danshin*) via the Financial Services Agency Public Insurance Portal before buying private coverage.\n- **Attach earthquake insurance to residential fire policies**: Verify that both your building (if owned) and household belongings are insured against earthquake fire and structural damage, and submit seismic-grade documents for 10%–50% discounts.\n- **Separate protection from investing**: Use simple term life insurance for genuine family income protection rather than high-fee savings-linked policies sold primarily for small tax deductions.\n- **File October deduction certificates promptly**: Save every *Hokenryo Kojo Shomeisho* (paper or e-Tax XML) mailed in October and submit them at Year-End Adjustment (*Nenmatsu Chosei*) or on your annual tax return (*Kakutei Shinkoku*)."
+  },
+  "citations": [
+    {
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1140.htm",
+      "title": "National Tax Agency: Life Insurance Premium Deduction (Seimei Hokenryo Kojo — No. 1140)",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1145.htm",
+      "title": "National Tax Agency: Earthquake Insurance Premium Deduction (Jishin Hokenryo Kojo — No. 1145)",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.mof.go.jp/policy/financial_system/earthquake_insurance/jisin.htm",
+      "title": "Ministry of Finance (MOF): Outline of Japan's Earthquake Insurance System",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.fsa.go.jp/ordinary/insurance.html",
+      "title": "Financial Services Agency (FSA): Consumer Insurance Guidance & Public Insurance Portal",
+      "authority_type": "national_gov",
+      "language": "ja"
+    }
+  ],
+  "last_verified_at": "2026-12-10"
+}

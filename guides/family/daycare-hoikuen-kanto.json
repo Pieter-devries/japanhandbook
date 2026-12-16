@@ -1,0 +1,146 @@
+{
+  "slug": "daycare-hoikuen-kanto",
+  "title": "Licensed Daycare (Hoikuen) & Free Childcare Subsidies in Kanto",
+  "summary": "How municipal daycare admission points (shisu-hyo), the autumn application cycle for April entry (hokatsu), Tokyo's fee waivers for ages 0 to 2, and national free childcare for ages 3 to 5 work across Kanto.",
+  "category": "family",
+  "region": "kanto",
+  "scope": {
+    "country": "JP",
+    "regions": [
+      "kanto"
+    ],
+    "prefectures": [
+      "tokyo",
+      "kanagawa",
+      "saitama",
+      "chiba"
+    ],
+    "municipalities": [
+      "setagaya-ku",
+      "shibuya-ku",
+      "yokohama-shi"
+    ],
+    "resident_types": [
+      "long_term_resident",
+      "permanent_resident",
+      "work_visa",
+      "spouse_visa"
+    ],
+    "life_stages": [
+      "year_2_to_20",
+      "family"
+    ]
+  },
+  "topics": [
+    "daycare",
+    "hoikuen",
+    "childcare",
+    "free-childcare",
+    "hokatsu"
+  ],
+  "japanese_terms": [
+    {
+      "kanji": "認可保育園",
+      "reading": "にんかほいくえん",
+      "romaji": "ninka hoikuen",
+      "english": "Licensed municipal daycare",
+      "search_query": "認可保育園 入園案内",
+      "counter_phrase": "認可保育園の入園申し込みについて相談したいです。",
+      "counter_phrase_english": "I would like to ask about applying for licensed daycare."
+    },
+    {
+      "kanji": "入園指数表",
+      "reading": "にゅうえんしすうひょう",
+      "romaji": "nyuen shisu-hyo",
+      "english": "Daycare admission points table",
+      "search_query": "保育園 入園指数表 選考基準",
+      "counter_phrase": "最新の利用調整基準と指数表をいただけますか。",
+      "counter_phrase_english": "Could I have the latest daycare selection criteria and admission points table?"
+    },
+    {
+      "kanji": "幼児教育・保育の無償化",
+      "reading": "ようじきょういく・ほいくのむしょうか",
+      "romaji": "youji kyoiku hoiku no mushoka",
+      "english": "Free early childhood education and care",
+      "search_query": "幼児教育・保育の無償化 対象",
+      "counter_phrase": "保育の無償化の手続きと必要書類を教えてください。",
+      "counter_phrase_english": "Could you explain the procedures and required documents for free childcare?"
+    },
+    {
+      "kanji": "教育・保育給付認定（2号・3号）",
+      "reading": "きょういく・ほいくきゅうふにんてい",
+      "romaji": "kyoiku hoiku kyufu nintei",
+      "english": "Childcare need certification (Class 2 and 3)",
+      "search_query": "保育認定 2号 3号 申請",
+      "counter_phrase": "保育認定の申請書と就労証明書の様式をください。",
+      "counter_phrase_english": "Please give me the childcare certification application form and the employment certificate template."
+    },
+    {
+      "kanji": "就労証明書",
+      "reading": "しゅうろうしょうめいしょ",
+      "romaji": "shuro shomeisho",
+      "english": "Certificate of employment",
+      "search_query": "保育園 就労証明書 様式",
+      "counter_phrase": "自治体指定の就労証明書フォーマットはどちらですか。",
+      "counter_phrase_english": "Where can I get this municipality's official employment certificate form?"
+    }
+  ],
+  "sections": {
+    "national_framework": "Under Japan's Child Welfare Act, overseen by the Children and Families Agency (CFA), licensed daycare (ninka hoikuen) is assigned by your city or ward office rather than directly by individual schools. Families first obtain Childcare Need Certification (Class 3 for ages 0 to 2, Class 2 for ages 3 to 5) based on parental work, schooling, medical care, or caregiving hours. Nationally, the Free Childcare and Preschool program (youho mushoka) waives base fees at licensed centers for all children aged 3 to 5 (starting the April after turning 3) and for ages 0 to 2 in resident-tax-exempt households, while Tokyo Metropolitan Government and several Kanto wards have expanded fee waivers to cover children aged 0 to 2 regardless of income.",
+    "local_lookup_playbook": "Because every city and ward sets its own admission points table (shisu-hyo) and April intake schedule, search \"[市区町村名] 保育園 入園案内 指数表\" and \"[市区町村名] 就労証明書 様式\" by late summer. Check four essentials: (1) primary April intake deadlines (ichiji senko) in October to November, (2) base points per parent plus bonus adjustment points and tie-breakers, (3) whether your employer must fill out your municipality's exact Work Certificate (shuro shomeisho) template, and (4) parallel subsidies for government-notified unlicensed centers (ninkagai) if your child is waitlisted.",
+    "worked_examples": [
+      {
+        "municipality": "Setagaya-ku (Tokyo)",
+        "details": "Setagaya has one of Japan's largest child populations and runs a detailed point rubric through its Childcare Division (hoiku-ka) and regional branch offices. Two full-time working parents earn top base points, with bonus points for sibling enrollment, documented unlicensed daycare use while waitlisted, and returning from parental leave. Check Setagaya's prior-year minimum acceptance score tables by station area before ranking your choices."
+      },
+      {
+        "municipality": "Shibuya-ku (Tokyo)",
+        "details": "Applications go through the Shibuya City Childcare Division. Full-time working parents earn maximum base points per parent, with adjustment points for siblings, notified unlicensed care while waitlisted, or single-parent households. Shibuya publishes prior-year cutoff scores by center and age class to help families rank realistic choices."
+      },
+      {
+        "municipality": "Yokohama-shi (Kanagawa)",
+        "details": "Each ward's Child and Family Support Division handles intake under Yokohama's citywide A-to-H rank scale, supported by free ward Childcare Concierges (hoiku concierge). Two full-time parents usually place in Rank A, where tie-breakers like length of Yokohama residence, tax status, and sibling placement decide competitive 1-year-old spots."
+      }
+    ],
+    "common_traps": [
+      "Missing the October–November first-round deadline: Most spots for ages 0 to 2 fill during primary April screening (ichiji senko), leaving very few seats for mid-year or second-round applicants.",
+      "Submitting a generic HR letter instead of the ward form: Municipalities require employers to complete their official Work Certificate (shuro shomeisho) template, and self-employed or overseas-employed parents must attach extra tax or contract proof.",
+      "Confusing licensed daycare with kindergarten: Licensed daycare (ninka hoikuen) offers full-day care for working parents through city allocation, while kindergarten (yochien) has shorter hours and direct school admission.",
+      "Ranking only one or two popular station-side centers: Listing too few choices raises your waitlist risk—check prior-year cutoff scores and include certified integrated centers (kodomoen) or small-scale daycares (sho-kibo hoiku)."
+    ],
+    "body_markdown": "### Practical Daycare Application Timeline (Hokatsu) in Kanto\n1. **July to September (Research & tour)**: Download your city or ward's *Nyuen Annai* admission booklet, map commuting routes, and book center tours (*kengaku*).\n2. **September to October (Gather employer forms)**: Request the official *shuro shomeisho* work certificate from both employers early, and verify extra rules if you freelance or work for an overseas company.\n3. **October to November (Submit primary application)**: File your Childcare Need Certification and ranked school list before the first-round cutoff, and keep photocopies of everything you submit.\n4. **January to February (Results & backup plan)**: Review placement offers (*naitei*). If waitlisted (*fushodaku*), immediately apply for second-round openings (*niji senko*) and check municipal subsidies for unlicensed centers or babysitters."
+  },
+  "citations": [
+    {
+      "url": "https://www.cfa.go.jp/policies/kokoseido/mushouka",
+      "title": "Children and Families Agency: Free Early Childhood Education and Care (Youho Mushoka)",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.cfa.go.jp/en/",
+      "title": "Children and Families Agency (CFA) Official English Portal",
+      "authority_type": "national_gov",
+      "language": "en"
+    },
+    {
+      "url": "https://www.city.setagaya.lg.jp/01044/34825.html",
+      "title": "Setagaya City: Hoikuen Admission Guide and Childcare Facilities",
+      "authority_type": "municipal_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.city.shibuya.tokyo.jp/kodomo/hoiku/hoikuen-nyuen/",
+      "title": "Shibuya City: Hoikuen Admission Guide and Childcare Support",
+      "authority_type": "municipal_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.city.yokohama.lg.jp/kosodate-kyoiku/hoiku-yoji/shisetsu/riyou/hoikuriyou/",
+      "title": "Yokohama City: Licensed Daycare (Hoikuen) Enrollment Information",
+      "authority_type": "municipal_gov",
+      "language": "ja"
+    }
+  ],
+  "last_verified_at": "2026-12-10"
+}

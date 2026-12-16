@@ -1,0 +1,142 @@
+{
+  "slug": "opening-bank-account-credit-cards-cashless-kanto",
+  "title": "Opening a Bank Account, Credit Cards, Domestic Wires & Cashless Payments in Kanto",
+  "summary": "Navigating Japan's six-month residency banking rule, Financial Services Agency newcomer guidance, middle-name and katakana mismatch traps, domestic wire cutoffs, and credit card or cashless payment setup.",
+  "category": "finance",
+  "region": "kanto",
+  "scope": {
+    "country": "JP",
+    "regions": [
+      "kanto"
+    ],
+    "prefectures": [
+      "tokyo",
+      "kanagawa",
+      "saitama",
+      "chiba"
+    ],
+    "municipalities": [
+      "tokyo-metro",
+      "shibuya-ku",
+      "yokohama-shi",
+      "saitama-shi"
+    ],
+    "resident_types": [
+      "long_term_resident",
+      "permanent_resident",
+      "work_visa",
+      "spouse_visa",
+      "student_visa"
+    ],
+    "life_stages": [
+      "arrival",
+      "year_2_to_20",
+      "finance",
+      "employment"
+    ]
+  },
+  "topics": [
+    "banking",
+    "bank-account",
+    "credit-cards",
+    "cashless",
+    "furikomi",
+    "finance"
+  ],
+  "japanese_terms": [
+    {
+      "kanji": "普通預金口座開設",
+      "reading": "ふつうよきんこうざかいせつ",
+      "romaji": "futsu yokin koza kaisetsu",
+      "english": "Ordinary savings account opening",
+      "search_query": "金融庁 外国人 銀行口座 開設 ガイド",
+      "counter_phrase": "普通預金口座を開設したいです。必要な本人確認書類を教えてください。",
+      "counter_phrase_english": "I would like to open an ordinary bank account. Could you tell me which identity documents are required?"
+    },
+    {
+      "kanji": "非居住者・居住者（外為法6か月ルール）",
+      "reading": "ひきょじゅうしゃ・きょじゅうしゃ",
+      "romaji": "hikyoju-sha / kyoju-sha (gaitame-ho rokkagetsu rule)",
+      "english": "Non-resident vs. resident (6-month FX rule)",
+      "search_query": "外為法 外国人 居住者 非居住者 6か月 銀行口座",
+      "counter_phrase": "日本での在留期間が6か月を超えたため、居住者区分への変更手続きをお願いします。",
+      "counter_phrase_english": "I have lived in Japan for more than six months, so I would like to change my account status to resident."
+    },
+    {
+      "kanji": "振込（金融機関コード・支店コード）",
+      "reading": "ふりこみ（きんゆうきかんこーど・してんこーど）",
+      "romaji": "furikomi (kinyu kikan code / shiten code)",
+      "english": "Bank transfer (bank code and branch code)",
+      "search_query": "銀行 振込 15時 翌営業日 金融機関コード 確認",
+      "counter_phrase": "振込先の金融機関コードと支店コード、当日扱いの締切時間を確認したいです。",
+      "counter_phrase_english": "I would like to confirm the recipient's bank code, branch code, and the cutoff time for same-day transfer processing."
+    },
+    {
+      "kanji": "口座振替",
+      "reading": "こうざふりかえ",
+      "romaji": "koza furikae",
+      "english": "Automatic bank account debit",
+      "search_query": "口座振替 名義 カタカナ ミドルネーム エラー 対処",
+      "counter_phrase": "公共料金やクレジットカードの口座振替を設定したいのですが、口座名義のカナ表記を確認させてください。",
+      "counter_phrase_english": "I would like to set up automatic debit for utilities and credit cards. Could you verify the exact katakana spelling of my account name?"
+    },
+    {
+      "kanji": "在留期間更新の届出",
+      "reading": "ざいりゅうきかんこうしんのとどけで",
+      "romaji": "zairyu kikan koshin no todokede",
+      "english": "Visa renewal update notification",
+      "search_query": "金融庁 銀行 在留カード 更新 届出 取引制限",
+      "counter_phrase": "在留カードを更新したので、口座の登録情報を更新したいです。",
+      "counter_phrase_english": "I renewed my residence card and would like to update the registered details on my bank account."
+    }
+  ],
+  "sections": {
+    "national_framework": "Banking and payments for foreign residents in Japan are shaped by three national frameworks: (1) Financial Services Agency (FSA) Newcomer Banking Guidance: Banks must verify your identity using a valid Residence Card (Zairyu Card) with your current registered municipal address, a local Japanese phone number, and in some branches a personal seal (inkan) or registered signature. Banks are also required to keep your period of stay up to date—failing to submit your renewed Residence Card can trigger temporary account restrictions; (2) The Six-Month Residency Rule under the Foreign Exchange and Foreign Trade Act (Gaitame-ho), administered by the Ministry of Finance (MOF): Foreign nationals who have lived in Japan for less than six months and are not yet working at an office in Japan are legally classified as 'non-residents' for foreign-exchange compliance. Because of this rule, many major commercial banks either decline standard account applications during your first six months or restrict domestic and overseas transfers until you present proof of full-time local employment or pass the six-month mark and update your account status; and (3) Credit Cards & Cashless Payments (overseen by the Ministry of Economy, Trade and Industry, METI, and the FSA): Credit card issuers screen applicants using domestic credit bureau histories, stable Japanese employment, and exact identity matching—so newcomers with no local credit history often start with a debit card linked to their Japanese bank account, rechargeable transit cards, or mobile QR payment wallets while building local credit.",
+    "local_lookup_playbook": "Start with the Financial Services Agency's multilingual 'Living in Japan: How to Open a Bank Account and Send Money' guide (search \"金融庁 外国人 銀行口座\"), which also lists the FSA English One-Stop Desk email and consultation hotline. Before visiting a Tokyo, Yokohama, Saitama, or Chiba branch, confirm whether an advance appointment is required and check whether the bank accepts signatures instead of a carved seal. Always write down the exact katakana and alphabet spelling printed on your bank's account confirmation screen so every employer payroll form, utility auto-debit, and credit card application matches it character for character.",
+    "worked_examples": [
+      {
+        "municipality": "Tokyo & Yokohama Newcomers (First Six Months vs. After Month Six)",
+        "details": "A newly arrived student or trailing spouse in Tokyo or Yokohama who has been in Japan under six months without a Japanese employer typically opens a basic postal savings account first for rent and utility payments, while full-time salaried workers bring their employment certificate (Zaishoku Shomeisho) to open a commercial bank account immediately. Once six months of residency pass, visit your branch or use its app with your Residence Card to lift non-resident transfer limits."
+      },
+      {
+        "municipality": "Kanto Rent & Bill Transfers (Domestic Wire Timing & Bank Codes)",
+        "details": "When wiring a monthly rent payment or security deposit to a Kanto landlord or real estate agency, verify the four-digit bank code and three-digit branch code rather than relying on an English bank name alone—several major Japanese banks and trust banks share nearly identical English names. Although Japan's domestic clearing network supports extended hours for many banks, individual branch cutoffs and first-time transfers sent after 15:00 on weekdays may still post the next business morning, so send time-sensitive rent wires before 14:30 on a weekday."
+      }
+    ],
+    "common_traps": [
+      "Middle-name and katakana spelling mismatches: Many Japanese banking and direct-debit (koza furikae) systems truncate long names, remove spaces between middle names, or enforce strict full-width katakana—if your utility bill, payroll form, or credit card application does not match your bank's exact registered katakana character-for-character, automatic withdrawals fail silently.",
+      "Forgetting to update your Residence Card after visa renewal: Japanese banks mail or message reminders when your recorded Residence Card expiration date approaches; ignoring them can freeze ATM withdrawals, online banking, and direct debits until you upload or show your renewed card.",
+      "Confusing similarly named Japanese banks and trust banks: Several major commercial banks, trust banks, and online subsidiaries share nearly identical words in English and Japanese; always verify the four-digit bank code and three-digit branch code before sending a domestic wire (furikomi).",
+      "Missing domestic wire 15:00 cutoffs on rent or contract deadlines: Sending a rent payment or real estate deposit late on a Friday afternoon—or right before a national holiday—can delay posting until the next business morning and trigger late-payment notices.",
+      "Submitting multiple credit card applications right after arrival: Applying for three or four credit cards in your first months creates multiple credit bureau inquiry marks and often causes automatic rejections for six months; start with a bank debit card and apply conservatively once your address, phone number, and local bank account are established."
+    ],
+    "body_markdown": "### Kanto Banking & Cashless Setup Checklist\n- **Register your address first**: Complete municipal resident registration so your current Kanto address is printed on the back of your Residence Card before visiting any bank.\n- **Bring proof of employment if under six months**: Full-time workers should bring an employment certificate (*Zaishoku Shomeisho*) or contract to bypass the six-month non-resident restriction; students and dependents can open a basic account and upgrade after six months.\n- **Lock in one exact katakana name**: Save a copy of the exact katakana and alphabet spelling registered on your bank account and reuse it identically on payroll, utility auto-debit (*koza furikae*), and credit card forms.\n- **Double-check wire codes and cutoffs**: Always confirm the four-digit bank code and three-digit branch code before domestic transfers, and send deadline-sensitive wires before 14:30 on a weekday.\n- **Keep visa dates updated and use cashless backups**: Submit your renewed Residence Card to every bank promptly, and pair a Japanese bank debit card with a rechargeable transit card for smooth everyday payments while building local credit."
+  },
+  "citations": [
+    {
+      "url": "https://www.fsa.go.jp/user/livinginjapan.html",
+      "title": "Financial Services Agency (FSA): Living in Japan — Guide to Opening a Bank Account and Sending Money (Multilingual)",
+      "authority_type": "national_gov",
+      "language": "bilingual"
+    },
+    {
+      "url": "https://www.fsa.go.jp/ordinary/deposit.html",
+      "title": "Financial Services Agency (FSA): Consumer Guidance on Bank Deposits & Account Procedures",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.mof.go.jp/policy/international_policy/gaitame_kawase/",
+      "title": "Ministry of Finance (MOF): Foreign Exchange and Foreign Trade Act (FEFTA) Residency Rules",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.meti.go.jp/policy/mono_info_service/cashless/",
+      "title": "Ministry of Economy, Trade and Industry (METI): Cashless Payments Policy & Consumer Information",
+      "authority_type": "national_gov",
+      "language": "ja"
+    }
+  ],
+  "last_verified_at": "2026-12-10"
+}

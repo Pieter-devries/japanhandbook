@@ -1,0 +1,6 @@
+# Industry-standard Rust readability & safety thresholds (Clippy + Microsoft Pragmatic Rust Guidelines)
+cognitive-complexity-threshold = 15
+too-many-lines-threshold = 80
+too-many-arguments-threshold = 7
+allow-unwrap-in-tests = true
+allow-expect-in-tests = true

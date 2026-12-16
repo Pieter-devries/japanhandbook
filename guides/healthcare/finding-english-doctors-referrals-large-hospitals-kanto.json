@@ -1,0 +1,112 @@
+{
+  "slug": "finding-english-doctors-referrals-large-hospitals-kanto",
+  "title": "Finding English-Speaking Doctors, Referrals & Large Hospital Rules in Kanto",
+  "summary": "How to find English-speaking clinics using the national Medical Information Net and Tokyo Himawari phone line, how Japan's clinic-to-hospital referral system works, and how to avoid the ¥7,000+ walk-in surcharge at large hospitals.",
+  "category": "healthcare",
+  "region": "kanto",
+  "scope": {
+    "country": "JP",
+    "regions": ["kanto"],
+    "prefectures": ["tokyo", "kanagawa", "saitama", "chiba"],
+    "municipalities": ["tokyo-metro", "yokohama-shi", "saitama-shi", "chiba-shi"],
+    "resident_types": ["long_term_resident", "permanent_resident", "work_visa", "spouse_visa", "student_visa"],
+    "life_stages": ["arrival", "year_2_to_20", "healthcare", "family"]
+  },
+  "topics": ["healthcare", "english-doctors", "referrals", "shokaijo", "large-hospitals", "iryo-joho-net", "himawari"],
+  "japanese_terms": [
+    {
+      "kanji": "紹介状（診療情報提供書）",
+      "reading": "しょうかいじょう（しんりょうじょうほうていきょうしょ）",
+      "romaji": "shokaijo (shinryo joho teikyosho)",
+      "english": "Medical referral letter",
+      "search_query": "厚生労働省 大病院 紹介状 選定療養費 7000円",
+      "counter_phrase": "大きい病院で精密検査を受けたいので、紹介状を書いていただけますか。",
+      "counter_phrase_english": "I would like to get a detailed examination at a large hospital, so could you write me a referral letter?"
+    },
+    {
+      "kanji": "選定療養費（特別の料金）",
+      "reading": "せんていりょうようひ（とくべつのりょうきん）",
+      "romaji": "sentei ryoyohi (tokubetsu no ryokin)",
+      "english": "Extra fee for unreferred hospital visits",
+      "search_query": "紹介受診重点医療機関 選定療養費 初診 7000円 再診 3000円",
+      "counter_phrase": "紹介状なしで受診した場合の選定療養費はいくらですか。",
+      "counter_phrase_english": "How much is the extra fee if I visit without a referral letter?"
+    },
+    {
+      "kanji": "かかりつけ医",
+      "reading": "かかりつけい",
+      "romaji": "kakaritsukei",
+      "english": "Primary care or family doctor",
+      "search_query": "医療情報ネット ナビイ かかりつけ医 英語対応 クリニック",
+      "counter_phrase": "普段の体調管理や紹介状をお願いできるかかりつけ医を探しています。",
+      "counter_phrase_english": "I am looking for a primary care doctor who can manage my everyday health and provide referral letters."
+    },
+    {
+      "kanji": "紹介受診重点医療機関",
+      "reading": "しょうかいじゅしんじゅうてんいりょうきかん",
+      "romaji": "shokai jushin juten iryo kikan",
+      "english": "Referral-focused designated hospital",
+      "search_query": "東京都保健医療局 紹介受診重点医療機関 一覧",
+      "counter_phrase": "こちらは紹介状が必要な紹介受診重点医療機関ですか。",
+      "counter_phrase_english": "Is this a referral-focused designated hospital that requires a referral letter?"
+    },
+    {
+      "kanji": "医療情報ネット（ナビイ）",
+      "reading": "いりょうじょうほうねっと（なびい）",
+      "romaji": "iryo joho net (navi)",
+      "english": "Medical Information Net (Navii clinic search)",
+      "search_query": "厚生労働省 医療情報ネット 外国人対応 英語 検索",
+      "counter_phrase": "医療情報ネットで英語対応可能な内科クリニックを探しました。",
+      "counter_phrase_english": "I searched Medical Information Net for an internal medicine clinic that offers English support."
+    }
+  ],
+  "sections": {
+    "national_framework": "Japan's public medical system is built around a two-tier flow: local neighborhood clinics handle routine care, prescriptions, and initial diagnoses, while large hospitals (university hospitals, 200+ bed Regional Medical Support Hospitals, and designated Referral-Focused Medical Institutions) focus on surgery, inpatient care, and complex testing. Under Ministry of Health, Labour and Welfare rules, visiting a qualifying large hospital without a referral letter (Shokaijo) from a clinic triggers a mandatory uninsured extra fee called Sentei Ryoyohi. The national legal minimum is ¥7,000 or more for an unreferred first medical visit (¥5,000 or more for dental), and many major Kanto university hospitals charge ¥7,700 to ¥13,200 on top of your normal 30% copay. If your condition stabilizes and the large hospital gives you a reverse referral back to a neighborhood clinic, continuing to return to the big hospital by personal choice triggers an unreferred follow-up fee of ¥3,000 or more per visit. True emergencies—such as arriving by ambulance or needing urgent surgery—are exempt from this surcharge. To locate clinics by language, Japan replaced older prefectural hospital search websites (including the web version of Tokyo Himawari) with a single nationwide portal: the MHLW Medical Information Net (Iryo Joho Net / Navi), which filters clinics and pharmacies across Kanto by foreign language support, specialty, and weekend or evening hours.",
+    "local_lookup_playbook": "Start every non-emergency search on the MHLW Medical Information Net (iryou.teikyouseido.mhlw.go.jp), selecting your prefecture and ward or city, then filtering by Foreign Language Support (English) and specialty (such as Internal Medicine / Naika, Dermatology / Hifuka, or Orthopedics / Seikeigeka). Always call or check the clinic's own website before walking in to confirm whether an English-speaking doctor is actually on duty that day and whether reservations are required. In Tokyo, although the old Himawari website migrated into Medical Information Net, the Tokyo Metropolitan Government still operates the Himawari telephone service: 03-5285-8181 for foreign-language medical guidance (daily 9:00 to 20:00) and 03-5272-0303 for 24-hour Japanese hospital search. In Kanagawa, Saitama, and Chiba, check your municipal international association or search Medical Information Net alongside your city's weekend on-duty clinic roster (Kyujitsu Toban-i).",
+    "worked_examples": [
+      {
+        "municipality": "Tokyo 23 Wards (Clinic First vs. Direct University Hospital Visit)",
+        "details": "A resident with persistent stomach pain searches Medical Information Net for an English-speaking internal medicine clinic near their station. The clinic visit, basic blood test, and a sealed referral letter (Shokaijo) to a major hospital cost roughly ¥2,500 to ¥4,000 total at the 30% insurance rate. Walking straight into a large Tokyo university hospital without that letter adds an uninsured ¥7,700 to ¥11,000 surcharge at reception and often means a much longer wait."
+      },
+      {
+        "municipality": "Yokohama, Kawasaki, Saitama & Chiba (Checking Referral-Focused Hospital Lists)",
+        "details": "Each Kanto prefecture publishes an updated list of Referral-Focused Medical Institutions (Shokai Jushin Juten Iryo Kikan), which includes large municipal hospitals and red cross hospitals in addition to university hospitals. Before going to a big local hospital in Yokohama or Saitama, check its First Visit (Shoshin) webpage for the phrase Shokaijo (referral letter) to see whether a referral is required to waive the extra fee and secure an appointment."
+      }
+    ],
+    "common_traps": [
+      "Walking into a large hospital without a referral: Visiting a 200+ bed designated hospital or university hospital without a clinic referral letter adds an uninsured surcharge of ¥7,000 to ¥13,200 that does not count toward your monthly medical bill cap.",
+      "Opening your sealed referral letter: Clinics hand you a sealed envelope addressed to the hospital doctor—do not break the seal, or the receiving hospital may reject the referral or charge extra to re-verify your records.",
+      "Assuming an English listing guarantees fluent staff: A clinic listed as English-capable on Medical Information Net may only have basic English, a translation app, or one English-speaking doctor who works on specific days—confirm before booking.",
+      "Using the wrong specialty clinic: Japan splits outpatient care into focused clinics (internal medicine, ENT, orthopedics, dermatology, urology) rather than all-in-one family doctors; picking the wrong clinic can mean being sent elsewhere.",
+      "Ignoring a hospital reverse referral: When a major hospital tells you your condition is stable and offers a referral back to a neighborhood clinic, refusing and returning to the big hospital triggers a ¥3,000+ follow-up surcharge every visit."
+    ],
+    "body_markdown": "### Step-by-Step Guide to Finding a Doctor in Kanto\n1. **Pick a neighborhood clinic first for non-emergencies**: Choose the matching specialty (for example, Internal Medicine for fevers or stomach issues, ENT for ear or sinus problems, Orthopedics for sprains or back pain).\n2. **Search on Medical Information Net (Navi)**: Open the national MHLW portal, filter by your Kanto ward or city, specialty, and English support, and confirm doctor hours on the clinic's website.\n3. **Use Tokyo Himawari by phone when stuck**: Call `03-5285-8181` (9:00 to 20:00 daily) for English help finding an open clinic or understanding Japanese clinic procedures.\n4. **Bring essentials to every appointment**: Carry your Myna Health Insurance Card (or Eligibility Confirmation Certificate), Residence Card, Medication Notebook (Okusuri Techo), and cash (many small clinics still do not accept credit cards).\n5. **Ask for a sealed referral letter for major hospitals**: If you need an MRI, specialist care, or surgery at a large hospital, ask your clinic doctor for a Shokaijo and leave the envelope sealed until reception opens it."
+  },
+  "citations": [
+    {
+      "url": "https://www.iryou.teikyouseido.mhlw.go.jp/",
+      "title": "MHLW: Medical Information Net (Navi) — Nationwide Clinic, Hospital & Foreign-Language Search",
+      "authority_type": "national_gov",
+      "language": "bilingual"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000123022_00003.html",
+      "title": "MHLW: Referral-Focused Medical Institutions and Large-Hospital Surcharge Rules",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.hokeniryo.metro.tokyo.lg.jp/iryo/iryo_hoken/gaikokujin/",
+      "title": "Tokyo Bureau of Public Health: Foreign Resident Medical Information and Himawari Phone Line",
+      "authority_type": "prefectural_gov",
+      "language": "bilingual"
+    },
+    {
+      "url": "https://www.hokeniryo.metro.tokyo.lg.jp/iryo/iryo_hoken/kanren/syoukaijushin.html",
+      "title": "Tokyo Bureau of Public Health: Referral-Focused Medical Institutions in Tokyo",
+      "authority_type": "prefectural_gov",
+      "language": "ja"
+    }
+  ],
+  "last_verified_at": "2026-12-10"
+}

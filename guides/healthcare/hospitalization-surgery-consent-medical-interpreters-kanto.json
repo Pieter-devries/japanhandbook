@@ -1,0 +1,112 @@
+{
+  "slug": "hospitalization-surgery-consent-medical-interpreters-kanto",
+  "title": "Hospitalization, Surgery Consent, Guarantors & Medical Interpreters in Kanto",
+  "summary": "What to prepare before a planned or emergency hospital stay in Japan, how hospital guarantor forms and surgical consent work, how to apply your monthly bill cap before discharge, and how to arrange Kanto municipal medical interpreters.",
+  "category": "healthcare",
+  "region": "kanto",
+  "scope": {
+    "country": "JP",
+    "regions": ["kanto"],
+    "prefectures": ["tokyo", "kanagawa", "saitama", "chiba"],
+    "municipalities": ["tokyo-metro", "yokohama-shi", "saitama-shi", "chiba-shi"],
+    "resident_types": ["long_term_resident", "permanent_resident", "work_visa", "spouse_visa", "student_visa"],
+    "life_stages": ["arrival", "year_2_to_20", "healthcare", "family", "retirement"]
+  },
+  "topics": ["healthcare", "hospitalization", "surgery", "informed-consent", "medical-interpreters", "gendogaku", "guarantor"],
+  "japanese_terms": [
+    {
+      "kanji": "入院誓約書・身元保証人",
+      "reading": "にゅういんせいやくしょ・みもとほしょうにん",
+      "romaji": "nyuin seiyakusho / mimoto hoshonin",
+      "english": "Hospital admission pledge and guarantor",
+      "search_query": "病院 入院 保証人 いない 外国人 相談",
+      "counter_phrase": "日本に親族がいない場合、入院誓約書の保証人や緊急連絡先はどのように対応できますか。",
+      "counter_phrase_english": "If I have no relatives in Japan, how can I handle the guarantor and emergency contact on the hospital admission pledge?"
+    },
+    {
+      "kanji": "限度額適用認定証",
+      "reading": "げんどがくてきようにんていしょう",
+      "romaji": "gendogaku tekiyo ninteisho",
+      "english": "Eligibility certificate for monthly cost cap",
+      "search_query": "厚生労働省 限度額適用認定証 マイナ保険証 入院 退院前",
+      "counter_phrase": "退院時の会計前に、マイナ保険証または限度額適用認定証で上限額を適用してほしいです。",
+      "counter_phrase_english": "Before discharge billing, I would like my monthly cost cap applied using my My Number health insurance card or eligibility certificate."
+    },
+    {
+      "kanji": "差額ベッド代（特別療養環境室料）",
+      "reading": "さがくべっどだい（とくべつりょうようかんきょうしつりょう）",
+      "romaji": "sagaku beddodai (tokubetsu ryoyo kankyo shitsuryo)",
+      "english": "Extra private or semi-private room charge",
+      "search_query": "厚生労働省 差額ベッド代 同意書 説明 義務",
+      "counter_phrase": "差額ベッド代のかからない一般病室（大部屋）を希望しています。",
+      "counter_phrase_english": "I would prefer a standard shared ward room with no extra room charge."
+    },
+    {
+      "kanji": "手術同意書（インフォームド・コンセント）",
+      "reading": "しゅじゅつどういしょ",
+      "romaji": "shujutsu doisho",
+      "english": "Surgery consent form (informed consent)",
+      "search_query": "厚生労働省 外国人向け多言語説明資料 入院 手術同意書",
+      "counter_phrase": "手術や麻酔の同意書について、英語の資料や医療通訳をお願いできますか。",
+      "counter_phrase_english": "Could you provide English materials or a medical interpreter for the surgery and anesthesia consent forms?"
+    },
+    {
+      "kanji": "医療通訳派遣",
+      "reading": "いりょうつうやくはけん",
+      "romaji": "iryo tsuyaku haken",
+      "english": "Medical interpreter dispatch service",
+      "search_query": "神奈川県 医療通訳派遣システム 東京都 医療通訳 病院",
+      "counter_phrase": "診察や手術の説明の際に、公的な医療通訳の派遣または電話通訳を利用できますか。",
+      "counter_phrase_english": "Can I use a public medical interpreter dispatch or telephone interpretation service during consultations and surgery explanations?"
+    }
+  ],
+  "sections": {
+    "national_framework": "Hospital stays in Japan follow structured admission paperwork that often surprises foreign residents. During admission, hospitals ask you to sign a Hospitalization Agreement (Nyuin Seiyakusho) listing an emergency contact and often a financial guarantor (Mimoto Hoshonin or Rentai Hoshonin), plus separate Informed Consent forms (Doisho) for surgery, anesthesia, blood transfusions, and private rooms. Under Ministry of Health, Labour and Welfare guidelines, hospitals cannot legally refuse necessary treatment solely because you lack a Japanese guarantor, and hospitals may only charge extra Private Room Fees (Sagaku Beddodai—often ¥5,000 to ¥30,000+ per night, never covered by insurance) if they explain the daily cost and you voluntarily sign a room-upgrade consent form. Before discharge, you can cap your insured medical bill at checkout using the High-Cost Medical Expense Benefit (Kogaku Ryoyohi Seido): either scan your Myna Health Insurance Card at the hospital's card reader and approve limit-info sharing, or submit a paper Eligibility Certificate for Ceiling-Amount Application (Gendogaku Tekiyo Ninteisho) obtained from your insurer. Remember that hospital meals (a fixed insured daily copay per meal), rental pajamas and towels (Nyuin Set), and private room fees are billed on top of the monthly cap. MHLW also publishes free official multilingual hospital admission, surgery, anesthesia, and billing explanation forms in English and other languages so foreign patients can review technical terms before signing.",
+    "local_lookup_playbook": "If you need language support for an upcoming hospital admission, surgical explanation, or high-risk outpatient visit, tell the hospital's Regional Medical Liaison Office (Chiiki Iryo Renkeishitsu) or International Patient Desk as soon as your surgery date is set—medical interpreter dispatch usually must be requested by the hospital or booked several days in advance. In Kanagawa (including Yokohama, Kawasaki, and Sagamihara), the prefecture operates a well-established Medical Interpreter Dispatch System (MIC Kanagawa / prefectural partner network) covering major participating hospitals for a modest patient co-payment or free at designated public facilities. In Tokyo, metropolitan public hospitals (Toritsu Byoin) and JMIP-accredited hospitals (such as St. Luke's, NTT Medical Center Tokyo, Tokyo Medical and Dental University / Institute of Science Tokyo Hospital, and Toranomon Hospital) offer in-house medical coordinators or telephone/video medical interpretation. In Saitama and Chiba, ask your hospital social worker (Iryo Sosharu Waka) and check your municipal international association for volunteer or remote medical interpretation.",
+    "worked_examples": [
+      {
+        "municipality": "Kanagawa Prefecture (Medical Interpreter Dispatch for Surgery Explanations)",
+        "details": "A resident in Yokohama scheduled for orthopedic surgery at a participating Kanagawa hospital asks the hospital's outpatient nurse two weeks in advance to request a Kanagawa Medical Interpreter for the pre-op informed consent briefing. Having a trained medical interpreter rather than a friend ensures accurate translation of anesthesia risks, post-op restrictions, and billing options."
+      },
+      {
+        "municipality": "Tokyo & Kanto Solo Foreign Residents (No Family Guarantor in Japan)",
+        "details": "If you live alone in Tokyo, Saitama, or Chiba and have no relatives in Japan to sign as a hospital guarantor, speak immediately with the hospital's Admission Desk or Medical Social Worker (Iryo Sosharu Waka). Hospitals commonly accept a company HR representative, a trusted friend as emergency contact only, a refundable admission deposit, or proof of active Myna Health Insurance Card limit capping in place of a relative guarantor."
+      }
+    ],
+    "common_traps": [
+      "Signing a private room consent form without noticing the daily fee: If a shared ward (Obeya) is full and the hospital puts you in a private room for hospital convenience, you should NOT be charged Sagaku Beddodai—read the room form carefully and explicitly request a standard no-extra-fee bed if you do not want daily surcharges.",
+      "Waiting until discharge day to arrange your bill cap: If you do not use a Myna Health Insurance Card or present a Gendogaku Tekiyo Ninteisho before the hospital finalizes your discharge invoice, you may have to pay the full 30% upfront and wait 3 to 4 months for a refund from your insurer.",
+      "Packing nothing and assuming the hospital supplies toiletries and pajamas: Japanese hospitals traditionally expect patients to bring their own pajamas, slippers with heel backs, towels, toothbrush, cup, and tissues—or pay ¥400 to ¥800 per day for a hospital rental bundle (Nyuin Set).",
+      "Relying on an untrained friend for surgical consent: Medical Japanese uses specialized terms for complications, blood products, and DNR preferences; ask for MHLW's official English consent sheets and a qualified medical interpreter whenever possible.",
+      "Forgetting to check private or company medical insurance forms before discharge: If you hold private supplemental hospitalization insurance or need Employer Health Insurance sick leave (Shobyo Teatekin), bring the insurer's doctor certificate form (Shindansho) to the hospital paperwork desk before discharge to save a separate trip later."
+    ],
+    "body_markdown": "### Pre-Hospitalization & Surgery Checklist for Kanto Residents\n1. **Activate your monthly bill cap early**: Verify your Myna Health Insurance Card works at the hospital's online reader, or apply to your insurer for a Gendogaku Tekiyo Ninteisho at least 1 to 2 weeks before admission.\n2. **Request language support at booking**: Ask the hospital's International Desk or Medical Social Worker for a trained medical interpreter (or phone/video medical translation) and MHLW's multilingual explanation sheets before signing surgical consent.\n3. **Clarify room fees and guarantor rules upfront**: State clearly if you want a standard shared room (no Sagaku Beddodai), and discuss guarantor alternatives with the hospital social worker if you have no relatives in Japan.\n4. **Pack or opt into the hospital rental set**: Bring your Residence Card, insurance card, Medication Notebook, all current prescriptions, indoor shoes with backs, toiletries, and small cash—or sign up for the daily pajama/towel rental set.\n5. **Collect paperwork before checking out**: Request itemized receipts (keep them for tax deductions), ask for any Shobyo Teatekin or private-insurance medical certificates at the document counter, and confirm your follow-up outpatient appointment."
+  },
+  "citations": [
+    {
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iryouhoken/juuyou/kougakuiryou/index.html",
+      "title": "MHLW: High-Cost Medical Expense Benefit and Ceiling-Amount Application Certificate",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iryou/kokusai/setsumei-ml.html",
+      "title": "MHLW: Multilingual Hospital Admission, Consent and Medical Explanation Materials",
+      "authority_type": "national_gov",
+      "language": "bilingual"
+    },
+    {
+      "url": "https://www.hokeniryo.metro.tokyo.lg.jp/iryo/iryo_hoken/gaikokujin/",
+      "title": "Tokyo Bureau of Public Health: Foreign Patient Support and Medical Guidance",
+      "authority_type": "prefectural_gov",
+      "language": "bilingual"
+    },
+    {
+      "url": "https://www.pref.kanagawa.jp/docs/k2w/cnt/f544/index.html",
+      "title": "Kanagawa Prefectural Government: Medical Interpreter Dispatch System",
+      "authority_type": "prefectural_gov",
+      "language": "bilingual"
+    }
+  ],
+  "last_verified_at": "2026-12-10"
+}

@@ -1,0 +1,145 @@
+{
+  "slug": "credit-card-rejections-building-credit-history-kanto",
+  "title": "Credit Card Rejections, CIC/JICC Credit Bureaus & Building Credit History in Kanto",
+  "summary": "Why foreign residents get rejected for Japanese credit cards, how CIC and JICC credit bureaus track installment payments and applications, how to pull your own CIC credit report, and how to avoid the phone-installment default trap.",
+  "category": "finance",
+  "region": "kanto",
+  "scope": {
+    "country": "JP",
+    "regions": [
+      "kanto"
+    ],
+    "prefectures": [
+      "tokyo",
+      "kanagawa",
+      "saitama",
+      "chiba"
+    ],
+    "municipalities": [
+      "tokyo-metro",
+      "shinjuku-ku",
+      "yokohama-shi",
+      "kawasaki-shi"
+    ],
+    "resident_types": [
+      "new_arrival",
+      "long_term_resident",
+      "permanent_resident",
+      "work_visa",
+      "student_visa",
+      "spouse_visa"
+    ],
+    "life_stages": [
+      "first_year",
+      "year_2_to_20",
+      "finance",
+      "housing"
+    ]
+  },
+  "topics": [
+    "credit-cards",
+    "credit-score",
+    "cic",
+    "jicc",
+    "credit-report",
+    "installments",
+    "phone-contract",
+    "finance"
+  ],
+  "japanese_terms": [
+    {
+      "kanji": "指定信用情報機関（CIC・JICC）",
+      "reading": "していしんようじょうほうきかん",
+      "romaji": "shitei shin'yo joho kikan (CIC / JICC)",
+      "english": "Designated credit bureaus (CIC and JICC)",
+      "search_query": "経済産業省 金融庁 指定信用情報機関 CIC JICC 割賦販売法",
+      "counter_phrase": "指定信用情報機関に登録されている自分の信用情報を確認する方法を教えてください。",
+      "counter_phrase_english": "Could you tell me how to check my credit report registered with the designated credit bureaus?"
+    },
+    {
+      "kanji": "情報開示請求",
+      "reading": "じょうほうかいじせいきゅう",
+      "romaji": "joho kaiji seikyu",
+      "english": "Credit report disclosure request",
+      "search_query": "CIC インターネット開示 郵送開示 本人確認 信用情報",
+      "counter_phrase": "自分の信用情報の開示請求を行いたいのですが、必要な本人確認書類を確認したいです。",
+      "counter_phrase_english": "I would like to request disclosure of my credit report and confirm which identity verification documents are required."
+    },
+    {
+      "kanji": "異動情報（長期延滞）",
+      "reading": "いどうじょうほう（ちょうきえんたい）",
+      "romaji": "ido joho (choki entai)",
+      "english": "Delinquency record (long-term late payment)",
+      "search_query": "CIC 異動情報 61日 3か月 携帯電話 割賦 延滞 5年",
+      "counter_phrase": "過去の分割払いに異動情報が登録されていないか確認したいです。",
+      "counter_phrase_english": "I would like to check whether any delinquency records have been registered on my past installment payments."
+    },
+    {
+      "kanji": "申込情報（多重申込）",
+      "reading": "もうしこみじょうほう（たじゅうもうしこみ）",
+      "romaji": "moshikomi joho (taju moshikomi)",
+      "english": "Application history (multiple rapid applications)",
+      "search_query": "クレジットカード 申込情報 6か月 審査 落ちる 理由",
+      "counter_phrase": "クレジットカードの申込履歴が審査に影響しないよう、期間を空けて申し込むべきでしょうか。",
+      "counter_phrase_english": "Should I wait between credit card applications so that my application history does not negatively affect screening?"
+    },
+    {
+      "kanji": "キャッシング枠（0円設定）",
+      "reading": "きゃっしんぐわく（ぜろえんせってい）",
+      "romaji": "kyasshingu waku (zero-en settei)",
+      "english": "Cash advance limit (set to zero)",
+      "search_query": "金融庁 貸金業法 総量規制 キャッシング枠 クレジットカード審査",
+      "counter_phrase": "クレジットカードの申込時はキャッシング枠を0円で申請したいです。",
+      "counter_phrase_english": "When applying for the credit card, I would like to set the cash advance limit to 0 yen."
+    }
+  ],
+  "sections": {
+    "national_framework": "Japan does not use a single overseas-style credit score such as FICO; instead, card issuers and lenders check designated credit bureaus regulated under the Installment Sales Act (overseen by METI) and the Money Lending Business Act (overseen by the Financial Services Agency). The two main consumer credit bureaus are Credit Information Center (CIC), which covers almost all credit card companies and mobile-phone handset installment contracts, and Japan Credit Information Reference Center (JICC), which covers consumer finance firms, card loans, and many credit card issuers. Banks also share loan records through the Japanese Bankers Association registry (KSC). Foreign residents are frequently rejected for their first Japanese card not because of low income, but because of four structural checks: (1) Zero Japanese credit history (a blank file), since overseas credit histories do not transfer into CIC or JICC; (2) Name-format mismatches across your Residence Card, bank account katakana name, middle names, and application form; (3) Rapid-fire applications (every credit application stays on CIC for six months, so applying for three or more cards within a few months triggers automatic fraud or cash-distress flags); and (4) High-risk triggers like requesting a cash-advance limit (which triggers stricter Money Lending Business Act total-borrowing checks) or having unpaid marks on a smartphone installment contract. Under Japan's installment rules, paying for a phone over 24 or 36 months through a carrier is legally an installment loan reported to CIC—falling 61 days or three billing cycles behind places a serious default mark (Ido) on your CIC file for five years after payoff, blocking credit cards, car loans, and mortgages.",
+    "local_lookup_playbook": "If you have been rejected twice, stop applying immediately for six months and pull your own CIC credit report directly (available online for a small fee using the phone number registered on past credit contracts, or by postal mail with Residence Card ID copies; CIC also maintains a Tokyo disclosure information desk for guidance). Check every line of your report for unexpected payment-status codes—a dollar sign ($) means paid on time, an A means a missed payment, and the word Ido means a serious default—and call the National Consumer Affairs Center consumer hotline (188) or the FSA Financial Services Users Consultation Office if you spot an erroneous contract or unauthorized charge.",
+    "worked_examples": [
+      {
+        "municipality": "Tokyo New Arrival Building Credit from Zero",
+        "details": "A salaried worker in Shinjuku-ku who arrived six months ago gets rejected after applying to a major bank card with a cash-advance limit and a mismatched middle name. They wait six months so the inquiry drops off CIC, set their bank account and application katakana name to match identically, set the cash-advance limit (Kyasshingu Waku) to ¥0, and apply for a single entry-level retail or e-commerce card (or a secured/deposit-backed card). Making 12 consecutive on-time monthly payments fills their CIC report with clean dollar-sign ($) marks, unlocking premium cards and future housing loans."
+      },
+      {
+        "municipality": "Yokohama Resident Clearing a Surprise Phone-Installment Mark",
+        "details": "A long-term resident in Yokohama-shi is suddenly rejected for a department-store card and auto loan despite earning ¥7 million. Pulling their CIC report by mail reveals an Ido default mark caused three years earlier when they switched banks and missed three automatic drafts on an old smartphone handset installment. Because CIC keeps a default record for five years after full repayment—not five years from the missed date—they immediately pay off the remaining balance, verify the completion date on CIC, and use a Japanese bank debit card until the five-year retention period clears."
+      }
+    ],
+    "common_traps": [
+      "Re-applying to multiple cards right after a rejection: Every credit card application is logged on CIC for six months, so submitting several applications back-to-back makes automated screening systems treat you as financially desperate and auto-reject you.",
+      "Defaulting on a smartphone installment plan: Buying a phone in monthly installments through a Japanese carrier is legally an installment credit contract reported to CIC, so missing 61+ days of payments damages your credit file for five years after final payoff.",
+      "Leaving the cash-advance limit enabled on your application: Requesting a cash-advance limit (Kyasshingu Waku) forces the issuer to run stricter Money Lending Business Act debt-to-income checks, sharply increasing rejections for new residents—always select ¥0.",
+      "Middle-name and katakana mismatches with your bank account: If your credit card application name does not match the exact katakana spelling and spacing registered on your Japanese bank account, direct-debit setup fails and applications often cancel automatically.",
+      "Ignoring a paper payment slip when auto-debit fails: If your bank balance is short on debit day, a single missed payment can add a late mark (A) to CIC; calling the card issuer immediately and paying by bank transfer or convenience-store slip prevents a permanent default record."
+    ],
+    "body_markdown": "### Credit History & Card Approval Action Checklist\n- **Pause for six months after two rejections**: Let existing application inquiries expire from CIC before submitting another credit card application.\n- **Request your own CIC report when rejected unexpectedly**: Verify your payment symbols ($ for on-time, A for late, Ido for serious default) and check for forgotten smartphone installments.\n- **Match your exact bank katakana name**: Use the identical katakana spelling, spacing, and address shown on your Japanese bank passbook and Residence Card.\n- **Set your cash-advance limit to zero**: Choose ¥0 for Kyasshingu Waku on every application so you are screened only for standard shopping credit.\n- **Start with one accessible card or bank debit card**: Build 12 months of clean on-time auto-debit payments on a single entry-level card before applying for travel, gold, or mortgage credit."
+  },
+  "citations": [
+    {
+      "url": "https://www.fsa.go.jp/user/livinginjapan.html",
+      "title": "Financial Services Agency (FSA): Guide to Banking and Financial Services for Foreign Residents Living in Japan (English)",
+      "authority_type": "national_gov",
+      "language": "en"
+    },
+    {
+      "url": "https://www.fsa.go.jp/policy/kashikin/kihon.html",
+      "title": "Financial Services Agency (FSA): Money Lending Business Act, Total Borrowing Cap & Designated Credit Bureaus",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.meti.go.jp/policy/economy/consumer/credit/index.html",
+      "title": "Ministry of Economy, Trade and Industry (METI): Installment Sales Act & Credit Transaction Consumer Information",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.kokusen.go.jp/ncac_index_e.html",
+      "title": "National Consumer Affairs Center of Japan (NCAC): Consumer Advisory & Dispute Support Portal (English)",
+      "authority_type": "national_gov",
+      "language": "en"
+    }
+  ],
+  "last_verified_at": "2026-12-10"
+}

@@ -1,0 +1,101 @@
+{
+  "slug": "yokohama-shi",
+  "name": "Yokohama City",
+  "japanese_name": "横浜市",
+  "prefecture": "Kanagawa",
+  "summary": "Japan's second-largest city, organized into 18 wards with a comprehensive English resident portal, a daily multilingual city call center, and dedicated foreign resident support through YOKE.",
+  "city_hall": {
+    "name": "Yokohama City Hall (Main Office; resident procedures handled at each of the 18 Ward Offices)",
+    "address": "6-50-10 Hon-cho, Naka-ku, Yokohama, Kanagawa 231-0005",
+    "hours": "City Hall weekdays 8:45–17:15; local Ward Offices weekdays 8:45–17:00 plus 2nd and 4th Saturdays 9:00–12:00 for select counters",
+    "phone": "045-671-2121"
+  },
+  "english_support": {
+    "name": "Yokohama City Call Center & YOKE Multicultural Comprehensive Consultation Center",
+    "details": "Call the Yokohama City Call Center (045-664-2525, daily 8:00–21:00) for general inquiries in English, or contact YOKE (045-222-1209, weekdays 10:00–16:00) for in-depth daily life advice and ward-office phone interpretation.",
+    "phone": "045-664-2525"
+  },
+  "highlights": [
+    {
+      "topic": "Daycare & Babysitters",
+      "summary": "Yokohama manages licensed hoikuen, certified nurseries, and family support childcare through each ward's Children and Families Support Division; review the English daycare overview well ahead of autumn applications.",
+      "guide_slug": "daycare-hoikuen-kanto"
+    },
+    {
+      "topic": "Solar & Eco Subsidies",
+      "summary": "Homeowners can check Yokohama's residential solar and storage battery incentives (including joint-purchase programs) alongside Kanagawa Prefecture's home energy grants—always secure pre-approval before signing contracts.",
+      "guide_slug": "solar-panels-subsidies-kanto"
+    },
+    {
+      "topic": "Garbage & Oversized Trash",
+      "summary": "Yokohama's English waste portal explains its detailed recycling categories and collection schedules; oversized items (sodai gomi) require advance online or phone booking and Yokohama disposal stickers.",
+      "guide_slug": "utilities-garbage-sodai-gomi-disaster-prep-kanto"
+    },
+    {
+      "topic": "Moving & Ward Office",
+      "summary": "File moving-in notices within 14 days at your local ward office (not main City Hall); 2nd and 4th Saturday mornings handle selected certificates and filings, while overseas arrivals should visit on weekdays.",
+      "guide_slug": "ward-office-juminhyo-inkan-moving-kanto"
+    },
+    {
+      "topic": "Disaster & Evacuation",
+      "summary": "Hilly inland wards face landslide risks while waterfront areas near Tokyo Bay face tsunami and storm-surge alerts; check Yokohama's English ward-by-ward hazard map and evacuation shelter directory.",
+      "guide_slug": "neighborhood-disputes-noise-earthquakes-evacuation-kanto"
+    }
+  ],
+  "citations": [
+    {
+      "url": "https://www.city.yokohama.lg.jp/",
+      "title": "City of Yokohama Official Website",
+      "authority_type": "municipal_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.city.yokohama.lg.jp/lang/residents/en/",
+      "title": "City of Yokohama: Official Living Guide for Foreign Residents (English)",
+      "authority_type": "municipal_gov",
+      "language": "en"
+    },
+    {
+      "url": "https://www.city.yokohama.lg.jp/kurashi/sumai-kurashi/gomi-recycle/",
+      "title": "City of Yokohama: Garbage Sorting and Oversized Trash (Sodai Gomi)",
+      "authority_type": "municipal_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.city.yokohama.lg.jp/kosodate-kyoiku/hoiku-yoji/shisetsu/riyou/hoikuriyou/",
+      "title": "City of Yokohama: Licensed Daycare (Hoikuen) Enrollment Information",
+      "authority_type": "municipal_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.pref.kanagawa.jp/",
+      "title": "Kanagawa Prefectural Government Official Website",
+      "authority_type": "prefectural_gov",
+      "language": "ja"
+    }
+  ],
+  "last_verified_at": "2026-12-10",
+  "compare_facts": {
+    "structure": "18 wards",
+    "registration_office": "Local Ward Office (not Main City Hall)",
+    "weekday_hours": "08:45–17:00 (wards)",
+    "extra_hours": "2nd & 4th Sat 9:00–12:00 (select counters)",
+    "english_tier": "Daily call ctr + YOKE",
+    "english_schedule": "Daily 8:00–21:00 + YOKE weekdays 10:00–16:00",
+    "daycare_tags": [
+      "Hoikuen",
+      "Family Support"
+    ],
+    "daycare_note": "Ward Children & Families Support Div",
+    "solar_stacking": "City + Kanagawa",
+    "solar_items": "Solar · Battery · Joint-buy",
+    "trash_bags": "Detailed recycling sort",
+    "trash_note": "English portal · Yokohama Sodai Gomi stickers",
+    "hazards": [
+      "Landslide",
+      "Tsunami",
+      "Storm surge"
+    ],
+    "hazard_note": "Inland hills & Tokyo Bay waterfront"
+  }
+}

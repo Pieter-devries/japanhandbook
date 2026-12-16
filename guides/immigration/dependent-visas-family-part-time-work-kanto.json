@@ -1,0 +1,146 @@
+{
+  "slug": "dependent-visas-family-part-time-work-kanto",
+  "title": "Dependent Visas, the 28-Hour Work Permit & Family Income Thresholds in Kanto",
+  "summary": "How to sponsor a spouse or child on a Dependent Visa (kazoku taizai), apply for the 28-hour/week part-time work permit, avoid hidden hour-counting traps, and navigate tax and social-insurance income walls.",
+  "category": "immigration",
+  "region": "kanto",
+  "scope": {
+    "country": "JP",
+    "regions": [
+      "kanto"
+    ],
+    "prefectures": [
+      "tokyo",
+      "kanagawa",
+      "saitama",
+      "chiba"
+    ],
+    "municipalities": [
+      "minato-ku",
+      "setagaya-ku",
+      "yokohama-shi",
+      "saitama-shi"
+    ],
+    "resident_types": [
+      "dependent_visa",
+      "work_visa",
+      "student_visa",
+      "hsp_visa"
+    ],
+    "life_stages": [
+      "arrival",
+      "year_2_to_20",
+      "family",
+      "employment"
+    ]
+  },
+  "topics": [
+    "dependent-visa",
+    "part-time-work",
+    "28-hour-rule",
+    "income-wall",
+    "family-sponsorship",
+    "immigration"
+  ],
+  "japanese_terms": [
+    {
+      "kanji": "家族滞在",
+      "reading": "かぞくたいざい",
+      "romaji": "kazoku taizai",
+      "english": "Dependent residence status",
+      "search_query": "出入国在留管理庁 家族滞在 在留資格 必要書類",
+      "counter_phrase": "配偶者・子どもを呼ぶための家族滞在ビザについて確認したいです。",
+      "counter_phrase_english": "I would like to check the requirements for a Dependent visa to bring my spouse and child to Japan."
+    },
+    {
+      "kanji": "資格外活動許可",
+      "reading": "しかくがいかつどうきょか",
+      "romaji": "shikakugai katsudo kyoka",
+      "english": "Permission for part-time work outside status",
+      "search_query": "出入国在留管理庁 資格外活動許可 家族滞在 28時間",
+      "counter_phrase": "家族滞在の資格外活動許可（包括許可）を申請したいです。",
+      "counter_phrase_english": "I would like to apply for blanket permission to work part-time under a Dependent visa."
+    },
+    {
+      "kanji": "被扶養者",
+      "reading": "ひふようしゃ",
+      "romaji": "hifuyosha",
+      "english": "Health insurance dependent",
+      "search_query": "協会けんぽ 被扶養者 認定要件 130万円",
+      "counter_phrase": "配偶者を健康保険の被扶養者に入れるための収入基準を教えてください。",
+      "counter_phrase_english": "Could you tell me the income threshold to add my spouse as a dependent on my health insurance?"
+    },
+    {
+      "kanji": "配偶者控除・配偶者特別控除",
+      "reading": "はいぐうしゃこうじょ・はいぐうしゃとくべつこうじょ",
+      "romaji": "haigusha kojo / haigusha tokubetsu kojo",
+      "english": "Spouse and special spouse tax deductions",
+      "search_query": "国税庁 配偶者控除 配偶者特別控除 収入要件",
+      "counter_phrase": "年末調整での配偶者控除と配偶者特別控除の基準を確認したいです。",
+      "counter_phrase_english": "I would like to check the criteria for the spouse deduction and special spouse deduction on my year-end tax adjustment."
+    },
+    {
+      "kanji": "第3号被保険者",
+      "reading": "だいさんごうひほけんしゃ",
+      "romaji": "dai-sango hihokensha",
+      "english": "Category 3 insured dependent spouse",
+      "search_query": "日本年金機構 第3号被保険者 収入基準 130万円",
+      "counter_phrase": "パート収入が増えた場合の第3号被保険者の資格変更について確認したいです。",
+      "counter_phrase_english": "I would like to check how Category 3 dependent pension status changes if part-time income increases."
+    }
+  ],
+  "sections": {
+    "national_framework": "Foreign residents holding eligible work visas (such as Engineer/Specialist in Humanities/International Services, Intra-Company Transferee, or Highly Skilled Professional) or eligible university student statuses can sponsor their legally married spouse and children under Dependent status (kazoku taizai). By default, a Dependent Visa does not permit paid work. To work part-time, the dependent must first receive Permission to Engage in Activity Other Than That Permitted (shikakugai katsudo kyoka, Procedure 16-8), which grants a blanket cap of up to 28 hours per week across all jobs combined (and strictly excludes adult entertainment businesses). Separately, working dependents must watch Japan's household tax and social-insurance income thresholds: under National Tax Agency rules, Spouse Deduction and Special Spouse Deduction phase out above set annual income brackets, while under employee social insurance (shakai hoken), earning ¥1.3 million or more per year (or ¥1.06 million at larger employers with 51+ workers meeting part-time enrollment criteria) generally removes the spouse from dependent health and Category 3 pension coverage—meaning they must pay their own health and pension premiums unless an employer certifies a temporary labor-shortage exception.",
+    "local_lookup_playbook": "For immigration permissions, search \"出入国在留管理庁 資格外活動許可 家族滞在\" and check your regional bureau (Shinagawa, Yokohama, Saitama, or Chiba). For social insurance rules, ask the primary earner's employer human resources which health insurance society covers them (Japan Health Insurance Association / Kyokai Kenpo or a private corporate kenpo kumiai) because exact monthly income averaging rules and temporary exception forms are administered by the insurer.",
+    "worked_examples": [
+      {
+        "municipality": "Tokyo & Yokohama (Dual-Income Household Planning)",
+        "details": "A dependent spouse working 20 to 28 hours per week in Tokyo at local hourly wages can easily cross ¥1.3 million per year, leaving dependent social insurance coverage and owing roughly ¥20,000 to ¥35,000/month in their own pension and health insurance premiums. Calculate your net take-home pay across both immigration limits (28 hours/week) and social-insurance thresholds before accepting extra shifts."
+      },
+      {
+        "municipality": "Saitama-shi & Chiba-shi (Remote & Freelance Dependent Spouses)",
+        "details": "Blanket 28-hour permission applies only where weekly working hours can be objectively verified—if a dependent spouse plans to work remotely for an overseas client, do freelance consulting, or run a sole proprietorship where hours are not tracked on a timesheet, Immigration often requires an individual permit (kobetsu kyoka) rather than relying solely on the standard blanket stamp."
+      }
+    ],
+    "common_traps": [
+      "Exceeding 28 hours in any rolling 7-day window: Immigration measures the 28-hour limit across any consecutive 7-day period—not monthly averages—and adds together every job you hold; going over even slightly can block both the dependent's renewal and the whole family's future Permanent Residency.",
+      "Assuming overseas remote work is exempt from the 28-hour rule: Working from your home in Japan for a foreign company or overseas freelance clients still counts as paid activity inside Japan and requires prior Immigration work permission.",
+      "Getting hit by the ¥1.3 million social-insurance cliff: Crossing the annual social-insurance dependent cap (or ¥1.06 million at larger employers) removes free Category 3 pension and dependent health coverage, which can temporarily reduce household net income unless you either stay under the cap, use an employer-certified temporary exception, or earn well above it.",
+      "Working before the permit stamp is on your Residence Card: Filing the application does not let you start a job—wait until the Permission to Engage in Activity stamp appears on the back of your Residence Card (or obtain it at the airport on initial entry if eligible)."
+    ],
+    "body_markdown": "### Dependent Visa & Part-Time Work Checklist (Kanto)\n1. **Sponsor your family first**: Gather certified marriage and birth certificates (with Japanese translations), the sponsor's employment certificate, and recent municipal tax certificates (*kazei* and *nozei shomeisho*).\n2. **Get work permission before your first shift**: File Procedure 16-8 (*shikakugai katsudo kyoka*) at your Kanto Immigration office—or request it upon initial landing at Narita or Haneda if entering on a new Dependent Certificate of Eligibility.\n3. **Track weekly hours strictly**: Keep pay slips and shift logs proving total hours across all employers stay at or under **28 hours in every 7-day period** (and seek individual permission if freelancing or working remotely).\n4. **Check tax and insurance thresholds annually**: Confirm current Spouse Deduction brackets on the National Tax Agency site and check your employer's health insurance society rules before crossing ¥1.06 million or ¥1.3 million in projected annual earnings.\n5. **Consider a full work visa if working full-time**: If the dependent receives a full-time job offer in Japan, switch to an independent work visa (Procedure 16-2) to remove the 28-hour cap entirely."
+  },
+  "citations": [
+    {
+      "url": "https://www.moj.go.jp/isa/applications/procedures/16-8.html",
+      "title": "Immigration Services Agency: Permission to Engage in Activity Other Than That Permitted (Procedure 16-8)",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.moj.go.jp/isa/applications/procedures/nyuukokukanri07_00004.html",
+      "title": "Immigration Services Agency: Part-Time Work Permit Rules for Dependent Visa Holders",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1191.htm",
+      "title": "National Tax Agency: Spouse Deduction (No. 1191)",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1180.htm",
+      "title": "National Tax Agency: Dependent Deduction (No. 1180)",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.kyoukaikenpo.or.jp/about/business/public_relations/004/index.html",
+      "title": "Japan Health Insurance Association (Kyokai Kenpo): Dependent Income Criteria & Temporary Exceptions",
+      "authority_type": "quasi_gov_primary",
+      "language": "ja"
+    }
+  ],
+  "last_verified_at": "2026-12-10"
+}

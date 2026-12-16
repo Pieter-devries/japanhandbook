@@ -1,0 +1,156 @@
+{
+  "slug": "loans-in-japan-house-car-solar-foreigners-kanto",
+  "title": "Loans in Japan for Foreign Residents: House, Solar/Reform, Car, Education, Startup & Revolving Credit",
+  "summary": "Verified side-by-side guide to borrowing in Japan as a foreign resident: which banks lend without Permanent Residency, why bundled mortgages beat standalone solar/reform loans, bank auto loans vs. dealer zan-kure title locks, JFC education/startup loans, and revolving-credit traps.",
+  "category": "finance",
+  "region": "kanto",
+  "scope": {
+    "country": "JP",
+    "regions": [
+      "kanto"
+    ],
+    "prefectures": [
+      "tokyo",
+      "kanagawa",
+      "saitama",
+      "chiba"
+    ],
+    "municipalities": [
+      "tokyo-metro",
+      "minato-ku",
+      "setagaya-ku",
+      "yokohama-shi",
+      "kawasaki-shi"
+    ],
+    "resident_types": [
+      "new_arrival",
+      "long_term_resident",
+      "permanent_resident",
+      "work_visa",
+      "spouse_visa",
+      "student_visa"
+    ],
+    "life_stages": [
+      "first_year",
+      "year_2_to_20",
+      "housing",
+      "finance",
+      "employment",
+      "family"
+    ]
+  },
+  "topics": [
+    "loans",
+    "mortgages",
+    "foreigner-mortgage",
+    "solar-loan",
+    "reform-loan",
+    "car-loan",
+    "zan-kure",
+    "jfc",
+    "revolving-credit",
+    "finance"
+  ],
+  "japanese_terms": [
+    {
+      "kanji": "住宅ローン・融資率（LTV）・永住許可要件",
+      "reading": "じゅうたくろーん・ゆうしりつ・えいじゅうきょかようけん",
+      "romaji": "jutaku ron / yushiritsu (LTV) / eiju kyoka yoken",
+      "english": "Mortgage, loan-to-value ratio, and PR requirement",
+      "search_query": "住宅金融支援機構 フラット35 永住許可 融資率 9割 10割",
+      "counter_phrase": "外国籍で永住権の有無による申込条件と、頭金・融資率の基準を確認したいです。",
+      "counter_phrase_english": "I would like to confirm the eligibility criteria for foreign nationals with or without permanent residency, as well as the down payment and loan-to-value rules."
+    },
+    {
+      "kanji": "リフォームローン・グリーンリフォームローン",
+      "reading": "りふぉーむろーん・ぐりーんりふぉーむろーん",
+      "romaji": "rifomu ron / gurin rifomu ron",
+      "english": "Renovation and green home improvement loans",
+      "search_query": "住宅金融支援機構 グリーンリフォームローン 太陽光 省エネ 無担保",
+      "counter_phrase": "太陽光発電や外構工事を住宅ローンに組み込めるか、またはグリーンリフォームローンの対象か確認したいです。",
+      "counter_phrase_english": "I would like to confirm whether solar panels or exterior work can be rolled into a mortgage or qualify for a green renovation loan."
+    },
+    {
+      "kanji": "残価設定型クレジット（残クレ）・所有権留保",
+      "reading": "ざんかせっていがたくれじっと・しょゆうけんりゅうほ",
+      "romaji": "zanka settei-gata kurejitto (zan-kure) / shoyuken ryuho",
+      "english": "Residual-value car loan and title retention",
+      "search_query": "国民生活センター 残価設定 残クレ 所有権留保 トラブル マイカーローン",
+      "counter_phrase": "ディーラーローンと銀行マイカーローンで、実質年率と所有権留保の有無を比較したいです。",
+      "counter_phrase_english": "I would like to compare the effective annual interest rate and whether title is retained between a dealer loan and a bank auto loan."
+    },
+    {
+      "kanji": "日本政策金融公庫（国の教育ローン・新規開業資金）",
+      "reading": "にほんせいさくきんゆうこうこ（くにのきょういくろーん・しんきかいぎょうしきん）",
+      "romaji": "nihon seisaku kin'yu koko (kuni no kyoiku ron / shinki kaigyo shikin)",
+      "english": "Japan Finance Corporation education and startup loans",
+      "search_query": "日本政策金融公庫 国の教育ローン 新規開業・スタートアップ支援資金 外国人",
+      "counter_phrase": "外国籍での国の教育ローン（または新規開業・スタートアップ支援資金）の審査要件を確認したいです。",
+      "counter_phrase_english": "I would like to confirm the screening requirements for foreign nationals applying for the national education loan or new business startup loan."
+    },
+    {
+      "kanji": "利息制限法・総量規制・リボ払い",
+      "reading": "りそくせいげんほう・そうりょうきせい・りぼばらい",
+      "romaji": "risoku seigenho / soryo kisei / ribo-barai",
+      "english": "Interest cap, borrowing limit, and revolving credit",
+      "search_query": "金融庁 貸金業法 総量規制 利息制限法 15% 18% 20% リボ払い",
+      "counter_phrase": "この契約の実質年率、総返済額、およびリボ払いが自動設定されていないか確認したいです。",
+      "counter_phrase_english": "I would like to confirm the effective annual interest rate, total repayment amount, and that revolving payments are not automatically enabled on this contract."
+    }
+  ],
+  "sections": {
+    "national_framework": "Borrowing in Japan works very differently depending on loan category, collateral, and residency status—and mixing up loan types can easily cost millions of yen in extra interest. Five core frameworks govern personal and business borrowing: (1) Housing Loans (Jutaku Ron): Most Japanese megabanks (MUFG, Mizuho), regional banks (such as Bank of Yokohama), and the government-backed Flat 35 (Japan Housing Finance Agency) strictly require Permanent Residency (or Special PR) for foreign nationals—for Flat 35, even a Japanese spouse does not waive the PR requirement for a non-PR main borrower, and loans above 90% Loan-to-Value (LTV) carry a higher fixed rate than 90%-or-under loans. Verified non-PR pathways exist at SMBC Trust Bank PRESTIA (accepts valid non-short-term residency visas with full English consultation and English reference translations, though binding contracts are Japanese, official non-Japanese guidelines cite over ¥10 million annual income, and LTV/down payment depends on individual screening), Tokyo Star Bank (dedicated non-PR Star Mortgage requiring ¥4 million+ income—or ¥3 million+ under age 40 with qualifying collateral—and full Japanese comprehension), SBI Shinsei Bank (accepts non-PR borrowers ONLY when a Japanese or PR spouse joins as joint guarantor), and SMBC (case-by-case review if the applicant independently understands Japanese contracts); (2) Solar, Exterior & Reform Loans: Bundling solar panels, batteries, or exterior work (Gaiko) into your initial home purchase or build mortgage—by including them in the pre-closing estimate—secures low mortgage rates rather than higher unsecured reform rates. For existing homeowners, JHF's Green Reform Loan offers up to ¥10 million fixed-rate, zero-fee, unsecured financing for energy upgrades, but solar systems (1kW+, primarily self-consumption) CANNOT be financed standalone and must be paired with qualifying insulation or energy-saving work. Major bank reform loans (such as MUFG and Bank of Yokohama) typically require PR and pre-work quotes, while contractor-arranged shinpan solar loans carry higher rates; (3) Car Loans (Bank My Car vs. Dealer & Zan-kure): Bank My Car loans (from megabanks or regional banks) generally offer lower rates, sit outside the Money Lending Business Act's 1/3 income cap, and put legal vehicle title immediately in your name—though many require PR and Japanese fluency. Dealer loans and Residual-Value Balloon Loans (Zan-kure) are easier for work-visa holders to obtain, but carry Retention of Title (Shoyuken Ryuho—the dealer/lender owns the car until full payoff, blocking resale) and Zan-kure charges interest on the ENTIRE price including the deferred balloon payment while penalizing excess mileage or dents; (4) Education & Startup Loans via Japan Finance Corporation (JFC): JFC's National Education Loan (up to ¥3.5M per child, or ¥4.5M for overseas study/living away from home, subject to household income caps) and New Startup Support Loan (up to ¥72M total, ¥48M working capital, with unsecured/guarantor-waiver paths) have no blanket nationality ban, provided you hold a valid business-permitting or stable long-term visa and prove repayment capacity within your residency horizon; and (5) Statutory Interest Caps & Revolving Credit (Ribo-barai): Under the Interest Rate Restriction Act, maximum legal interest is 20% under ¥100,000, 18% from ¥100,000 to ¥999,999, and 15% at ¥1 million+, while the Money Lending Business Act caps consumer-finance and card cash advances at one-third of annual income (housing and auto loans are excluded). Credit card revolving payment (Ribo-barai) typically charges 15%–18% APR while masking debt behind tiny fixed monthly payments.",
+    "local_lookup_playbook": "Always request an official written Product Summary (Shohin Gaiyo Setsumeisho) showing the exact Effective Annual Percentage Rate (Jisshitsu Nenritsu), origination or guarantee fees, title ownership, and prepayment penalties before signing any loan in Kanto. If buying or building a house in Tokyo, Kanagawa, Saitama, or Chiba, run mortgage pre-screening BEFORE taking out any car, solar, or credit-card installment loan—existing monthly repayments directly cut your maximum mortgage approval. For questionable dealer, solar, or revolving-credit pitches, call the National Consumer Affairs Center hotline at 188.",
+    "worked_examples": [
+      {
+        "municipality": "Tokyo Non-PR Couple Comparing PRESTIA, SBI Shinsei & Tokyo Star Bank",
+        "details": "A foreign engineer on a 5-year work visa living in Setagaya-ku married to a Japanese citizen compares non-PR mortgage routes before putting an offer on a home. Because Flat 35 strictly requires PR for a foreign main borrower, they compare SBI Shinsei Bank (eligible with their Japanese spouse as joint guarantor), Tokyo Star Bank's non-PR Star Mortgage (eligible if they handle contracts in Japanese), and SMBC Trust Bank PRESTIA (full English consultation if meeting PRESTIA's ¥10M+ income and collateral screening). They also bundle exterior fencing and solar quotes into the initial mortgage application instead of taking a separate higher-rate reform loan."
+      },
+      {
+        "municipality": "Yokohama Driver Comparing a Bank My Car Loan vs. Dealer Zan-kure",
+        "details": "A Permanent Resident in Yokohama-shi buying a ¥3.5 million car is quoted a 5-year dealer residual-value loan (Zan-kure) at 5.9% APR with a 1,000 km/month mileage cap and dealer title retention. Before signing, they get pre-approved for a bank My Car loan at a much lower variable rate—saving hundreds of thousands of yen in total interest, keeping legal title in their own name from Day 1, and avoiding end-of-term mileage or scratch surcharges."
+      }
+    ],
+    "common_traps": [
+      "Assuming a Japanese spouse waives Flat 35's Permanent Residency rule: JHF's Flat 35 strictly requires Permanent Residency (or Special PR) for foreign borrowers—applying without PR can trigger immediate full loan recall if discovered later.",
+      "Taking a car, solar, or phone installment loan before mortgage closing: Every active monthly loan or installment payment lowers your mortgage debt-to-income ratio (Hensai Futan Ritsu) and can cause final mortgage screening to fail right before closing.",
+      "Signing a separate solar or exterior loan after paying your builder: Major banks and JHF reform loans do not finance work already paid for, and standalone shinpan solar loans cost far more than bundling solar and exterior work into your initial home mortgage.",
+      "Falling for low monthly payments on dealer Zan-kure car loans: Residual-value balloon loans charge interest on the entire car price (including the huge final balloon), lock legal vehicle title in the dealer's name (Shoyuken Ryuho), and penalize excess mileage or scratches.",
+      "Leaving credit card Auto-Ribo (revolving payment) turned on: Revolving credit quietly compounds at 15%–18% APR while showing tiny monthly bills—always confirm your card is set to lump-sum payment (Ikkatsu-barai) and verify the exact APR before signing any personal loan."
+    ],
+    "body_markdown": "### Borrowing in Japan Smart Comparison Checklist\n- **Match your visa status to lender rules first**: Check whether you need a non-PR pathway (PRESTIA, Tokyo Star Bank, SBI Shinsei with Japanese/PR spouse guarantor, or SMBC case-by-case) before paying real estate deposits.\n- **Bundle exterior and solar into your primary mortgage**: Include fencing, carport, and solar/battery estimates before mortgage pre-screening so you pay mortgage rates instead of unsecured reform rates.\n- **Compare effective APR and total interest—never just monthly payments**: Ask every bank, dealer, or contractor for the Jisshitsu Nenritsu (effective APR), total repayment amount, and all upfront guarantee or handling fees.\n- **Check title ownership before financing a car**: Confirm whether the lender places Retention of Title (Shoyuken Ryuho) on the vehicle registration and whether a bank My Car loan beats dealer or Zan-kure terms.\n- **Audit every credit card for hidden revolving settings**: Log into your card apps and turn off Auto-Ribo so routine purchases never roll into 15%–18% APR revolving debt."
+  },
+  "citations": [
+    {
+      "url": "https://www.jhf.go.jp/loan/yushi/info/flat35/",
+      "title": "Japan Housing Finance Agency (JHF): Flat 35 Fixed-Rate Mortgage Eligibility, PR Rules & LTV Tiers",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.jhf.go.jp/loan/yushi/info/green/",
+      "title": "Japan Housing Finance Agency (JHF): Green Reform Loan for Energy-Saving & Paired Solar Upgrades",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.jfc.go.jp/n/finance/search/01_sinkikaigyou_m.html",
+      "title": "Japan Finance Corporation (JFC): New Startup Support Financing Program",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.jfc.go.jp/n/finance/search/ippan.html",
+      "title": "Japan Finance Corporation (JFC): National Education Loan (Up to ¥3.5M–¥4.5M per Child)",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.fsa.go.jp/policy/kashikin/kihon.html",
+      "title": "Financial Services Agency (FSA): Money Lending Business Act, 1/3 Income Cap & Interest Rate Limits",
+      "authority_type": "national_gov",
+      "language": "ja"
+    }
+  ],
+  "last_verified_at": "2026-12-10"
+}

@@ -1,0 +1,30 @@
+name: Bug, Dead Link, or Rule Correction
+description: Report a bug, dead citation URL, outdated Japanese rule, or UI/CLI defect.
+title: "[Bug/Correction]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Privacy reminder:** Never include personal data or My Number (`個人番号`) in bug reports.
+  - type: input
+    id: target
+    attributes:
+      label: Affected Page, Guide Slug, or CLI Command
+      placeholder: "e.g. /tools/loan-finder or guides/housing/solar-panels-subsidies-kanto.json"
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What is wrong or outdated?
+      description: Include the broken URL, incorrect rule, or steps to reproduce.
+    validations:
+      required: true
+  - type: textarea
+    id: official_source
+    attributes:
+      label: Official Source Confirming the Correction (if applicable)
+      placeholder: "https://www. ... .go.jp/..."
+    validations:
+      required: false

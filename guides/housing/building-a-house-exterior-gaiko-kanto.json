@@ -1,0 +1,113 @@
+{
+  "slug": "building-a-house-exterior-gaiko-kanto",
+  "title": "Building a Custom House (Chumon Jutaku) & Exterior Work (Gaiko) in Kanto",
+  "summary": "Plain-English guide to custom home builds, split-draw mortgages, hiring independent exterior (gaiko) contractors, the ¥5 million Construction Business License law, direct-purchase rules, and protecting house warranties.",
+  "category": "housing",
+  "region": "kanto",
+  "scope": {
+    "country": "JP",
+    "regions": ["kanto"],
+    "prefectures": ["tokyo", "kanagawa", "saitama", "chiba"],
+    "municipalities": ["tokyo-metro", "yokohama-shi", "saitama-shi"],
+    "resident_types": ["long_term_resident", "permanent_resident", "work_visa", "spouse_visa"],
+    "life_stages": ["year_2_to_20", "homeowner"]
+  },
+  "topics": ["building-house", "chumon-jutaku", "exterior", "gaiko", "contractor", "construction-license", "seishushikyu", "housing"],
+  "japanese_terms": [
+    {
+      "kanji": "注文住宅・外構工事",
+      "reading": "ちゅうもんじゅうたく・がいこうこうじ",
+      "romaji": "chumon jutaku / gaiko koji",
+      "english": "Custom house and exterior landscaping work",
+      "search_query": "注文住宅 外構工事 分離発注 注意点 住宅ローン",
+      "counter_phrase": "外構工事を別業者に分離発注する場合、建物保証や住宅ローンへの影響を確認したいです。",
+      "counter_phrase_english": "If I contract the exterior work separately with another company, I would like to confirm how it affects the building warranty and my mortgage."
+    },
+    {
+      "kanji": "建設業許可番号（500万円以上）",
+      "reading": "けんせつぎょうきょかばんごう",
+      "romaji": "kensetsugyo kyoka bango",
+      "english": "Construction business license number (for work ¥5M+)",
+      "search_query": "国土交通省 建設業許可 500万円以上 分割契約 違法",
+      "counter_phrase": "税込500万円以上の工事のため、契約法人の建設業許可番号をご提示いただけますか。",
+      "counter_phrase_english": "Since this construction project is ¥5 million or more including tax, could you please provide the contracting company's construction business license number?"
+    },
+    {
+      "kanji": "施主支給",
+      "reading": "せしゅしきゅう",
+      "romaji": "seishushikyu",
+      "english": "Owner-supplied fixtures and building materials",
+      "search_query": "注文住宅 施主支給 住宅ローン 対象 保証",
+      "counter_phrase": "キッチンや設備を施主支給にする場合、住宅ローンの対象になるか確認したいです。",
+      "counter_phrase_english": "If I supply the kitchen or fixtures myself, I would like to check whether they are still eligible to be covered by the mortgage."
+    },
+    {
+      "kanji": "先行配管・下地補強",
+      "reading": "せんこうはいかん・したじほきょう",
+      "romaji": "senko haikan / shitaji hokyo",
+      "english": "Pre-piping and wall backing reinforcement",
+      "search_query": "新築 太陽光 蓄電池 先行配管 下地補強 200V",
+      "counter_phrase": "将来の太陽光・蓄電池や外構向けに、着工前に先行配管と下地補強・200V回路を入れておきたいです。",
+      "counter_phrase_english": "Before construction starts, I would like to include pre-piping, wall reinforcement, and a 200V circuit for future solar panels, a home battery, and exterior work."
+    },
+    {
+      "kanji": "分割融資・つなぎ融資",
+      "reading": "ぶんかつゆうし・つなぎゆうし",
+      "romaji": "bunkatsu yushi / tsunagi yushi",
+      "english": "Split-draw mortgage and bridge loan",
+      "search_query": "注文住宅 分割融資 つなぎ融資 着工金 中間金",
+      "counter_phrase": "着工金・中間金・残金の分割融資スケジュールと他行ローンの影響を確認したいです。",
+      "counter_phrase_english": "I would like to confirm the split-draw disbursement schedule for the start, interim, and final payments, as well as any impact from other bank loans."
+    }
+  ],
+  "sections": {
+    "national_framework": "Custom home construction (chumon jutaku) and exterior site work (gaiko: fences, driveways, carports, concrete slabs, retaining walls, gates, and terraces) are regulated under Japan's Construction Business Act (Kensetsugyo-ho), overseen by the Ministry of Land, Infrastructure, Transport and Tourism (MLIT). Under this law, any specialty construction or exterior contract worth ¥5 million or more (including consumption tax) legally requires the contracting company to hold a valid Construction Business License (Kensetsugyo Kyoka). Intentionally splitting one job into two smaller contracts below ¥5 million (bunkatsu keiyaku) to dodge licensing is illegal because related contracts are counted together. Anyone can verify a contractor's license for free on MLIT's national ETSURAN2 registry. Custom builds also involve staged progress payments—land settlement, groundbreaking (chakkokin), framing/roofing (chukankin), and final handover (zankin)—funded through split mortgage draws (bunkatsu yushi) or bridge loans (tsunagi yushi), backed by a mandatory 10-year structural and waterproofing warranty under the Housing Quality Assurance Act.",
+    "local_lookup_playbook": "You do not need to hunt through government databases from scratch—for any exterior or renovation quote totaling ¥5 million or more, simply ask the contractor to print their Construction Business License number (Kensetsugyo Kyoka Bango) on the written estimate. If anything looks questionable, you can double-check their company name in one tap on MLIT's free ETSURAN2 license registry (etsuran2.mlit.go.jp/TAKKEN/) to confirm an active license for the right trade (earthwork/civil, landscaping, or general building). Also search \"[市区町村名] 建築確認申請 景観条例 緑化\" to check municipal height, setback, and greening rules—especially strict in Kanto areas like Kamakura, Yokohama, and Setagaya—that govern fences, carports, and retaining walls.",
+    "worked_examples": [
+      {
+        "municipality": "Tokyo / Kanagawa Custom Build With an Independent Exterior Contractor",
+        "details": "Homeowners frequently request independent exterior (gaiko) quotes to avoid a home builder's 15% to 30% coordination markup. Before signing an external contract: (1) share the exterior drawings with your main home builder so they can verify clearance around foundation vents (kiso pakkin), water-shedding flashing (mizukiri), buried sewer and stormwater lids (osui-masu / usui-masu), and waterproofing or termite warranties; (2) verify the exterior firm's MLIT license if the tax-included total is ¥5 million or more; and (3) require itemized quantities (square meters and manufacturer model numbers) instead of vague lump-sum (isshiki) estimates."
+      },
+      {
+        "municipality": "Coordinating Direct Purchases (Seishushikyu) & Future Solar With Your Mortgage Bank",
+        "details": "If you buy specialty fixtures such as a kitchen or appliances directly to save on builder markups, ask your mortgage bank in writing whether those separate invoices can be included in the housing loan or must be paid in cash. Likewise, before opening any separate unsecured renovation or solar loan while a split-draw construction mortgage is still active, obtain written confirmation from your mortgage bank that another loan will not trigger a re-check before your remaining construction draws pay out."
+      }
+    ],
+    "common_traps": [
+      "Commission-driven contractor matching portals: Japanese multi-quote websites (ikkatsu mitsumori) advertise free screening, but they collect referral commissions (often 5% to 15% or per-lead fees) from participating builders. Portal screening does not guarantee a company holds an MLIT Construction Business License for jobs of ¥5 million or more, nor does it check unfair contract terms—always verify the actual contracting company yourself and never sign on the spot.",
+      "Unlicensed contractors & illegal contract splitting: Signing a tax-included exterior contract of ¥5 million or more with an unlicensed company—or agreeing to split one project into two smaller 'Phase 1 and Phase 2' contracts below ¥5 million—violates the Construction Business Act and leaves you with weak regulatory protection.",
+      "Heavy upfront payment schedules: Paying 50% upfront months before work starts—or paying over 80% before completion with less than 10% held back—puts your money at serious risk if the contractor delays or goes bankrupt. Keep a substantial final payment tied to a joint completion walkthrough (kanryo tachiai).",
+      "Vague lump-sum quotes & unfair back-of-contract clauses: Watch out for estimates that label every line '1 lump sum' (isshiki) with no square-meter measurements or product model numbers, and check the back of the contract for clauses that waive completion inspections, exclude concrete cracks up to 10 millimeters from warranty, or impose flat 20% to 50% cancellation penalties.",
+      "Accidentally voiding house-builder warranties: Building a raised patio or tile terrace (such as 60 centimeters above ground level) flush against exterior siding without your main builder's written sign-off can block foundation vents and void waterproofing and termite (shiroari) warranties.",
+      "Forgetting pre-construction rough-ins (senko haikan): Skipping empty conduits for future solar panels or batteries, wall reinforcement (shitaji hokyo), outdoor 200-volt circuits, and yard water or drain lines during design leads to expensive exposed pipes or wall cuts after move-in."
+    ],
+    "body_markdown": "### Pre-Signing Checklist for House Builds & Exterior Work\n- **Verify the license for ¥5 million+ jobs**: Look up the exact contracting company name on MLIT's ETSURAN2 registry before signing. Walk away if a contractor suggests splitting one job into two smaller contracts.\n- **Demand itemized specs**: Require square-meter areas (`㎡`), concrete thickness, manufacturer model numbers (`品番`), and unit prices instead of `一式` (lump-sum) lines.\n- **Read the back of the contract (`裏面条項`)**: Never sign under sales pressure. Reject terms that skip final walkthroughs (`完了立ち合いなし`), ignore wide concrete cracks, or charge steep flat cancellation fees before work starts.\n- **Protect your milestone cash flow**: Avoid paying 50% or more months ahead of groundbreaking; keep a meaningful completion payment (`完了金`, ideally 30% or more) due only after you inspect the finished work.\n- **Check builder and bank impacts**: Share exterior drawings with your main house builder to protect foundation and termite warranties, and confirm direct purchases (`施主支給`) or extra loans with your mortgage bank in writing."
+  },
+  "citations": [
+    {
+      "url": "https://www.mlit.go.jp/totikensangyo/const/1_6_bt_000080.html",
+      "title": "MLIT: Construction Business License Overview & ¥5 Million Threshold",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://etsuran2.mlit.go.jp/TAKKEN/",
+      "title": "MLIT ETSURAN2: Official National Registry of Licensed Construction & Real Estate Firms",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.mlit.go.jp/jutakukentiku/house/jutakukentiku_house_tk4_000016.html",
+      "title": "MLIT: Housing Quality Assurance Act & 10-Year Defect Warranty System",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.caa.go.jp/policies/policy/consumer_system/consumer_contract_act/",
+      "title": "Consumer Affairs Agency (CAA): Consumer Contract Act (Unfair Clauses & Cancellation Rights)",
+      "authority_type": "national_gov",
+      "language": "ja"
+    }
+  ],
+  "last_verified_at": "2026-12-10"
+}

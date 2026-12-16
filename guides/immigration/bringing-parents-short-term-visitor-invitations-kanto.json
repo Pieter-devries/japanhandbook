@@ -1,0 +1,132 @@
+{
+  "slug": "bringing-parents-short-term-visitor-invitations-kanto",
+  "title": "Bringing Parents & Relatives to Japan: Visitor Invitations & Elderly-Parent Rules",
+  "summary": "How Kanto residents invite parents or relatives for up to 90 days—distinguishing visa-exempt and visa-required nationalities, preparing MOFA invitation and guarantee packets, and understanding Japan's strict Designated Activities rules for elderly parents.",
+  "category": "immigration",
+  "region": "kanto",
+  "scope": {
+    "country": "JP",
+    "regions": [
+      "kanto"
+    ],
+    "prefectures": [
+      "tokyo",
+      "kanagawa",
+      "saitama",
+      "chiba"
+    ],
+    "municipalities": [
+      "minato-ku",
+      "setagaya-ku",
+      "yokohama-shi",
+      "saitama-shi"
+    ],
+    "resident_types": [
+      "work_visa",
+      "permanent_resident",
+      "hsp_visa",
+      "spouse_visa",
+      "student_visa"
+    ],
+    "life_stages": [
+      "arrival",
+      "year_2_to_20",
+      "family",
+      "expecting_parents"
+    ]
+  },
+  "topics": [
+    "short-term-visa",
+    "inviting-parents",
+    "visiting-relatives",
+    "designated-activities",
+    "immigration",
+    "family"
+  ],
+  "japanese_terms": [
+    {
+      "kanji": "短期滞在（親族訪問）",
+      "reading": "たんきたいざい（しんぞくほうもん）",
+      "romaji": "tanki taizai (shinzoku homon)",
+      "english": "Short-term stay visa (visiting relatives)",
+      "search_query": "外務省 短期滞在ビザ 親族訪問 必要書類",
+      "counter_phrase": "海外の両親を親族訪問の短期滞在ビザで招へいしたいです。",
+      "counter_phrase_english": "I would like to invite my parents from abroad on a short-term stay visa for visiting relatives."
+    },
+    {
+      "kanji": "招へい理由書",
+      "reading": "しょうへいりゆうしょ",
+      "romaji": "shohei riyusho",
+      "english": "Letter of reason for invitation",
+      "search_query": "外務省 招へい理由書 記入例 親族訪問",
+      "counter_phrase": "招へい理由書に添付する住民票を発行してください。",
+      "counter_phrase_english": "Please issue a certificate of residence to attach to my letter of invitation."
+    },
+    {
+      "kanji": "身元保証書",
+      "reading": "みもとほしょうしょ",
+      "romaji": "mimoto hoshosho",
+      "english": "Letter of financial guarantee",
+      "search_query": "外務省 短期滞在 身元保証書 課税証明書",
+      "counter_phrase": "身元保証人として提出する課税証明書と納税証明書をお願いします。",
+      "counter_phrase_english": "Please issue a taxation certificate and tax payment certificate to submit as a financial guarantor."
+    },
+    {
+      "kanji": "特定活動（老親扶養）",
+      "reading": "とくていかつどう（ろうしんふよう）",
+      "romaji": "tokutei katsudo (roshin fuyo)",
+      "english": "Designated Activities visa (elderly parent care)",
+      "search_query": "出入国在留管理庁 特定活動 老親扶養 要件",
+      "counter_phrase": "高齢の親を日本で扶養するための特定活動（告示外）の相談をしたいです。",
+      "counter_phrase_english": "I would like advice on the non-designated Designated Activities status for supporting an elderly parent in Japan."
+    }
+  ],
+  "sections": {
+    "national_framework": "Parents and relatives visiting from countries on the Ministry of Foreign Affairs (MOFA) visa-exemption list can generally enter Japan for up to 90 days (or the period listed for their nationality) with just a valid passport and return ticket. Parents from visa-required countries must apply for a Short-Term Stay (Visiting Relatives) visa at the Japanese embassy or consulate in their home country, backed by an invitation packet you prepare in Japan: MOFA's Letter of Invitation (shohei riyusho), Day-by-Day Schedule of Stay, Letter of Guarantee (mimoto hoshosho), your municipal Resident Certificate (juminhyo) and Residence Card copy, income and tax certificates (kazei shomeisho) or bank balance proof, and documents proving your family relationship. For long-term stays, Japan has NO general parent visa—parents cannot be sponsored as ordinary Dependents. Two narrow exceptions exist: (1) Highly Skilled Professional (HSP) visa holders with household income of at least ¥8 million who are pregnant or raising a child under age 7 may sponsor a parent to help with childcare; and (2) under discretionary humanitarian Designated Activities (commonly called roshin fuyo), Immigration occasionally approves a single elderly parent (typically aged 70 or older) who has no spouse or other children able to care for them in their home country, provided the child in Japan can fully support them financially.",
+    "local_lookup_playbook": "First check MOFA's official Visa Exemption list to confirm whether your parent's nationality needs a pre-arranged visa, then check the specific Japanese embassy website in your parent's home country because required attachments (such as original mailed signatures versus PDFs or local accredited agencies) vary by country. In Kanto, pick up your full household Resident Certificate (juminhyo) and municipal income/tax certificate (kazei shomeisho) at your city or ward office—or at a convenience store using your IC ID card—before mailing or sending your invitation packet.",
+    "worked_examples": [
+      {
+        "municipality": "Tokyo (Minato-ku / Setagaya-ku Residents Inviting Parents for Childbirth)",
+        "details": "When inviting parents from a visa-required country to help after a baby's birth, include a copy of your Maternal and Child Health Handbook (Boshi Techo) or hospital due-date certificate inside the MOFA invitation packet to make the purpose of the 90-day visit crystal clear. Buy comprehensive private international travel health insurance covering your parents for the entire stay, because Short-Term Stay visitors cannot join Japanese National Health Insurance."
+      },
+      {
+        "municipality": "Yokohama-shi (Kanagawa) & Saitama-shi (Saitama)",
+        "details": "Residents exploring the humanitarian elderly-parent Designated Activities route (roshin fuyo) should know that it cannot be filed directly from abroad as a standard Certificate of Eligibility—consult an accredited immigration specialist or the Shinagawa / Yokohama Immigration information desk first to verify whether your parent meets the strict age, sole-caregiver, and financial-support criteria."
+      }
+    ],
+    "common_traps": [
+      "Assuming you can easily extend a 90-day visitor stay or keep doing border runs: Short-Term Stay visas are almost never extended except for documented medical emergencies or childbirth recovery, and repeated 90-day entries totaling over 180 days in a year can lead to entry refusal at Haneda or Narita.",
+      "Sending parents without private medical travel insurance: Short-Term Stay visitors are excluded from Japan's public health insurance, so a single emergency hospitalization in Tokyo can easily exceed ¥1 million to ¥3 million out of pocket.",
+      "Thinking you can sponsor parents on a regular Dependent visa: Japan's Dependent (kazoku taizai) visa covers only spouses and children—never parents or siblings—so long-term parent stays are limited to the strict HSP childcare route or rare humanitarian elderly-parent exceptions.",
+      "Using outdated or incomplete financial proof in the MOFA packet: Japanese embassies look for recent municipal tax certificates (kazei shomeisho) and bank balance certificates showing realistic funds to cover airfare, lodging, and daily living expenses for the entire visit."
+    ],
+    "body_markdown": "### Checklist for Inviting Parents or Relatives to Kanto\n1. **Check visa requirements first**: Verify your parent's nationality on MOFA's official Short-Term Stay Visa Exemption list and check the exact rules of the Japanese embassy in their country.\n2. **Gather your Kanto municipal documents**: Obtain a recent household Resident Certificate (juminhyo), municipal income and tax certificate (kazei shomeisho), copy of your Residence Card (front and back), and employment or bank balance certificate.\n3. **Complete the official MOFA forms**: Fill out the Letter of Invitation (shohei riyusho), Letter of Guarantee (mimoto hoshosho), and a realistic Day-by-Day Schedule of Stay, attaching birth or marriage certificates that prove your family link.\n4. **Arrange travel health insurance before departure**: Purchase private travel medical insurance covering emergency care and hospitalization for the full duration of the visit.\n5. **Planning a stay longer than 90 days**: Check if you qualify for the HSP childcare parent-sponsorship rule (household income ¥8 million+ with a child under 7) or seek formal guidance from Immigration before relying on the strict humanitarian elderly-parent pathway."
+  },
+  "citations": [
+    {
+      "url": "https://www.mofa.go.jp/j_info/visit/visa/short/novisa.html",
+      "title": "Ministry of Foreign Affairs (MOFA): Exemption of Visa (Short-Term Stay)",
+      "authority_type": "national_gov",
+      "language": "en"
+    },
+    {
+      "url": "https://www.mofa.go.jp/j_info/visit/visa/index.html",
+      "title": "Ministry of Foreign Affairs (MOFA): Visa Application & Visiting Relatives Portal",
+      "authority_type": "national_gov",
+      "language": "en"
+    },
+    {
+      "url": "https://www.mofa.go.jp/j_info/visit/visa/short/other_visa.html",
+      "title": "Ministry of Foreign Affairs (MOFA): Short-Term Stay Visa Application Documents & Letter of Invitation",
+      "authority_type": "national_gov",
+      "language": "en"
+    },
+    {
+      "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities.html",
+      "title": "Immigration Services Agency: Designated Activities Status Overview",
+      "authority_type": "national_gov",
+      "language": "ja"
+    }
+  ],
+  "last_verified_at": "2026-12-10"
+}

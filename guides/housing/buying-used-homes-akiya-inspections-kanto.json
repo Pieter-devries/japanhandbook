@@ -1,0 +1,146 @@
+{
+  "slug": "buying-used-homes-akiya-inspections-kanto",
+  "title": "Buying Used Homes & Akiya in Kanto: Inspections, 1981 Seismic Rules & Checks",
+  "summary": "How to hire a licensed home inspector before buying an older house or vacant home (Akiya) in Kanto, check June 1981 earthquake standards, verify termite and asbestos risks, and use municipal Akiya Banks safely.",
+  "category": "housing",
+  "region": "kanto",
+  "scope": {
+    "country": "JP",
+    "regions": [
+      "kanto"
+    ],
+    "prefectures": [
+      "tokyo",
+      "kanagawa",
+      "saitama",
+      "chiba"
+    ],
+    "municipalities": [
+      "tokyo-metro",
+      "yokohama-shi",
+      "saitama-shi",
+      "chiba-shi"
+    ],
+    "resident_types": [
+      "long_term_resident",
+      "permanent_resident",
+      "work_visa",
+      "spouse_visa"
+    ],
+    "life_stages": [
+      "year_2_to_20",
+      "homeowner"
+    ]
+  },
+  "topics": [
+    "used-homes",
+    "akiya",
+    "home-inspection",
+    "seismic-standards",
+    "termites",
+    "asbestos",
+    "housing"
+  ],
+  "japanese_terms": [
+    {
+      "kanji": "建物状況調査（インスペクション）",
+      "reading": "たてものじょうきょうちょうさ（いんすぺくしょん）",
+      "romaji": "tatemono jokyo chosa (inspection)",
+      "english": "Official pre-purchase home inspection",
+      "search_query": "国土交通省 建物状況調査 既存住宅状況調査技術者",
+      "counter_phrase": "売買契約の前に、既存住宅状況調査技術者による建物状況調査（インスペクション）を実施したいです。",
+      "counter_phrase_english": "Before signing the purchase contract, I would like to have an official home inspection performed by a certified existing-home inspector."
+    },
+    {
+      "kanji": "新耐震基準・旧耐震基準",
+      "reading": "しんたいしんきじゅん・きゅうたいしんきじゅん",
+      "romaji": "shin-taishin kijun / kyu-taishin kijun",
+      "english": "New vs. old earthquake resistance standards",
+      "search_query": "国土交通省 新耐震基準 昭和56年6月1日 建築確認",
+      "counter_phrase": "この物件の建築確認済証の日付が1981年6月1日以降の新耐震基準か確認させてください。",
+      "counter_phrase_english": "Please let me verify whether this property's building confirmation certificate is dated on or after June 1, 1981 under the new seismic standards."
+    },
+    {
+      "kanji": "既存住宅売買瑕疵保険",
+      "reading": "きそんじゅうたくばいばいかしほけん",
+      "romaji": "kison jutaku baibai kashi hoken",
+      "english": "Existing-home latent defect insurance",
+      "search_query": "国土交通省 既存住宅売買瑕疵保険 安心R住宅",
+      "counter_phrase": "既存住宅売買瑕疵保険に加入できる状態かどうか、検査条件を確認したいです。",
+      "counter_phrase_english": "I would like to check the inspection requirements to see whether this property qualifies for existing-home defect insurance."
+    },
+    {
+      "kanji": "空き家バンク",
+      "reading": "あきやばんく",
+      "romaji": "akiya bank",
+      "english": "Municipal vacant-house (akiya) registry",
+      "search_query": "国土交通省 空き家対策 自治体 空き家バンク 補助金",
+      "counter_phrase": "自治体の空き家バンク登録物件に対する改修補助金や耐震診断助成の対象か教えてください。",
+      "counter_phrase_english": "Please tell me whether properties listed on the municipality's vacant-house bank qualify for renovation subsidies or seismic assessment grants."
+    },
+    {
+      "kanji": "石綿（アスベスト）事前調査",
+      "reading": "いしわた（あすべすと）じぜんちょうさ",
+      "romaji": "ishiwata (asbestos) jizen chosa",
+      "english": "Pre-renovation or pre-demolition asbestos survey",
+      "search_query": "環境省 石綿 アスベスト 事前調査 解体 リフォーム",
+      "counter_phrase": "リフォームや解体を行う場合、アスベスト含有建材の事前調査と撤去費用の見込みを確認したいです。",
+      "counter_phrase_english": "If I renovate or demolish the building, I would like to confirm the required asbestos survey and estimated removal costs."
+    }
+  ],
+  "sections": {
+    "national_framework": "Under Japan's Real Estate Brokerage Act overseen by the Ministry of Land, Infrastructure, Transport and Tourism (MLIT), brokers must ask buyers and sellers whether they want a professional Building Condition Survey (Tatemono Jokyo Chosa, commonly called a home inspection) and explain any inspection results from the past year during the mandatory Important Matters Explanation before contract signing. Only licensed architects who completed a government-registered course (Kison Jutaku Jokyo Chosa Gijutsusha) can issue an official inspection report covering structural elements and water intrusion. The single biggest structural dividing line for older homes is June 1, 1981: buildings whose building confirmation permit (Kenchiku Kakunin) was issued on or after that date follow New Earthquake Standards (Shin-Taishin), while older homes follow Old Standards (Kyu-Taishin) and often fail mortgage or housing-loan tax credit checks unless they receive a seismic retrofit certificate. MLIT also runs the Anshin R Jutaku quality label for pre-inspected, Shin-Taishin-compliant used homes. Under the Air Pollution Control Act overseen by the Ministry of the Environment, any renovation or demolition of older homes—especially those built before September 2006—requires a qualified pre-work asbestos survey, with mandatory electronic reporting for demolitions of 80 square meters or more or renovations costing ¥1 million or more.",
+    "local_lookup_playbook": "Before signing a purchase agreement on a used house or suburban Akiya, check three official items in order. First, ask the broker for the original Building Confirmation Certificate (Kenchiku Kakuninshosho) and Final Inspection Certificate (Kensa Zumisho)—not just the tax roll completion date—to confirm June 1, 1981 Shin-Taishin status. Second, search \"[市区町村名] 空き家バンク 補助金\" or \"[市区町村名] 耐震診断 助成\" (for example, Tokyo Metropolitan Government's Akiya support programs or suburban Kanagawa, Saitama, and Chiba city Akiya Banks) to check free or subsidized earthquake diagnostics and renovation grants. Third, hire an independent licensed inspector (not only the seller's broker) to check under the floor and inside the attic for termite damage (Shiroari), foundation cracks, and roof leaks.",
+    "worked_examples": [
+      {
+        "municipality": "Tokyo Metropolis & Western Tokyo Suburban Cities (Ome, Hachioji, Machida)",
+        "details": "Tokyo Metropolitan Government's Bureau of Housing Policy promotes vacant-home inspections and renovation support, while outer wards and western Tama municipalities offer subsidies for pre-1981 earthquake diagnostics (Taishin Shindan) and seismic retrofitting. Always verify whether an older hillside house has a valid Final Inspection Certificate (Kensa Zumisho); missing certificates can block conventional mortgages."
+      },
+      {
+        "municipality": "Kanagawa (Miura, Odawara), Chiba (Boso) & Saitama Rural Akiya Banks",
+        "details": "Municipal Akiya Banks in outer Kanto list low-priced vacant homes—sometimes under ¥5 million—and occasionally pair them with move-in renovation grants. However, municipal listings are informational portals rather than quality guarantees: buyers must still pay for independent inspections, termite checks, septic tank (Jokaso) repairs, and road-frontage checks before closing."
+      }
+    ],
+    "common_traps": [
+      "Checking the completion date instead of the building permit date: A house finished in late 1981 or early 1982 may still have been approved under pre-June 1981 Old Earthquake Standards (Kyu-Taishin), affecting both seismic safety and mortgage tax credit eligibility.",
+      "Assuming a standard inspection covers termites and hidden walls: A basic MLIT visual inspection checks visible structural tilt, foundation cracks, and roof leaks without opening walls. Add an under-floor crawlspace check, attic check, and dedicated termite inspection for wooden houses.",
+      "Ignoring asbestos survey rules before renovating a pre-2006 house: Slate roofs, exterior siding, vinyl floor tiles, and kitchen panels in older homes frequently contain asbestos. Professional testing and compliant disposal can add hundreds of thousands of yen to renovation or demolition budgets.",
+      "Buying a cheap Akiya sold 'as-is' without defect protection: Many bargain vacant homes exclude seller defect liability (Keiyaku Futekigo Sekinin Menseki) and lack a Final Inspection Certificate, leaving buyers with unfinanceable repairs or non-rebuildable land.",
+      "Skipping used-home defect insurance (Kashi Hoken): If a used home passes an inspection for Existing Home Defect Insurance before closing, it can protect you against major structural or rain-leak defects for 1 to 5 years and can unlock mortgage tax credits on older homes."
+    ],
+    "body_markdown": "### Used Home & Akiya Pre-Purchase Checklist\n1. **Verify the building permit date**: Confirm the Building Confirmation Certificate date is June 1, 1981 or later (New Earthquake Standards) and ask whether a Final Inspection Certificate exists.\n2. **Hire an independent licensed inspector**: Book a government-registered home inspector before signing the sales contract, and add attic and under-floor checks for wood rot, dampness, and termites.\n3. **Check asbestos and major systems**: For pre-2006 homes, budget for legally required asbestos pre-surveys before any remodel, and inspect the roof, plumbing pipes, hot-water heater, and septic tank (if outside city sewer lines).\n4. **Ask about defect insurance and Anshin R status**: Check if the home qualifies for Existing Home Defect Insurance (Kison Jutaku Baibai Kashi Hoken) or carries MLIT's Anshin R Jutaku label.\n5. **Confirm municipal subsidies before starting work**: Apply for city seismic-diagnostic, retrofit, or Akiya renovation subsidies before signing contractor agreements, as retroactive applications are rejected."
+  },
+  "citations": [
+    {
+      "url": "https://www.mlit.go.jp/jutakukentiku/house/jutakukentiku_house_tk2_000030.html",
+      "title": "MLIT: Building Condition Survey (Home Inspection) & Existing Housing Transaction Rules",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.mlit.go.jp/jutakukentiku/house/jutakukentiku_house_tk2_000038.html",
+      "title": "MLIT: Anshin R Jutaku Certified Existing Housing System",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.mlit.go.jp/jutakukentiku/house/akiya-taisaku/index.html",
+      "title": "MLIT: National Vacant House (Akiya) Policy & Support Portal",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.env.go.jp/air/asbestos/index.html",
+      "title": "Ministry of the Environment: Asbestos Pre-Survey & Safe Renovation/Demolition Rules",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.juutakuseisaku.metro.tokyo.lg.jp/",
+      "title": "Tokyo Metropolitan Government Bureau of Housing Policy: Akiya & Seismic Support Programs",
+      "authority_type": "prefectural_gov",
+      "language": "ja"
+    }
+  ],
+  "last_verified_at": "2026-12-10"
+}

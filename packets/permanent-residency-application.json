@@ -1,0 +1,87 @@
+{
+  "slug": "permanent-residency-application",
+  "title": "Submitting a Permanent Residency (PR) application",
+  "japanese_title": "永住許可申請の手続き",
+  "where_to_go": "Your Regional Immigration Bureau — Permanent Residency Counter (永住審査部門, e.g., Tokyo Shinagawa 2nd Floor). PR cannot be filed online by individuals",
+  "deadline": "Apply only when you hold a 3-year or 5-year current visa AND meet the residency path (10 years standard, 3 years married to a Japanese/PR spouse, 3 years with 70 HSP points, or 1 year with 80+ HSP points)",
+  "typical_fee": "¥200,000 payable upon approval (for applications accepted on or after October 1, 2026; ¥10,000 for applications accepted before October 1, 2026), plus ¥3,000–¥8,000 for official certificates",
+  "estimated_time": "2–4 hours at Immigration counter; 12–18+ months review time at Tokyo Shinagawa (varies by bureau)",
+  "what_to_bring": [
+    "Completed Application for Permanent Residence (永住許可申請書), Letter of Reason (理由書 in Japanese — not required for spouse-track), and signed Letter of Understanding (了解書)",
+    "Current Residence Card (在留カード), valid Passport (パスポート), and 1 ID photo (4cm × 3cm, taken within 6 months)",
+    "Full household Juminhyo (世帯全員の住民票 — issued within 3 months, WITHOUT My Number printed, WITH nationality/status/relationship shown)",
+    "Municipal Resident Tax Taxation & Payment Certificates (課税証明書・納税証明書) for the required period (5 years standard; 3 years for spouse/HSP 70; 1 year for HSP 80) PLUS proof of on-time payment if you ever paid by bank/convenience slip",
+    "National Tax Payment Certificate No. 3 (納税証明書 その3) from your local National Tax Office (税務署) covering all 5 national tax types",
+    "Pension & Health Insurance on-time payment proof for the past 2 years: Nenkin Net monthly printout (or Nenkin Teikibin), copy of health insurance card/Qualification Confirmation, and stamped receipts for any months on National Pension or NHI",
+    "Employment proof (在職証明書 / corporate registry / tax returns if self-employed) and HSP Points Calculation Sheet with documentary evidence (degrees, salary proof, JLPT N1) if applying via the 70/80-point fast track",
+    "Guarantor's Letter of Guarantee (身元保証書 — signed by a Japanese national or Permanent Resident) plus a copy of the guarantor's photo ID (driver's license or Residence Card)"
+  ],
+  "steps": [
+    "Audit the past 24 months of pension, health insurance, and tax payments BEFORE gathering certificates — even a single 1-day late payment on National Pension, NHI, or self-paid Resident Tax can trigger rejection.",
+    "Order all certificates in the right sequence so none expire past the 3-month validity window: municipal tax certificates from any previous cities first, then current Ward Office certificates, then National Tax Office Certificate No. 3, then Juminhyo.",
+    "Assemble your packet in the exact order listed on the ISA checklist for your track (work, HSP 70/80, or spouse), attach Japanese translations to every foreign-language document, and photocopy the entire stack for your own records.",
+    "Arrive early (before 9:00 AM) at your Regional Immigration Bureau's Permanent Residency counter (永住審査部門) — take a queue ticket and submit the complete packet.",
+    "Keep your Application Receipt Number (申請受付番号) carefully, and immediately notify ISA in writing (using the Letter of Understanding rules) if your job, address, marital status, or dependents change while waiting.",
+    "CRITICAL: Because PR review takes many months and does NOT grant a grace period, you MUST still renew your underlying work/spouse visa before it expires while your PR application is pending."
+  ],
+  "counter_phrases": [
+    {
+      "situation": "Submitting your Permanent Residency application at the counter",
+      "japanese": "永住許可の申請に来ました。書類を一式揃えてきました。",
+      "reading": "えいじゅうきょかのしんせいにきました。しょるいをいっしきそろえてきました。",
+      "romaji": "Eiju kyoka no shinsei ni kimashita. Shorui wo isshiki soroete kimashita."
+    },
+    {
+      "situation": "If applying under the 70-point or 80-point Highly Skilled Professional fast track",
+      "japanese": "高度人材ポイント計算表（70点／80点以上）を使って永住許可を申請します。",
+      "reading": "こうどじんざいぽいんとけいさんひょう（ななじゅってん／はちじゅってんいじょう）をつかってえいじゅうきょかをしんせいします。",
+      "romaji": "Kodo jinzai pointo keisanhyo (nanajutten / hachijutten ijo) wo tsukatte eiju kyoka wo shinsei shimasu."
+    },
+    {
+      "situation": "Asking how to submit additional documents if ISA requests them later",
+      "japanese": "追加資料の提出通知が届いた場合、郵送で提出できますか。",
+      "reading": "ついかしりょうのていしゅつつうちがとどいたばあい、ゆうそうでていしゅつできますか。",
+      "romaji": "Tsuika shiryo no teishutsu tsuchi ga todoita baai, yuso de teishutsu dekimasu ka."
+    },
+    {
+      "situation": "Checking current estimated processing time at your bureau",
+      "japanese": "現在、永住許可の審査期間はどのくらいかかっていますか。",
+      "reading": "げんざい、えいじゅうきょかのしんさきかんはどのくらいかかっていますか。",
+      "romaji": "Genzai, eiju kyoka no shinsa kikan wa dono kurai kakatte imasu ka."
+    }
+  ],
+  "watch_out": [
+    "Applying for PR does NOT extend your current visa: Unlike a visa renewal, filing for PR gives zero grace period — if your current work or spouse visa expires during the 12–18 month wait, you must renew it on time or you become an overstayer.",
+    "Zero tolerance for late pension, health insurance, or tax payments: Paying everything eventually is not enough; ISA checks whether each monthly payment in the past 2 years was paid on or before its due date.",
+    "Do NOT print My Number on your Juminhyo: Immigration refuses Juminhyo copies that display My Number; request the version with nationality and status shown, and My Number omitted (マイナンバー省略).",
+    "Confirm the Oct 2026 fee and current 3- or 5-year visa requirement: Applications filed from October 1, 2026 carry the revised ¥200,000 approval fee, and you must hold a 3-year or 5-year visa (not a 1-year visa) on the day you apply."
+  ],
+  "related_guide_slug": "visas-permanent-residency-hsp-kanto",
+  "citations": [
+    {
+      "url": "https://www.moj.go.jp/isa/applications/procedures/16-4.html",
+      "title": "Immigration Services Agency: Application for Permanent Residence",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.moj.go.jp/isa/publications/materials/newimmiact_3_index.html",
+      "title": "Immigration Services Agency: Points-Based Preferential Treatment for Highly Skilled Foreign Professionals",
+      "authority_type": "national_gov",
+      "language": "bilingual"
+    },
+    {
+      "url": "https://www.nta.go.jp/taxes/nozei/nozei-shomei/",
+      "title": "National Tax Agency (NTA): Requesting National Tax Payment Certificate No. 3",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.moj.go.jp/isa/support/fresc/fresc01.html",
+      "title": "Immigration Services Agency: Foreign Residents Support Center (FRESC) in Yotsuya, Tokyo",
+      "authority_type": "national_gov",
+      "language": "bilingual"
+    }
+  ],
+  "last_verified_at": "2026-12-10"
+}

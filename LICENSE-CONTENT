@@ -1,0 +1,66 @@
+Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
+========================================================================
+
+Scope
+-----
+All civic handbook content in this repository is licensed under the Creative
+Commons Attribution-ShareAlike 4.0 International Public License ("CC BY-SA 4.0"):
+
+  - `guides/`        — Living guides, statutory summaries, counter phrases, and examples
+  - `areas/`         — Municipal & ward hubs and office metadata
+  - `packets/`       — Printable City Hall & counter preparation packets
+  - `data_sources/`  — Structured civic datasets (deadlines, mail triage, medicines,
+                       loan/tax parameters, and localized query glosses)
+  - `translations/`  — Reader-language UI and guide translation overlays
+
+Software source code (`src/`, `tests/`, `web/`, `scripts/`, `ops/`, `k8s/`,
+`Dockerfile`, `Cargo.toml`, and build/deployment files) is separately licensed
+under the Apache License, Version 2.0 (see `LICENSE`).
+
+How to Attribute JapanHandbook Content
+--------------------------------------
+If you share, translate, republish, or adapt JapanHandbook civic content, please:
+
+1. Credit **JapanHandbook Contributors** and link to the JapanHandbook repository or
+   website (along with the original official `.go.jp` / `.lg.jp` primary
+   government sources cited inside each guide).
+2. Indicate whether you made changes to the material.
+3. Distribute your adapted or translated civic content under the same
+   **CC BY-SA 4.0** (or a compatible) license, and include a link to the
+   license: https://creativecommons.org/licenses/by-sa/4.0/legalcode
+
+Human-Readable Summary (Not a Substitute for the License)
+---------------------------------------------------------
+You are free to:
+  - Share — copy and redistribute the material in any medium or format for any
+    purpose, even commercially.
+  - Adapt — remix, transform, and build upon the material for any purpose,
+    even commercially.
+
+Under the following terms:
+  - Attribution — You must give appropriate credit, provide a link to the
+    license, and indicate if changes were made. You may do so in any reasonable
+    manner, but not in any way that suggests the licensor endorses you or your
+    use.
+  - ShareAlike — If you remix, transform, or build upon the material, you must
+    distribute your contributions under the same license as the original.
+  - No additional restrictions — You may not apply legal terms or technological
+    measures that legally restrict others from doing anything the license
+    permits.
+
+Official Legal Code
+-------------------
+The full, authoritative text of the Creative Commons Attribution-ShareAlike 4.0
+International Public License is incorporated by reference and available at:
+
+    https://creativecommons.org/licenses/by-sa/4.0/legalcode
+
+Copyright (c) 2026 JapanHandbook Contributors.
+
+No Legal, Tax, Financial, or Medical Advice
+-------------------------------------------
+All content is provided "AS IS" for general informational purposes only,
+without warranty of any kind. Japanese laws, municipal procedures, subsidy
+budgets, and screening rules change frequently; always confirm current
+requirements directly with the relevant government agency, ward office, or
+licensed professional.

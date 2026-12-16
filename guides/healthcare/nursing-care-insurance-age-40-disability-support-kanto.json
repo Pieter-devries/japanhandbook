@@ -1,0 +1,118 @@
+{
+  "slug": "nursing-care-insurance-age-40-disability-support-kanto",
+  "title": "Long-Term Care Insurance Starting at Age 40 & Disability Support in Kanto",
+  "summary": "Why a new Long-Term Care Insurance charge appears on your payslip or city bill at age 40, how municipal care certification works, and how Japan's three Disability Notebooks unlock tax breaks, fare discounts, and support services.",
+  "category": "healthcare",
+  "region": "kanto",
+  "scope": {
+    "country": "JP",
+    "regions": ["kanto"],
+    "prefectures": ["tokyo", "kanagawa", "saitama", "chiba"],
+    "municipalities": ["tokyo-metro", "yokohama-shi", "saitama-shi", "chiba-shi"],
+    "resident_types": ["long_term_resident", "permanent_resident", "work_visa", "spouse_visa"],
+    "life_stages": ["year_2_to_20", "healthcare", "family", "retirement"]
+  },
+  "topics": ["healthcare", "long-term-care", "kaigo-hoken", "age-40", "disability-support", "welfare", "shogaisha-techo"],
+  "japanese_terms": [
+    {
+      "kanji": "介護保険（第2号被保険者・40歳から）",
+      "reading": "かいごほけん（だいにごうひほけんしゃ）",
+      "romaji": "kaigo hoken (daini-go hihokensha)",
+      "english": "Long-term care insurance (from age 40)",
+      "search_query": "厚生労働省 介護保険 40歳 第2号被保険者 保険料",
+      "counter_phrase": "40歳から始まる介護保険料の仕組みと支払い方法を確認したいです。",
+      "counter_phrase_english": "I would like to check how long-term care insurance premiums starting at age 40 work and how to pay them."
+    },
+    {
+      "kanji": "要介護認定・要支援認定",
+      "reading": "ようかいごにんてい・ようしえんにんてい",
+      "romaji": "yo-kaigo nintei / yo-shien nintei",
+      "english": "Long-term care or support level certification",
+      "search_query": "市区町村 要介護認定 申請 流れ 特定疾病",
+      "counter_phrase": "介護サービスを利用するための要介護認定の申請手続きを教えてください。",
+      "counter_phrase_english": "Could you please explain how to apply for long-term care certification in order to use nursing care services?"
+    },
+    {
+      "kanji": "地域包括支援センター",
+      "reading": "ちいきほうかつしえんせんたー",
+      "romaji": "chiiki hokatsu shien center",
+      "english": "Community general support center",
+      "search_query": "市区町村 地域包括支援センター 相談 高齢者 介護",
+      "counter_phrase": "自宅の住所を担当する地域包括支援センターの連絡先を教えてください。",
+      "counter_phrase_english": "Could you tell me the contact details for the community general support center covering my home address?"
+    },
+    {
+      "kanji": "障害者手帳（身体・療育・精神）",
+      "reading": "しょうがいしゃてちょう（しんたい・りょういく・せいしん）",
+      "romaji": "shogaisha techo (physical / intellectual / mental)",
+      "english": "Disability handbook (physical, intellectual, mental)",
+      "search_query": "厚生労働省 障害者手帳 種類 申請 税制優遇 割引",
+      "counter_phrase": "障害者手帳の申請に必要な診断書と手続きの流れを教えてください。",
+      "counter_phrase_english": "Could you explain the required medical certificate and application steps for a disability handbook?"
+    },
+    {
+      "kanji": "愛の手帳（東京都の療育手帳）",
+      "reading": "あいのてちょう",
+      "romaji": "ai no techo",
+      "english": "Tokyo intellectual disability handbook (Ai no Techo)",
+      "search_query": "東京都 愛の手帳 判定 予約 児童相談所 心身障害者福祉センター",
+      "counter_phrase": "東京都の愛の手帳（療育手帳）の判定予約と支援内容を確認したいです。",
+      "counter_phrase_english": "I would like to check how to book an assessment and what support is available for Tokyo's Ai no Techo (intellectual disability handbook)."
+    }
+  ],
+  "sections": {
+    "national_framework": "Under Japan's Long-Term Care Insurance Act, every registered resident—including foreign residents—automatically joins public Long-Term Care Insurance (Kaigo Hoken) starting the month they turn 40 (technically the month containing the day before their 40th birthday). Ages 40 to 64 are Category 2 insured persons: your premium is bundled automatically into your Employer Health Insurance payroll deduction (split roughly 50/50 with your employer) or added to your municipal National Health Insurance bill. At age 65, you become Category 1 and receive your own Care Insurance Card and municipal bill (often deducted from your Japanese pension). Care benefits cover home helpers, nursing visits, rehabilitation equipment, day care, and nursing facilities at a 10% copay (rising to 20% or 30% for higher-income seniors) after municipal certification (Yo-Kaigo Nintei). While residents 65 and older qualify regardless of medical cause, residents aged 40 to 64 qualify for long-term care benefits only if care is needed due to one of 16 specified age-related diseases (such as terminal cancer, stroke, early-onset dementia, or rheumatoid arthritis). Separate from age-40 care insurance, residents of any age with lasting physical, intellectual, or mental health disabilities can apply at city hall for one of Japan's three Disability Notebooks (Shogaisha Techo): the Physical Disability Notebook (grades 1–7), the Intellectual Disability Notebook (Ryoiku Techo, called Ai no Techo in Tokyo), or the Mental Health and Welfare Notebook (grades 1–3). Holding a notebook unlocks national income and resident tax deductions, transit and utility discounts, municipal disability welfare services, and eligibility for disability employment hiring quotas.",
+    "local_lookup_playbook": "For elder care or age-related support for yourself or a family member in Kanto, search your city or ward name with \"地域包括支援センター\" to find your neighborhood Regional Comprehensive Support Center—they provide free care planning and help file Care Certification applications. For disability notebooks and welfare services, search your city or ward name with \"障害者手帳 申請\" and visit the Disability Welfare division (Shogai Fukushi-ka) to pick up the exact official doctor's certificate form before booking your medical evaluation.",
+    "worked_examples": [
+      {
+        "municipality": "Tokyo Metropolis (Ai no Techo & Ward Welfare Desks)",
+        "details": "In Tokyo, the intellectual disability notebook is uniquely named Ai no Techo (grades 1 to 4) and requires an advance assessment appointment at a Tokyo Child Guidance Center (under age 18) or the Tokyo Metropolitan Welfare Center for Persons with Disabilities (age 18 and over). Physical and mental health notebooks are filed directly at your Tokyo ward or city Disability Welfare desk, and Tokyo residents can request either a paper booklet or plastic card format."
+      },
+      {
+        "municipality": "Yokohama, Saitama & Chiba (Age-40 Payroll & NHI Changes)",
+        "details": "If you turn 40 while working at a company in Kanagawa, Saitama, or Chiba, your HR department automatically adds the national Kyokai Kenpo or corporate society care-insurance rate to your monthly paycheck—no separate city hall filing is needed. If your spouse aged 40 to 64 is covered as a dependent on your Employer Health Insurance, no extra care premium is charged for them; however, households on municipal National Health Insurance pay a care-insurance portion for each covered member aged 40 to 64."
+      }
+    ],
+    "common_traps": [
+      "Assuming the new age-40 payroll deduction is a billing error: Enrolling in Long-Term Care Insurance is mandatory for all registered residents aged 40 and older, including foreign nationals on work or spouse visas; it cannot be opted out of while residing in Japan.",
+      "Assuming age-40 care insurance covers sports injuries or accidents: Between ages 40 and 64, Long-Term Care Insurance pays only for 16 designated age-related conditions—injuries or non-designated disabilities are handled instead through regular health insurance and Disability Welfare programs.",
+      "Asking your doctor for a generic letter before visiting city hall: Disability Notebook applications require an official municipal medical form completed by a designated physician (for physical notebooks) or specific psychiatric diagnosis criteria (at least 6 months after initial consultation for mental health notebooks). Always pick up the city's form first.",
+      "Forgetting to renew a Mental Health Disability Notebook: Unlike most permanent physical notebooks, the Mental Health and Welfare Notebook (Seishin Shogaisha Hoken Fukushi Techo) expires every 2 years and must be renewed at your city office starting 3 months before expiration.",
+      "Waiting until a family crisis to contact a Support Center: Care Certification (Yo-Kaigo Nintei) involves a home visit and doctor's opinion and typically takes around 30 days, so contact your local Regional Comprehensive Support Center early."
+    ],
+    "body_markdown": "### Age-40 Care Insurance & Disability Support Checklist\n1. **Budget for Long-Term Care Insurance at age 40**: Expect the care-insurance line item (*Kaigo Hokenryo*) to appear automatically on your paycheck (Employer Health Insurance) or city bill (National Health Insurance) in the month you turn 40.\n2. **Use your local Regional Comprehensive Support Center if care is needed**: Look up your neighborhood *Chiiki Hokatsu Shien Center* for free advice on care certification (*Yo-Kaigo Nintei*), home helpers, mobility gear, or nursing care.\n3. **Apply for a Disability Notebook in the right order**:\n   - Visit your city or ward Disability Welfare desk (*Shogai Fukushi-ka*) first to confirm which of the three notebooks applies and collect the official medical certificate form.\n   - Have an authorized specialist complete the form (or book the prefectural assessment for *Ryoiku Techo* / Tokyo *Ai no Techo*).\n   - Submit the completed packet with ID and photos to city hall, and once issued, claim tax deductions at year-end adjustment (*Nenmatsu Chosei*) or on your tax return (*Kakutei Shinkoku*)."
+  },
+  "citations": [
+    {
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/hukushi_kaigo/kaigo_koureisha/",
+      "title": "MHLW: Long-Term Care Insurance (Kaigo Hoken) & Senior Welfare Official Portal",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/hukushi_kaigo/shougaishahukushi/techou.html",
+      "title": "MHLW: Official Guide to Japan's Three Disability Notebooks (Shogaisha Techo)",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.kyoukaikenpo.or.jp/",
+      "title": "Kyokai Kenpo (Japan Health Insurance Association): Health & Age-40 Long-Term Care Insurance Rates",
+      "authority_type": "quasi_gov_primary",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.fukushi.metro.tokyo.lg.jp/kourei/",
+      "title": "Tokyo Metropolitan Government Bureau of Social Welfare: Long-Term Care & Senior Services",
+      "authority_type": "prefectural_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.fukushi.metro.tokyo.lg.jp/shougai/",
+      "title": "Tokyo Metropolitan Government Bureau of Social Welfare: Disability Support & Ai no Techo",
+      "authority_type": "prefectural_gov",
+      "language": "ja"
+    }
+  ],
+  "last_verified_at": "2026-12-10"
+}

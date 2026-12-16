@@ -1,0 +1,102 @@
+{
+  "slug": "re-entry-permits-long-overseas-trips-kanto",
+  "title": "Re-Entry Permits & Long Overseas Trips From Kanto",
+  "summary": "How to leave Japan without losing your visa or Permanent Residency: the free 1-year Special Re-entry Permit at the airport versus the 5-year Multiple Re-entry Permit from Immigration, plus municipal resident-record rules for extended trips.",
+  "category": "immigration",
+  "region": "kanto",
+  "scope": {
+    "country": "JP",
+    "regions": ["kanto"],
+    "prefectures": ["tokyo", "kanagawa", "saitama", "chiba"],
+    "municipalities": ["minato-ku", "shinjuku-ku", "yokohama-shi", "narita-shi"],
+    "resident_types": ["work_visa", "permanent_resident", "spouse_visa", "hsp_visa", "student_visa", "dependent_visa"],
+    "life_stages": ["arrival", "year_2_to_20", "life_transition"]
+  },
+  "topics": ["re-entry-permit", "overseas-travel", "permanent-residency", "visas", "immigration", "airports"],
+  "japanese_terms": [
+    {
+      "kanji": "みなし再入国許可",
+      "reading": "みなしさいにゅうこくきょか",
+      "romaji": "minashi sainyukoku kyoka",
+      "english": "Special re-entry permit (under 1 year)",
+      "search_query": "出入国在留管理庁 みなし再入国許可 1年 永住者",
+      "counter_phrase": "みなし再入国許可で一時出国したいです。",
+      "counter_phrase_english": "I would like to leave Japan temporarily using a Special Re-entry Permit."
+    },
+    {
+      "kanji": "再入国許可申請",
+      "reading": "さいにゅうこくきょかしんせい",
+      "romaji": "sainyukoku kyoka shinsei",
+      "english": "Regular re-entry permit application",
+      "search_query": "出入国在留管理庁 再入国許可申請 16-5 数次",
+      "counter_phrase": "1年以上海外に滞在する予定なので、数次の再入国許可を申請したいです。",
+      "counter_phrase_english": "I plan to stay overseas for over a year, so I would like to apply for a multiple re-entry permit."
+    },
+    {
+      "kanji": "再入国出入国記録（EDカード）",
+      "reading": "さいにゅうこくしゅつにゅうこくきろく",
+      "romaji": "sainyukoku shutsunyukoku kiroku (ED card)",
+      "english": "Re-entry Embarkation/Disembarkation (ED) card",
+      "search_query": "空港 再入国出入国記録 チェック欄 みなし再入国",
+      "counter_phrase": "再入国用のEDカードはどこにありますか。",
+      "counter_phrase_english": "Where can I find the ED card for re-entry?"
+    },
+    {
+      "kanji": "海外転出届",
+      "reading": "かいがいてんしゅつとどけ",
+      "romaji": "kaigai tenshutsu todoke",
+      "english": "Overseas moving-out notification",
+      "search_query": "市区町村 海外転出届 1年以上 住民票 税金",
+      "counter_phrase": "1年以上海外に滞在するため、海外転出届について相談したいです。",
+      "counter_phrase_english": "Since I will be staying abroad for over a year, I would like to ask about filing an overseas moving-out notice."
+    }
+  ],
+  "sections": {
+    "national_framework": "Under Japan's Immigration Control Act, leaving Japan without a re-entry permit immediately cancels your visa—even if you are a Permanent Resident. For trips under 1 year, most mid-to-long-term residents can use the free Special Re-entry Permit (minashi sainyukoku kyoka) right at the airport departure gate by presenting their valid passport and Residence Card and checking the Special Re-entry box on the Embarkation/Disembarkation (ED) card. However, a Special Re-entry Permit is strictly limited to 1 year from your departure date (or your visa expiration date, whichever comes first) and can NEVER be extended from overseas—if you miss the 1-year cutoff by even one day, your Permanent Residency or work visa is automatically lost. If there is any chance you will stay abroad for more than 1 year (such as a secondment, sabbatical, or family caregiving), apply in advance at your Regional Immigration Bureau for a regular Re-entry Permit (Procedure 16-5), valid for up to 5 years (or up to your current visa expiry) for either single entry or multiple entries. Regular Re-entry Permits can also be extended for up to 1 additional year at a Japanese embassy or consulate overseas in exceptional circumstances such as illness.",
+    "local_lookup_playbook": "Apply for a regular 5-year Re-entry Permit in person at your Kanto Regional Immigration Bureau—Tokyo (Shinagawa), Yokohama (Shin-Sugita), Saitama (Yono-Honmachi), or Chiba—at least 2 to 3 weeks before your flight, though counter applications are often issued the same day. Before departing for more than 1 year, also search \"[市区町村名] 海外転出届\" to check whether filing an overseas moving-out notice makes sense for your resident tax, National Health Insurance, and National Pension obligations.",
+    "worked_examples": [
+      {
+        "municipality": "Tokyo (Shinagawa Immigration Bureau & Haneda Airport)",
+        "details": "At the Shinagawa bureau, a regular Multiple Re-entry Permit (suji sainyukoku kyoka) requires your passport, Residence Card, completed Procedure 16-5 form, and a revenue stamp purchased on site. At Haneda Airport's departure lanes, residents using automated facial-recognition gates must still stop at the Special Re-entry ED card desk before the gate—never skip the card if you plan to return on your current visa."
+      },
+      {
+        "municipality": "Chiba (Narita Airport) & Yokohama-shi (Kanagawa)",
+        "details": "Kanagawa residents can obtain a 5-year Multiple Re-entry Permit at the Yokohama District Immigration Office with shorter queues than Shinagawa. When flying out of Narita Airport on a regular Re-entry Permit, check that the immigration officer scans your passport sticker and does NOT punch a hole through your Residence Card."
+      }
+    ],
+    "common_traps": [
+      "Assuming Permanent Residency cannot expire overseas: Staying outside Japan for more than 1 year on a free airport Special Re-entry Permit automatically cancels Permanent Residency with no extension allowed from abroad—always get a 5-year Re-entry Permit before any trip that might stretch past 9 months.",
+      "Letting airport staff punch a hole in your Residence Card: If you forget to check the Special Re-entry box on the airport ED card, the officer treats you as leaving Japan permanently and voids your Residence Card on the spot.",
+      "Forgetting that your visa expiry date overrides the 1-year rule: A Special Re-entry Permit ends on your Residence Card's printed expiration date if that arrives before 1 year, and you cannot renew a Japanese visa from outside Japan.",
+      "Staying abroad over 180 days before applying for Permanent Residency or naturalization: Even with a valid re-entry permit, long single trips (generally over 90 days) or accumulating over 100 to 150 days abroad per year can reset your continuous-residence clock for future PR or citizenship applications."
+    ],
+    "body_markdown": "### Re-Entry Permit Checklist Before Leaving Kanto\n1. **Check your trip length and card expiry**: If you will definitely return within 1 year AND before your Residence Card expires, the free airport Special Re-entry Permit is sufficient.\n2. **Trips that might exceed 1 year**: Visit your Kanto Regional Immigration Bureau before departure to file Procedure 16-5 for a Single or Multiple Re-entry Permit (valid up to 5 years or until visa expiry).\n3. **At Haneda or Narita departure**: Fill out the Special Re-entry ED card (checking the box that confirms you intend to return), keep the stapled half in your passport, and verify your Residence Card is NOT hole-punched.\n4. **For absences over 1 year**: Check with your city or ward office about filing an overseas moving-out notice (kaigai tenshutsu todoke), appointing a tax representative (nozei kanrinin) if you own property or earn Japanese income, and keeping your Japanese bank account active.\n5. **Set a calendar alarm**: Put a reminder 60 days before your re-entry deadline so unexpected flight cancellations or medical issues never cause you to lose your Japanese residency."
+  },
+  "citations": [
+    {
+      "url": "https://www.moj.go.jp/isa/immigration/procedures/minashisainyukoku_00001.html",
+      "title": "Immigration Services Agency: Special Re-entry Permit (Minashi Sainyukoku) Overview",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.moj.go.jp/isa/applications/procedures/16-5.html",
+      "title": "Immigration Services Agency: Application for Re-entry Permit (Procedure 16-5)",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.moj.go.jp/isa/applications/procedures/nyuukokukanri10_00013.html",
+      "title": "Immigration Services Agency: Residence Card Validity & Re-entry Guidance",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.clair.or.jp/tagengorev/en/index.html",
+      "title": "CLAIR: Multilingual Living Information Guide for Foreign Residents",
+      "authority_type": "quasi_gov_primary",
+      "language": "en"
+    }
+  ],
+  "last_verified_at": "2026-12-10"
+}

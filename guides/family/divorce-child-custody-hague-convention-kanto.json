@@ -1,0 +1,141 @@
+{
+  "slug": "divorce-child-custody-hague-convention-kanto",
+  "title": "Divorce, 2026 Joint Child Custody Reform, Child Support & Hague Convention Rules",
+  "summary": "How divorce and parenting rights work for international families in Kanto: mutual-consent divorce versus Family Court mediation (chotei), Japan's April 2026 joint custody (kyodo shinken) and statutory child support reforms, and strict Hague Convention international travel rules.",
+  "category": "family",
+  "region": "kanto",
+  "scope": {
+    "country": "JP",
+    "regions": [
+      "kanto"
+    ],
+    "prefectures": [
+      "tokyo",
+      "kanagawa",
+      "saitama",
+      "chiba"
+    ],
+    "municipalities": [
+      "chiyoda-ku",
+      "minato-ku",
+      "yokohama-shi",
+      "saitama-shi"
+    ],
+    "resident_types": [
+      "spouse_visa",
+      "permanent_resident",
+      "work_visa",
+      "long_term_resident",
+      "dependent_visa"
+    ],
+    "life_stages": [
+      "family",
+      "life_transition",
+      "year_2_to_20"
+    ]
+  },
+  "topics": [
+    "divorce",
+    "child-custody",
+    "joint-custody",
+    "child-support",
+    "hague-convention",
+    "family-court",
+    "family"
+  ],
+  "japanese_terms": [
+    {
+      "kanji": "協議離婚・離婚届不受理申出",
+      "reading": "きょうぎりこん・りこんとどけふじゅりもうしで",
+      "romaji": "kyogi rikon / rikon todoke fujuri moshide",
+      "english": "Mutual-consent divorce and non-acceptance notice",
+      "search_query": "市区町村 協議離婚 離婚届不受理申出 国際離婚",
+      "counter_phrase": "本人の同意なく離婚届が受理されないよう、不受理申出を提出したいです。",
+      "counter_phrase_english": "I would like to file a non-acceptance notice so a divorce registration cannot be accepted without my consent."
+    },
+    {
+      "kanji": "共同親権",
+      "reading": "きょうどうしんけん",
+      "romaji": "kyodo shinken",
+      "english": "Joint parental authority",
+      "search_query": "法務省 民法改正 共同親権 2026年4月 離婚後",
+      "counter_phrase": "離婚後の共同親権と単独親権の選択・手続きについて相談したいです。",
+      "counter_phrase_english": "I would like advice on choosing between joint and sole parental authority after divorce and the procedures involved."
+    },
+    {
+      "kanji": "家庭裁判所調停（離婚調停）",
+      "reading": "かていさいばんしょちょうてい（りこんちょうてい）",
+      "romaji": "katei saibansho chotei (rikon chotei)",
+      "english": "Family Court divorce mediation",
+      "search_query": "東京家庭裁判所 離婚調停 申立て 親権 養育費",
+      "counter_phrase": "離婚と親権・養育費について家庭裁判所の調停を申し立てたいです。",
+      "counter_phrase_english": "I would like to file for Family Court mediation regarding divorce, custody, and child support."
+    },
+    {
+      "kanji": "法定養育費・養育費公正証書",
+      "reading": "ほうていよういくひ・よういくひこうせいしょうしょ",
+      "romaji": "hotei yoikuhi / yoikuhi kosei shosho",
+      "english": "Statutory child support and notarized agreement",
+      "search_query": "法務省 法定養育費 離婚 公正証書 差し押さえ",
+      "counter_phrase": "養育費の取り決めを強制執行認諾文言付きの公正証書にしたいです。",
+      "counter_phrase_english": "I would like to put our child support agreement into a notarized deed with a compulsory execution clause."
+    },
+    {
+      "kanji": "ハーグ条約（子の返還・面会交流）",
+      "reading": "はーぐじょうやく（このへんかん・めんかいこうりゅう）",
+      "romaji": "Hague Joyaku (ko no henkan / menkai koryu)",
+      "english": "Hague Convention on child return and access",
+      "search_query": "外務省 ハーグ条約 中央当局 国際的な子の奪取",
+      "counter_phrase": "国際離婚に伴う子どもの海外連れ去りや面会交流についてハーグ条約の窓口に相談したいです。",
+      "counter_phrase_english": "I would like to consult the Hague Convention desk about international child abduction or visitation after an international divorce."
+    }
+  ],
+  "sections": {
+    "national_framework": "In Japan, couples can divorce either by Mutual Consent (kyogi rikon)—filing a single paper form at a municipal office—or through Family Court mediation (chotei) and litigation when terms are disputed. Because a mutual-consent divorce form can be filed without both spouses physically present, any parent who fears a unilateral filing can submit a free Notice of Non-Acceptance (rikon todoke fujuri moshide) at their municipal office so no divorce is registered without their personal confirmation. On April 1, 2026, Japan's landmark Civil Code reform took effect, allowing divorced parents for the first time to choose either Joint Parental Authority (kyodo shinken) or Sole Parental Authority (tandoku shinken)—and allowing courts to set joint custody even when parents disagree, while explicitly requiring sole custody where domestic violence or child abuse is present. Under joint custody, routine daily care and urgent decisions can be made by the parent caring for the child, while major choices like moving residence or medical/school decisions require both parents' agreement. The 2026 reform also created a statutory minimum child-support right (hotei yoikuhi) and stronger priority wage-garnishment rights when payments lapse, though notarizing a clear agreement or obtaining a Family Court mediation record remains essential for full support amounts. Crucially, Japan is a party to the 1980 Hague Convention on International Child Abduction: taking a child out of Japan (or into Japan from another treaty country) without the other custodial parent's consent can trigger court-ordered return proceedings through the Ministry of Foreign Affairs (MOFA) Central Authority.",
+    "local_lookup_playbook": "Before signing any divorce paper or moving out with a child, contact Houterasu (Japan Legal Support Center) Multilingual Information Service to get matched with a family-law attorney who handles international cases—and check whether you qualify for income-based legal aid fee advances. If both spouses are foreign nationals, verify with your home embassy and a Japanese lawyer whether a Japanese municipal kyogi rikon will even be legally recognized in your home country (many countries require a court divorce, meaning you must go through Family Court mediation at the Tokyo, Yokohama, Saitama, or Chiba Family Court).",
+    "worked_examples": [
+      {
+        "municipality": "Tokyo (Tokyo Family Court — Kasumigaseki & Houterasu Tokyo)",
+        "details": "Tokyo Family Court handles domestic mediation (chotei) with two court-appointed mediators who meet each spouse separately in alternating sessions, avoiding direct confrontation. You can request a court interpreter if needed, and once mediation reaches agreement on joint or sole custody, parenting time (menkai koryu), child support, and pension division (nenkin bunkatsu), the court issues a binding mediation record (chotei chosho) enforceable across Japan."
+      },
+      {
+        "municipality": "Yokohama-shi (Kanagawa) & Saitama-shi (Saitama)",
+        "details": "If you worry your spouse might file a mutual-consent divorce without agreeing on child support or parenting time, walk into your ward or city office's Family Registry counter (koseki-ka) with your Residence Card and submit a rikon todoke fujuri moshide immediately. If an international child-abduction dispute arises, contact MOFA's Hague Convention Division directly for Central Authority assistance on return or cross-border access."
+      }
+    ],
+    "common_traps": [
+      "Signing a municipal mutual-consent divorce form on verbal promises: Once a ward office accepts kyogi rikon, your marriage ends immediately even if child support, property split, and visitation are left unwritten—always put terms into a notarized deed (kosei shosho) or Family Court mediation record first.",
+      "Taking a child overseas during a breakup without written consent: Removing a child from their country of habitual residence without the other custodial parent's permission violates the Hague Convention and can result in a binding international return order and loss of custody credibility.",
+      "Assuming a Japanese ward-office divorce is valid in your home country: Many Western and European jurisdictions do not recognize purely administrative divorces (kyogi rikon) without judicial involvement—use Family Court mediation (chotei rikon) when international recognition matters.",
+      "Ignoring your visa clock after divorce: If you hold a Spouse Visa, you must notify Immigration within 14 days of divorce and transition to another status (such as Long-Term Resident if raising a Japanese child, or a work visa) well before 6 months elapse."
+    ],
+    "body_markdown": "### International Divorce & Child Custody Protection Checklist\n1. **Prevent a surprise unilateral filing**: If divorce is contested or negotiations are incomplete, file a free Notice of Non-Acceptance (rikon todoke fujuri moshide) at your city or ward office right away.\n2. **Get bilingual legal advice early**: Call Houterasu Multilingual Information Service or consult a Japanese bengoshi experienced in international divorce to confirm home-country recognition and your post-divorce visa path.\n3. **Decide custody under the 2026 framework**: Evaluate whether Joint Parental Authority (kyodo shinken) or Sole Parental Authority (tandoku shinken) fits your child's safety and schooling, and document domestic violence or safety concerns immediately if sole custody is needed.\n4. **Make child support and visitation enforceable**: Record exact monthly child-support amounts, schooling costs, pension division (nenkin bunkatsu), and visitation schedules in a Family Court mediation record (chotei chosho) or notarized deed (kosei shosho).\n5. **Respect Hague Convention travel rules**: Never take a child across international borders without explicit written permission from the other custodial parent or a court order; contact MOFA's Hague Convention Division immediately if cross-border removal is threatened."
+  },
+  "citations": [
+    {
+      "url": "https://www.moj.go.jp/MINJI/minji07_00357.html",
+      "title": "Ministry of Justice: Civil Code Reform on Post-Divorce Joint Custody (Kyodo Shinken) & Child Support",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.courts.go.jp/english/index.html",
+      "title": "Courts of Japan: Family Court & Domestic Relations Mediation Guide (English)",
+      "authority_type": "national_gov",
+      "language": "en"
+    },
+    {
+      "url": "https://www.mofa.go.jp/fp/hr_ha/page22e_000249.html",
+      "title": "Ministry of Foreign Affairs (MOFA): Hague Convention on International Child Abduction (Central Authority)",
+      "authority_type": "national_gov",
+      "language": "en"
+    },
+    {
+      "url": "https://www.houterasu.or.jp/site/english/",
+      "title": "Houterasu (Japan Legal Support Center): Multilingual Legal Information & Aid",
+      "authority_type": "quasi_gov_primary",
+      "language": "en"
+    }
+  ],
+  "last_verified_at": "2026-12-10"
+}

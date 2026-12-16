@@ -1,0 +1,144 @@
+{
+  "slug": "pregnancy-childbirth-allowances-kanto",
+  "title": "Pregnancy, Childbirth Grants, Parental Leave Pay & Child Allowance in Kanto",
+  "summary": "How to register a pregnancy for the Mother-Child Health Handbook (boshi techo) and checkup vouchers, use the ¥500,000 childbirth grant, claim parental leave benefits, and enroll in Child Allowance and Tokyo 018 Support.",
+  "category": "family",
+  "region": "kanto",
+  "scope": {
+    "country": "JP",
+    "regions": [
+      "kanto"
+    ],
+    "prefectures": [
+      "tokyo",
+      "kanagawa",
+      "saitama",
+      "chiba"
+    ],
+    "municipalities": [
+      "tokyo-metro",
+      "setagaya-ku",
+      "yokohama-shi"
+    ],
+    "resident_types": [
+      "long_term_resident",
+      "permanent_resident",
+      "work_visa",
+      "spouse_visa"
+    ],
+    "life_stages": [
+      "year_2_to_20",
+      "family",
+      "expecting_parents"
+    ]
+  },
+  "topics": [
+    "pregnancy",
+    "childbirth",
+    "child-allowance",
+    "childcare-leave",
+    "subsidies",
+    "family"
+  ],
+  "japanese_terms": [
+    {
+      "kanji": "母子健康手帳",
+      "reading": "ぼしけんこうてちょう",
+      "romaji": "boshi kenko techo",
+      "english": "Maternal and Child Health Handbook",
+      "search_query": "市区町村 妊娠届 母子健康手帳 外国語版",
+      "counter_phrase": "妊娠届を提出して、母子健康手帳と妊婦健診受診票を受け取りたいです。",
+      "counter_phrase_english": "I would like to submit my pregnancy notification and receive the Maternal and Child Health Handbook and prenatal checkup vouchers."
+    },
+    {
+      "kanji": "出産育児一時金",
+      "reading": "しゅっさんいくじいちじきん",
+      "romaji": "shussan ikuji ichijikin",
+      "english": "Childbirth and Childcare Lump-Sum Grant",
+      "search_query": "厚生労働省 出産育児一時金 50万円 直接支払制度",
+      "counter_phrase": "出産育児一時金の直接支払制度を利用したいです。",
+      "counter_phrase_english": "I would like to use the direct-payment system for the Childbirth Lump-Sum Grant."
+    },
+    {
+      "kanji": "育児休業給付金",
+      "reading": "いくじきゅうぎょうきゅうふきん",
+      "romaji": "ikuji kyugyo kyufukin",
+      "english": "Childcare leave benefit payments",
+      "search_query": "厚生労働省 育児休業給付金 67パーセント 申請",
+      "counter_phrase": "育児休業給付金の受給要件と社会保険料免除の手続きを確認したいです。",
+      "counter_phrase_english": "I would like to check the eligibility requirements for childcare leave benefits and how to apply for social insurance fee exemptions."
+    },
+    {
+      "kanji": "児童手当",
+      "reading": "じどうてあて",
+      "romaji": "jido teate",
+      "english": "Monthly child allowance",
+      "search_query": "こども家庭庁 児童手当 金額 申請 15日以内",
+      "counter_phrase": "出生に伴う児童手当の認定請求書を提出したいです。",
+      "counter_phrase_english": "I would like to submit the child allowance certification claim following our baby's birth."
+    },
+    {
+      "kanji": "出生届",
+      "reading": "しゅっしょうとどけ",
+      "romaji": "shussho todoke",
+      "english": "Birth registration notice",
+      "search_query": "市区町村 出生届 14日以内 外国籍 在留資格取得許可",
+      "counter_phrase": "出生届の提出と子どもの健康保険・医療証の手続きをお願いします。",
+      "counter_phrase_english": "I would like to file our baby's birth registration and handle their health insurance and child medical card."
+    }
+  ],
+  "sections": {
+    "national_framework": "Japan offers layered financial support from pregnancy through age 18 for registered residents enrolled in public insurance, regardless of nationality: (1) registering your pregnancy at your municipal office issues the Mother-Child Health Handbook (boshi kenko techo, available in foreign-language editions) and prenatal checkup vouchers; (2) public health insurance pays the ¥500,000 Childbirth Lump-Sum Grant (shussan ikuji ichijikin), normally sent directly to your hospital through Direct Payment (chokusetsu shiharai); (3) salaried mothers on employee health insurance (shakai hoken) receive Maternity Allowance (shussan teatekin, roughly two-thirds of standard wages for 42 days before and 56 days after birth); (4) employees enrolled in Employment Insurance (koyo hoken)—both mothers and fathers, including Postpartum Paternity Leave (sango papa ikukyu)—receive tax-free Childcare Leave Benefits (ikuji kyugyo kyufukin) at 67% of pre-leave wages for the first 180 days and 50% afterward while social insurance premiums are waived; and (5) the Children and Families Agency's Child Allowance (jido teate) pays ¥15,000/month under age 3, ¥10,000/month from age 3 through high school graduation, and ¥30,000/month for the third and subsequent children with no income limit.",
+    "local_lookup_playbook": "Search \"[市区町村名] 妊娠届 母子手帳\" as soon as your clinic confirms the pregnancy, and \"[市区町村名] 乳幼児医療費助成\" for your local Child Medical Subsidy Card (which makes insured pediatric visits free or very low cost). If both parents are foreign nationals, remember that you must also apply for your newborn's visa status (Acquisition of Status of Residence) at your Regional Immigration Bureau within 30 days of birth.",
+    "worked_examples": [
+      {
+        "municipality": "Tokyo Metropolis (018 Support & Child Medical Subsidies)",
+        "details": "On top of national Child Allowance, Tokyo Metropolitan Government pays 018 Support (¥5,000/month per child aged 0 to 18 living in Tokyo, with no income cap), and Tokyo wards such as Setagaya-ku issue child medical subsidy cards covering insured outpatient and inpatient copays through high school age."
+      },
+      {
+        "municipality": "Yokohama-shi (Kanagawa)",
+        "details": "Yokohama provides 14 prenatal checkup vouchers when you pick up your Mother-Child Health Handbook, citywide Child Medical Subsidy Cards (shoni iryohi josei), and free welcome-baby home visits by public health nurses (konnichiwa akachan homon)."
+      }
+    ],
+    "common_traps": [
+      "Missing the tight post-birth deadlines: You must file Birth Registration (shussho todoke) within 14 days, Child Allowance within 15 days (late filing loses retroactive months), and a newborn's Immigration visa application within 30 days if neither parent is Japanese.",
+      "Assuming Tokyo 018 Support arrives automatically: Tokyo's ¥5,000/month 018 Support requires a separate online application and is not enrolled automatically when you apply for municipal Child Allowance.",
+      "Expecting normal delivery to be billed at 30% insurance copay: Uncomplicated vaginal delivery is self-paid and offset by the ¥500,000 lump-sum grant—though C-sections and medical complications are covered by public health insurance and High-Cost Medical Expense caps.",
+      "Delaying your baby's home-country passport: Ward office registration does not report the birth to your embassy, so start consular birth registration and passport paperwork early."
+    ],
+    "body_markdown": "### Critical Pregnancy & Post-Birth Action Checklist\n1. **Right after clinic confirmation**: File your Pregnancy Notice (*ninshin todoke*) at your ward or city office to receive your *Boshi Techo* and prenatal checkup vouchers.\n2. **Before delivery**: Confirm with your hospital that they accept Direct Payment (*chokusetsu shiharai*) for the ¥500,000 childbirth grant, and notify your employer human resources of your parental leave dates.\n3. **Within 14 days of birth**: Submit the hospital-signed Birth Registration (*shussho todoke*) at your municipal office, enroll the baby in health insurance, and apply for the Child Medical Subsidy Card.\n4. **Within 15 days of birth**: File your national Child Allowance (*jido teate*) claim at your municipal office so no monthly payments are lost.\n5. **Within 30 days (two foreign parents)**: Apply for your newborn's Status of Residence (*zairyu shikaku shutoku kyoka*) at Immigration, and file separately for Tokyo **018 Support** if you live in Tokyo."
+  },
+  "citations": [
+    {
+      "url": "https://www.cfa.go.jp/policies/kokoseido/jidouteate/",
+      "title": "Children and Families Agency: Child Allowance (Jido Teate) System",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iryouhoken/shussan/index.html",
+      "title": "MHLW: Childbirth and Childcare Lump-Sum Grant (Shussan Ikuji Ichijikin)",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000135090_00001.html",
+      "title": "MHLW: Childcare Leave Benefits (Ikuji Kyugyo Kyufukin) via Employment Insurance",
+      "authority_type": "national_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.fukushi.metro.tokyo.lg.jp/kodomo/kosodate/018",
+      "title": "Tokyo Metropolitan Government: 018 Support Program (¥5,000/month)",
+      "authority_type": "prefectural_gov",
+      "language": "ja"
+    },
+    {
+      "url": "https://www.moj.go.jp/isa/applications/procedures/16-10.html",
+      "title": "Immigration Services Agency: Acquisition of Status of Residence for Newborn Foreign Children",
+      "authority_type": "national_gov",
+      "language": "ja"
+    }
+  ],
+  "last_verified_at": "2026-12-10"
+}
