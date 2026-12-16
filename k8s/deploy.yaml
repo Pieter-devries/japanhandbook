@@ -69,6 +69,14 @@ spec:
               value: "120"
             - name: LOG_LEVEL
               value: "info"
+            - name: PUBLIC_BASE_URL
+              value: "https://japanhandbook.jp"
+            - name: RESEND_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: japanhandbook-resend
+                  key: api-key
+                  optional: true
           readinessProbe:
             httpGet:
               path: /health

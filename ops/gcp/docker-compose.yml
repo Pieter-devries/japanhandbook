@@ -26,6 +26,10 @@ services:
       RATE_LIMIT_MAX_REQUESTS: "120"
       AUTH_RATE_LIMIT_MAX: "20"
       LOG_LEVEL: "info"
+      PUBLIC_BASE_URL: "${PUBLIC_BASE_URL:-https://japanhandbook.jp}"
+      RESEND_API_KEY: "${RESEND_API_KEY:-}"
+      EMAIL_FROM: "${EMAIL_FROM:-JapanHandbook <noreply@japanhandbook.jp>}"
+      EMAIL_REPLY_TO: "${EMAIL_REPLY_TO:-support@japanhandbook.jp}"
     volumes:
       - /var/lib/japanhandbook/data:/data
     ports:
@@ -56,8 +60,8 @@ services:
     pids_limit: 64
     mem_limit: 128m
     command: ["tunnel", "--no-autoupdate", "run"]
-    env_file:
-      - /etc/japanhandbook/prod.env
+    environment:
+      TUNNEL_TOKEN: "${TUNNEL_TOKEN:-}"
     depends_on:
       japanhandbook:
         condition: service_healthy
@@ -96,8 +100,8 @@ services:
       - no-new-privileges:true
     pids_limit: 64
     mem_limit: 128m
-    env_file:
-      - /etc/japanhandbook/prod.env
+    environment:
+      JAPANHANDBOOK_DOMAIN: "${JAPANHANDBOOK_DOMAIN:-japanhandbook.jp}"
     ports:
       - "80:80"
       - "443:443"

@@ -66,6 +66,7 @@ pub struct AppState {
     pub auth_limiter: RateLimiter,
     css_cache: Mutex<HashMap<String, CachedCss>>,
     llms_cache: Mutex<Option<CachedLlmsTxt>>,
+    email_tx: Mutex<Option<mpsc::SyncSender<auth::PasswordResetDispatch>>>,
 }
 
 impl AppState {
@@ -88,6 +89,7 @@ impl AppState {
             auth_limiter,
             css_cache: Mutex::new(HashMap::new()),
             llms_cache: Mutex::new(None),
+            email_tx: Mutex::new(None),
         }
     }
 }
@@ -99,6 +101,7 @@ pub struct RunningServer {
     shutdown_flag: Arc<AtomicBool>,
     accept_handle: Option<thread::JoinHandle<()>>,
     worker_handles: Vec<thread::JoinHandle<()>>,
+    email_worker: Option<thread::JoinHandle<()>>,
 }
 
 impl RunningServer {
@@ -118,6 +121,13 @@ impl RunningServer {
             let _ = h.join();
         }
         for h in self.worker_handles.drain(..) {
+            let _ = h.join();
+        }
+        // Close background email queue after HTTP workers exit so all accepted jobs drain cleanly.
+        if let Ok(mut slot) = self.state.email_tx.lock() {
+            slot.take();
+        }
+        if let Some(h) = self.email_worker.take() {
             let _ = h.join();
         }
         self.state.logger.log_server_stopped();
@@ -169,6 +179,25 @@ pub fn start_server(state: Arc<AppState>) -> Result<RunningServer, String> {
         worker_handles.push(handle);
     }
 
+    let (email_tx, email_rx) = mpsc::sync_channel::<auth::PasswordResetDispatch>(64);
+    if let Ok(mut slot) = state.email_tx.lock() {
+        *slot = Some(email_tx);
+    }
+    let email_state = Arc::downgrade(&state);
+    let email_worker = thread::spawn(move || {
+        while let Ok(job) = email_rx.recv() {
+            let Some(app_state) = email_state.upgrade() else {
+                break;
+            };
+            auth::dispatch_password_reset_email(
+                &app_state.db,
+                &app_state.config,
+                &app_state.logger,
+                &job,
+            );
+        }
+    });
+
     let accept_shutdown = Arc::clone(&shutdown_flag);
     let tx_clone = tx.clone();
     let accept_handle = thread::spawn(move || {
@@ -206,7 +235,53 @@ pub fn start_server(state: Arc<AppState>) -> Result<RunningServer, String> {
         shutdown_flag,
         accept_handle: Some(accept_handle),
         worker_handles,
+        email_worker: Some(email_worker),
     })
+}
+
+fn enqueue_password_reset(
+    state: &AppState,
+    body: &Value,
+    lang: crate::i18n::ReaderLang,
+) -> ApiResult<()> {
+    if !state.config.email_enabled() {
+        return Err(ApiError::new(
+            503,
+            "EMAIL_NOT_CONFIGURED",
+            format!(
+                "Password reset email is not configured on this server. Contact {} for assistance.",
+                state.config.email_reply_to
+            ),
+        ));
+    }
+    let email = auth::validate_email_input(body.get("email"))?;
+    let Some(dispatch) = auth::prepare_password_reset(&state.db, &state.config, &email, lang)?
+    else {
+        return Ok(());
+    };
+
+    let tx_opt = state
+        .email_tx
+        .lock()
+        .ok()
+        .and_then(|guard| guard.as_ref().cloned());
+    match tx_opt {
+        Some(tx) => {
+            if let Err(err) = tx.try_send(dispatch) {
+                let returned = match err {
+                    mpsc::TrySendError::Full(d) | mpsc::TrySendError::Disconnected(d) => d,
+                };
+                let _ = auth::revoke_password_reset_token(&state.db, &returned.token_id);
+                state
+                    .logger
+                    .log_password_reset_failed(&returned.token_id, "email dispatch queue busy");
+            }
+        }
+        None => {
+            auth::dispatch_password_reset_email(&state.db, &state.config, &state.logger, &dispatch);
+        }
+    }
+    Ok(())
 }
 
 struct HttpResponse {
@@ -385,6 +460,10 @@ enum RouteKind {
     UiLoginPost,
     UiRegisterGet,
     UiRegisterPost,
+    UiForgotPasswordGet,
+    UiForgotPasswordPost,
+    UiResetPasswordGet,
+    UiResetPasswordPost,
     UiLogoutPost,
     UiAccountGet,
     UiAccountApiKeyCreate,
@@ -439,6 +518,8 @@ enum RouteKind {
     GuideRevisions(String),
     AuthRegister,
     AuthLogin,
+    AuthForgotPassword,
+    AuthResetPassword,
     AuthLogout,
     AuthMe,
     ApiKeysCreate,
@@ -885,6 +966,42 @@ fn match_route(method: &str, pathname: &str, cfg: &Config) -> Option<MatchedRout
         }),
         ("POST", ["register"]) => Some(MatchedRoute {
             kind: RouteKind::UiRegisterPost,
+            bucket: RateBucket::Auth,
+            auth: AuthPolicy::None,
+            roles: &[],
+            scopes: &[],
+            max_body_bytes: 8192,
+            allow_empty_body: true,
+        }),
+        ("GET", ["forgot-password"]) => Some(MatchedRoute {
+            kind: RouteKind::UiForgotPasswordGet,
+            bucket: RateBucket::None,
+            auth: AuthPolicy::None,
+            roles: &[],
+            scopes: &[],
+            max_body_bytes: 0,
+            allow_empty_body: true,
+        }),
+        ("POST", ["forgot-password"]) => Some(MatchedRoute {
+            kind: RouteKind::UiForgotPasswordPost,
+            bucket: RateBucket::Auth,
+            auth: AuthPolicy::None,
+            roles: &[],
+            scopes: &[],
+            max_body_bytes: 8192,
+            allow_empty_body: true,
+        }),
+        ("GET", ["reset-password"]) => Some(MatchedRoute {
+            kind: RouteKind::UiResetPasswordGet,
+            bucket: RateBucket::Public,
+            auth: AuthPolicy::None,
+            roles: &[],
+            scopes: &[],
+            max_body_bytes: 0,
+            allow_empty_body: true,
+        }),
+        ("POST", ["reset-password"]) => Some(MatchedRoute {
+            kind: RouteKind::UiResetPasswordPost,
             bucket: RateBucket::Auth,
             auth: AuthPolicy::None,
             roles: &[],
@@ -1441,6 +1558,24 @@ fn match_route(method: &str, pathname: &str, cfg: &Config) -> Option<MatchedRout
         }),
         ("POST", ["api", "v1", "auth", "login"]) => Some(MatchedRoute {
             kind: RouteKind::AuthLogin,
+            bucket: RateBucket::Auth,
+            auth: AuthPolicy::None,
+            roles: &[],
+            scopes: &[],
+            max_body_bytes: cfg.max_json_body_bytes,
+            allow_empty_body: false,
+        }),
+        ("POST", ["api", "v1", "auth", "forgot-password"]) => Some(MatchedRoute {
+            kind: RouteKind::AuthForgotPassword,
+            bucket: RateBucket::Auth,
+            auth: AuthPolicy::None,
+            roles: &[],
+            scopes: &[],
+            max_body_bytes: cfg.max_json_body_bytes,
+            allow_empty_body: false,
+        }),
+        ("POST", ["api", "v1", "auth", "reset-password"]) => Some(MatchedRoute {
+            kind: RouteKind::AuthResetPassword,
             bucket: RateBucket::Auth,
             auth: AuthPolicy::None,
             roles: &[],
@@ -2014,6 +2149,8 @@ fn safe_auth_next(raw: Option<&str>) -> String {
     if (cleaned == "/" && candidate != "/")
         || cleaned.starts_with("/login")
         || cleaned.starts_with("/register")
+        || cleaned.starts_with("/forgot-password")
+        || cleaned.starts_with("/reset-password")
         || cleaned.starts_with("/logout")
     {
         "/account".to_string()
@@ -2102,9 +2239,15 @@ fn is_no_store_route(kind: &RouteKind) -> bool {
             | RouteKind::UiLoginPost
             | RouteKind::UiRegisterGet
             | RouteKind::UiRegisterPost
+            | RouteKind::UiForgotPasswordGet
+            | RouteKind::UiForgotPasswordPost
+            | RouteKind::UiResetPasswordGet
+            | RouteKind::UiResetPasswordPost
             | RouteKind::UiLogoutPost
             | RouteKind::AuthRegister
             | RouteKind::AuthLogin
+            | RouteKind::AuthForgotPassword
+            | RouteKind::AuthResetPassword
             | RouteKind::AuthLogout
             | RouteKind::AuthMe
             | RouteKind::ApiKeysCreate
@@ -2414,6 +2557,10 @@ fn route_uses_ui_viewer(kind: &RouteKind) -> bool {
             | RouteKind::UiLoginPost
             | RouteKind::UiRegisterGet
             | RouteKind::UiRegisterPost
+            | RouteKind::UiForgotPasswordGet
+            | RouteKind::UiForgotPasswordPost
+            | RouteKind::UiResetPasswordGet
+            | RouteKind::UiResetPasswordPost
             | RouteKind::UiLogoutPost
             | RouteKind::UiAccountGet
             | RouteKind::UiAccountApiKeyCreate
@@ -2703,6 +2850,8 @@ fn handle_connection(mut stream: TcpStream, state: &AppState) {
                             | RouteKind::UiRequestVotePost(_)
                             | RouteKind::UiLoginPost
                             | RouteKind::UiRegisterPost
+                            | RouteKind::UiForgotPasswordPost
+                            | RouteKind::UiResetPasswordPost
                             | RouteKind::UiLogoutPost
                             | RouteKind::UiAccountApiKeyCreate
                             | RouteKind::UiAccountApiKeyRevoke
@@ -3196,6 +3345,10 @@ fn dispatch(
                                 { "not": { "href_matches": "/login/*" } },
                                 { "not": { "href_matches": "/register" } },
                                 { "not": { "href_matches": "/register/*" } },
+                                { "not": { "href_matches": "/forgot-password" } },
+                                { "not": { "href_matches": "/forgot-password/*" } },
+                                { "not": { "href_matches": "/reset-password" } },
+                                { "not": { "href_matches": "/reset-password/*" } },
                                 { "not": { "href_matches": "/set-lang" } },
                                 { "not": { "href_matches": "/set-lang/*" } },
                                 { "not": { "href_matches": "/set-city" } },
@@ -3689,7 +3842,25 @@ fn dispatch(
             let next_prop = next_raw
                 .filter(|s| !s.trim().is_empty())
                 .map(|_| next_target.as_str());
-            Ok(html_ok(web_ui::render_login_page(None, "", next_prop)?))
+            let reset_notice = if query_get(query, "reset") == Some("1") {
+                Some(match crate::i18n::current_reader_lang() {
+                    crate::i18n::ReaderLang::Ja => {
+                        "パスワードを更新しました。新しいパスワードでサインインしてください。"
+                    }
+                    crate::i18n::ReaderLang::ZhHans => "密码已更新，请使用新密码登录。",
+                    crate::i18n::ReaderLang::En => {
+                        "Your password has been updated. Please sign in with your new password."
+                    }
+                })
+            } else {
+                None
+            };
+            Ok(html_ok(web_ui::render_login_page_with_notice(
+                None,
+                reset_notice,
+                "",
+                next_prop,
+            )?))
         }
         RouteKind::UiLoginPost => {
             verify_same_origin_browser_request(headers)?;
@@ -3774,6 +3945,144 @@ fn dispatch(
                     display_name,
                     next_prop,
                 )?)),
+            }
+        }
+        RouteKind::UiForgotPasswordGet => Ok(html_ok(web_ui::render_forgot_password_page(
+            state.config.email_enabled(),
+            &state.config.email_reply_to,
+            None,
+            None,
+            "",
+        )?)),
+        RouteKind::UiForgotPasswordPost => {
+            verify_same_origin_browser_request(headers)?;
+            let email = body_or_empty
+                .get("email")
+                .and_then(Value::as_str)
+                .map(str::trim)
+                .unwrap_or("");
+            if !state.config.email_enabled() {
+                let mut resp = html_ok(web_ui::render_forgot_password_page(
+                    false,
+                    &state.config.email_reply_to,
+                    None,
+                    None,
+                    email,
+                )?);
+                resp.status = 503;
+                return Ok(resp);
+            }
+            let lang = crate::i18n::current_reader_lang();
+            match enqueue_password_reset(state, body_or_empty, lang) {
+                Ok(()) => {
+                    let sent_notice = match lang {
+                        crate::i18n::ReaderLang::Ja => {
+                            "ご入力のメールアドレスに該当するアカウントがある場合は、パスワード再設定リンクを送信しました。"
+                        }
+                        crate::i18n::ReaderLang::ZhHans => {
+                            "如果该邮箱对应的账户存在，我们已向您发送密码重置链接。"
+                        }
+                        crate::i18n::ReaderLang::En => {
+                            "If an account with that email exists, we have sent a password reset link."
+                        }
+                    };
+                    Ok(html_ok(web_ui::render_forgot_password_page(
+                        true,
+                        &state.config.email_reply_to,
+                        None,
+                        Some(sent_notice),
+                        "",
+                    )?))
+                }
+                Err(err) if err.status == 503 => {
+                    let mut resp = html_ok(web_ui::render_forgot_password_page(
+                        false,
+                        &state.config.email_reply_to,
+                        None,
+                        None,
+                        email,
+                    )?);
+                    resp.status = 503;
+                    Ok(resp)
+                }
+                Err(err) => Ok(html_ok(web_ui::render_forgot_password_page(
+                    true,
+                    &state.config.email_reply_to,
+                    Some(&err.message),
+                    None,
+                    email,
+                )?)),
+            }
+        }
+        RouteKind::UiResetPasswordGet => {
+            let token = query_get(query, "token");
+            let valid = token.is_some_and(|t| auth::verify_password_reset_token(&state.db, t));
+            let mut resp = html_ok(web_ui::render_reset_password_page(token, valid, None)?);
+            // Use `same-origin` rather than `no-referrer`: it still prevents `?token=` from leaking
+            // to any third-party origin in Referer, while preserving the real `Origin` header on
+            // same-origin form POSTs (browsers send `Origin: null` under `no-referrer`).
+            resp.headers
+                .push(("Referrer-Policy".to_string(), "same-origin".to_string()));
+            Ok(resp)
+        }
+        RouteKind::UiResetPasswordPost => {
+            verify_same_origin_browser_request(headers)?;
+            let token = body_or_empty
+                .get("token")
+                .and_then(Value::as_str)
+                .map(str::trim);
+            let reset_payload = json!({
+                "token": token.unwrap_or(""),
+                "password": body_or_empty
+                    .get("password")
+                    .and_then(Value::as_str)
+                    .unwrap_or(""),
+                "password_confirm": body_or_empty
+                    .get("password_confirm")
+                    .and_then(Value::as_str)
+                    .unwrap_or(""),
+            });
+            match auth::complete_password_reset(&state.db, &reset_payload) {
+                Ok(()) => {
+                    revoke_request_session_cookies(&state.db, headers);
+                    let lang = crate::i18n::current_reader_lang();
+                    let redirect_to = if lang == crate::i18n::ReaderLang::En {
+                        "/login?reset=1".to_string()
+                    } else {
+                        format!("/login?reset=1&lang={}", lang.code())
+                    };
+                    let mut resp = HttpResponse::redirect(&redirect_to);
+                    resp.headers.push((
+                        "Clear-Site-Data".to_string(),
+                        "\"cookies\", \"storage\", \"cache\"".to_string(),
+                    ));
+                    if is_forwarded_https(headers, &state.config) {
+                        resp.headers.push((
+                            "Set-Cookie".to_string(),
+                            "jp_session=; HttpOnly; SameSite=Lax; Path=/; Max-Age=0; Secure"
+                                .to_string(),
+                        ));
+                    }
+                    resp.headers.push((
+                        "Set-Cookie".to_string(),
+                        build_session_cookie("", 0, headers, &state.config),
+                    ));
+                    resp.headers
+                        .push(("Referrer-Policy".to_string(), "same-origin".to_string()));
+                    Ok(resp)
+                }
+                Err(err) => {
+                    let valid = err.code != "INVALID_RESET_TOKEN"
+                        && token.is_some_and(|t| auth::verify_password_reset_token(&state.db, t));
+                    let mut resp = html_ok(web_ui::render_reset_password_page(
+                        token,
+                        valid,
+                        Some(&err.message),
+                    )?);
+                    resp.headers
+                        .push(("Referrer-Policy".to_string(), "same-origin".to_string()));
+                    Ok(resp)
+                }
             }
         }
         RouteKind::UiLogoutPost => {
@@ -4309,6 +4618,36 @@ fn dispatch(
                 &json!({ "user": user, "session_token": session_token }),
             ))
         }
+        RouteKind::AuthForgotPassword => {
+            let lang = body_or_empty
+                .get("lang")
+                .and_then(Value::as_str)
+                .and_then(crate::i18n::ReaderLang::from_code)
+                .unwrap_or_else(crate::i18n::current_reader_lang);
+            enqueue_password_reset(state, body_or_empty, lang)?;
+            Ok(HttpResponse::json(
+                202,
+                &json!({
+                    "ok": true,
+                    "message": "If an account with that email exists, a password reset link has been sent."
+                }),
+            ))
+        }
+        RouteKind::AuthResetPassword => {
+            auth::complete_password_reset(&state.db, body_or_empty)?;
+            let mut resp = HttpResponse::json(
+                200,
+                &json!({
+                    "ok": true,
+                    "message": "Your password has been updated. Please sign in with your new password."
+                }),
+            );
+            resp.headers.push((
+                "Clear-Site-Data".to_string(),
+                "\"cookies\", \"storage\", \"cache\"".to_string(),
+            ));
+            Ok(resp)
+        }
         RouteKind::AuthLogout => {
             let a = auth_ctx.unwrap();
             if let Some(sid) = &a.session_id {
@@ -4633,10 +4972,19 @@ fn write_response(
     } else {
         "Cross-Origin-Resource-Policy: same-origin\r\n"
     };
+    let has_custom_referrer = extra_headers
+        .iter()
+        .chain(resp.headers.iter())
+        .any(|(k, _)| k.eq_ignore_ascii_case("referrer-policy"));
     let mut head = format!(
-        "HTTP/1.1 {} {}\r\nX-Content-Type-Options: nosniff\r\nX-Frame-Options: DENY\r\nReferrer-Policy: strict-origin-when-cross-origin\r\nPermissions-Policy: camera=(), geolocation=(), microphone=(), payment=(), usb=()\r\n{default_corp}X-My-Number-Policy: prohibited\r\nX-Request-Id: {}\r\n{conn_hdr}",
+        "HTTP/1.1 {} {}\r\nX-Content-Type-Options: nosniff\r\nX-Frame-Options: DENY\r\n{}Permissions-Policy: camera=(), geolocation=(), microphone=(), payment=(), usb=()\r\n{default_corp}X-My-Number-Policy: prohibited\r\nX-Request-Id: {}\r\n{conn_hdr}",
         resp.status,
         status_reason(resp.status),
+        if has_custom_referrer {
+            ""
+        } else {
+            "Referrer-Policy: strict-origin-when-cross-origin\r\n"
+        },
         request_id
     );
     if let Some(ct) = &resp.content_type {

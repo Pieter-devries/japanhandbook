@@ -1,6 +1,7 @@
 pub mod auth;
 pub mod calendar;
 pub mod checklist;
+pub mod email;
 pub mod form_helper;
 pub mod guides;
 pub mod mail_decoder;
