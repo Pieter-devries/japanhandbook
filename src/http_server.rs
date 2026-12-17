@@ -64,6 +64,7 @@ pub struct AppState {
     pub logger: Logger,
     pub public_limiter: RateLimiter,
     pub auth_limiter: RateLimiter,
+    pub not_found_limiter: RateLimiter,
     css_cache: Mutex<HashMap<String, CachedCss>>,
     llms_cache: Mutex<Option<CachedLlmsTxt>>,
     email_tx: Mutex<Option<mpsc::SyncSender<auth::PasswordResetDispatch>>>,
@@ -75,18 +76,27 @@ impl AppState {
             config.rate_limit_window_ms,
             config.rate_limit_max,
             config.trust_proxy,
-        );
+        )
+        .with_trust_cf_connecting_ip(config.trust_cf_connecting_ip);
         let auth_limiter = RateLimiter::new(
             config.rate_limit_window_ms,
             config.auth_rate_limit_max,
             config.trust_proxy,
-        );
+        )
+        .with_trust_cf_connecting_ip(config.trust_cf_connecting_ip);
+        let not_found_limiter = RateLimiter::new(
+            config.rate_limit_window_ms,
+            config.not_found_rate_limit_max,
+            config.trust_proxy,
+        )
+        .with_trust_cf_connecting_ip(config.trust_cf_connecting_ip);
         Self {
             config,
             db,
             logger,
             public_limiter,
             auth_limiter,
+            not_found_limiter,
             css_cache: Mutex::new(HashMap::new()),
             llms_cache: Mutex::new(None),
             email_tx: Mutex::new(None),
@@ -2528,8 +2538,12 @@ fn check_rate_limit(
     remote_ip: &str,
     headers: &HashMap<String, String>,
     rl_headers: &mut Vec<(String, String)>,
-) -> ApiResult<()> {
-    let ip = limiter.extract_ip(remote_ip, headers.get("x-forwarded-for").map(String::as_str));
+) -> ApiResult<String> {
+    let ip = limiter.extract_ip(
+        remote_ip,
+        headers.get("cf-connecting-ip").map(String::as_str),
+        headers.get("x-forwarded-for").map(String::as_str),
+    );
     let info = limiter.check(&ip)?;
     rl_headers.push(("X-RateLimit-Limit".to_string(), info.limit.to_string()));
     rl_headers.push((
@@ -2540,7 +2554,7 @@ fn check_rate_limit(
         "X-RateLimit-Reset".to_string(),
         info.reset_epoch_secs.to_string(),
     ));
-    Ok(())
+    Ok(ip)
 }
 
 fn route_uses_ui_viewer(kind: &RouteKind) -> bool {
@@ -2772,6 +2786,7 @@ fn handle_connection(mut stream: TcpStream, state: &AppState) {
                         | "authorization"
                         | "content-type"
                         | "content-encoding"
+                        | "cf-connecting-ip"
                 ) {
                     let err = ApiError::bad_request(format!(
                         "Duplicate {name} header is not permitted"
@@ -2799,6 +2814,8 @@ fn handle_connection(mut stream: TcpStream, state: &AppState) {
 
         let mut rl_headers: Vec<(String, String)> = Vec::new();
         let mut logged_path = "/".to_string();
+        let mut not_found_or_unmatched = false;
+        let mut charged_public_ip: Option<String> = None;
 
         let result: ApiResult<HttpResponse> = (|| {
             let (pathname, query_pairs) = parse_target(raw_target)?;
@@ -2807,7 +2824,13 @@ fn handle_connection(mut stream: TcpStream, state: &AppState) {
             let route = match match_route(&method, &pathname, &state.config) {
                 Some(r) => r,
                 None => {
-                    check_rate_limit(&state.public_limiter, &remote_ip, &headers, &mut rl_headers)?;
+                    not_found_or_unmatched = true;
+                    check_rate_limit(
+                        &state.not_found_limiter,
+                        &remote_ip,
+                        &headers,
+                        &mut rl_headers,
+                    )?;
                     return Err(ApiError::not_found("Route not found"));
                 }
             };
@@ -2822,16 +2845,21 @@ fn handle_connection(mut stream: TcpStream, state: &AppState) {
                         || query_get(&query_pairs, "category")
                             .is_some_and(|s| !s.trim().is_empty()))
                     {
-                        check_rate_limit(
+                        charged_public_ip = Some(check_rate_limit(
                             &state.public_limiter,
                             &remote_ip,
                             &headers,
                             &mut rl_headers,
-                        )?;
+                        )?);
                     }
                 }
                 RateBucket::Public => {
-                    check_rate_limit(&state.public_limiter, &remote_ip, &headers, &mut rl_headers)?;
+                    charged_public_ip = Some(check_rate_limit(
+                        &state.public_limiter,
+                        &remote_ip,
+                        &headers,
+                        &mut rl_headers,
+                    )?);
                 }
                 RateBucket::Auth => {
                     check_rate_limit(&state.auth_limiter, &remote_ip, &headers, &mut rl_headers)?;
@@ -3032,7 +3060,7 @@ fn handle_connection(mut stream: TcpStream, state: &AppState) {
             } else {
                 "/".to_string()
             };
-            let mut resp = crate::i18n::with_reader_lang(reader_lang, || {
+            let dispatch_res = crate::i18n::with_reader_lang(reader_lang, || {
                 crate::areas::with_reader_city(reader_city, || {
                     web_ui::with_request_path(&safe_path, || {
                         dispatch(
@@ -3045,7 +3073,26 @@ fn handle_connection(mut stream: TcpStream, state: &AppState) {
                         )
                     })
                 })
-            })?;
+            });
+            let mut resp = match dispatch_res {
+                Ok(r) => r,
+                Err(err) => {
+                    if err.status == 404 {
+                        not_found_or_unmatched = true;
+                        if let Some(ref ip) = charged_public_ip {
+                            state.public_limiter.refund(ip);
+                        }
+                        rl_headers.clear();
+                        check_rate_limit(
+                            &state.not_found_limiter,
+                            &remote_ip,
+                            &headers,
+                            &mut rl_headers,
+                        )?;
+                    }
+                    return Err(err);
+                }
+            };
             // Public ETag / 304 Not Modified for unauthenticated read-only SSR pages
             if matches!(method.as_str(), "GET" | "HEAD")
                 && resp.status == 200
@@ -3110,7 +3157,7 @@ fn handle_connection(mut stream: TcpStream, state: &AppState) {
                 let code = err.code.clone();
                 let safe_logged_path = if code == "MY_NUMBER_PROHIBITED" {
                     "[REDACTED_MY_NUMBER_POLICY]"
-                } else if status == 404 {
+                } else if status == 404 || not_found_or_unmatched {
                     "/<not-found>"
                 } else {
                     &logged_path
