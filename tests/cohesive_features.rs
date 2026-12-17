@@ -2754,3 +2754,154 @@ fn tier1_seo_assets_early_hints_and_speculation_rules_e2e() {
     assert_eq!(spec_304.status, 304);
 }
 
+#[test]
+fn seo_crawl_trap_guards_robots_headers_and_nofollow_links() {
+    let srv = TestServer::start();
+    let defined = defined_css_classes();
+
+    // 1. /robots.txt explicitly blocks /set-city and /set-lang crawl traps
+    let robots = srv.get("/robots.txt");
+    assert_eq!(robots.status, 200);
+    let rtxt = robots.text();
+    assert!(rtxt.contains("Disallow: /set-city"), "robots.txt missing /set-city disallow");
+    assert!(rtxt.contains("Disallow: /set-lang"), "robots.txt missing /set-lang disallow");
+
+    // 2. /set-city and /set-lang 302 responses emit X-Robots-Tag: noindex, nofollow
+    for path in ["/set-city?city=kamakura-shi&next=/", "/set-lang?lang=ja&next=/"] {
+        let resp = srv.get(path);
+        assert_eq!(resp.status, 302, "{path} should redirect 302");
+        let xrobots = resp
+            .header("x-robots-tag")
+            .unwrap_or_else(|| panic!("{path} missing X-Robots-Tag header"));
+        assert!(
+            xrobots.eq_ignore_ascii_case("noindex, nofollow"),
+            "{path} unexpected X-Robots-Tag: {xrobots}"
+        );
+    }
+
+    // Helper: every <a ... href="/set-city..."> or <a ... href="/set-lang..."> tag carries rel="nofollow"
+    let assert_all_switcher_links_nofollow = |html: &str, page: &str| {
+        for needle in ["href=\"/set-city?", "href=\"/set-lang?"] {
+            let mut offset = 0usize;
+            let mut count = 0usize;
+            while let Some(pos) = html[offset..].find(needle) {
+                let abs = offset + pos;
+                let tag_start = html[..abs].rfind('<').unwrap_or(abs);
+                let tag_end = html[abs..].find('>').map(|e| abs + e).unwrap_or(html.len());
+                let tag = &html[tag_start..=tag_end.min(html.len().saturating_sub(1))];
+                assert!(
+                    tag.contains(r#"rel="nofollow""#),
+                    "Missing rel=\"nofollow\" on {needle} tag in {page}: {tag}"
+                );
+                count += 1;
+                offset = abs + needle.len();
+            }
+            assert!(count > 0, "Expected at least one {needle} link on {page}");
+        }
+    };
+
+    // 3. Rendered HTML on /, /areas, /areas/kamakura-shi, and /areas/compare marks all switcher links nofollow
+    //    while preserving <link rel="alternate" hreflang="..."> in <head>
+    let home = srv.get("/");
+    assert_ssr_hygiene(&home, &defined, "GET / nofollow check");
+    let home_html = home.text();
+    assert!(home_html.contains(r#"rel="alternate" hreflang="ja""#));
+    assert_all_switcher_links_nofollow(&home_html, "/");
+
+    for page in ["/areas", "/areas/kamakura-shi", "/areas/compare?a=kamakura-shi&b=setagaya-ku"] {
+        let resp = srv.get(page);
+        assert_ssr_hygiene(&resp, &defined, page);
+        assert_all_switcher_links_nofollow(&resp.text(), page);
+    }
+
+    // With an active jp_city cookie, clear links on /, /areas, and /areas/kamakura-shi also carry rel="nofollow"
+    for page in ["/", "/areas", "/areas/kamakura-shi"] {
+        let resp = srv.get_with_headers(page, &[("Cookie", "jp_city=kamakura-shi")]);
+        assert_ssr_hygiene(&resp, &defined, page);
+        let html = resp.text();
+        assert!(html.contains("/set-city?city=clear"));
+        assert_all_switcher_links_nofollow(&html, page);
+    }
+
+    // 4. Tool filter/card query permutations on /tools/medicine-checker and /tools/mail-decoder carry rel="nofollow"
+    //    while preserving self-referencing <link rel="canonical">
+    for (page, card_prefix, query_chip) in [
+        (
+            "/tools/medicine-checker",
+            r#"href="/tools/medicine-checker?med="#,
+            r#"href="/tools/medicine-checker?verdict="#,
+        ),
+        (
+            "/tools/mail-decoder",
+            r#"href="/tools/mail-decoder?doc="#,
+            r#"href="/tools/mail-decoder?category="#,
+        ),
+    ] {
+        let resp = srv.get(page);
+        assert_ssr_hygiene(&resp, &defined, page);
+        let html = resp.text();
+        assert!(
+            html.contains(&format!(r#"<link rel="canonical" href="https://japanhandbook.jp{page}""#)),
+            "Missing canonical link on {page}"
+        );
+        for needle in [card_prefix, query_chip] {
+            let pos = html
+                .find(needle)
+                .unwrap_or_else(|| panic!("Expected {needle} on {page}"));
+            let tag_end = html[pos..].find('>').map(|e| pos + e).unwrap_or(html.len());
+            let tag = &html[pos..=tag_end.min(html.len().saturating_sub(1))];
+            assert!(
+                tag.contains(r#"rel="nofollow""#),
+                "Expected rel=\"nofollow\" on {needle} in {page}: {tag}"
+            );
+        }
+        // Quick suggestion chips with ?q= or ?category= carry rel="nofollow"
+        let chip_pos = html.find(r#"class="chip" href=""#).expect("suggestion chip");
+        let chip_end = html[chip_pos..].find('>').map(|e| chip_pos + e).unwrap_or(html.len());
+        let chip_tag = &html[chip_pos..=chip_end.min(html.len().saturating_sub(1))];
+        assert!(
+            chip_tag.contains(r#"rel="nofollow""#),
+            "Expected rel=\"nofollow\" on query suggestion chip in {page}: {chip_tag}"
+        );
+    }
+
+    // 5. Filtered query+filter reset links (`clear_q_link`) and instant-answer `/set-city` + tool CTAs carry rel="nofollow"
+    for filtered_page in [
+        "/tools/medicine-checker?q=Concerta&verdict=conditional_permit",
+        "/tools/mail-decoder?q=envelope&category=tax-city-hall",
+    ] {
+        let resp = srv.get(filtered_page);
+        assert_ssr_hygiene(&resp, &defined, filtered_page);
+        let html = resp.text();
+        let mut checked = 0usize;
+        for marker in [r#"class="filter-chip"#, r#"class="filter-reset-link""#] {
+            let mut offset = 0usize;
+            while let Some(pos) = html[offset..].find(marker) {
+                let abs = offset + pos;
+                let end = html[abs..].find('>').map(|e| abs + e).unwrap_or(html.len());
+                let tag = &html[abs..=end.min(html.len().saturating_sub(1))];
+                if tag.contains('?') {
+                    assert!(
+                        tag.contains(r#"rel="nofollow""#),
+                        "Missing rel=\"nofollow\" on query link in {filtered_page}: {tag}"
+                    );
+                    checked += 1;
+                }
+                offset = end + 1;
+            }
+        }
+        assert!(checked >= 3, "Expected >=3 query filter/reset links on {filtered_page}");
+    }
+
+    let kamakura_q = srv.get("/?q=Kamakura");
+    assert_ssr_hygiene(&kamakura_q, &defined, "GET /?q=Kamakura nofollow check");
+    assert_all_switcher_links_nofollow(&kamakura_q.text(), "/?q=Kamakura");
+    let concerta_q = srv.get("/?q=Concerta");
+    assert_ssr_hygiene(&concerta_q, &defined, "GET /?q=Concerta nofollow check");
+    assert!(concerta_q.text().contains(r#"href="/tools/medicine-checker?med="#));
+    let med_cta_pos = concerta_q.text().find(r#"href="/tools/medicine-checker?med="#).unwrap();
+    let concerta_html = concerta_q.text();
+    let med_cta_end = concerta_html[med_cta_pos..].find('>').unwrap() + med_cta_pos;
+    assert!(concerta_html[med_cta_pos..=med_cta_end].contains(r#"rel="nofollow""#));
+}
+

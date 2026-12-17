@@ -298,11 +298,20 @@ fn render_phone_cell(phone: &str) -> String {
     }
 }
 
+fn rel_nofollow_if_query(href: &str) -> &'static str {
+    if href.contains('?') {
+        r#" rel="nofollow""#
+    } else {
+        ""
+    }
+}
+
 fn render_chips(chips: &[(&str, &str)]) -> String {
     let mut out = String::new();
     for &(label, href) in chips {
+        let rel = rel_nofollow_if_query(href);
         out.push_str(&format!(
-            r#"<a class="chip" href="{}">{}</a>"#,
+            r#"<a class="chip" href="{}"{rel}>{}</a>"#,
             esc(href),
             esc(label),
         ));
@@ -2766,7 +2775,7 @@ fn render_mail_cards(payload: &Value, q: &str, cat: &str, urg: &str) -> String {
             .filter(|s| !s.trim().is_empty())
             .unwrap_or_else(|| str_at(item, "typical_deadline"));
         cards.push_str(&format!(
-            r#"<a class="mail-card{active_cls}" href="/tools/mail-decoder?doc={id}{suffix}#decoded">
+            r#"<a class="mail-card{active_cls}" href="/tools/mail-decoder?doc={id}{suffix}#decoded" rel="nofollow">
               <div class="mail-card-top">
                 <strong class="mail-card-title">{title}</strong>
                 <span class="pill {u_cls}">{u_label}</span>
@@ -2808,8 +2817,9 @@ pub fn render_mail_decoder_page(
         !q.is_empty() || (!cat.is_empty() && cat != "all") || (!urg.is_empty() && urg != "all");
 
     let all_href = build_query_url("/tools/mail-decoder", &[("q", q)]);
+    let all_rel = rel_nofollow_if_query(&all_href);
     let mut cat_chips = format!(
-        r#"<a class="filter-chip{}" href="{all_href}">{all_lbl} ({total_cat})</a>"#,
+        r#"<a class="filter-chip{}" href="{all_href}"{all_rel}>{all_lbl} ({total_cat})</a>"#,
         if (cat == "all" || cat.is_empty()) && (urg == "all" || urg.is_empty()) {
             r#" active" aria-current="page"#
         } else {
@@ -2822,8 +2832,9 @@ pub fn render_mail_decoder_page(
         "/tools/mail-decoder",
         &[("category", cat), ("urgency", next_urg), ("q", q)],
     );
+    let urg_rel = rel_nofollow_if_query(&urg_href);
     cat_chips.push_str(&format!(
-        r#"<a class="filter-chip{}" href="{urg_href}">{}</a>"#,
+        r#"<a class="filter-chip{}" href="{urg_href}"{urg_rel}>{}</a>"#,
         if urg == "urgent" {
             r#" active" aria-current="page"#
         } else {
@@ -2849,13 +2860,14 @@ pub fn render_mail_decoder_page(
                 "/tools/mail-decoder",
                 &[("category", next_cat), ("urgency", urg), ("q", q)],
             );
+            let rel = rel_nofollow_if_query(&href);
             let cat_lbl = ds
                 .and_then(|d| d.categories.get(cid))
                 .map(|x| x.label.as_str())
                 .filter(|s| !s.trim().is_empty())
                 .unwrap_or_else(|| str_at(c, "label"));
             cat_chips.push_str(&format!(
-                r#"<a class="filter-chip{active}" href="{href}">{} ({})</a>"#,
+                r#"<a class="filter-chip{active}" href="{href}"{rel}>{} ({})</a>"#,
                 esc(cat_lbl),
                 u64_at(c, "count"),
             ));
@@ -2926,8 +2938,9 @@ pub fn render_mail_decoder_page(
     let clear_q_link = if !q.is_empty() {
         let cleared_href =
             build_query_url("/tools/mail-decoder", &[("category", cat), ("urgency", urg)]);
+        let clear_rel = rel_nofollow_if_query(&cleared_href);
         format!(
-            r#"<a class="filter-reset-link" href="{cleared_href}">{}</a>"#,
+            r#"<a class="filter-reset-link" href="{cleared_href}"{clear_rel}>{}</a>"#,
             esc(ui.reset_btn),
         )
     } else {
@@ -5217,7 +5230,7 @@ fn render_compare_desktop(areas: &[Value], topics: &[String]) -> String {
             render_compare_guide_link(a, "Disaster & Evacuation", slug, lang),
         ));
         act_cols.push_str(&format!(
-            r#"<td><div class="stack-sm"><a class="btn btn-secondary btn-sm" href="/checklist?pref={pref_l}&amp;mun={slug}">{lbl_chk} &rarr;</a><a class="meta-link" href="/areas/{slug}">{lbl_hub} &rarr;</a><a class="meta-link" href="/set-city?city={slug}&amp;next=%2Fareas%2F{slug}">{set_lbl}</a><span class="meta">{chk_pre} {}</span></div></td>"#,
+            r#"<td><div class="stack-sm"><a class="btn btn-secondary btn-sm" href="/checklist?pref={pref_l}&amp;mun={slug}">{lbl_chk} &rarr;</a><a class="meta-link" href="/areas/{slug}">{lbl_hub} &rarr;</a><a class="meta-link" href="/set-city?city={slug}&amp;next=%2Fareas%2F{slug}" rel="nofollow">{set_lbl}</a><span class="meta">{chk_pre} {}</span></div></td>"#,
             esc(&human_date(str_at(a, "last_verified_at"))),
             pref_l = url_enc(&pref_l),
             slug = url_enc(slug),
@@ -5701,7 +5714,7 @@ fn render_medicine_cards(payload: &Value, q: &str, cat: &str, verdict: &str) -> 
         };
 
         cards.push_str(&format!(
-            r#"<a class="mail-card{active_cls}" href="/tools/medicine-checker?med={id}{suffix}#med-detail">
+            r#"<a class="mail-card{active_cls}" href="/tools/medicine-checker?med={id}{suffix}#med-detail" rel="nofollow">
               <div class="mail-card-top">
                 <strong class="mail-card-title">{card_title}</strong>
                 <span class="pill {pill_cls}">{v_label}</span>
@@ -5741,8 +5754,9 @@ pub fn render_medicine_checker_page(
         || (!verdict.is_empty() && verdict != "all");
 
     let all_href = build_query_url("/tools/medicine-checker", &[("q", q)]);
+    let all_rel = rel_nofollow_if_query(&all_href);
     let mut verdict_chips = format!(
-        r#"<a class="filter-chip{}" href="{all_href}">{all_lbl} ({total_cat})</a>"#,
+        r#"<a class="filter-chip{}" href="{all_href}"{all_rel}>{all_lbl} ({total_cat})</a>"#,
         if (cat == "all" || cat.is_empty()) && (verdict == "all" || verdict.is_empty()) {
             r#" active" aria-current="page"#
         } else {
@@ -5764,13 +5778,14 @@ pub fn render_medicine_checker_page(
                 "/tools/medicine-checker",
                 &[("verdict", next_v), ("category", cat), ("q", q)],
             );
+            let rel = rel_nofollow_if_query(&href);
             let v_lbl = ds
                 .and_then(|d| d.verdicts.get(vid))
                 .map(|x| x.label.as_str())
                 .filter(|s| !s.trim().is_empty())
                 .unwrap_or_else(|| str_at(v, "label"));
             verdict_chips.push_str(&format!(
-                r#"<a class="filter-chip{active}" href="{href}">{} ({})</a>"#,
+                r#"<a class="filter-chip{active}" href="{href}"{rel}>{} ({})</a>"#,
                 esc(v_lbl),
                 u64_at(v, "count"),
             ));
@@ -5798,13 +5813,14 @@ pub fn render_medicine_checker_page(
                 "/tools/medicine-checker",
                 &[("category", next_c), ("verdict", verdict), ("q", q)],
             );
+            let rel = rel_nofollow_if_query(&href);
             let c_lbl = ds
                 .and_then(|d| d.categories.get(cid))
                 .map(|x| x.label.as_str())
                 .filter(|s| !s.trim().is_empty())
                 .unwrap_or_else(|| str_at(c, "label"));
             cat_chips.push_str(&format!(
-                r#"<a class="filter-chip{active}" href="{href}">{} ({})</a>"#,
+                r#"<a class="filter-chip{active}" href="{href}"{rel}>{} ({})</a>"#,
                 esc(c_lbl),
                 u64_at(c, "count"),
             ));
@@ -5865,8 +5881,9 @@ pub fn render_medicine_checker_page(
             "/tools/medicine-checker",
             &[("category", cat), ("verdict", verdict)],
         );
+        let clear_rel = rel_nofollow_if_query(&cleared_href);
         format!(
-            r#"<a class="filter-reset-link" href="{cleared_href}">{}</a>"#,
+            r#"<a class="filter-reset-link" href="{cleared_href}"{clear_rel}>{}</a>"#,
             esc(ui.reset_btn),
         )
     } else {
