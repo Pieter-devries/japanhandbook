@@ -3552,6 +3552,10 @@ fn dispatch(
                 "Set-Cookie".to_string(),
                 build_city_cookie(city_slug, headers, &state.config),
             ));
+            resp.headers.push((
+                "X-Robots-Tag".to_string(),
+                "noindex, nofollow".to_string(),
+            ));
             Ok(resp)
         }
         RouteKind::UiSetLang => {
@@ -3565,6 +3569,10 @@ fn dispatch(
             resp.headers.push((
                 "Set-Cookie".to_string(),
                 build_lang_cookie(lang_opt, headers, &state.config),
+            ));
+            resp.headers.push((
+                "X-Robots-Tag".to_string(),
+                "noindex, nofollow".to_string(),
             ));
             Ok(resp)
         }

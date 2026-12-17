@@ -1675,7 +1675,7 @@ fn render_quick_prefs_menu(
             ""
         };
         lang_pills.push_str(&format!(
-            r#"<a class="quick-prefs-pill{active_cls}" href="/set-lang?lang={code}&amp;next={next_param}"{cur_attr}>{name}</a>"#,
+            r#"<a class="quick-prefs-pill{active_cls}" href="/set-lang?lang={code}&amp;next={next_param}" rel="nofollow"{cur_attr}>{name}</a>"#,
             code = esc(opt.code()),
             name = esc(opt.native_name()),
         ));
@@ -1725,7 +1725,7 @@ fn render_quick_prefs_menu(
                 label = esc(label),
             ));
             pills_html.push_str(&format!(
-                r#"<a class="quick-prefs-pill{active_cls}" href="/set-city?city={slug}&amp;next={next_param}"{cur_attr}>{label}</a>"#,
+                r#"<a class="quick-prefs-pill{active_cls}" href="/set-city?city={slug}&amp;next={next_param}" rel="nofollow"{cur_attr}>{label}</a>"#,
                 slug = url_enc(&area.slug),
                 label = esc(label),
             ));
@@ -1745,7 +1745,7 @@ fn render_quick_prefs_menu(
 
     let city_clear_html = if active_city.is_some() {
         format!(
-            r#"<a class="quick-prefs-clear" href="/set-city?city=clear&amp;next={next_param}">{}</a>"#,
+            r#"<a class="quick-prefs-clear" href="/set-city?city=clear&amp;next={next_param}" rel="nofollow">{}</a>"#,
             esc(ui.footer_city_clear),
         )
     } else {
@@ -2226,7 +2226,7 @@ fn render_instant_answer_card(
               <p class="instant-answer-title">{title}</p>
               <p class="instant-answer-body">{limit}</p>
               <div class="instant-answer-actions">
-                <a class="btn btn-primary btn-sm" href="/tools/medicine-checker?med={id}#med-detail">{cta} &rarr;</a>
+                <a class="btn btn-primary btn-sm" href="/tools/medicine-checker?med={id}#med-detail" rel="nofollow">{cta} &rarr;</a>
               </div>
             </div>"#,
             v_lbl = esc(v_lbl),
@@ -2280,7 +2280,7 @@ fn render_instant_answer_card(
               <p class="instant-answer-body">{summary}</p>
               <p class="meta">{deadline}</p>
               <div class="instant-answer-actions">
-                <a class="btn btn-primary btn-sm" href="/tools/mail-decoder?doc={id}#decoded">{cta} &rarr;</a>
+                <a class="btn btn-primary btn-sm" href="/tools/mail-decoder?doc={id}#decoded" rel="nofollow">{cta} &rarr;</a>
               </div>
             </div>"#,
             urg_lbl = esc(urg_lbl),
@@ -2347,7 +2347,7 @@ fn render_instant_answer_card(
               <p class="instant-answer-body">{ch_hours}</p>
               <div class="instant-answer-actions">
                 {phone_html}
-                <a class="btn btn-primary btn-sm" href="/set-city?city={slug_enc}&amp;next=%2Fareas%2F{slug_enc}">{set_lbl}</a>
+                <a class="btn btn-primary btn-sm" href="/set-city?city={slug_enc}&amp;next=%2Fareas%2F{slug_enc}" rel="nofollow">{set_lbl}</a>
                 <a class="btn btn-secondary btn-sm" href="/areas/{slug_enc}">{hub_lbl} &rarr;</a>
                 <a class="btn btn-ghost btn-sm" href="/areas/compare?a={slug_enc}">{cmp_lbl} &rarr;</a>
               </div>
@@ -2466,7 +2466,7 @@ pub(crate) fn layout(
         for opt in ReaderLang::supported() {
             let active = if *opt == lang { r#" aria-current="true""# } else { "" };
             links.push_str(&format!(
-                r#"<a href="/set-lang?lang={code}&amp;next={next_param}"{active}>{name}</a>"#,
+                r#"<a href="/set-lang?lang={code}&amp;next={next_param}" rel="nofollow"{active}>{name}</a>"#,
                 code = esc(opt.code()),
                 next_param = next_param,
                 name = esc(opt.native_name()),
@@ -2490,7 +2490,7 @@ pub(crate) fn layout(
         Some(area) => {
             let city_display = localized_area_pill_name(area, lang, false);
             format!(
-                r#"<div class="footer-city"><strong>{city_name}</strong> &middot; <a href="/areas">{chg_lbl}</a> &middot; <a href="/set-city?city=clear&amp;next={next_param}">{clr_lbl}</a></div>"#,
+                r#"<div class="footer-city"><strong>{city_name}</strong> &middot; <a href="/areas">{chg_lbl}</a> &middot; <a href="/set-city?city=clear&amp;next={next_param}" rel="nofollow">{clr_lbl}</a></div>"#,
                 city_name = esc(city_display),
                 chg_lbl = esc(ui.footer_city_change),
                 clr_lbl = esc(ui.footer_city_clear),
@@ -8715,7 +8715,7 @@ pub fn render_areas_index_page(
                 <span>{banner_copy}</span>
                 <div class="cluster">
                   <a class="btn btn-secondary btn-sm" href="/areas/{}">{view_lbl}</a>
-                  <a class="btn btn-ghost btn-sm" href="/set-city?city=clear&amp;next={}">{clr_lbl}</a>
+                  <a class="btn btn-ghost btn-sm" href="/set-city?city=clear&amp;next={}" rel="nofollow">{clr_lbl}</a>
                 </div>
               </div>
             </div>"#,
@@ -8759,7 +8759,7 @@ pub fn render_areas_index_page(
             format!(r#"<span class="pill pill-sage">{}</span>"#, esc(ui.areas_saved_city))
         } else {
             format!(
-                r#"<a class="area-city-action" href="/set-city?city={slug_enc}&amp;next={return_enc}">{}</a>"#,
+                r#"<a class="area-city-action" href="/set-city?city={slug_enc}&amp;next={return_enc}" rel="nofollow">{}</a>"#,
                 esc(ui.areas_set_city),
             )
         };
@@ -8920,13 +8920,13 @@ pub fn render_area_detail_page(slug: &str, viewer: Option<&ViewerSession>) -> Ap
     let my_city_cta = if is_saved_city {
         format!(
             r#"<span class="pill pill-sage">{saved_lbl}</span>
-          <a class="btn btn-ghost btn-sm" href="/set-city?city=clear&amp;next={next_detail_enc}">{clr_lbl}</a>"#,
+          <a class="btn btn-ghost btn-sm" href="/set-city?city=clear&amp;next={next_detail_enc}" rel="nofollow">{clr_lbl}</a>"#,
             saved_lbl = esc(ui.areas_saved_city),
             clr_lbl = esc(ui.footer_city_clear),
         )
     } else {
         format!(
-            r#"<a class="btn btn-primary btn-sm" href="/set-city?city={slug_enc}&amp;next={next_detail_enc}">{set_lbl}</a>"#,
+            r#"<a class="btn btn-primary btn-sm" href="/set-city?city={slug_enc}&amp;next={next_detail_enc}" rel="nofollow">{set_lbl}</a>"#,
             set_lbl = esc(ui.areas_set_city),
         )
     };
