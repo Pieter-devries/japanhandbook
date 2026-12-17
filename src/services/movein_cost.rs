@@ -190,7 +190,7 @@ fn parse_optional_income(body: &Value) -> ApiResult<Option<u64>> {
     Ok(Some(val.min(50_000_000)))
 }
 
-fn parse_inputs(body: &Value) -> ApiResult<MoveInInput> {
+fn parse_inputs(body: &Value, mi: &crate::rules::MoveInRules) -> ApiResult<MoveInInput> {
     let monthly_rent_yen = parse_u64_range(
         body,
         "monthly_rent_yen",
@@ -203,8 +203,8 @@ fn parse_inputs(body: &Value) -> ApiResult<MoveInInput> {
 
     let (def_shikikin, def_reikin, def_brokerage, def_guarantor, def_fire, def_lock) =
         match lease_type {
-            LeaseType::Standard => (1.0, 1.0, 0.5, 50.0, 18_000, 22_000),
-            LeaseType::Ur => (2.0, 0.0, 0.0, 0.0, 18_000, 0),
+            LeaseType::Standard => (1.0, 1.0, mi.brokerage_default_months, 50.0, 18_000, 22_000),
+            LeaseType::Ur => (mi.ur_deposit_months as f64, 0.0, 0.0, 0.0, 18_000, 0),
             LeaseType::Sharehouse => (0.0, 0.0, 0.0, 0.0, 0, 0),
         };
 
@@ -240,7 +240,7 @@ fn parse_inputs(body: &Value) -> ApiResult<MoveInInput> {
     })
 }
 
-fn compute_totals(input: &MoveInInput) -> MoveInTotals {
+fn compute_totals(input: &MoveInInput, mi: &crate::rules::MoveInRules) -> MoveInTotals {
     let monthly_total_yen = input
         .monthly_rent_yen
         .saturating_add(input.management_fee_yen);
@@ -263,7 +263,8 @@ fn compute_totals(input: &MoveInInput) -> MoveInTotals {
 
     let reikin_yen = (rent_f * input.reikin_months).round() as u64;
     let brokerage_base_yen = (rent_f * input.brokerage_months).round() as u64;
-    let brokerage_with_tax_yen = (rent_f * input.brokerage_months * 1.10).round() as u64;
+    let brokerage_with_tax_yen =
+        (rent_f * input.brokerage_months * mi.consumption_tax_multiplier).round() as u64;
     let guarantor_yen = (total_f * (input.guarantor_pct / 100.0)).round() as u64;
     let padded_fees_yen = input
         .disinfection_fee_yen
@@ -286,7 +287,7 @@ fn compute_totals(input: &MoveInInput) -> MoveInTotals {
         .saturating_add(guarantor_yen);
     let ur_estimated_total_upfront_yen = input
         .monthly_rent_yen
-        .saturating_mul(2)
+        .saturating_mul(mi.ur_deposit_months)
         .saturating_add(prepaid_rent_yen)
         .saturating_add(input.fire_insurance_yen);
 
@@ -329,18 +330,22 @@ fn compute_ratio_bars(totals: &MoveInTotals) -> Value {
     })
 }
 
-fn compute_affordability(input: &MoveInInput, totals: &MoveInTotals) -> Value {
+fn compute_affordability(
+    input: &MoveInInput,
+    totals: &MoveInTotals,
+    mi: &crate::rules::MoveInRules,
+) -> Value {
     let Some(net_income) = input.monthly_net_income_yen else {
         return Value::Null;
     };
     let ratio_pct =
         round_one_decimal((totals.monthly_total_yen as f64 / net_income as f64) * 100.0);
-    let (status, guidance) = if ratio_pct <= 25.0 {
+    let (status, guidance) = if ratio_pct <= mi.affordability_comfortable_pct {
         (
             "comfortable",
             "Monthly rent + management fee is <= 25% of your net monthly income — healthy cash-flow margin.",
         )
-    } else if ratio_pct <= 33.0 {
+    } else if ratio_pct <= mi.affordability_tight_pct {
         (
             "tight",
             "Monthly rent + management fee is 25%–33% of net income — manageable, though tight if utilities or Resident Tax kick in next June.",
@@ -371,9 +376,15 @@ fn push_red_flag(flags: &mut Vec<Value>, code: &str, severity: &str, title: &str
     }));
 }
 
-fn audit_red_flags(input: &MoveInInput, totals: &MoveInTotals) -> Vec<Value> {
+fn audit_red_flags(
+    input: &MoveInInput,
+    totals: &MoveInTotals,
+    mi: &crate::rules::MoveInRules,
+) -> Vec<Value> {
     let mut flags = Vec::new();
-    if input.brokerage_months > 1.0 {
+    let max_brokerage_taxed = mi.brokerage_max_months_with_consent * mi.consumption_tax_multiplier;
+    let default_brokerage_taxed = mi.brokerage_default_months * mi.consumption_tax_multiplier;
+    if input.brokerage_months > mi.brokerage_max_months_with_consent {
         push_red_flag(
             &mut flags,
             "ILLEGAL_BROKERAGE_CAP",
@@ -381,12 +392,12 @@ fn audit_red_flags(input: &MoveInInput, totals: &MoveInTotals) -> Vec<Value> {
             "Illegal brokerage fee (> 1.0 month + 10% tax)",
             format!(
                 "Real Estate Brokerage Act Art. 46 & MLIT Notice No. 1552 cap residential tenant brokerage at 1.0 month rent + 10% tax (max ¥{}). Your quote charges {:.2} months (¥{}) — verify current terms directly with agency/landlord and refuse illegal excess charges.",
-                format_yen((input.monthly_rent_yen as f64 * 1.10).round() as u64),
+                format_yen((input.monthly_rent_yen as f64 * max_brokerage_taxed).round() as u64),
                 input.brokerage_months,
                 format_yen(totals.brokerage_with_tax_yen)
             ),
         );
-    } else if input.brokerage_months > 0.5 && !input.brokerage_prior_consent {
+    } else if input.brokerage_months > mi.brokerage_default_months && !input.brokerage_prior_consent {
         push_red_flag(
             &mut flags,
             "UNCONSENTED_BROKERAGE_OVER_HALF",
@@ -394,7 +405,7 @@ fn audit_red_flags(input: &MoveInInput, totals: &MoveInTotals) -> Vec<Value> {
             "Brokerage > 0.5 month without prior consent (Art. 46)",
             format!(
                 "Under MLIT Notice No. 1552, residential brokerage defaults to <= 0.5 month + 10% tax (¥{}). Charging {:.2} months (¥{}) requires your explicit prior consent BEFORE engaging the broker (媒介依頼時の事前承諾) — not retroactively at signing.",
-                format_yen((input.monthly_rent_yen as f64 * 0.55).round() as u64),
+                format_yen((input.monthly_rent_yen as f64 * default_brokerage_taxed).round() as u64),
                 input.brokerage_months,
                 format_yen(totals.brokerage_with_tax_yen)
             ),
@@ -592,12 +603,16 @@ fn build_breakdown(input: &MoveInInput, totals: &MoveInTotals) -> Vec<Value> {
     rows
 }
 
-fn build_negotiation_messages(input: &MoveInInput, totals: &MoveInTotals) -> (String, String) {
+fn build_negotiation_messages(
+    input: &MoveInInput,
+    totals: &MoveInTotals,
+    mi: &crate::rules::MoveInRules,
+) -> (String, String) {
     let mut ja_points = Vec::new();
     let mut en_points = Vec::new();
 
-    if input.brokerage_months > 1.0
-        || (input.brokerage_months > 0.5 && !input.brokerage_prior_consent)
+    if input.brokerage_months > mi.brokerage_max_months_with_consent
+        || (input.brokerage_months > mi.brokerage_default_months && !input.brokerage_prior_consent)
     {
         ja_points.push(format!(
             "1. 仲介手数料について：現在{:.2}ヶ月分（税込{}円）となっておりますが、宅地建物取引業法第46条および国土交通省告示の原則である「0.5ヶ月分＋消費税」へ見直し可能かご確認いただけますでしょうか（事前のご承諾書面を締結していないため）。",
@@ -713,49 +728,8 @@ fn build_related_guides() -> Vec<Value> {
     ]
 }
 
-fn build_official_sources() -> Vec<Value> {
-    vec![
-        json!({
-            "title": "MLIT: Legal Limits on Real Estate Brokerage Commissions (Notice No. 1552 / Art. 46)",
-            "url": "https://www.mlit.go.jp/notice/noticedata/sgml/1970/26197000/26197000.html",
-            "authority_type": "national_gov"
-        }),
-        json!({
-            "title": "MLIT: Brokerage Commission Caps & Low-Value Property Provisions",
-            "url": "https://www.mlit.go.jp/tochi_fudousan_kensetsugyo/const/tochi_fudousan_kensetsugyo_const_tk3_000001_00057.html",
-            "authority_type": "national_gov"
-        }),
-        json!({
-            "title": "MLIT: Standard Residential Lease Contract",
-            "url": "https://www.mlit.go.jp/jutakukentiku/house/jutakukentiku_house_tk3_000023.html",
-            "authority_type": "national_gov"
-        }),
-        json!({
-            "title": "MLIT: Genjo Kaifuku (Deposit & Wear-and-Tear) Guidelines",
-            "url": "https://www.mlit.go.jp/jutakukentiku/house/jutakukentiku_house_tk3_000020.html",
-            "authority_type": "national_gov"
-        }),
-        json!({
-            "title": "MLIT: Registered Rent Debt Guarantor Companies",
-            "url": "https://www.mlit.go.jp/jutakukentiku/house/jutakukentiku_house_tk7_000018.html",
-            "authority_type": "national_gov"
-        }),
-        json!({
-            "title": "UR Rental Housing: Four Advantages (No Key Money, Broker Fee, Renewal Fee, or Guarantor)",
-            "url": "https://www.ur-net.go.jp/chintai/whats/",
-            "authority_type": "national_gov"
-        }),
-        json!({
-            "title": "UR Rental Housing: Guide for Non-Japanese Residents",
-            "url": "https://www.ur-net.go.jp/chintai/sp/nonjapanese/",
-            "authority_type": "national_gov"
-        }),
-        json!({
-            "title": "Tokyo Metropolitan Government: Real Estate Transaction Consultation Desk",
-            "url": "https://www.juutakuseisaku.metro.tokyo.lg.jp/fudosan/torihiki/300soudan",
-            "authority_type": "prefectural_gov"
-        }),
-    ]
+fn build_official_sources(mi: &crate::rules::MoveInRules) -> Vec<Value> {
+    crate::rules::CalculatorRules::sources_to_json(&mi.official_sources)
 }
 
 fn build_inputs_json(input: &MoveInInput) -> Value {
@@ -780,10 +754,11 @@ fn build_inputs_json(input: &MoveInInput) -> Value {
 
 /// Estimate upfront apartment move-in cash, Art. 46 red flags, UR savings, and affordability.
 pub fn estimate_movein_cost(body: &Value) -> ApiResult<Value> {
-    let input = parse_inputs(body)?;
-    let totals = compute_totals(&input);
-    let flags = audit_red_flags(&input, &totals);
-    let (msg_ja, msg_en) = build_negotiation_messages(&input, &totals);
+    let mi = &crate::rules::calculator_rules_api()?.movein_cost;
+    let input = parse_inputs(body, mi)?;
+    let totals = compute_totals(&input, mi);
+    let flags = audit_red_flags(&input, &totals, mi);
+    let (msg_ja, msg_en) = build_negotiation_messages(&input, &totals, mi);
     let warnings = build_warnings(&input, &totals, &flags);
 
     Ok(json!({
@@ -804,7 +779,7 @@ pub fn estimate_movein_cost(body: &Value) -> ApiResult<Value> {
             "padded_fees_yen": totals.padded_fees_yen,
         },
         "ratio_bars": compute_ratio_bars(&totals),
-        "affordability": compute_affordability(&input, &totals),
+        "affordability": compute_affordability(&input, &totals, mi),
         "verdict": build_verdict(&input, &totals, &flags),
         "red_flags": flags,
         "breakdown": build_breakdown(&input, &totals),
@@ -818,7 +793,7 @@ pub fn estimate_movein_cost(body: &Value) -> ApiResult<Value> {
             "Verify current terms directly with agency/landlord before signing the Important Matters Explanation (重要事項説明)."
         ],
         "related_guides": build_related_guides(),
-        "official_sources": build_official_sources(),
+        "official_sources": build_official_sources(mi),
     }))
 }
 

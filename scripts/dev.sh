@@ -16,6 +16,7 @@ Usage:
   ./scripts/dev.sh gate                   Run full ./scripts/lint_gate.sh commit gate
   ./scripts/dev.sh stack-gate             Walk every jj commit in main..heads(@::) and run lint_gate
   ./scripts/dev.sh audit [files...]       Run audit-citations + live HTTP link check on JSON files
+  ./scripts/dev.sh drift [args...]        Run upstream drift monitor (supports --offline, --watch ID)
   ./scripts/dev.sh smoke                  Verify live k3s endpoints, strict CSP, and guide count
   ./scripts/dev.sh dogfood [args...]      Run 8x10 Playwright + AI-agent persona dogfood journeys
   ./scripts/dev.sh bench [args...]        Measure wire bytes (gzip/raw) and keep-alive latency
@@ -123,6 +124,10 @@ cmd_audit() {
     python3 "$ROOT/scripts/check_live_links.py" \
       "$ROOT"/guides/*/*.json "$ROOT"/areas/*.json "$ROOT"/packets/*.json "$ROOT"/data_sources/*.json
   fi
+}
+
+cmd_drift() {
+  python3 "$ROOT/scripts/check_upstream_drift.py" "$@"
 }
 
 cmd_dogfood() {
@@ -298,6 +303,7 @@ case "$sub" in
   gate) "$ROOT/scripts/lint_gate.sh" ;;
   stack-gate) cmd_stack_gate ;;
   audit) cmd_audit "$@" ;;
+  drift) cmd_drift "$@" ;;
   smoke) cmd_smoke ;;
   deploy) cmd_deploy ;;
   provision-gcp) "$ROOT/ops/gcp/provision.sh" "$@" ;;

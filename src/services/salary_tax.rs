@@ -4,8 +4,6 @@ use crate::error::{ApiError, ApiResult};
 use crate::services::tools::{format_yen, parse_bool, parse_str};
 
 const MAX_ANNUAL_GROSS_YEN: u64 = 500_000_000;
-const MAX_EMPLOYEE_IDECO_MONTHLY_YEN: u64 = 23_000;
-const MAX_IDECO_MONTHLY_YEN: u64 = 68_000;
 const MAX_DEPENDENTS: u32 = 15;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -57,25 +55,6 @@ impl Prefecture {
             Self::Osaka => "Osaka",
             Self::Kyoto => "Kyoto",
             Self::Hyogo => "Hyogo",
-        }
-    }
-
-    pub(crate) fn kyokai_kenpo_employee_rate(self, tax_year: u32) -> f64 {
-        match (tax_year, self) {
-            (2026, Self::Tokyo) => 0.04925,
-            (2026, Self::Kanagawa) => 0.04960,
-            (2026, Self::Saitama) => 0.04835,
-            (2026, Self::Chiba) => 0.04865,
-            (2026, Self::Osaka) => 0.05065,
-            (2026, Self::Kyoto) => 0.04945,
-            (2026, Self::Hyogo) => 0.05060,
-            (_, Self::Tokyo) => 0.04955,
-            (_, Self::Kanagawa) => 0.04960,
-            (_, Self::Saitama) => 0.04880,
-            (_, Self::Chiba) => 0.04895,
-            (_, Self::Osaka) => 0.05120,
-            (_, Self::Kyoto) => 0.05015,
-            (_, Self::Hyogo) => 0.05080,
         }
     }
 }
@@ -228,20 +207,24 @@ pub(crate) fn parse_validated_u64(
 }
 
 pub(crate) fn parse_tax_year(body: &Value) -> ApiResult<u32> {
+    let rules = crate::rules::calculator_rules_api()?;
     if !is_present_non_empty(body, "tax_year") {
-        return Ok(2026);
+        return Ok(rules.default_tax_year);
     }
     if has_negative_sign(body, "tax_year") {
         return Err(ApiError::bad_request("Invalid tax_year. Use 2026 or 2025."));
     }
-    match parse_strict_nonneg_u64(body, "tax_year") {
-        Some(2026) => Ok(2026),
-        Some(2025) => Ok(2025),
-        _ => Err(ApiError::bad_request("Invalid tax_year. Use 2026 or 2025.")),
+    if let Some(v) = parse_strict_nonneg_u64(body, "tax_year") {
+        if let Ok(y) = u32::try_from(v) {
+            if rules.take_home.supported_tax_years.contains(&y) {
+                return Ok(y);
+            }
+        }
     }
+    Err(ApiError::bad_request("Invalid tax_year. Use 2026 or 2025."))
 }
 
-fn parse_inputs(body: &Value) -> ApiResult<TakeHomeInput> {
+fn parse_inputs(body: &Value, rules: &crate::rules::CalculatorRules) -> ApiResult<TakeHomeInput> {
     let annual_gross_yen =
         parse_validated_u64(body, "annual_gross_yen", 5_000_000, 1, MAX_ANNUAL_GROSS_YEN)?;
     let bonus_annual_yen =
@@ -258,10 +241,15 @@ fn parse_inputs(body: &Value) -> ApiResult<TakeHomeInput> {
     let dependents_u64 = parse_validated_u64(body, "dependents", 0, 0, u64::from(MAX_DEPENDENTS))?;
     let dependents = u32::try_from(dependents_u64).unwrap_or(MAX_DEPENDENTS);
     let has_spouse = parse_bool(body, "has_spouse", false);
-    let ideco_monthly_yen =
-        parse_validated_u64(body, "ideco_monthly_yen", 0, 0, MAX_IDECO_MONTHLY_YEN)?;
+    let ideco_monthly_yen = parse_validated_u64(
+        body,
+        "ideco_monthly_yen",
+        0,
+        0,
+        rules.take_home.ideco_freelancer_monthly_cap_yen,
+    )?;
     if employment_mode == EmploymentMode::Employee
-        && ideco_monthly_yen > MAX_EMPLOYEE_IDECO_MONTHLY_YEN
+        && ideco_monthly_yen > rules.take_home.ideco_employee_monthly_cap_yen
     {
         return Err(ApiError::bad_request(
             "ideco_monthly_yen cannot exceed ¥23,000/mo in employee mode (max ¥23,000 without a corporate pension, or ¥20,000/¥12,000 with a corporate DB/DC plan; switch to freelancer mode for the ¥68,000/mo cap).",
@@ -363,32 +351,31 @@ fn build_employee_social_rows(input: &TakeHomeInput, rates: &EmployeeSocialRates
     rows
 }
 
-fn compute_employee_social(input: &TakeHomeInput) -> SocialInsuranceBreakdown {
+fn compute_employee_social(
+    input: &TakeHomeInput,
+    rules: &crate::rules::CalculatorRules,
+) -> SocialInsuranceBreakdown {
+    let caps = &rules.take_home.social_insurance_caps;
     let regular_annual = input
         .annual_gross_yen
         .saturating_sub(input.bonus_annual_yen);
     let monthly_salary = (regular_annual as f64) / 12.0;
     let bonus = input.bonus_annual_yen as f64;
 
-    // Kyokai Kenpo SMR cap ¥1,390,000/mo; bonus cap ¥5,730,000/yr
-    let health_base = monthly_salary.min(1_390_000.0) * 12.0 + bonus.min(5_730_000.0);
-    // Kosei Nenkin SMR cap ¥650,000/mo; bonus cap ¥1.5M/payment (up to ¥4.5M/yr across 3 bonuses)
-    let pension_base = monthly_salary.min(650_000.0) * 12.0 + bonus.min(4_500_000.0);
+    let health_base = monthly_salary.min(caps.health_smr_monthly_cap_yen) * 12.0
+        + bonus.min(caps.health_bonus_annual_cap_yen);
+    let pension_base = monthly_salary.min(caps.pension_smr_monthly_cap_yen) * 12.0
+        + bonus.min(caps.pension_bonus_annual_cap_yen);
 
-    let health_rate = input.prefecture.kyokai_kenpo_employee_rate(input.tax_year);
-    let child_rate = if input.tax_year == 2026 { 0.00115 } else { 0.0 };
-    let care_rate = if !input.age_40_to_64 {
+    let yr = rules.year_rules(input.tax_year);
+    let health_rate = rules.kenpo_employee_rate(input.prefecture.as_str(), input.tax_year);
+    let child_rate = yr.map_or(0.0, |y| y.child_support_employee_rate);
+    let care_rate = if input.age_40_to_64 {
+        yr.map_or(0.0, |y| y.nursing_care_employee_rate)
+    } else {
         0.0
-    } else if input.tax_year == 2026 {
-        0.00810
-    } else {
-        0.00795
     };
-    let ei_rate = if input.tax_year == 2026 {
-        0.0050
-    } else {
-        0.0055
-    };
+    let ei_rate = yr.map_or(0.0, |y| y.employment_insurance_employee_rate);
 
     let rates = EmployeeSocialRates {
         health_rate,
@@ -398,7 +385,7 @@ fn compute_employee_social(input: &TakeHomeInput) -> SocialInsuranceBreakdown {
         health_yen: (health_base * health_rate).round() as u64,
         child_yen: (health_base * child_rate).round() as u64,
         care_yen: (health_base * care_rate).round() as u64,
-        pension_yen: (pension_base * 0.0915).round() as u64,
+        pension_yen: (pension_base * caps.kosei_nenkin_employee_rate).round() as u64,
         ei_yen: ((input.annual_gross_yen as f64) * ei_rate).round() as u64,
     };
     let total_yen =
@@ -411,22 +398,27 @@ fn compute_employee_social(input: &TakeHomeInput) -> SocialInsuranceBreakdown {
 fn compute_freelancer_social(
     input: &TakeHomeInput,
     business_income_yen: u64,
+    rules: &crate::rules::CalculatorRules,
 ) -> SocialInsuranceBreakdown {
-    let pension_monthly = if input.tax_year == 2026 {
-        17_920
-    } else {
-        17_510
-    };
+    let pension_monthly = rules
+        .year_rules(input.tax_year)
+        .map_or(0, |y| y.national_pension_monthly_yen);
     let pension_yen = pension_monthly * 12;
 
-    let assessable = business_income_yen.saturating_sub(430_000) as f64;
-    let medical_support = (assessable * 0.105 + 65_000.0).round().min(920_000.0) as u64;
+    let nhi = &rules.take_home.freelancer_nhi_benchmark;
+    let assessable =
+        business_income_yen.saturating_sub(nhi.assessable_basic_deduction_yen) as f64;
+    let medical_support = (assessable * nhi.medical_support_rate + nhi.medical_support_base_yen)
+        .round()
+        .min(nhi.medical_support_cap_yen) as u64;
     let care = if input.age_40_to_64 {
-        (assessable * 0.024 + 17_000.0).round().min(170_000.0) as u64
+        (assessable * nhi.care_rate + nhi.care_base_yen)
+            .round()
+            .min(nhi.care_cap_yen) as u64
     } else {
         0
     };
-    let nhi_yen = (medical_support + care).min(1_090_000);
+    let nhi_yen = (medical_support + care).min(nhi.total_nhi_cap_yen);
 
     let nhi_note = if input.age_40_to_64 {
         "Kanto benchmark NHI estimate (~10.5% + ¥65k base, +2.4% / ¥17k nursing care age 40–64, ¥1,090,000 cap) — verify exact municipal NHI/tax rates with your city office"
@@ -468,6 +460,9 @@ pub(crate) fn estimate_social_insurance_yen(
     blue_return_650k: bool,
     tax_year: u32,
 ) -> u64 {
+    let Ok(rules) = crate::rules::try_calculator_rules() else {
+        return 0;
+    };
     let synthetic = TakeHomeInput {
         annual_gross_yen,
         bonus_annual_yen,
@@ -482,101 +477,125 @@ pub(crate) fn estimate_social_insurance_yen(
         tax_year,
     };
     match employment_mode {
-        EmploymentMode::Employee => compute_employee_social(&synthetic).total_yen,
+        EmploymentMode::Employee => compute_employee_social(&synthetic, rules).total_yen,
         EmploymentMode::Freelancer => {
             let earned_ded = if blue_return_650k {
-                650_000u64.min(annual_gross_yen)
+                rules
+                    .take_home
+                    .blue_return_etax_deduction_yen
+                    .min(annual_gross_yen)
             } else {
                 0
             };
             let biz = annual_gross_yen.saturating_sub(earned_ded);
-            compute_freelancer_social(&synthetic, biz).total_yen
+            compute_freelancer_social(&synthetic, biz, rules).total_yen
         }
     }
 }
 
 pub(crate) fn employment_income_deduction(salary: u64, tax_year: u32) -> u64 {
-    let (min_ded, min_cutoff) = if tax_year == 2026 {
-        (740_000, 2_200_000)
-    } else {
-        (650_000, 1_900_000)
+    let Ok(rules) = crate::rules::try_calculator_rules() else {
+        return 0;
     };
-    if salary <= min_cutoff {
-        min_ded.min(salary)
-    } else if salary <= 3_600_000 {
-        ((salary as f64) * 0.30 + 80_000.0).round() as u64
-    } else if salary <= 6_600_000 {
-        ((salary as f64) * 0.20 + 440_000.0).round() as u64
-    } else if salary <= 8_500_000 {
-        ((salary as f64) * 0.10 + 1_100_000.0).round() as u64
-    } else {
-        1_950_000
+    employment_income_deduction_with(rules, salary, tax_year)
+}
+
+fn employment_income_deduction_with(
+    rules: &crate::rules::CalculatorRules,
+    salary: u64,
+    tax_year: u32,
+) -> u64 {
+    let Some(yr) = rules.year_rules(tax_year) else {
+        return 0;
+    };
+    if salary <= yr.employment_deduction_min_cutoff_yen {
+        return yr.employment_deduction_min_yen.min(salary);
     }
+    for b in &rules.take_home.employment_income_deduction_brackets {
+        if salary <= b.max_inclusive_yen {
+            return ((salary as f64) * b.rate + b.offset_yen).round() as u64;
+        }
+    }
+    rules.take_home.employment_income_deduction_cap_yen
 }
 
 pub(crate) fn basic_deduction_income_tax(total_income: u64, tax_year: u32) -> u64 {
-    const FY2026_TIERS: &[(u64, u64)] = &[
-        (4_890_000, 1_040_000),
-        (6_550_000, 670_000),
-        (23_500_000, 620_000),
-        (24_000_000, 480_000),
-        (24_500_000, 320_000),
-        (25_000_000, 160_000),
-    ];
-    const FY2025_TIERS: &[(u64, u64)] = &[
-        (1_320_000, 950_000),
-        (3_360_000, 880_000),
-        (4_890_000, 680_000),
-        (6_550_000, 630_000),
-        (23_500_000, 580_000),
-        (24_000_000, 480_000),
-        (24_500_000, 320_000),
-        (25_000_000, 160_000),
-    ];
-    let tiers = if tax_year == 2026 {
-        FY2026_TIERS
-    } else {
-        FY2025_TIERS
+    let Ok(rules) = crate::rules::try_calculator_rules() else {
+        return 0;
     };
-    tiers
-        .iter()
-        .find(|&&(cap, _)| total_income <= cap)
-        .map_or(0, |&(_, ded)| ded)
+    basic_deduction_income_tax_with(rules, total_income, tax_year)
+}
+
+fn basic_deduction_income_tax_with(
+    rules: &crate::rules::CalculatorRules,
+    total_income: u64,
+    tax_year: u32,
+) -> u64 {
+    rules
+        .year_rules(tax_year)
+        .and_then(|yr| {
+            yr.basic_deduction_income_tax_tiers
+                .iter()
+                .find(|t| total_income <= t.max_inclusive_yen)
+        })
+        .map_or(0, |t| t.deduction_yen)
 }
 
 pub(crate) fn basic_deduction_resident_tax(total_income: u64) -> u64 {
-    if total_income <= 24_000_000 {
-        430_000
-    } else if total_income <= 24_500_000 {
-        290_000
-    } else if total_income <= 25_000_000 {
-        150_000
-    } else {
-        0
-    }
+    let Ok(rules) = crate::rules::try_calculator_rules() else {
+        return 0;
+    };
+    basic_deduction_resident_tax_with(rules, total_income)
+}
+
+fn basic_deduction_resident_tax_with(
+    rules: &crate::rules::CalculatorRules,
+    total_income: u64,
+) -> u64 {
+    rules
+        .take_home
+        .resident_tax
+        .basic_deduction_tiers
+        .iter()
+        .find(|t| total_income <= t.max_inclusive_yen)
+        .map_or(0, |t| t.deduction_yen)
 }
 
 pub(crate) fn spouse_deduction(has_spouse: bool, total_income: u64) -> (u64, u64) {
-    if !has_spouse || total_income > 10_000_000 {
+    let Ok(rules) = crate::rules::try_calculator_rules() else {
         return (0, 0);
-    }
-    if total_income <= 9_000_000 {
-        (380_000, 330_000)
-    } else if total_income <= 9_500_000 {
-        (260_000, 220_000)
-    } else {
-        (130_000, 110_000)
-    }
+    };
+    spouse_deduction_with(rules, has_spouse, total_income)
 }
 
-fn compute_deductions(input: &TakeHomeInput) -> TaxDeductions {
+fn spouse_deduction_with(
+    rules: &crate::rules::CalculatorRules,
+    has_spouse: bool,
+    total_income: u64,
+) -> (u64, u64) {
+    let sp = &rules.take_home.spouse_deduction;
+    if !has_spouse || total_income > sp.max_eligible_total_income_yen {
+        return (0, 0);
+    }
+    sp.tiers
+        .iter()
+        .find(|t| total_income <= t.max_inclusive_yen)
+        .map_or((0, 0), |t| (t.income_tax_yen, t.resident_tax_yen))
+}
+
+fn compute_deductions(
+    input: &TakeHomeInput,
+    rules: &crate::rules::CalculatorRules,
+) -> TaxDeductions {
+    let th = &rules.take_home;
     let earned_deduction_yen = match input.employment_mode {
         EmploymentMode::Employee => {
-            employment_income_deduction(input.annual_gross_yen, input.tax_year)
+            employment_income_deduction_with(rules, input.annual_gross_yen, input.tax_year)
         }
         EmploymentMode::Freelancer => {
             if input.blue_return_650k {
-                650_000u64.min(input.annual_gross_yen)
+                th.blue_return_etax_deduction_yen
+                    .min(input.annual_gross_yen)
             } else {
                 0
             }
@@ -584,11 +603,12 @@ fn compute_deductions(input: &TakeHomeInput) -> TaxDeductions {
     };
     let total_income_yen = input.annual_gross_yen.saturating_sub(earned_deduction_yen);
     let ideco_annual_yen = input.ideco_monthly_yen * 12;
-    let basic_it_yen = basic_deduction_income_tax(total_income_yen, input.tax_year);
-    let basic_rt_yen = basic_deduction_resident_tax(total_income_yen);
-    let (spouse_it_yen, spouse_rt_yen) = spouse_deduction(input.has_spouse, total_income_yen);
-    let dependent_it_yen = u64::from(input.dependents) * 380_000;
-    let dependent_rt_yen = u64::from(input.dependents) * 330_000;
+    let basic_it_yen = basic_deduction_income_tax_with(rules, total_income_yen, input.tax_year);
+    let basic_rt_yen = basic_deduction_resident_tax_with(rules, total_income_yen);
+    let (spouse_it_yen, spouse_rt_yen) =
+        spouse_deduction_with(rules, input.has_spouse, total_income_yen);
+    let dependent_it_yen = u64::from(input.dependents) * th.dependent_deduction_income_tax_yen;
+    let dependent_rt_yen = u64::from(input.dependents) * th.dependent_deduction_resident_tax_yen;
 
     TaxDeductions {
         earned_deduction_yen,
@@ -604,33 +624,69 @@ fn compute_deductions(input: &TakeHomeInput) -> TaxDeductions {
 }
 
 pub(crate) fn income_tax_bracket(taxable_yen: u64) -> (f64, u64) {
-    match taxable_yen {
-        0 => (0.0, 0),
-        1..=1_949_999 => (0.05, 0),
-        1_950_000..=3_299_999 => (0.10, 97_500),
-        3_300_000..=6_949_999 => (0.20, 427_500),
-        6_950_000..=8_999_999 => (0.23, 636_000),
-        9_000_000..=17_999_999 => (0.33, 1_536_000),
-        18_000_000..=39_999_999 => (0.40, 2_796_000),
-        _ => (0.45, 4_796_000),
+    let Ok(rules) = crate::rules::try_calculator_rules() else {
+        return (0.0, 0);
+    };
+    income_tax_bracket_with(rules, taxable_yen)
+}
+
+fn income_tax_bracket_with(
+    rules: &crate::rules::CalculatorRules,
+    taxable_yen: u64,
+) -> (f64, u64) {
+    if taxable_yen == 0 {
+        return (0.0, 0);
     }
+    for b in &rules.take_home.income_tax_brackets {
+        if b.max_inclusive_yen.is_none_or(|cap| taxable_yen <= cap) {
+            return (b.rate, b.deduction_yen);
+        }
+    }
+    (0.0, 0)
 }
 
 pub(crate) fn compute_furusato_caps(
     resident_income_levy_yen: u64,
     marginal_rate: f64,
 ) -> (u64, u64, u64) {
+    let Ok(rules) = crate::rules::try_calculator_rules() else {
+        return (0, 0, 0);
+    };
+    compute_furusato_caps_with(rules, resident_income_levy_yen, marginal_rate)
+}
+
+fn compute_furusato_caps_with(
+    rules: &crate::rules::CalculatorRules,
+    resident_income_levy_yen: u64,
+    marginal_rate: f64,
+) -> (u64, u64, u64) {
     if resident_income_levy_yen == 0 {
         return (0, 0, 0);
     }
-    let denom = 0.90 - marginal_rate * 1.021;
-    let hard_cap = ((resident_income_levy_yen as f64) * 0.20 / denom + 2_000.0).floor() as u64;
-    let safe_cap = (hard_cap.saturating_sub(4_000) / 1_000) * 1_000;
-    let net_cost = if hard_cap > 2_000 { 2_000 } else { 0 };
+    let fn_rules = &rules.furusato;
+    let th_rules = &rules.take_home;
+    let denom = fn_rules.formula_base_offset - marginal_rate * th_rules.income_tax_surtax_multiplier;
+    let hard_cap = ((resident_income_levy_yen as f64) * fn_rules.resident_levy_cap_ratio / denom
+        + (fn_rules.self_burden_yen as f64))
+        .floor() as u64;
+    let unit = fn_rules.safe_round_unit_yen.max(1);
+    let safe_cap = (hard_cap.saturating_sub(fn_rules.safe_buffer_yen) / unit) * unit;
+    let net_cost = if hard_cap > fn_rules.self_burden_yen {
+        fn_rules.self_burden_yen
+    } else {
+        0
+    };
     (safe_cap, hard_cap, net_cost)
 }
 
-fn compute_taxes(ded: &TaxDeductions, social_yen: u64, input: &TakeHomeInput) -> TaxResult {
+fn compute_taxes(
+    ded: &TaxDeductions,
+    social_yen: u64,
+    input: &TakeHomeInput,
+    rules: &crate::rules::CalculatorRules,
+) -> TaxResult {
+    let th = &rules.take_home;
+    let rt = &th.resident_tax;
     let it_deductions = social_yen
         .saturating_add(ded.ideco_annual_yen)
         .saturating_add(ded.basic_it_yen)
@@ -638,9 +694,9 @@ fn compute_taxes(ded: &TaxDeductions, social_yen: u64, input: &TakeHomeInput) ->
         .saturating_add(ded.dependent_it_yen);
     let taxable_income_it_yen =
         (ded.total_income_yen.saturating_sub(it_deductions) / 1_000) * 1_000;
-    let (marginal_rate, bracket_sub) = income_tax_bracket(taxable_income_it_yen);
+    let (marginal_rate, bracket_sub) = income_tax_bracket_with(rules, taxable_income_it_yen);
     let base_tax = ((taxable_income_it_yen as f64) * marginal_rate - (bracket_sub as f64)).max(0.0);
-    let income_tax_yen = (base_tax * 1.021).floor() as u64;
+    let income_tax_yen = (base_tax * th.income_tax_surtax_multiplier).floor() as u64;
 
     let rt_deductions = social_yen
         .saturating_add(ded.ideco_annual_yen)
@@ -649,21 +705,22 @@ fn compute_taxes(ded: &TaxDeductions, social_yen: u64, input: &TakeHomeInput) ->
         .saturating_add(ded.dependent_rt_yen);
     let taxable_income_rt_yen =
         (ded.total_income_yen.saturating_sub(rt_deductions) / 1_000) * 1_000;
-    let resident_income_levy_yen = ((taxable_income_rt_yen as f64) * 0.10).floor() as u64;
+    let resident_income_levy_yen =
+        ((taxable_income_rt_yen as f64) * rt.income_levy_rate).floor() as u64;
 
-    // Standard ¥450,000 single non-taxable ceiling (scales with spouse/dependents)
-    let non_taxable_floor =
-        450_000 + u64::from(input.has_spouse) * 350_000 + u64::from(input.dependents) * 350_000;
+    let non_taxable_floor = rt.non_taxable_single_floor_yen
+        + u64::from(input.has_spouse) * rt.non_taxable_dependent_step_yen
+        + u64::from(input.dependents) * rt.non_taxable_dependent_step_yen;
     let resident_per_capita_yen =
         if ded.total_income_yen <= non_taxable_floor && resident_income_levy_yen == 0 {
             0
         } else {
-            5_000
+            rt.per_capita_yen
         };
     let resident_tax_yen = resident_income_levy_yen + resident_per_capita_yen;
 
     let (furusato_safe_cap_yen, furusato_hard_cap_yen, furusato_net_cost_yen) =
-        compute_furusato_caps(resident_income_levy_yen, marginal_rate);
+        compute_furusato_caps_with(rules, resident_income_levy_yen, marginal_rate);
 
     TaxResult {
         income_tax_yen,
@@ -829,61 +886,6 @@ fn build_related_guides(mode: EmploymentMode) -> Vec<Value> {
     guides
 }
 
-fn build_official_sources() -> Vec<Value> {
-    vec![
-        json!({
-            "title": "National Tax Agency (NTA): Income Tax Rates & 2.1% Surtax (No. 2260)",
-            "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2260.htm",
-            "authority_type": "national_gov"
-        }),
-        json!({
-            "title": "National Tax Agency (NTA): FY2026 Basic Deduction Reform (2026kiso)",
-            "url": "https://www.nta.go.jp/users/gensen/2026kiso/index.htm",
-            "authority_type": "national_gov"
-        }),
-        json!({
-            "title": "National Tax Agency (NTA): Employment Income Deduction (No. 1410)",
-            "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1410.htm",
-            "authority_type": "national_gov"
-        }),
-        json!({
-            "title": "Kyokai Kenpo: FY2026 Prefectural Health, Nursing & Child Support Rates",
-            "url": "https://www.kyoukaikenpo.or.jp/g7/cat330/sb3150/",
-            "authority_type": "quasi_gov_primary"
-        }),
-        json!({
-            "title": "Japan Pension Service: Employees' Pension (Kosei Nenkin) Rates",
-            "url": "https://www.nenkin.go.jp/service/kounen/hokenryo/gaku/index.html",
-            "authority_type": "national_gov"
-        }),
-        json!({
-            "title": "Japan Pension Service: National Pension Monthly Premiums",
-            "url": "https://www.nenkin.go.jp/service/kokunen/hokenryo/index.html",
-            "authority_type": "national_gov"
-        }),
-        json!({
-            "title": "MHLW: Employment Insurance Annual Premium Rates",
-            "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000108634.html",
-            "authority_type": "national_gov"
-        }),
-        json!({
-            "title": "MIC: Individual Resident Tax (個人住民税) Overview",
-            "url": "https://www.soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/czaisei_seido/150790_06.html",
-            "authority_type": "national_gov"
-        }),
-        json!({
-            "title": "MIC: Furusato Nozei Deduction Formula & 20% Cap",
-            "url": "https://www.soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/czaisei_seido/furusato/mechanism/deduction.html",
-            "authority_type": "national_gov"
-        }),
-        json!({
-            "title": "iDeCo Official Portal: Individual Defined Contribution Pension",
-            "url": "https://www.ideco-koushiki.jp/",
-            "authority_type": "quasi_gov_primary"
-        }),
-    ]
-}
-
 fn build_furusato_guide(input: &TakeHomeInput, tax: &TaxResult) -> Value {
     let mut notes = vec![
         "Safe cap adds a ¥4,000 buffer below the statutory formula cap and rounds down to ¥1,000 to protect against small deduction shifts.".to_string(),
@@ -968,13 +970,16 @@ fn build_inputs_json(input: &TakeHomeInput) -> Value {
 
 /// Calculate Japan 2025/2026 Income Tax, Resident Tax, social insurance, take-home pay, and Furusato Nozei cap.
 pub fn calculate_take_home(body: &Value) -> ApiResult<Value> {
-    let input = parse_inputs(body)?;
-    let ded = compute_deductions(&input);
+    let rules = crate::rules::calculator_rules_api()?;
+    let input = parse_inputs(body, rules)?;
+    let ded = compute_deductions(&input, rules);
     let social = match input.employment_mode {
-        EmploymentMode::Employee => compute_employee_social(&input),
-        EmploymentMode::Freelancer => compute_freelancer_social(&input, ded.total_income_yen),
+        EmploymentMode::Employee => compute_employee_social(&input, rules),
+        EmploymentMode::Freelancer => {
+            compute_freelancer_social(&input, ded.total_income_yen, rules)
+        }
     };
-    let tax = compute_taxes(&ded, social.total_yen, &input);
+    let tax = compute_taxes(&ded, social.total_yen, &input, rules);
 
     let total_tax = tax.income_tax_yen.saturating_add(tax.resident_tax_yen);
     let total_deductions_yen = total_tax.saturating_add(social.total_yen);
@@ -1025,7 +1030,7 @@ pub fn calculate_take_home(body: &Value) -> ApiResult<Value> {
         "furusato_guide": build_furusato_guide(&input, &tax),
         "warnings": warnings,
         "related_guides": build_related_guides(input.employment_mode),
-        "official_sources": build_official_sources(),
+        "official_sources": crate::rules::CalculatorRules::sources_to_json(&rules.take_home.official_sources),
     }))
 }
 

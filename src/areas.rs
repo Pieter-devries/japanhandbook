@@ -120,17 +120,11 @@ impl AreaHub {
     }
 
     /// Verified FY2026 Kyokai Kenpo health insurance rate (employee share, combined total)
-    /// aligned with `src/services/salary_tax.rs`.
-    pub fn fy2026_kenpo_rates(&self) -> (&'static str, &'static str) {
-        match self.prefecture.as_str() {
-            "Tokyo" => ("4.925%", "9.85% total"),
-            "Kanagawa" => ("4.960%", "9.92% total"),
-            "Saitama" => ("4.835%", "9.67% total"),
-            "Chiba" => ("4.865%", "9.73% total"),
-            "Osaka" => ("5.065%", "10.13% total"),
-            "Kyoto" => ("4.945%", "9.89% total"),
-            "Hyogo" => ("5.060%", "10.12% total"),
-            _ => ("—", ""),
+    /// sourced from `data_sources/calculator_rules.json` via `src/rules.rs`.
+    pub fn fy2026_kenpo_rates(&self) -> (String, String) {
+        match crate::rules::try_calculator_rules() {
+            Ok(rules) => rules.fy2026_kenpo_rate_labels(&self.prefecture),
+            Err(_) => ("—".to_string(), String::new()),
         }
     }
 }
@@ -285,11 +279,11 @@ pub fn compare_areas(slugs: &[&str]) -> ApiResult<Value> {
                 );
                 map.insert(
                     "fy2026_kenpo_employee_pct".to_string(),
-                    Value::String(kenpo_emp.to_string()),
+                    Value::String(kenpo_emp),
                 );
                 map.insert(
                     "fy2026_kenpo_total_pct".to_string(),
-                    Value::String(kenpo_tot.to_string()),
+                    Value::String(kenpo_tot),
                 );
             }
             val

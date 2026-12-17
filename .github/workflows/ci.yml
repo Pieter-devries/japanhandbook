@@ -110,6 +110,7 @@ jobs:
           python3 -m unittest scripts/test_worker_and_quality.py
           python3 scripts/check_ja_quality.py
           python3 scripts/check_zh_quality.py
+          python3 scripts/check_upstream_drift.py --offline
 
       - name: Clippy (-D warnings, --locked)
         run: cargo clippy --locked --all-targets -- -D warnings

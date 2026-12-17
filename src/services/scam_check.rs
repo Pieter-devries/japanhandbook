@@ -547,6 +547,9 @@ pub fn analyze_scam_risk(body: &Value) -> ApiResult<Value> {
             ],
         );
 
+    let rules = crate::rules::calculator_rules_api()?;
+    let scam_rules = &rules.scam_check;
+
     let telecom_8day_eligible = category == "telecom_nhk"
         && (signals.contains("within_8_days_telecom")
             || signals.contains("fiber_reseller_pitch")
@@ -559,15 +562,24 @@ pub fn analyze_scam_risk(body: &Value) -> ApiResult<Value> {
         push_template(&TEMPLATE_COOLING_OFF);
         json!({
             "eligible": true,
-            "window_days": 8,
-            "explanation": "Contracts agreed after an unsolicited door visit, free roof inspection or cold phone call qualify for an unconditional 8-day cooling-off right. If required legal details were missing from the paperwork, the 8-day clock has not started yet. Send your cancellation in writing (email or web form with a screenshot, or registered mail)."
+            "window_days": scam_rules.cooling_off_standard_days,
+            "mlm_window_days": scam_rules.cooling_off_mlm_business_days,
+            "explanation": format!(
+                "Contracts agreed after an unsolicited door visit, free roof inspection or cold phone call qualify for an unconditional {}-day cooling-off right ({} days for multi-level marketing / specified continuous business contracts). If required legal details were missing from the paperwork, the clock has not started yet. Send your cancellation in writing (email or web form with a screenshot, or registered mail).",
+                scam_rules.cooling_off_standard_days,
+                scam_rules.cooling_off_mlm_business_days
+            )
         })
     } else if telecom_8day_eligible {
         push_template(&TEMPLATE_TELECOM_CANCEL);
         json!({
             "eligible": true,
-            "window_days": 8,
-            "explanation": "Fiber internet and most mobile SIM contracts carry a statutory 8-day Initial Contract Cancellation right (初期契約解除制度) under the Telecommunications Business Act — you can cancel in writing within 8 days of receiving the contract or service start without early-termination penalties (capped actual usage/admin/completed-construction fees may apply)."
+            "window_days": scam_rules.telecom_initial_cancel_days,
+            "explanation": format!(
+                "Fiber internet and most mobile SIM contracts carry a statutory {}-day Initial Contract Cancellation right (初期契約解除制度) under the Telecommunications Business Act — you can cancel in writing within {} days of receiving the contract or service start without early-termination penalties (capped actual usage/admin/completed-construction fees may apply).",
+                scam_rules.telecom_initial_cancel_days,
+                scam_rules.telecom_initial_cancel_days
+            )
         })
     } else {
         json!({
@@ -582,7 +594,7 @@ pub fn analyze_scam_risk(body: &Value) -> ApiResult<Value> {
     // -------------------------------------------------------------------------
     if matches!(category, "exterior_gaiko" | "house_building") {
         if let Some(total) = quoted_total_jpy {
-            if total >= 5_000_000 {
+            if total >= scam_rules.construction_license_threshold_yen {
                 let status = match license_verified {
                     Some(true) => "verified",
                     _ => "warning",
@@ -934,8 +946,13 @@ pub fn analyze_scam_risk(body: &Value) -> ApiResult<Value> {
             );
 
         if let (Some(rent), Some(fee)) = (monthly_rent_jpy, brokerage_fee_jpy) {
-            let default_cap = ((rent as f64) * 0.55).round() as u64;
-            let hard_cap = ((rent as f64) * 1.10).round() as u64;
+            let tax_mult = rules.movein_cost.consumption_tax_multiplier;
+            let default_cap =
+                ((rent as f64) * rules.movein_cost.brokerage_default_months * tax_mult).round()
+                    as u64;
+            let hard_cap =
+                ((rent as f64) * rules.movein_cost.brokerage_max_months_with_consent * tax_mult)
+                    .round() as u64;
             if fee > hard_cap {
                 over_half_month = true;
                 checks.push(json!({
@@ -1283,7 +1300,11 @@ pub fn analyze_scam_risk(body: &Value) -> ApiResult<Value> {
                 severity: "high",
                 points: 28,
                 title: "Probation is NOT 'at-will firing' in Japan".to_string(),
-                explanation: "Japanese employers often claim they can terminate freely during a 3–6 month probation period (試用期間). In reality, after 14 days of employment, standard 30-day dismissal notice (or pay in lieu) and strict Labor Contract Act Art. 16 justification rules still apply. Ask for the exact grounds in writing (解雇理由証明書).".to_string(),
+                explanation: format!(
+                    "Japanese employers often claim they can terminate freely during a 3–6 month probation period (試用期間). In reality, after {} days of employment, standard {}-day dismissal notice (or pay in lieu) and strict Labor Contract Act Art. 16 justification rules still apply. Ask for the exact grounds in writing (解雇理由証明書).",
+                    scam_rules.probation_notice_exempt_days,
+                    scam_rules.dismissal_notice_days
+                ),
                 legal_basis: "Labor Standards Act Art. 20–21 & Labor Contract Act Art. 16",
             });
         }
@@ -1381,7 +1402,10 @@ pub fn analyze_scam_risk(body: &Value) -> ApiResult<Value> {
     if matches!(category, "employment_contract" | "job_offer_noncompete") {
         actions.push("Contact the Labour Standards Inspection Office (労働基準監督署) or the General Labor Consultation Corner (総合労働相談コーナー — free, multilingual support available) before signing anything.".to_string());
     } else {
-        actions.push("Call Japan's free Consumer Hotline on 188 to speak with your local consumer affairs office before negotiating alone.".to_string());
+        actions.push(format!(
+            "Call Japan's free Consumer Hotline on {} to speak with your local consumer affairs office before negotiating alone.",
+            scam_rules.consumer_hotline
+        ));
     }
     actions.push("Save copies of all emails, itemized estimates and photos of the back of the contract so you have a clear record if you need legal advice.".to_string());
 
@@ -1437,65 +1461,20 @@ pub fn analyze_scam_risk(body: &Value) -> ApiResult<Value> {
         ],
     };
 
-    let mut official_sources = vec![
-        json!({
-            "title": "Consumer Affairs Agency: Consumer Hotline 188",
-            "url": "https://www.caa.go.jp/policies/policy/local_cooperation/local_consumer_administration/hotline/",
-            "authority_type": "national_gov"
-        }),
-        json!({
-            "title": "National Consumer Affairs Center: Cooling-off rules and how to cancel",
-            "url": "https://www.kokusen.go.jp/soudan_now/data/coolingoff.html",
-            "authority_type": "national_gov"
-        }),
-        json!({
-            "title": "Consumer Affairs Agency: Consumer Contract Act",
-            "url": "https://www.caa.go.jp/policies/policy/consumer_system/consumer_contract_act/",
-            "authority_type": "national_gov"
-        }),
-        json!({
-            "title": "Houterasu (Japan Legal Support Center): Multilingual legal aid",
-            "url": "https://www.houterasu.or.jp/site/english/",
-            "authority_type": "quasi_gov_primary"
-        }),
-    ];
-
-    match category {
-        "exterior_gaiko" | "house_building" | "solar_battery" => {
-            official_sources.push(json!({
-                "title": "Government of Japan: Construction Business License Registry",
-                "url": "https://etsuran2.mlit.go.jp/TAKKEN/",
-                "authority_type": "national_gov"
-            }));
+    let mut official_sources =
+        crate::rules::CalculatorRules::sources_to_json(&scam_rules.official_sources_core);
+    let source_key = match category {
+        "exterior_gaiko" | "house_building" | "solar_battery" | "door_to_door_inspection" => {
+            Some("exterior_gaiko")
         }
-        "telecom_nhk" => {
-            official_sources.push(json!({
-                "title": "Ministry of Internal Affairs and Communications (MIC): Telecom Consumer Protection & 8-Day Cancellation",
-                "url": "https://www.soumu.go.jp/main_sosiki/joho_tsusin/d_syohi/kisei_shohi_00002.html",
-                "authority_type": "national_gov"
-            }));
-        }
-        "employment_contract" | "job_offer_noncompete" => {
-            official_sources.push(json!({
-                "title": "MHLW: Telephone Consultation Service for Foreign Workers",
-                "url": "https://www.check-roudou.mhlw.go.jp/soudan/foreigner.html",
-                "authority_type": "national_gov"
-            }));
-        }
-        "rental_moveout" => {
-            official_sources.push(json!({
-                "title": "MLIT: Rental Restoration (Genjo Kaifuku) Guidelines",
-                "url": "https://www.mlit.go.jp/jutakukentiku/house/jutakukentiku_house_tk3_000020.html",
-                "authority_type": "national_gov"
-            }));
-        }
-        _ => {
-            official_sources.push(json!({
-                "title": "Government of Japan: Construction Business License Registry",
-                "url": "https://etsuran2.mlit.go.jp/TAKKEN/",
-                "authority_type": "national_gov"
-            }));
-        }
+        "telecom_nhk" => Some("door_sales_telecom"),
+        "employment_contract" | "job_offer_noncompete" => Some("job_offer"),
+        "rental_moveout" | "real_estate_fees" => Some("rental_housing"),
+        "home_purchase" => Some("home_purchase"),
+        _ => None,
+    };
+    if let Some(extra) = source_key.and_then(|k| scam_rules.official_sources_by_category.get(k)) {
+        official_sources.extend(crate::rules::CalculatorRules::sources_to_json(extra));
     }
 
     Ok(json!({

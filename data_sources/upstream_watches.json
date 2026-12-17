@@ -1,0 +1,732 @@
+{
+  "schema_version": 1,
+  "verified_at": "2026-12-17",
+  "tracked_tools": [
+    "pr-points",
+    "tax-residency",
+    "moveout-cost",
+    "loan-finder",
+    "take-home",
+    "furusato",
+    "movein-cost",
+    "mail-decoder",
+    "medicine-checker",
+    "form-helper",
+    "scam-check",
+    "calendar"
+  ],
+  "watches": [
+    {
+      "id": "egov-income-tax-act",
+      "kind": "egov_law_revision",
+      "title": "Income Tax Act (所得税法)",
+      "law_id": "340AC0000000033",
+      "authority": "Digital Agency / e-Gov Law API v2",
+      "authority_type": "national_gov",
+      "url": "https://laws.e-gov.go.jp/api/2/law_revisions/340AC0000000033",
+      "tools": ["take-home", "furusato", "tax-residency"],
+      "expected_current_revision_id": "340AC0000000033_20261201_508AC0000000012",
+      "known_upcoming_revision_ids": [
+        "340AC0000000033_20300619_507AC0000000074",
+        "340AC0000000033_20280101_508AC0000000012",
+        "340AC0000000033_20270722_508AC0000000064",
+        "340AC0000000033_20270722_508AC0000000012",
+        "340AC0000000033_20270416_508AC0000000059",
+        "340AC0000000033_20270401_506AC0000000060",
+        "340AC0000000033_20270101_508AC0000000012",
+        "340AC0000000033_20270101_507AC0000000013",
+        "340AC0000000033_20270101_506AC0000000008",
+        "340AC0000000033_20270101_505AC0000000003"
+      ],
+      "review_by": "2026-12-31",
+      "param_refs": [
+        "calculator_rules.json#take_home.income_tax_brackets",
+        "calculator_rules.json#take_home.employment_income_deduction_brackets",
+        "calculator_rules.json#take_home.years.2026.basic_deduction_income_tax_tiers",
+        "calculator_rules.json#tax_residency.npr_max_months_in_10y",
+        "calculator_rules.json#tax_residency.exit_tax_securities_threshold_yen"
+      ]
+    },
+    {
+      "id": "egov-local-tax-act",
+      "kind": "egov_law_revision",
+      "title": "Local Tax Act (地方税法)",
+      "law_id": "325AC0000000226",
+      "authority": "Digital Agency / e-Gov Law API v2",
+      "authority_type": "national_gov",
+      "url": "https://laws.e-gov.go.jp/api/2/law_revisions/325AC0000000226",
+      "tools": ["take-home", "furusato"],
+      "expected_current_revision_id": "325AC0000000226_20261124_508AC0000000002",
+      "known_upcoming_revision_ids": [
+        "325AC0000000226_20300619_507AC0000000074",
+        "325AC0000000226_20290624_508AC0000000051",
+        "325AC0000000226_20290401_508AC0000000002",
+        "325AC0000000226_20290101_508AC0000000002",
+        "325AC0000000226_20281211_507AC0000000087",
+        "325AC0000000226_20280604_508AC0000000031",
+        "325AC0000000226_20280401_508AC0000000002",
+        "325AC0000000226_20280101_508AC0000000002",
+        "325AC0000000226_20271205_507AC0000000057",
+        "325AC0000000226_20271201_508AC0000000090",
+        "325AC0000000226_20271001_508AC0000000002",
+        "325AC0000000226_20270618_508AC0000000002",
+        "325AC0000000226_20270526_508AC0000000002",
+        "325AC0000000226_20270520_508AC0000000002",
+        "325AC0000000226_20270501_508AC0000000002",
+        "325AC0000000226_20270416_508AC0000000059",
+        "325AC0000000226_20270401_508AC0000000051",
+        "325AC0000000226_20270401_508AC0000000031",
+        "325AC0000000226_20270401_508AC0000000002",
+        "325AC0000000226_20270401_507AC0000000087",
+        "325AC0000000226_20270401_507AC0000000007",
+        "325AC0000000226_20270401_506AC0000000060",
+        "325AC0000000226_20270101_508AC0000000002",
+        "325AC0000000226_20270101_507AC0000000007",
+        "325AC0000000226_20270101_506AC0000000004"
+      ],
+      "review_by": "2026-12-31",
+      "param_refs": [
+        "calculator_rules.json#take_home.resident_tax.income_levy_rate",
+        "calculator_rules.json#take_home.resident_tax.per_capita_yen",
+        "calculator_rules.json#furusato.resident_levy_cap_ratio",
+        "calculator_rules.json#furusato.self_burden_yen"
+      ]
+    },
+    {
+      "id": "egov-special-tax-measures-act",
+      "kind": "egov_law_revision",
+      "title": "Act on Special Measures Concerning Taxation (租税特別措置法)",
+      "law_id": "332AC0000000026",
+      "authority": "Digital Agency / e-Gov Law API v2",
+      "authority_type": "national_gov",
+      "url": "https://laws.e-gov.go.jp/api/2/law_revisions/332AC0000000026",
+      "tools": ["furusato", "take-home"],
+      "expected_current_revision_id": "332AC0000000026_20261201_508AC0000000012",
+      "known_upcoming_revision_ids": [
+        "332AC0000000026_20300101_505AC0000000003",
+        "332AC0000000026_20280401_508AC0000000012",
+        "332AC0000000026_20280101_508AC0000000012",
+        "332AC0000000026_20270722_508AC0000000064",
+        "332AC0000000026_20270618_508AC0000000012",
+        "332AC0000000026_20270526_508AC0000000012",
+        "332AC0000000026_20270520_508AC0000000012",
+        "332AC0000000026_20270101_508AC0000000012",
+        "332AC0000000026_20270101_507AC0000000013",
+        "332AC0000000026_20270101_506AC0000000008"
+      ],
+      "review_by": "2026-12-31",
+      "param_refs": [
+        "calculator_rules.json#furusato.one_stop_max_municipalities",
+        "calculator_rules.json#furusato.mortgage_rt_spillover_rate",
+        "calculator_rules.json#furusato.mortgage_rt_spillover_cap_yen",
+        "calculator_rules.json#take_home.income_tax_surtax_multiplier"
+      ]
+    },
+    {
+      "id": "egov-overseas-assets-act",
+      "kind": "egov_law_revision",
+      "title": "Act on Submission of Statement of Overseas Assets (国外財産調書等法)",
+      "law_id": "409AC0000000110",
+      "authority": "Digital Agency / e-Gov Law API v2",
+      "authority_type": "national_gov",
+      "url": "https://laws.e-gov.go.jp/api/2/law_revisions/409AC0000000110",
+      "tools": ["tax-residency"],
+      "expected_current_revision_id": "409AC0000000110_20260812_508AC0000000064",
+      "known_upcoming_revision_ids": [
+        "409AC0000000110_20270722_508AC0000000064",
+        "409AC0000000110_20270101_506AC0000000008"
+      ],
+      "review_by": "2026-12-31",
+      "param_refs": [
+        "calculator_rules.json#tax_residency.overseas_asset_report_threshold_yen",
+        "calculator_rules.json#tax_residency.assets_liabilities_assets_only_threshold_yen",
+        "calculator_rules.json#tax_residency.assets_liabilities_paired_assets_threshold_yen"
+      ]
+    },
+    {
+      "id": "egov-real-estate-brokerage-act",
+      "kind": "egov_law_revision",
+      "title": "Real Estate Brokerage Act (宅地建物取引業法)",
+      "law_id": "327AC1000000176",
+      "authority": "Digital Agency / e-Gov Law API v2",
+      "authority_type": "national_gov",
+      "url": "https://laws.e-gov.go.jp/api/2/law_revisions/327AC1000000176",
+      "tools": ["movein-cost", "moveout-cost", "scam-check"],
+      "expected_current_revision_id": "327AC1000000176_20260401_507AC0000000068",
+      "known_upcoming_revision_ids": [],
+      "review_by": "2027-06-30",
+      "param_refs": [
+        "calculator_rules.json#movein_cost.brokerage_default_months",
+        "calculator_rules.json#movein_cost.brokerage_max_months_with_consent"
+      ]
+    },
+    {
+      "id": "egov-specified-commercial-transactions-act",
+      "kind": "egov_law_revision",
+      "title": "Act on Specified Commercial Transactions (特定商取引法)",
+      "law_id": "351AC0000000057",
+      "authority": "Digital Agency / e-Gov Law API v2",
+      "authority_type": "national_gov",
+      "url": "https://laws.e-gov.go.jp/api/2/law_revisions/351AC0000000057",
+      "tools": ["scam-check"],
+      "expected_current_revision_id": "351AC0000000057_20260812_508AC0000000064",
+      "known_upcoming_revision_ids": [
+        "351AC0000000057_20270722_508AC0000000064"
+      ],
+      "review_by": "2027-06-30",
+      "param_refs": [
+        "calculator_rules.json#scam_check.cooling_off_standard_days",
+        "calculator_rules.json#scam_check.cooling_off_mlm_business_days"
+      ]
+    },
+    {
+      "id": "egov-interest-rate-restriction-act",
+      "kind": "egov_law_revision",
+      "title": "Interest Rate Restriction Act (利息制限法)",
+      "law_id": "329AC0000000100",
+      "authority": "Digital Agency / e-Gov Law API v2",
+      "authority_type": "national_gov",
+      "url": "https://laws.e-gov.go.jp/api/2/law_revisions/329AC0000000100",
+      "tools": ["loan-finder"],
+      "expected_current_revision_id": "329AC0000000100_20100618_418AC0000000115",
+      "known_upcoming_revision_ids": [],
+      "review_by": "2027-06-30",
+      "param_refs": [
+        "loans_verified.json#statutory_rules.interest_rate_restriction_act.under_100k_jpy_max_apr_pct",
+        "loans_verified.json#statutory_rules.interest_rate_restriction_act.from_100k_to_999k_jpy_max_apr_pct",
+        "loans_verified.json#statutory_rules.interest_rate_restriction_act.from_1m_jpy_max_apr_pct"
+      ]
+    },
+    {
+      "id": "egov-immigration-control-act",
+      "kind": "egov_law_revision",
+      "title": "Immigration Control and Refugee Recognition Act (出入国管理及び難民認定法)",
+      "law_id": "326CO0000000319",
+      "authority": "Digital Agency / e-Gov Law API v2",
+      "authority_type": "national_gov",
+      "url": "https://laws.e-gov.go.jp/api/2/law_revisions/326CO0000000319",
+      "tools": ["pr-points", "tax-residency", "calendar", "form-helper", "mail-decoder"],
+      "expected_current_revision_id": "326CO0000000319_20261001_508AC0000000032",
+      "known_upcoming_revision_ids": [
+        "326CO0000000319_20290331_508AC0000000032",
+        "326CO0000000319_20281031_508AC0000000032",
+        "326CO0000000319_20270401_506AC0000000060",
+        "326CO0000000319_20270331_507AC0000000039"
+      ],
+      "review_by": "2027-03-31",
+      "param_refs": [
+        "calculator_rules.json#pr_points.hsp_fast_track_1y_points",
+        "calculator_rules.json#pr_points.hsp_fast_track_3y_points",
+        "calculator_rules.json#pr_points.standard_pr_years_in_japan"
+      ]
+    },
+    {
+      "id": "egov-reiwa-era-order",
+      "kind": "egov_law_revision",
+      "title": "Cabinet Order Changing the Era Name to Reiwa (元号を改める政令)",
+      "law_id": "431CO0000000143",
+      "authority": "Digital Agency / e-Gov Law API v2",
+      "authority_type": "national_gov",
+      "url": "https://laws.e-gov.go.jp/api/2/law_revisions/431CO0000000143",
+      "tools": ["form-helper"],
+      "expected_current_revision_id": "431CO0000000143_20190501_000000000000000",
+      "known_upcoming_revision_ids": [],
+      "review_by": "2027-12-17",
+      "param_refs": [
+        "form_helper.json#eras[0].start_date"
+      ]
+    },
+    {
+      "id": "kyokai-kenpo-prefectural-rates",
+      "kind": "html_pattern",
+      "title": "Kyokai Kenpo: FY2026 Prefectural Health Insurance Rates",
+      "authority": "Kyokai Kenpo (Japan Health Insurance Association)",
+      "authority_type": "quasi_gov_primary",
+      "url": "https://www.kyoukaikenpo.or.jp/about/business/insurance_rate/001",
+      "tools": ["take-home", "furusato"],
+      "expected_substrings": ["令和8", "東京", "9.85", "9.92", "9.67", "9.73", "10.13", "9.89", "10.12"],
+      "review_by": "2027-03-15",
+      "param_refs": [
+        "calculator_rules.json#take_home.years.2026.kyokai_kenpo_employee_rates.tokyo",
+        "calculator_rules.json#take_home.years.2026.kyokai_kenpo_employee_rates.kanagawa",
+        "calculator_rules.json#take_home.years.2026.kyokai_kenpo_employee_rates.saitama",
+        "calculator_rules.json#take_home.years.2026.kyokai_kenpo_employee_rates.chiba",
+        "calculator_rules.json#take_home.years.2026.kyokai_kenpo_employee_rates.osaka",
+        "calculator_rules.json#take_home.years.2026.kyokai_kenpo_employee_rates.kyoto",
+        "calculator_rules.json#take_home.years.2026.kyokai_kenpo_employee_rates.hyogo"
+      ]
+    },
+    {
+      "id": "kyokai-kenpo-nursing-care-rate",
+      "kind": "html_pattern",
+      "title": "Kyokai Kenpo: FY2026 Nursing Care Insurance Rate",
+      "authority": "Kyokai Kenpo (Japan Health Insurance Association)",
+      "authority_type": "quasi_gov_primary",
+      "url": "https://www.kyoukaikenpo.or.jp/about/business/insurance_rate/002",
+      "tools": ["take-home"],
+      "expected_substrings": ["令和8", "1.62"],
+      "review_by": "2027-03-15",
+      "param_refs": [
+        "calculator_rules.json#take_home.years.2026.nursing_care_employee_rate"
+      ]
+    },
+    {
+      "id": "kyokai-kenpo-child-support-rate",
+      "kind": "html_pattern",
+      "title": "Kyokai Kenpo: FY2026 Child Support Levy Rate",
+      "authority": "Kyokai Kenpo (Japan Health Insurance Association)",
+      "authority_type": "quasi_gov_primary",
+      "url": "https://www.kyoukaikenpo.or.jp/about/business/insurance_rate/003",
+      "tools": ["take-home"],
+      "expected_substrings": ["令和8", "0.23"],
+      "review_by": "2027-03-15",
+      "param_refs": [
+        "calculator_rules.json#take_home.years.2026.child_support_employee_rate"
+      ]
+    },
+    {
+      "id": "jps-kosei-nenkin-rate",
+      "kind": "html_pattern",
+      "title": "Japan Pension Service: Kosei Nenkin Rate Table",
+      "authority": "Japan Pension Service",
+      "authority_type": "national_gov",
+      "url": "https://www.nenkin.go.jp/service/kounen/hokenryo/ryogaku/ryogakuhyo/index.html",
+      "tools": ["take-home"],
+      "expected_substrings": ["厚生年金", "18.3%"],
+      "review_by": "2027-04-15",
+      "param_refs": [
+        "calculator_rules.json#take_home.social_insurance_caps.kosei_nenkin_employee_rate"
+      ]
+    },
+    {
+      "id": "jps-kokumin-nenkin-premium",
+      "kind": "html_pattern",
+      "title": "Japan Pension Service: FY2026 National Pension Monthly Premium",
+      "authority": "Japan Pension Service",
+      "authority_type": "national_gov",
+      "url": "https://www.nenkin.go.jp/service/kokunen/hokenryo/hokenryo.html",
+      "tools": ["take-home", "calendar"],
+      "expected_substrings": ["17,920円", "令和8"],
+      "review_by": "2027-04-15",
+      "param_refs": [
+        "calculator_rules.json#take_home.years.2026.national_pension_monthly_yen"
+      ]
+    },
+    {
+      "id": "jps-nenkin-teikibin",
+      "kind": "html_pattern",
+      "title": "Japan Pension Service: Nenkin Teikibin Pension Statement",
+      "authority": "Japan Pension Service",
+      "authority_type": "national_gov",
+      "url": "https://www.nenkin.go.jp/service/nenkinkiroku/torikumi/teikibin/index.html",
+      "tools": ["mail-decoder"],
+      "expected_substrings": ["ねんきん定期便"],
+      "review_by": "2027-06-30",
+      "param_refs": [
+        "mail_decoder.json#items[8].japanese_title"
+      ]
+    },
+    {
+      "id": "mhlw-employment-insurance-rate",
+      "kind": "html_pattern",
+      "title": "MHLW: FY2026 Employment Insurance Rate",
+      "authority": "Ministry of Health, Labour and Welfare (MHLW)",
+      "authority_type": "national_gov",
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000108634.html",
+      "tools": ["take-home"],
+      "expected_substrings": ["雇用保険料率", "令和8年度"],
+      "review_by": "2027-04-15",
+      "param_refs": [
+        "calculator_rules.json#take_home.years.2026.employment_insurance_employee_rate"
+      ]
+    },
+    {
+      "id": "mhlw-ideco-contribution-caps",
+      "kind": "html_pattern",
+      "title": "MHLW: iDeCo Contribution Cap Overview",
+      "authority": "Ministry of Health, Labour and Welfare (MHLW)",
+      "authority_type": "national_gov",
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/nenkin/nenkin/kyoshutsu/gaiyou.html",
+      "tools": ["take-home"],
+      "expected_substrings": ["iDeCo", "23,000"],
+      "review_by": "2027-04-15",
+      "param_refs": [
+        "calculator_rules.json#take_home.ideco_employee_monthly_cap_yen",
+        "calculator_rules.json#take_home.ideco_freelancer_monthly_cap_yen"
+      ]
+    },
+    {
+      "id": "mhlw-foreign-worker-consultation",
+      "kind": "html_pattern",
+      "title": "MHLW: Working Conditions Advice for Foreign Workers",
+      "authority": "Ministry of Health, Labour and Welfare (MHLW)",
+      "authority_type": "national_gov",
+      "url": "https://www.check-roudou.mhlw.go.jp/soudan/foreigner.html",
+      "tools": ["scam-check"],
+      "expected_substrings": ["相談"],
+      "review_by": "2027-06-30",
+      "param_refs": [
+        "calculator_rules.json#scam_check.official_sources_by_category.job_offer[0].url"
+      ]
+    },
+    {
+      "id": "mic-furusato-deduction-formula",
+      "kind": "html_pattern",
+      "title": "MIC: Furusato Nozei Deduction Formula & One-Stop Rules",
+      "authority": "Ministry of Internal Affairs and Communications (MIC)",
+      "authority_type": "national_gov",
+      "url": "https://www.soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/czaisei_seido/furusato/mechanism/deduction.html",
+      "tools": ["furusato", "take-home", "calendar"],
+      "expected_substrings": ["2,000円", "20%", "2割", "ワンストップ"],
+      "review_by": "2027-04-15",
+      "param_refs": [
+        "calculator_rules.json#furusato.self_burden_yen",
+        "calculator_rules.json#furusato.resident_levy_cap_ratio",
+        "calculator_rules.json#furusato.one_stop_max_municipalities"
+      ]
+    },
+    {
+      "id": "mic-furusato-about-portal",
+      "kind": "html_pattern",
+      "title": "MIC: Furusato Nozei Official Overview Portal",
+      "authority": "Ministry of Internal Affairs and Communications (MIC)",
+      "authority_type": "national_gov",
+      "url": "https://www.soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/czaisei_seido/furusato/about/",
+      "tools": ["furusato", "calendar", "form-helper"],
+      "expected_substrings": ["ふるさと納税"],
+      "review_by": "2027-06-30",
+      "param_refs": [
+        "calculator_rules.json#furusato.official_sources[0].url",
+        "civic_deadlines.json#deadlines[1].citations[0].url",
+        "form_helper.json#forms[4].citations[0].url"
+      ]
+    },
+    {
+      "id": "mic-resident-tax-overview",
+      "kind": "html_pattern",
+      "title": "MIC: Individual Resident Tax 10% Standard Levy",
+      "authority": "Ministry of Internal Affairs and Communications (MIC)",
+      "authority_type": "national_gov",
+      "url": "https://www.soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/czaisei_seido/150790_06.html",
+      "tools": ["take-home", "mail-decoder", "calendar"],
+      "expected_substrings": ["住民税", "10%"],
+      "review_by": "2027-04-15",
+      "param_refs": [
+        "calculator_rules.json#take_home.resident_tax.income_levy_rate",
+        "mail_decoder.json#items[0].citations[0].url",
+        "civic_deadlines.json#deadlines[0].citations[0].url"
+      ]
+    },
+    {
+      "id": "mic-telecom-initial-cancel",
+      "kind": "html_pattern",
+      "title": "MIC: Initial Telecom Contract Cancellation (8-Day Rule)",
+      "authority": "Ministry of Internal Affairs and Communications (MIC)",
+      "authority_type": "national_gov",
+      "url": "https://www.soumu.go.jp/menu_seisaku/ictseisaku/keitai_portal/gimonkaiketsu/q_5.html",
+      "tools": ["scam-check"],
+      "expected_substrings": ["初期契約解除", "8日"],
+      "review_by": "2027-06-30",
+      "param_refs": [
+        "calculator_rules.json#scam_check.telecom_initial_cancel_days"
+      ]
+    },
+    {
+      "id": "isa-hsp-points-table",
+      "kind": "html_pattern",
+      "title": "ISA: Highly Skilled Professional Point-Based Rules",
+      "authority": "Immigration Services Agency (ISA)",
+      "authority_type": "national_gov",
+      "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities02_00004.html",
+      "tools": ["pr-points"],
+      "expected_substrings": ["70点", "80点", "3年以上", "1年以上"],
+      "review_by": "2027-04-15",
+      "param_refs": [
+        "calculator_rules.json#pr_points.hsp_fast_track_1y_points",
+        "calculator_rules.json#pr_points.hsp_fast_track_3y_points",
+        "calculator_rules.json#pr_points.hsp_fast_track_1y_years",
+        "calculator_rules.json#pr_points.hsp_fast_track_3y_years"
+      ]
+    },
+    {
+      "id": "isa-pr-guidelines",
+      "kind": "html_pattern",
+      "title": "ISA: Permanent Residency Guidelines (10-Year & Fast-Track)",
+      "authority": "Immigration Services Agency (ISA)",
+      "authority_type": "national_gov",
+      "url": "https://www.moj.go.jp/isa/10_00279.html",
+      "tools": ["pr-points"],
+      "expected_substrings": ["10年", "70点", "80点"],
+      "review_by": "2027-04-15",
+      "param_refs": [
+        "calculator_rules.json#pr_points.standard_pr_years_in_japan",
+        "calculator_rules.json#pr_points.hsp_fast_track_1y_points",
+        "calculator_rules.json#pr_points.hsp_fast_track_3y_points"
+      ]
+    },
+    {
+      "id": "isa-pr-application-procedures",
+      "kind": "html_pattern",
+      "title": "ISA: Permanent Residence Application Procedures",
+      "authority": "Immigration Services Agency (ISA)",
+      "authority_type": "national_gov",
+      "url": "https://www.moj.go.jp/isa/applications/procedures/16-4.html",
+      "tools": ["pr-points", "mail-decoder"],
+      "expected_substrings": ["永住許可"],
+      "review_by": "2027-06-30",
+      "param_refs": [
+        "calculator_rules.json#pr_points.official_sources[2].url",
+        "mail_decoder.json#items[1].citations[1].url"
+      ]
+    },
+    {
+      "id": "isa-visa-extension-procedures",
+      "kind": "html_pattern",
+      "title": "ISA: Period of Stay Extension Application Procedures",
+      "authority": "Immigration Services Agency (ISA)",
+      "authority_type": "national_gov",
+      "url": "https://www.moj.go.jp/isa/applications/procedures/16-3.html",
+      "tools": ["form-helper", "calendar"],
+      "expected_substrings": ["在留期間更新"],
+      "review_by": "2027-06-30",
+      "param_refs": [
+        "form_helper.json#forms[3].citations[0].url"
+      ]
+    },
+    {
+      "id": "mlit-restoration-guidelines",
+      "kind": "html_pattern",
+      "title": "MLIT: Rental Restoration & Move-Out Guidelines",
+      "authority": "Ministry of Land, Infrastructure, Transport and Tourism (MLIT)",
+      "authority_type": "national_gov",
+      "url": "https://www.mlit.go.jp/jutakukentiku/house/jutakukentiku_house_tk3_000020.html",
+      "tools": ["moveout-cost", "movein-cost", "scam-check"],
+      "expected_substrings": ["原状回復", "ガイドライン"],
+      "review_by": "2027-06-30",
+      "param_refs": [
+        "calculator_rules.json#moveout_cost.wallpaper_depreciation_months",
+        "calculator_rules.json#moveout_cost.official_sources[0].url"
+      ]
+    },
+    {
+      "id": "tokyo-rental-dispute-ordinance",
+      "kind": "html_pattern",
+      "title": "Tokyo Metro: Rental Housing Dispute Prevention Ordinance",
+      "authority": "Tokyo Metropolitan Government",
+      "authority_type": "prefectural_gov",
+      "url": "https://www.juutakuseisaku.metro.tokyo.lg.jp/juutaku_seisaku/tintai/310-0-jyuutaku.htm",
+      "tools": ["moveout-cost"],
+      "expected_substrings": ["賃貸住宅", "ガイドライン"],
+      "review_by": "2027-06-30",
+      "param_refs": [
+        "calculator_rules.json#moveout_cost.official_sources[1].url"
+      ]
+    },
+    {
+      "id": "mlit-brokerage-commission-cap",
+      "kind": "html_pattern",
+      "title": "MLIT: Real Estate Brokerage Commission Cap Guidance",
+      "authority": "Ministry of Land, Infrastructure, Transport and Tourism (MLIT)",
+      "authority_type": "national_gov",
+      "url": "https://www.mlit.go.jp/totikensangyo/const/1_6_bf_000013.html",
+      "tools": ["movein-cost"],
+      "expected_substrings": ["仲介手数料", "上限", "800万円"],
+      "review_by": "2027-06-30",
+      "param_refs": [
+        "calculator_rules.json#movein_cost.brokerage_default_months",
+        "calculator_rules.json#movein_cost.brokerage_max_months_with_consent"
+      ]
+    },
+    {
+      "id": "mlit-etsuran2-license-registry",
+      "kind": "html_pattern",
+      "title": "MLIT ETSURAN2: Construction & Brokerage License Lookup",
+      "authority": "Ministry of Land, Infrastructure, Transport and Tourism (MLIT)",
+      "authority_type": "national_gov",
+      "url": "https://etsuran2.mlit.go.jp/TAKKEN/",
+      "tools": ["scam-check"],
+      "expected_substrings": ["建設業者", "宅地建物取引業者"],
+      "review_by": "2027-06-30",
+      "param_refs": [
+        "calculator_rules.json#scam_check.construction_license_threshold_yen",
+        "calculator_rules.json#scam_check.official_sources_by_category.exterior_gaiko[0].url",
+        "calculator_rules.json#scam_check.official_sources_by_category.home_purchase[0].url"
+      ]
+    },
+    {
+      "id": "ur-rental-four-zeros",
+      "kind": "html_pattern",
+      "title": "UR Rental Housing: 4 Zeros Cost System",
+      "authority": "Urban Renaissance Agency (UR)",
+      "authority_type": "national_gov",
+      "url": "https://www.ur-net.go.jp/chintai/whats/",
+      "tools": ["movein-cost"],
+      "expected_substrings": ["礼金", "仲介手数料", "更新料", "保証人"],
+      "review_by": "2027-06-30",
+      "param_refs": [
+        "calculator_rules.json#movein_cost.ur_deposit_months",
+        "calculator_rules.json#movein_cost.official_sources[5].url"
+      ]
+    },
+    {
+      "id": "fsa-money-lending-basic-rules",
+      "kind": "html_pattern",
+      "title": "FSA: Money Lending Business Act & 1/3 Income Cap",
+      "authority": "Financial Services Agency (FSA)",
+      "authority_type": "national_gov",
+      "url": "https://www.fsa.go.jp/policy/kashikin/kihon.html",
+      "tools": ["loan-finder"],
+      "expected_substrings": ["貸金業法", "総量規制", "3分の1"],
+      "review_by": "2027-06-30",
+      "param_refs": [
+        "loans_verified.json#statutory_rules.money_lending_total_cap.cap_fraction_of_annual_income",
+        "loans_verified.json#statutory_rules.money_lending_total_cap.source_url"
+      ]
+    },
+    {
+      "id": "jhf-flat35-portal",
+      "kind": "html_pattern",
+      "title": "JHF: Flat 35 Official Housing Finance Portal",
+      "authority": "Japan Housing Finance Agency (JHF)",
+      "authority_type": "national_gov",
+      "url": "https://www.jhf.go.jp/",
+      "tools": ["loan-finder"],
+      "expected_substrings": ["フラット35"],
+      "review_by": "2027-04-15",
+      "param_refs": [
+        "loans_verified.json#loan_categories[0].official_gov_urls[0].url"
+      ]
+    },
+    {
+      "id": "jhf-green-reform-loan",
+      "kind": "html_pattern",
+      "title": "JHF: Green Reform Loan Official Guide",
+      "authority": "Japan Housing Finance Agency (JHF)",
+      "authority_type": "national_gov",
+      "url": "https://www.jhf.go.jp/kojin/grl/grlweb.html",
+      "tools": ["loan-finder"],
+      "expected_substrings": ["グリーンリフォーム"],
+      "review_by": "2027-04-15",
+      "param_refs": [
+        "loans_verified.json#loan_categories[1].official_gov_urls[1].url",
+        "loans_verified.json#loan_categories[2].official_gov_urls[0].url"
+      ]
+    },
+    {
+      "id": "jfc-startup-financing",
+      "kind": "html_pattern",
+      "title": "JFC: New Startup Support Financing Guide",
+      "authority": "Japan Finance Corporation (JFC)",
+      "authority_type": "national_gov",
+      "url": "https://www.jfc.go.jp/n/finance/search/01_sinkikaigyou_m.html",
+      "tools": ["loan-finder"],
+      "expected_substrings": ["新規開業"],
+      "review_by": "2027-04-15",
+      "param_refs": [
+        "loans_verified.json#loan_categories[5].official_gov_urls[0].url"
+      ]
+    },
+    {
+      "id": "mhlw-medicine-import-guide",
+      "kind": "html_pattern",
+      "title": "MHLW: Personal Medication Import Q&A (1-Month Rule)",
+      "authority": "Ministry of Health, Labour and Welfare (MHLW)",
+      "authority_type": "national_gov",
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/kojinyunyu/topics/tp010401-1_00001.html",
+      "tools": ["medicine-checker"],
+      "expected_substrings": ["Import Confirmation", "1 month"],
+      "review_by": "2027-06-30",
+      "param_refs": [
+        "medicine_import_rules.json#portals.mhlw_guide_url"
+      ]
+    },
+    {
+      "id": "mhlw-ncd-controlled-drugs",
+      "kind": "html_pattern",
+      "title": "MHLW NCD: Controlled Narcotics & Psychotropics Portal",
+      "authority": "MHLW Narcotics Control Department (NCD)",
+      "authority_type": "national_gov",
+      "url": "https://www.ncd.mhlw.go.jp/en/application2.html",
+      "tools": ["medicine-checker"],
+      "expected_substrings": ["narcotic", "psychotropic"],
+      "review_by": "2027-06-30",
+      "param_refs": [
+        "medicine_import_rules.json#portals.ncd_url",
+        "medicine_import_rules.json#entries[0].official_portal_url"
+      ]
+    },
+    {
+      "id": "ncac-cooling-off-rules",
+      "kind": "html_pattern",
+      "title": "NCAC: Cooling-Off Deadlines (8-Day / 20-Day)",
+      "authority": "National Consumer Affairs Center of Japan (NCAC)",
+      "authority_type": "national_gov",
+      "url": "https://www.kokusen.go.jp/soudan_now/data/coolingoff.html",
+      "tools": ["scam-check", "calendar"],
+      "expected_substrings": ["クーリング・オフ", "8日間", "20日間"],
+      "review_by": "2027-06-30",
+      "param_refs": [
+        "calculator_rules.json#scam_check.cooling_off_standard_days",
+        "calculator_rules.json#scam_check.cooling_off_mlm_business_days"
+      ]
+    },
+    {
+      "id": "caa-consumer-contract-act",
+      "kind": "html_pattern",
+      "title": "CAA: Consumer Contract Act Overview",
+      "authority": "Consumer Affairs Agency (CAA)",
+      "authority_type": "national_gov",
+      "url": "https://www.caa.go.jp/policies/policy/consumer_system/consumer_contract_act/",
+      "tools": ["scam-check"],
+      "expected_substrings": ["消費者契約法"],
+      "review_by": "2027-06-30",
+      "param_refs": [
+        "calculator_rules.json#scam_check.official_sources_core[2].url"
+      ]
+    },
+    {
+      "id": "caa-consumer-hotline-188",
+      "kind": "html_pattern",
+      "title": "CAA: Consumer Hotline 188 Portal",
+      "authority": "Consumer Affairs Agency (CAA)",
+      "authority_type": "national_gov",
+      "url": "https://www.caa.go.jp/policies/policy/local_cooperation/local_consumer_administration/hotline/",
+      "tools": ["scam-check", "moveout-cost"],
+      "expected_substrings": ["188"],
+      "review_by": "2027-06-30",
+      "param_refs": [
+        "calculator_rules.json#scam_check.consumer_hotline",
+        "calculator_rules.json#moveout_cost.official_sources[2].url"
+      ]
+    },
+    {
+      "id": "houterasu-english-portal",
+      "kind": "html_pattern",
+      "title": "Houterasu: Japan Legal Support Center Multilingual Desk",
+      "authority": "Japan Legal Support Center (Houterasu)",
+      "authority_type": "quasi_gov_primary",
+      "url": "https://www.houterasu.or.jp/site/english/",
+      "tools": ["scam-check"],
+      "expected_substrings": ["Houterasu"],
+      "review_by": "2027-06-30",
+      "param_refs": [
+        "calculator_rules.json#scam_check.official_sources_core[3].url"
+      ]
+    },
+    {
+      "id": "digital-agency-moving-onestop",
+      "kind": "html_pattern",
+      "title": "Digital Agency: Moving One-Stop Mynaportal Service",
+      "authority": "Digital Agency of Japan",
+      "authority_type": "national_gov",
+      "url": "https://www.digital.go.jp/policies/moving_onestop_service",
+      "tools": ["form-helper", "calendar", "mail-decoder"],
+      "expected_substrings": ["引越し"],
+      "review_by": "2027-06-30",
+      "param_refs": [
+        "form_helper.json#forms[0].citations[0].url",
+        "civic_deadlines.json#deadlines[4].citations[0].url"
+      ]
+    }
+  ]
+}
