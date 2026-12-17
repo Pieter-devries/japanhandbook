@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
-  "verified_at": "2026-12-10",
-  "disclaimer": "All lender criteria, interest rates, and Loan-to-Value (LTV) limits reflect official product disclosures verified on 2026-12-10 and are subject to individual credit screening and monthly bank rate updates. Always confirm current terms directly with each lender before signing any purchase or loan agreement.",
+  "verified_at": "2026-12-17",
+  "disclaimer": "All lender criteria, interest rates, and Loan-to-Value (LTV) limits reflect official product disclosures verified on 2026-12-17 and are subject to individual credit screening and monthly bank rate updates. Always confirm current terms directly with each lender before signing any purchase or loan agreement.",
   "statutory_rules": {
     "interest_rate_restriction_act": {
       "under_100k_jpy_max_apr_pct": 20.0,
@@ -37,7 +37,7 @@
       ],
       "official_gov_urls": [
         {
-          "url": "https://www.jhf.go.jp/loan/yushi/info/flat35/",
+          "url": "https://www.jhf.go.jp/",
           "title": "Japan Housing Finance Agency (JHF): Flat 35 Official Portal",
           "authority_type": "national_gov",
           "language": "ja"
@@ -65,13 +65,13 @@
       ],
       "official_gov_urls": [
         {
-          "url": "https://www.jhf.go.jp/loan/yushi/info/flat35/",
+          "url": "https://www.jhf.go.jp/",
           "title": "Japan Housing Finance Agency (JHF): Flat 35 for New Home Construction",
           "authority_type": "national_gov",
           "language": "ja"
         },
         {
-          "url": "https://www.jhf.go.jp/loan/yushi/info/green/",
+          "url": "https://www.jhf.go.jp/kojin/grl/grlweb.html",
           "title": "Japan Housing Finance Agency (JHF): Green Reform Loan",
           "authority_type": "national_gov",
           "language": "ja"
@@ -93,7 +93,7 @@
       ],
       "official_gov_urls": [
         {
-          "url": "https://www.jhf.go.jp/loan/yushi/info/green/",
+          "url": "https://www.jhf.go.jp/kojin/grl/grlweb.html",
           "title": "Japan Housing Finance Agency (JHF): Green Reform Loan Eligibility & Solar Rules",
           "authority_type": "national_gov",
           "language": "ja"
@@ -288,7 +288,7 @@
         "house_buy",
         "house_build_exterior"
       ],
-      "source_url": "https://www.jhf.go.jp/loan/yushi/info/flat35/",
+      "source_url": "https://www.jhf.go.jp/",
       "verified_at": "2026-12-10",
       "pr_required": true,
       "eligible_visas": [
@@ -370,7 +370,7 @@
       "purposes": [
         "solar_reform"
       ],
-      "source_url": "https://www.jhf.go.jp/loan/yushi/info/green/",
+      "source_url": "https://www.jhf.go.jp/kojin/grl/grlweb.html",
       "verified_at": "2026-12-10",
       "pr_required": true,
       "eligible_visas": [

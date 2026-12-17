@@ -1,0 +1,117 @@
+name: Upstream Regulatory & Agency Drift Monitor
+
+on:
+  schedule:
+    # Weekly Monday 02:00 UTC (11:00 JST)
+    - cron: "0 2 * * 1"
+  workflow_dispatch:
+    inputs:
+      watch:
+        description: "Optional watch ID(s) to check (comma-separated); leave blank to run all"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: upstream-drift-monitor
+  cancel-in-progress: true
+
+jobs:
+  drift-check:
+    name: Check e-Gov Law Revisions & Official Source Patterns
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+
+      - name: Run upstream drift monitor
+        id: drift
+        env:
+          WATCH_INPUT: ${{ inputs.watch }}
+        run: |
+          set +e
+          args=(--json-out drift-report.json --markdown-out drift-report.md)
+          if [[ -n "$WATCH_INPUT" ]]; then
+            args+=(--watch "$WATCH_INPUT")
+          fi
+          python3 scripts/check_upstream_drift.py "${args[@]}"
+          rc=$?
+          echo "exit_code=$rc" >> "$GITHUB_OUTPUT"
+
+      - name: Check live links across content JSON datasets
+        id: links
+        run: |
+          set +e
+          python3 scripts/check_live_links.py data_sources/*.json packets/*.json areas/*.json guides/*/*.json > links-report.txt 2>&1
+          rc=$?
+          cat links-report.txt
+          echo "exit_code=$rc" >> "$GITHUB_OUTPUT"
+
+      - name: Write workflow job summary
+        if: always()
+        run: |
+          if [[ -f drift-report.md ]]; then
+            cat drift-report.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+          if [[ -f links-report.txt ]]; then
+            {
+              echo ""
+              echo "## Data Sources Live Link Check"
+              echo '```'
+              cat links-report.txt
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Create or update deduplicated upstream-drift issue
+        if: success() && inputs.watch == '' && (steps.drift.outputs.exit_code != '0' || steps.links.outputs.exit_code != '0')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DRIFT_EXIT_CODE: ${{ steps.drift.outputs.exit_code }}
+          LINKS_EXIT_CODE: ${{ steps.links.outputs.exit_code }}
+        run: |
+          set -euo pipefail
+          {
+            echo "Automated upstream regulatory / source drift check detected changes or dead links."
+            echo ""
+            echo "- **Workflow Run**: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+            echo ""
+            if [[ -f drift-report.md ]]; then
+              cat drift-report.md
+            fi
+            if [[ -f links-report.txt ]]; then
+              echo ""
+              echo "### Live Link Check Output"
+              echo '```'
+              cat links-report.txt
+              echo '```'
+            fi
+          } > drift-issue-body.md
+
+          gh label create upstream-drift \
+            --color D93F0B \
+            --description "Automated upstream regulatory, statutory, or primary-source drift detection" \
+            || true
+
+          existing_issue="$(gh issue list --label upstream-drift --state open --limit 1 --json number --jq '.[0].number // empty')"
+          if [[ -n "$existing_issue" ]]; then
+            gh issue edit "$existing_issue" --body-file drift-issue-body.md
+            gh issue comment "$existing_issue" --body "Updated from workflow run ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID} (drift exit=${DRIFT_EXIT_CODE}, links exit=${LINKS_EXIT_CODE})."
+          else
+            gh issue create \
+              --title "[upstream-drift] Regulatory or official source drift detected" \
+              --label upstream-drift \
+              --body-file drift-issue-body.md
+          fi
+
+      - name: Fail job when drift or dead links are detected
+        if: steps.drift.outputs.exit_code != '0' || steps.links.outputs.exit_code != '0'
+        env:
+          DRIFT_EXIT_CODE: ${{ steps.drift.outputs.exit_code }}
+          LINKS_EXIT_CODE: ${{ steps.links.outputs.exit_code }}
+        run: |
+          echo "Upstream drift check failed (drift=${DRIFT_EXIT_CODE}, links=${LINKS_EXIT_CODE})." >&2
+          exit 1

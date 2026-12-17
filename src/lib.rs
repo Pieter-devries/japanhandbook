@@ -14,6 +14,7 @@ pub mod models;
 pub mod my_number_guard;
 pub mod packets;
 pub mod rate_limit;
+pub mod rules;
 pub mod seeds;
 pub mod services;
 pub mod web_ui;

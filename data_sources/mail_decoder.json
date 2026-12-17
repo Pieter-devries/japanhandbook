@@ -525,7 +525,7 @@
       "related_calendar_filter": "family",
       "citations": [
         {
-          "url": "https://www.nenkin.go.jp/service/kokunen/hokenryo/index.html",
+          "url": "https://www.nenkin.go.jp/service/kokunen/hokenryo/hokenryo.html",
           "title": "Japan Pension Service: National Pension Monthly Premium Amounts & Payment Methods",
           "authority_type": "national_gov",
           "language": "ja"
@@ -2091,7 +2091,7 @@
           "language": "ja"
         },
         {
-          "url": "https://www.jhf.go.jp/loan/yushi/info/flat35/",
+          "url": "https://www.jhf.go.jp/",
           "title": "JHF Flat 35 Official Portal",
           "authority_type": "national_gov",
           "language": "ja"

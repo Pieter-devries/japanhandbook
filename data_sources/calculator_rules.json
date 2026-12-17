@@ -1,0 +1,431 @@
+{
+  "schema_version": 1,
+  "verified_at": "2026-12-17",
+  "default_tax_year": 2026,
+  "take_home": {
+    "supported_tax_years": [2025, 2026],
+    "income_tax_surtax_multiplier": 1.021,
+    "income_tax_brackets": [
+      { "max_inclusive_yen": 1949999, "rate": 0.05, "deduction_yen": 0 },
+      { "max_inclusive_yen": 3299999, "rate": 0.10, "deduction_yen": 97500 },
+      { "max_inclusive_yen": 6949999, "rate": 0.20, "deduction_yen": 427500 },
+      { "max_inclusive_yen": 8999999, "rate": 0.23, "deduction_yen": 636000 },
+      { "max_inclusive_yen": 17999999, "rate": 0.33, "deduction_yen": 1536000 },
+      { "max_inclusive_yen": 39999999, "rate": 0.40, "deduction_yen": 2796000 },
+      { "max_inclusive_yen": null, "rate": 0.45, "deduction_yen": 4796000 }
+    ],
+    "employment_income_deduction_brackets": [
+      { "max_inclusive_yen": 3600000, "rate": 0.30, "offset_yen": 80000 },
+      { "max_inclusive_yen": 6600000, "rate": 0.20, "offset_yen": 440000 },
+      { "max_inclusive_yen": 8500000, "rate": 0.10, "offset_yen": 1100000 }
+    ],
+    "employment_income_deduction_cap_yen": 1950000,
+    "resident_tax": {
+      "income_levy_rate": 0.10,
+      "per_capita_yen": 5000,
+      "non_taxable_single_floor_yen": 450000,
+      "non_taxable_dependent_step_yen": 350000,
+      "basic_deduction_tiers": [
+        { "max_inclusive_yen": 24000000, "deduction_yen": 430000 },
+        { "max_inclusive_yen": 24500000, "deduction_yen": 290000 },
+        { "max_inclusive_yen": 25000000, "deduction_yen": 150000 }
+      ]
+    },
+    "spouse_deduction": {
+      "max_eligible_total_income_yen": 10000000,
+      "tiers": [
+        { "max_inclusive_yen": 9000000, "income_tax_yen": 380000, "resident_tax_yen": 330000 },
+        { "max_inclusive_yen": 9500000, "income_tax_yen": 260000, "resident_tax_yen": 220000 },
+        { "max_inclusive_yen": 10000000, "income_tax_yen": 130000, "resident_tax_yen": 110000 }
+      ]
+    },
+    "dependent_deduction_income_tax_yen": 380000,
+    "dependent_deduction_resident_tax_yen": 330000,
+    "blue_return_etax_deduction_yen": 650000,
+    "ideco_employee_monthly_cap_yen": 23000,
+    "ideco_freelancer_monthly_cap_yen": 68000,
+    "social_insurance_caps": {
+      "health_smr_monthly_cap_yen": 1390000,
+      "health_bonus_annual_cap_yen": 5730000,
+      "pension_smr_monthly_cap_yen": 650000,
+      "pension_bonus_annual_cap_yen": 4500000,
+      "kosei_nenkin_employee_rate": 0.0915
+    },
+    "freelancer_nhi_benchmark": {
+      "assessable_basic_deduction_yen": 430000,
+      "medical_support_rate": 0.105,
+      "medical_support_base_yen": 65000,
+      "medical_support_cap_yen": 920000,
+      "care_rate": 0.024,
+      "care_base_yen": 17000,
+      "care_cap_yen": 170000,
+      "total_nhi_cap_yen": 1090000
+    },
+    "years": {
+      "2026": {
+        "employment_deduction_min_yen": 740000,
+        "employment_deduction_min_cutoff_yen": 2200000,
+        "basic_deduction_income_tax_tiers": [
+          { "max_inclusive_yen": 4890000, "deduction_yen": 1040000 },
+          { "max_inclusive_yen": 6550000, "deduction_yen": 670000 },
+          { "max_inclusive_yen": 23500000, "deduction_yen": 620000 },
+          { "max_inclusive_yen": 24000000, "deduction_yen": 480000 },
+          { "max_inclusive_yen": 24500000, "deduction_yen": 320000 },
+          { "max_inclusive_yen": 25000000, "deduction_yen": 160000 }
+        ],
+        "child_support_employee_rate": 0.00115,
+        "nursing_care_employee_rate": 0.00810,
+        "employment_insurance_employee_rate": 0.0050,
+        "national_pension_monthly_yen": 17920,
+        "kyokai_kenpo_employee_rates": {
+          "tokyo": 0.04925,
+          "kanagawa": 0.04960,
+          "saitama": 0.04835,
+          "chiba": 0.04865,
+          "osaka": 0.05065,
+          "kyoto": 0.04945,
+          "hyogo": 0.05060
+        }
+      },
+      "2025": {
+        "employment_deduction_min_yen": 650000,
+        "employment_deduction_min_cutoff_yen": 1900000,
+        "basic_deduction_income_tax_tiers": [
+          { "max_inclusive_yen": 1320000, "deduction_yen": 950000 },
+          { "max_inclusive_yen": 3360000, "deduction_yen": 880000 },
+          { "max_inclusive_yen": 4890000, "deduction_yen": 680000 },
+          { "max_inclusive_yen": 6550000, "deduction_yen": 630000 },
+          { "max_inclusive_yen": 23500000, "deduction_yen": 580000 },
+          { "max_inclusive_yen": 24000000, "deduction_yen": 480000 },
+          { "max_inclusive_yen": 24500000, "deduction_yen": 320000 },
+          { "max_inclusive_yen": 25000000, "deduction_yen": 160000 }
+        ],
+        "child_support_employee_rate": 0.0,
+        "nursing_care_employee_rate": 0.00795,
+        "employment_insurance_employee_rate": 0.0055,
+        "national_pension_monthly_yen": 17510,
+        "kyokai_kenpo_employee_rates": {
+          "tokyo": 0.04955,
+          "kanagawa": 0.04960,
+          "saitama": 0.04880,
+          "chiba": 0.04895,
+          "osaka": 0.05120,
+          "kyoto": 0.05015,
+          "hyogo": 0.05080
+        }
+      }
+    },
+    "official_sources": [
+      {
+        "title": "National Tax Agency (NTA): Income Tax Rates & 2.1% Surtax (No. 2260)",
+        "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2260.htm",
+        "authority_type": "national_gov"
+      },
+      {
+        "title": "National Tax Agency (NTA): FY2026 Basic Deduction Reform (2026kiso)",
+        "url": "https://www.nta.go.jp/users/gensen/2026kiso/index.htm",
+        "authority_type": "national_gov"
+      },
+      {
+        "title": "National Tax Agency (NTA): Employment Income Deduction (No. 1410)",
+        "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1410.htm",
+        "authority_type": "national_gov"
+      },
+      {
+        "title": "Kyokai Kenpo: FY2026 Prefectural Health, Nursing & Child Support Rates",
+        "url": "https://www.kyoukaikenpo.or.jp/about/business/insurance_rate/001",
+        "authority_type": "quasi_gov_primary"
+      },
+      {
+        "title": "Japan Pension Service: Employees' Pension (Kosei Nenkin) Rates",
+        "url": "https://www.nenkin.go.jp/service/kounen/hokenryo/ryogaku/ryogakuhyo/index.html",
+        "authority_type": "national_gov"
+      },
+      {
+        "title": "Japan Pension Service: National Pension Monthly Premiums",
+        "url": "https://www.nenkin.go.jp/service/kokunen/hokenryo/hokenryo.html",
+        "authority_type": "national_gov"
+      },
+      {
+        "title": "MHLW: Employment Insurance Annual Premium Rates",
+        "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000108634.html",
+        "authority_type": "national_gov"
+      },
+      {
+        "title": "MIC: Individual Resident Tax (個人住民税) Overview",
+        "url": "https://www.soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/czaisei_seido/150790_06.html",
+        "authority_type": "national_gov"
+      },
+      {
+        "title": "MIC: Furusato Nozei Deduction Formula & 20% Cap",
+        "url": "https://www.soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/czaisei_seido/furusato/mechanism/deduction.html",
+        "authority_type": "national_gov"
+      },
+      {
+        "title": "iDeCo Official Portal: Individual Defined Contribution Pension",
+        "url": "https://www.ideco-koushiki.jp/",
+        "authority_type": "quasi_gov_primary"
+      }
+    ]
+  },
+  "furusato": {
+    "self_burden_yen": 2000,
+    "resident_levy_cap_ratio": 0.20,
+    "formula_base_offset": 0.90,
+    "safe_buffer_yen": 4000,
+    "safe_round_unit_yen": 1000,
+    "one_stop_max_municipalities": 5,
+    "one_stop_salary_ceiling_yen": 20000000,
+    "one_stop_other_income_ceiling_yen": 200000,
+    "medical_floor_yen": 100000,
+    "medical_income_divisor": 20,
+    "medical_deduction_cap_yen": 2000000,
+    "insurance_deduction_it_cap_yen": 170000,
+    "insurance_deduction_rt_cap_yen": 95000,
+    "mortgage_rt_spillover_rate": 0.05,
+    "mortgage_rt_spillover_cap_yen": 97500,
+    "gensen_dependent_it_rt_diff_yen": 50000,
+    "gensen_max_earned_deduction_threshold_yen": 18050000,
+    "official_sources": [
+      {
+        "title": "MIC: Furusato Nozei Official Overview Portal",
+        "url": "https://www.soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/czaisei_seido/furusato/about/",
+        "authority_type": "national_gov"
+      },
+      {
+        "title": "MIC: Furusato Nozei Deduction Formula & One-Stop Rules",
+        "url": "https://www.soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/czaisei_seido/furusato/mechanism/deduction.html",
+        "authority_type": "national_gov"
+      },
+      {
+        "title": "National Tax Agency (NTA): Salaried Employees Required to File (No. 1900 — ¥20M & ¥200k Rules)",
+        "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1900.htm",
+        "authority_type": "national_gov"
+      },
+      {
+        "title": "National Tax Agency (NTA): Employment Income Deduction (No. 1410)",
+        "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1410.htm",
+        "authority_type": "national_gov"
+      },
+      {
+        "title": "National Tax Agency (NTA): Basic Deduction Reform (No. 1199)",
+        "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1199.htm",
+        "authority_type": "national_gov"
+      },
+      {
+        "title": "National Tax Agency (NTA): Medical Expense Deduction (No. 1120)",
+        "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1120.htm",
+        "authority_type": "national_gov"
+      },
+      {
+        "title": "National Tax Agency (NTA): Housing Loan Tax Credit Overview (No. 1213)",
+        "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1213.htm",
+        "authority_type": "national_gov"
+      }
+    ]
+  },
+  "pr_points": {
+    "hsp_fast_track_1y_points": 80,
+    "hsp_fast_track_3y_points": 70,
+    "hsp_fast_track_1y_years": 1.0,
+    "hsp_fast_track_3y_years": 3.0,
+    "hsp_salary_floor_yen": 3000000,
+    "min_visa_length_years": 3,
+    "standard_pr_years_in_japan": 10.0,
+    "standard_pr_work_visa_years": 5.0,
+    "spouse_pr_marriage_years": 3.0,
+    "spouse_pr_years_in_japan": 1.0,
+    "jlpt_n1_points": 15,
+    "jlpt_n2_points": 10,
+    "japan_uni_points": 10,
+    "top_world_uni_points": 10,
+    "license_points_each": 5,
+    "license_max_count": 2,
+    "research_points_research_track": 20,
+    "research_points_other_track": 15,
+    "innovation_bonus_points": 10,
+    "official_sources": [
+      {
+        "title": "Immigration Services Agency (ISA): Point-Based Preferential Immigration Treatment (HSP Points Table)",
+        "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities02_00004.html",
+        "authority_type": "national_gov"
+      },
+      {
+        "title": "Immigration Services Agency (ISA): Permanent Residency Guidelines (10-Year & 70/80-Point Rules)",
+        "url": "https://www.moj.go.jp/isa/10_00279.html",
+        "authority_type": "national_gov"
+      },
+      {
+        "title": "Immigration Services Agency (ISA): Permission for Permanent Residence Application",
+        "url": "https://www.moj.go.jp/isa/applications/procedures/16-4.html",
+        "authority_type": "national_gov"
+      }
+    ]
+  },
+  "tax_residency": {
+    "npr_max_months_in_10y": 60,
+    "overseas_asset_report_threshold_yen": 50000000,
+    "assets_liabilities_assets_only_threshold_yen": 1000000000,
+    "assets_liabilities_income_threshold_yen": 20000000,
+    "assets_liabilities_paired_assets_threshold_yen": 300000000,
+    "exit_tax_securities_threshold_yen": 100000000,
+    "exit_tax_table2_years_threshold": 5.0,
+    "official_sources": [
+      {
+        "title": "National Tax Agency (NTA): Individual Income Tax Guide (English)",
+        "url": "https://www.nta.go.jp/english/taxes/individual/index.htm",
+        "authority_type": "national_gov"
+      },
+      {
+        "title": "National Tax Agency (NTA): Overseas Asset Report (国外財産調書)",
+        "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hotei/7456.htm",
+        "authority_type": "national_gov"
+      },
+      {
+        "title": "National Tax Agency (NTA): Exit Tax Overview (国外転出時課税)",
+        "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1478.htm",
+        "authority_type": "national_gov"
+      }
+    ]
+  },
+  "moveout_cost": {
+    "wallpaper_depreciation_months": 72,
+    "wallpaper_residual_yen": 1,
+    "small_claims_limit_yen": 600000,
+    "official_sources": [
+      {
+        "title": "Ministry of Land, Infrastructure, Transport and Tourism (MLIT): Rental Restoration Guidelines",
+        "url": "https://www.mlit.go.jp/jutakukentiku/house/jutakukentiku_house_tk3_000020.html",
+        "authority_type": "national_gov"
+      },
+      {
+        "title": "Tokyo Metropolitan Government: Rental Housing Dispute Prevention Ordinance",
+        "url": "https://www.juutakuseisaku.metro.tokyo.lg.jp/juutaku_seisaku/tintai/310-0-jyuutaku.htm",
+        "authority_type": "prefectural_gov"
+      },
+      {
+        "title": "Consumer Affairs Agency: Consumer Hotline 188",
+        "url": "https://www.caa.go.jp/policies/policy/local_cooperation/local_consumer_administration/hotline/",
+        "authority_type": "national_gov"
+      }
+    ]
+  },
+  "movein_cost": {
+    "consumption_tax_multiplier": 1.10,
+    "brokerage_default_months": 0.5,
+    "brokerage_max_months_with_consent": 1.0,
+    "ur_deposit_months": 2,
+    "affordability_comfortable_pct": 25.0,
+    "affordability_tight_pct": 33.0,
+    "official_sources": [
+      {
+        "title": "MLIT Notice No. 1552: Real Estate Brokerage Commission Cap (Art. 46)",
+        "url": "https://www.mlit.go.jp/notice/noticedata/sgml/1970/26197000/26197000.html",
+        "authority_type": "national_gov"
+      },
+      {
+        "title": "MLIT: Residential Rental Brokerage Fee Cap & Prior Consent Rules (0.5 Month Default)",
+        "url": "https://www.mlit.go.jp/totikensangyo/const/1_6_bf_000013.html",
+        "authority_type": "national_gov"
+      },
+      {
+        "title": "MLIT: Standard Residential Lease Agreement (標準賃貸借契約書)",
+        "url": "https://www.mlit.go.jp/jutakukentiku/house/jutakukentiku_house_tk3_000023.html",
+        "authority_type": "national_gov"
+      },
+      {
+        "title": "MLIT: Rental Restoration & Normal Wear-and-Tear Guidelines (原状回復ガイドライン)",
+        "url": "https://www.mlit.go.jp/jutakukentiku/house/jutakukentiku_house_tk3_000020.html",
+        "authority_type": "national_gov"
+      },
+      {
+        "title": "MLIT: Guide for Smooth Private Rental Search by Foreign Nationals",
+        "url": "https://www.mlit.go.jp/jutakukentiku/house/jutakukentiku_house_tk7_000018.html",
+        "authority_type": "national_gov"
+      },
+      {
+        "title": "UR Rental Housing: 4 Zeros System (No Reikin, No Brokerage, No Renewal Fee, No Guarantor)",
+        "url": "https://www.ur-net.go.jp/chintai/whats/",
+        "authority_type": "national_gov"
+      },
+      {
+        "title": "UR Housing: Foreign Resident Consultation Desk",
+        "url": "https://www.ur-net.go.jp/chintai/sp/nonjapanese/",
+        "authority_type": "national_gov"
+      },
+      {
+        "title": "Tokyo Metropolitan Government: Real Estate Transaction Consultation Desk",
+        "url": "https://www.juutakuseisaku.metro.tokyo.lg.jp/fudosan/torihiki/300soudan",
+        "authority_type": "prefectural_gov"
+      }
+    ]
+  },
+  "scam_check": {
+    "cooling_off_standard_days": 8,
+    "cooling_off_mlm_business_days": 20,
+    "telecom_initial_cancel_days": 8,
+    "construction_license_threshold_yen": 5000000,
+    "probation_notice_exempt_days": 14,
+    "dismissal_notice_days": 30,
+    "consumer_hotline": "188",
+    "official_sources_core": [
+      {
+        "title": "Consumer Affairs Agency: Consumer Hotline 188 (消費者ホットライン)",
+        "url": "https://www.caa.go.jp/policies/policy/local_cooperation/local_consumer_administration/hotline/",
+        "authority_type": "national_gov"
+      },
+      {
+        "title": "National Consumer Affairs Center (NCAC): Cooling-Off Rules & Deadlines",
+        "url": "https://www.kokusen.go.jp/soudan_now/data/coolingoff.html",
+        "authority_type": "national_gov"
+      },
+      {
+        "title": "Consumer Affairs Agency: Consumer Contract Act Overview",
+        "url": "https://www.caa.go.jp/policies/policy/consumer_system/consumer_contract_act/",
+        "authority_type": "national_gov"
+      },
+      {
+        "title": "Houterasu (Japan Legal Support Center): Multilingual Information",
+        "url": "https://www.houterasu.or.jp/site/english/",
+        "authority_type": "quasi_gov_primary"
+      }
+    ],
+    "official_sources_by_category": {
+      "exterior_gaiko": [
+        {
+          "title": "MLIT ETSURAN2: Construction Business License Verification Search (建設業者検索)",
+          "url": "https://etsuran2.mlit.go.jp/TAKKEN/",
+          "authority_type": "national_gov"
+        }
+      ],
+      "door_sales_telecom": [
+        {
+          "title": "MIC: Initial Contract Cancellation System Guide (初期契約解除制度 Q&A)",
+          "url": "https://www.soumu.go.jp/menu_seisaku/ictseisaku/keitai_portal/gimonkaiketsu/q_5.html",
+          "authority_type": "national_gov"
+        }
+      ],
+      "job_offer": [
+        {
+          "title": "MHLW: Working Conditions Advice for Foreign Workers",
+          "url": "https://www.check-roudou.mhlw.go.jp/soudan/foreigner.html",
+          "authority_type": "national_gov"
+        }
+      ],
+      "rental_housing": [
+        {
+          "title": "MLIT: Rental Restoration & Move-Out Guidelines (原状回復ガイドライン)",
+          "url": "https://www.mlit.go.jp/jutakukentiku/house/jutakukentiku_house_tk3_000020.html",
+          "authority_type": "national_gov"
+        }
+      ],
+      "home_purchase": [
+        {
+          "title": "MLIT ETSURAN2: Real Estate Brokerage License Lookup (宅建業者検索)",
+          "url": "https://etsuran2.mlit.go.jp/TAKKEN/",
+          "authority_type": "national_gov"
+        }
+      ]
+    }
+  }
+}

@@ -351,6 +351,8 @@ pub fn calculate_pr_points(body: &Value) -> ApiResult<Value> {
         "detail": "Must be documented with employment certificates (在職証明書) covering relevant work."
     }));
 
+    let pr = &crate::rules::calculator_rules_api()?.pr_points;
+
     // 3. Annual salary (official ISA age-indexed matrix for technical & research; flat for management)
     let mut below_hsp_salary_floor = false;
     let salary_pts = if track == "management" {
@@ -361,7 +363,7 @@ pub fn calculate_pr_points(body: &Value) -> ApiResult<Value> {
         else if annual_income_jpy >= 10_000_000 { 10 }
         else { 0 }
     } else {
-        if annual_income_jpy < 3_000_000 {
+        if annual_income_jpy < pr.hsp_salary_floor_yen {
             below_hsp_salary_floor = true;
             0
         } else if annual_income_jpy >= 10_000_000 {
@@ -424,8 +426,8 @@ pub fn calculate_pr_points(body: &Value) -> ApiResult<Value> {
 
     // 5. Bonus points
     let jp_pts = match jlpt_level.as_str() {
-        "N1" => 15,
-        "N2" => 10,
+        "N1" => pr.jlpt_n1_points,
+        "N2" => pr.jlpt_n2_points,
         _ => 0,
     };
     if jp_pts > 0 {
@@ -437,7 +439,7 @@ pub fn calculate_pr_points(body: &Value) -> ApiResult<Value> {
         }));
     }
 
-    let jp_uni_pts = if graduated_japan_university { 10 } else { 0 };
+    let jp_uni_pts = if graduated_japan_university { pr.japan_uni_points } else { 0 };
     if jp_uni_pts > 0 {
         breakdown.push(json!({
             "category": "Japanese university",
@@ -447,7 +449,7 @@ pub fn calculate_pr_points(body: &Value) -> ApiResult<Value> {
         }));
     }
 
-    let top_uni_pts = if top_world_university { 10 } else { 0 };
+    let top_uni_pts = if top_world_university { pr.top_world_uni_points } else { 0 };
     if top_uni_pts > 0 {
         breakdown.push(json!({
             "category": "Top-ranked university",
@@ -457,18 +459,22 @@ pub fn calculate_pr_points(body: &Value) -> ApiResult<Value> {
         }));
     }
 
-    let license_pts = (national_licenses_count.min(2)) * 5;
+    let license_pts = national_licenses_count.min(pr.license_max_count) * pr.license_points_each;
     if license_pts > 0 {
         breakdown.push(json!({
             "category": "Japanese national licenses",
-            "label": format!("{} recognized license(s)", national_licenses_count.min(2)),
+            "label": format!("{} recognized license(s)", national_licenses_count.min(pr.license_max_count)),
             "points": license_pts,
             "detail": "5 points per relevant Japanese national qualification (including recognized ITPEC/IPA exams), up to 10 points."
         }));
     }
 
     let research_pts = if research_achievements {
-        if track == "research" { 20 } else { 15 }
+        if track == "research" {
+            pr.research_points_research_track
+        } else {
+            pr.research_points_other_track
+        }
     } else {
         0
     };
@@ -481,7 +487,7 @@ pub fn calculate_pr_points(body: &Value) -> ApiResult<Value> {
         }));
     }
 
-    let innov_pts = if innovation_or_sme_bonus { 10 } else { 0 };
+    let innov_pts = if innovation_or_sme_bonus { pr.innovation_bonus_points } else { 0 };
     if innov_pts > 0 {
         breakdown.push(json!({
             "category": "Employer / innovation bonus",
@@ -503,10 +509,10 @@ pub fn calculate_pr_points(body: &Value) -> ApiResult<Value> {
         + research_pts
         + innov_pts;
 
-    let hsp_qualified_80 = total_points >= 80 && !below_hsp_salary_floor;
-    let hsp_qualified_70 = total_points >= 70 && !below_hsp_salary_floor;
+    let hsp_qualified_80 = total_points >= pr.hsp_fast_track_1y_points && !below_hsp_salary_floor;
+    let hsp_qualified_70 = total_points >= pr.hsp_fast_track_3y_points && !below_hsp_salary_floor;
 
-    let has_long_visa = current_visa_length_years >= 3;
+    let has_long_visa = current_visa_length_years >= pr.min_visa_length_years;
     if !has_long_visa {
         warnings.push(
             "You currently hold a 1-year visa. ISA requires the maximum period of stay (currently a 3-year or 5-year visa) before you can submit a PR application."
@@ -515,10 +521,12 @@ pub fn calculate_pr_points(body: &Value) -> ApiResult<Value> {
     }
 
     // Evaluate all PR pathways and pick the fastest
-    let spouse_route_years_ok = married_to_japanese_or_pr_years >= 3.0 && years_in_japan >= 1.0;
-    let standard_10y_ok = years_in_japan >= 10.0 && years_on_work_visa >= 5.0;
-    let hsp_1y_ok = hsp_qualified_80 && hsp_points_held_years >= 1.0;
-    let hsp_3y_ok = hsp_qualified_70 && hsp_points_held_years >= 3.0;
+    let spouse_route_years_ok = married_to_japanese_or_pr_years >= pr.spouse_pr_marriage_years
+        && years_in_japan >= pr.spouse_pr_years_in_japan;
+    let standard_10y_ok = years_in_japan >= pr.standard_pr_years_in_japan
+        && years_on_work_visa >= pr.standard_pr_work_visa_years;
+    let hsp_1y_ok = hsp_qualified_80 && hsp_points_held_years >= pr.hsp_fast_track_1y_years;
+    let hsp_3y_ok = hsp_qualified_70 && hsp_points_held_years >= pr.hsp_fast_track_3y_years;
 
     let (hsp_tier, pr_pathway, eligible_now, years_remaining, verdict_level, verdict_headline, verdict_summary) =
         if hsp_1y_ok && has_long_visa {
@@ -562,7 +570,7 @@ pub fn calculate_pr_points(body: &Value) -> ApiResult<Value> {
                 format!("You meet the 10 years of continuous residency (with 5+ years on a work/resident status) and hold a {current_visa_length_years}-year visa."),
             )
         } else if hsp_qualified_80 {
-            let rem = (1.0 - hsp_points_held_years).max(0.0);
+            let rem = (pr.hsp_fast_track_1y_years - hsp_points_held_years).max(0.0);
             let headline = if !has_long_visa && rem == 0.0 {
                 "You hit 80+ points, but need a 3- or 5-year visa before applying."
             } else {
@@ -578,8 +586,8 @@ pub fn calculate_pr_points(body: &Value) -> ApiResult<Value> {
                 format!("Your estimated score is {total_points} points. Once you have maintained 80+ points continuously for 1 year (about {:.1} year(s) left) and hold a 3- or 5-year visa, you can file directly for PR.", rem),
             )
         } else if hsp_qualified_70 {
-            let rem = (3.0 - hsp_points_held_years).max(0.0);
-            let pts_to_80 = 80u32.saturating_sub(total_points);
+            let rem = (pr.hsp_fast_track_3y_years - hsp_points_held_years).max(0.0);
+            let pts_to_80 = pr.hsp_fast_track_1y_points.saturating_sub(total_points);
             (
                 "fast_track_3y",
                 "3-Year Fast-Track PR (70–79 HSP points)",
@@ -590,8 +598,10 @@ pub fn calculate_pr_points(body: &Value) -> ApiResult<Value> {
                 format!("Your estimated score is {total_points} points. You need {:.1} more year(s) at 70+ points — or just {pts_to_80} more point(s) (e.g., JLPT N2/N1, salary step, or license) to unlock the 1-year track.", rem),
             )
         } else {
-            let rem_10y = (10.0 - years_in_japan).max(0.0).max((5.0 - years_on_work_visa).max(0.0));
-            let pts_to_70 = 70u32.saturating_sub(total_points);
+            let rem_10y = (pr.standard_pr_years_in_japan - years_in_japan)
+                .max(0.0)
+                .max((pr.standard_pr_work_visa_years - years_on_work_visa).max(0.0));
+            let pts_to_70 = pr.hsp_fast_track_3y_points.saturating_sub(total_points);
             (
                 "below_hsp_threshold",
                 "Standard 10-Year Residency Route (or build toward 70 points)",
@@ -615,7 +625,7 @@ pub fn calculate_pr_points(body: &Value) -> ApiResult<Value> {
     if !has_long_visa {
         next_steps.push("When renewing your current visa, keep taxes/pension spotless or switch to HSP (which grants a 5-year visa automatically) to unlock PR eligibility.".to_string());
     }
-    if (55..80).contains(&total_points) {
+    if (55..pr.hsp_fast_track_1y_points).contains(&total_points) {
         next_steps.push("Fastest point boosters: JLPT N2 (+10) or N1 (+15), a Japanese national IT/professional license (+5 each, max +10), or reaching the next ISA salary bracket.".to_string());
     }
     next_steps.push("Use our Permanent Residency Counter Packet when gathering documents for Shinagawa or Yokohama Immigration.".to_string());
@@ -648,18 +658,7 @@ pub fn calculate_pr_points(body: &Value) -> ApiResult<Value> {
             { "slug": "permanent-residency-application", "title": "Submitting a Permanent Residency Application" },
             { "slug": "getting-tax-certificates", "title": "Getting Tax Certificates for Visas & Mortgages" }
         ],
-        "official_sources": [
-            {
-                "title": "Immigration Services Agency (ISA): Point-Based Preferential Immigration Treatment (HSP)",
-                "url": "https://www.moj.go.jp/isa/publications/materials/newimmiact_3_index.html",
-                "authority_type": "national_gov"
-            },
-            {
-                "title": "Immigration Services Agency (ISA): Permission for Permanent Residence",
-                "url": "https://www.moj.go.jp/isa/applications/procedures/16-4.html",
-                "authority_type": "national_gov"
-            }
-        ]
+        "official_sources": crate::rules::CalculatorRules::sources_to_json(&pr.official_sources)
     }))
 }
 
@@ -751,6 +750,8 @@ pub fn check_tax_residency(body: &Value) -> ApiResult<Value> {
         })
         .min(10.0);
 
+    let tr = &crate::rules::calculator_rules_api()?.tax_residency;
+
     // 1. Tax residency classification (NTA Income Tax Act Art. 2)
     let (residency_status, residency_label, months_until_permanent, worldwide_income_scope) =
         if !currently_living_in_japan {
@@ -760,7 +761,7 @@ pub fn check_tax_residency(body: &Value) -> ApiResult<Value> {
                 None,
                 "Taxed only on Japan-source income (e.g., Japanese real estate rental or work physically performed in Japan).",
             )
-        } else if is_japanese_national || months_in_japan > 60 {
+        } else if is_japanese_national || months_in_japan > tr.npr_max_months_in_10y {
             (
                 "permanent_tax_resident",
                 "Permanent Tax Resident (永住者 — tax sense)",
@@ -768,7 +769,7 @@ pub fn check_tax_residency(body: &Value) -> ApiResult<Value> {
                 "Taxed on worldwide income regardless of whether money is remitted to Japan. Note: this is purely a tax status under the 5-year rule and is completely separate from immigration Permanent Residency (PR).",
             )
         } else {
-            let rem = 61u32.saturating_sub(months_in_japan);
+            let rem = (tr.npr_max_months_in_10y + 1).saturating_sub(months_in_japan);
             (
                 "non_permanent_resident",
                 "Non-Permanent Tax Resident (非永住者)",
@@ -778,7 +779,7 @@ pub fn check_tax_residency(body: &Value) -> ApiResult<Value> {
         };
 
     // 2. Overseas Asset Report (国外財産調書): Permanent Tax Resident + > ¥50,000,000 on Dec 31
-    let oar_threshold: u64 = 50_000_000;
+    let oar_threshold: u64 = tr.overseas_asset_report_threshold_yen;
     let oar_required = residency_status == "permanent_tax_resident" && overseas_assets_jpy > oar_threshold;
     let oar_detail = if residency_status == "non_permanent_resident" {
         if overseas_assets_jpy > oar_threshold {
@@ -800,10 +801,10 @@ pub fn check_tax_residency(body: &Value) -> ApiResult<Value> {
 
     // 3. Statement of Assets & Liabilities (財産債務調書)
     let alr_required = currently_living_in_japan
-        && (total_worldwide_assets_jpy >= 1_000_000_000
-            || (annual_income_jpy > 20_000_000
-                && (total_worldwide_assets_jpy >= 300_000_000
-                    || exit_tax_securities_jpy >= 100_000_000)));
+        && (total_worldwide_assets_jpy >= tr.assets_liabilities_assets_only_threshold_yen
+            || (annual_income_jpy > tr.assets_liabilities_income_threshold_yen
+                && (total_worldwide_assets_jpy >= tr.assets_liabilities_paired_assets_threshold_yen
+                    || exit_tax_securities_jpy >= tr.exit_tax_securities_threshold_yen)));
     let alr_detail = if alr_required {
         "REQUIRED: You meet the NTA Statement of Assets and Liabilities (財産債務調書) threshold (≥ ¥1B assets, OR > ¥20M income with ≥ ¥300M assets / ≥ ¥100M exit-tax securities). Deadline: June 30.".to_string()
     } else {
@@ -811,14 +812,14 @@ pub fn check_tax_residency(body: &Value) -> ApiResult<Value> {
     };
 
     // 4. Exit Tax (国外転出時課税): ≥ ¥100M covered securities + > 5 years on Table 2 visa (or Japanese national) in last 10 years
-    let exit_tax_threshold: u64 = 100_000_000;
+    let exit_tax_threshold: u64 = tr.exit_tax_securities_threshold_yen;
     let exit_tax_at_risk = currently_living_in_japan
         && exit_tax_securities_jpy >= exit_tax_threshold
-        && years_on_table2 > 5.0;
+        && years_on_table2 > tr.exit_tax_table2_years_threshold;
     let exit_tax_approaching = currently_living_in_japan
         && exit_tax_securities_jpy >= exit_tax_threshold
         && (visa_table == "table_2" || is_japanese_national)
-        && years_on_table2 <= 5.0;
+        && years_on_table2 <= tr.exit_tax_table2_years_threshold;
 
     let exit_tax_detail = if exit_tax_at_risk {
         format!(
@@ -972,23 +973,7 @@ pub fn check_tax_residency(body: &Value) -> ApiResult<Value> {
             { "slug": "filing-kakutei-shinkoku", "title": "Filing Your Annual Tax Return at the Tax Office" },
             { "slug": "moving-out-leaving-japan", "title": "Filing Moving-Out / Overseas Departure Notice" }
         ],
-        "official_sources": [
-            {
-                "title": "National Tax Agency (NTA): Individual Income Tax Guide (English)",
-                "url": "https://www.nta.go.jp/english/taxes/individual/index.htm",
-                "authority_type": "national_gov"
-            },
-            {
-                "title": "National Tax Agency (NTA): Overseas Asset Report (国外財産調書)",
-                "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hotei/7456.htm",
-                "authority_type": "national_gov"
-            },
-            {
-                "title": "National Tax Agency (NTA): Exit Tax Overview (国外転出時課税)",
-                "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1478.htm",
-                "authority_type": "national_gov"
-            }
-        ]
+        "official_sources": crate::rules::CalculatorRules::sources_to_json(&tr.official_sources)
     }))
 }
 
@@ -1034,11 +1019,15 @@ pub fn estimate_moveout_cost(body: &Value) -> ApiResult<Value> {
     let claimed_other_jpy =
         parse_validated_opt_u64(body, "claimed_other_jpy", "Other charges")?.unwrap_or(0);
 
+    let mo = &crate::rules::calculator_rules_api()?.moveout_cost;
+    let dep_months = mo.wallpaper_depreciation_months;
+    let residual_yen = mo.wallpaper_residual_yen;
+
     // Official MLIT 6-year (72-month) straight-line depreciation for wallpaper / cushion floor
-    let wallpaper_remaining_ratio = if months_lived >= 72 {
+    let wallpaper_remaining_ratio = if months_lived >= dep_months {
         0.0
     } else {
-        (72.0 - months_lived as f64) / 72.0
+        (f64::from(dep_months) - months_lived as f64) / f64::from(dep_months)
     };
     let wallpaper_remaining_pct = (wallpaper_remaining_ratio * 1000.0).round() / 10.0;
 
@@ -1048,8 +1037,8 @@ pub fn estimate_moveout_cost(body: &Value) -> ApiResult<Value> {
     // 1. Wallpaper / Cloth (クロス)
     if claimed_wallpaper_jpy > 0 {
         let (fair, rule) = if wallpaper_cause == "tenant_fault" {
-            let depreciated = if months_lived >= 72 {
-                1u64
+            let depreciated = if months_lived >= dep_months {
+                residual_yen
             } else {
                 ((claimed_wallpaper_jpy as f64) * wallpaper_remaining_ratio).round() as u64
             };
@@ -1157,8 +1146,8 @@ pub fn estimate_moveout_cost(body: &Value) -> ApiResult<Value> {
     // 5. Tatami (畳)
     if claimed_tatami_jpy > 0 {
         let (fair, rule) = if tatami_cause == "tenant_fault" {
-            let depreciated = if months_lived >= 72 {
-                1u64
+            let depreciated = if months_lived >= dep_months {
+                residual_yen
             } else {
                 ((claimed_tatami_jpy as f64) * wallpaper_remaining_ratio).round() as u64
             };
@@ -1272,7 +1261,10 @@ pub fn estimate_moveout_cost(body: &Value) -> ApiResult<Value> {
         "Do NOT sign a move-out settlement sheet (退去立会確認書) on the spot if you disagree with the charges — you can sign only that the walkthrough occurred, or take the quote home to review.".to_string(),
         "Send the Japanese itemized-breakdown request above by email or registered mail so there is a written record.".to_string(),
         "If the management company refuses to follow MLIT guidelines, call the Consumer Hotline on 188 or the Tokyo/prefectural housing consultation desk.".to_string(),
-        "For unresolved deposit disputes up to ¥600,000, Japan's Summary Court Small Claims procedure (少額訴訟) resolves cases in a single day for a low filing fee.".to_string(),
+        format!(
+            "For unresolved deposit disputes up to ¥{}, Japan's Summary Court Small Claims procedure (少額訴訟) resolves cases in a single day for a low filing fee.",
+            format_yen(mo.small_claims_limit_yen)
+        ),
     ];
 
     Ok(json!({
@@ -1299,23 +1291,7 @@ pub fn estimate_moveout_cost(body: &Value) -> ApiResult<Value> {
             { "slug": "rental-contracts-tenant-rights-disputes-kanto", "title": "Rental Contracts, Tenant Rights & Move-Out Disputes in Kanto" },
             { "slug": "scam-detection-contractor-contract-traps-kanto", "title": "Am I Being Scammed? Contractor Traps, Subsidy Clawbacks, Cooling-Off & Red Flags in Kanto" }
         ],
-        "official_sources": [
-            {
-                "title": "Ministry of Land, Infrastructure, Transport and Tourism (MLIT): Rental Restoration Guidelines",
-                "url": "https://www.mlit.go.jp/jutakukentiku/house/jutakukentiku_house_tk3_000020.html",
-                "authority_type": "national_gov"
-            },
-            {
-                "title": "Tokyo Metropolitan Government: Rental Housing Dispute Prevention Ordinance",
-                "url": "https://www.juutakuseisaku.metro.tokyo.lg.jp/juutaku_seisaku/tintai/310-0-jyuutaku.htm",
-                "authority_type": "prefectural_gov"
-            },
-            {
-                "title": "Consumer Affairs Agency: Consumer Hotline 188",
-                "url": "https://www.caa.go.jp/policies/policy/local_cooperation/local_consumer_administration/hotline/",
-                "authority_type": "national_gov"
-            }
-        ]
+        "official_sources": crate::rules::CalculatorRules::sources_to_json(&mo.official_sources)
     }))
 }
 

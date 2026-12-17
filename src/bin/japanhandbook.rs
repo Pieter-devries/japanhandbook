@@ -547,10 +547,130 @@ fn run() -> Result<(), String> {
                 }
             }
 
+            let mut calculator_sources_checked = 0usize;
+            match japanhandbook::rules::try_load_calculator_rules() {
+                Ok(rules) => {
+                    if let Some(ref min_date) = min_verified_date {
+                        if rules.verified_at.as_str() < min_date.as_str() {
+                            issues.push(format!(
+                                "calculator_rules.json verified_at ({}) is older than {}",
+                                rules.verified_at, min_date
+                            ));
+                        }
+                    }
+                    for (tool, src) in rules.all_official_sources() {
+                        calculator_sources_checked += 1;
+                        if japanhandbook::citations::is_authoritative_url(&src.url) {
+                            unique_urls.insert(src.url.clone());
+                        } else {
+                            issues.push(format!(
+                                "Non-authoritative source URL in calculator_rules.json ({tool}): {}",
+                                src.url
+                            ));
+                        }
+                    }
+                }
+                Err(err) => issues.push(err),
+            }
+
+            let mut upstream_watches_checked = 0usize;
+            let mut expected_tools: HashSet<String> = ["scam-check", "calendar"]
+                .into_iter()
+                .map(str::to_string)
+                .collect();
+            if let Some(tool_items) = japanhandbook::services::tools::list_tools()
+                .get("tools")
+                .and_then(|v| v.as_array())
+            {
+                for item in tool_items {
+                    if let Some(slug) = item.get("slug").and_then(|s| s.as_str()) {
+                        expected_tools.insert(slug.to_string());
+                    }
+                }
+            }
+
+            match japanhandbook::content::read_content_file("data_sources/upstream_watches.json") {
+                Ok(raw) => match serde_json::from_str::<serde_json::Value>(&raw) {
+                    Ok(doc) => {
+                        if let Some(ref min_date) = min_verified_date {
+                            match doc.get("verified_at").and_then(|v| v.as_str()) {
+                                Some(ver) if ver >= min_date.as_str() => {}
+                                Some(ver) => issues.push(format!(
+                                    "upstream_watches.json verified_at ({ver}) is older than {min_date}"
+                                )),
+                                None => issues.push(
+                                    "upstream_watches.json is missing verified_at".to_string(),
+                                ),
+                            }
+                        }
+
+                        let mut covered_tools = HashSet::new();
+                        match doc.get("watches").and_then(|v| v.as_array()) {
+                            Some(watches) if !watches.is_empty() => {
+                                for watch in watches {
+                                    upstream_watches_checked += 1;
+                                    let wid = watch
+                                        .get("id")
+                                        .and_then(|v| v.as_str())
+                                        .unwrap_or("<unnamed>");
+                                    match watch.get("url").and_then(|v| v.as_str()) {
+                                        Some(url)
+                                            if japanhandbook::citations::is_authoritative_url(
+                                                url,
+                                            ) =>
+                                        {
+                                            unique_urls.insert(url.to_string());
+                                        }
+                                        Some(url) => issues.push(format!(
+                                            "Non-authoritative watch URL in upstream_watches.json ({wid}): {url}"
+                                        )),
+                                        None => issues.push(format!(
+                                            "Watch {wid} in upstream_watches.json is missing url"
+                                        )),
+                                    }
+                                    if let Some(tools) =
+                                        watch.get("tools").and_then(|v| v.as_array())
+                                    {
+                                        for t in tools {
+                                            if let Some(slug) = t.as_str() {
+                                                covered_tools.insert(slug.to_string());
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                            _ => issues.push(
+                                "upstream_watches.json must contain a non-empty watches array"
+                                    .to_string(),
+                            ),
+                        }
+
+                        let mut missing_tools: Vec<String> = expected_tools
+                            .difference(&covered_tools)
+                            .cloned()
+                            .collect();
+                        missing_tools.sort();
+                        for tool in missing_tools {
+                            issues.push(format!(
+                                "Tool '{tool}' has no upstream watch in data_sources/upstream_watches.json"
+                            ));
+                        }
+                    }
+                    Err(err) => {
+                        issues.push(format!("Invalid data_sources/upstream_watches.json: {err}"))
+                    }
+                },
+                Err(err) => {
+                    issues.push(format!("Failed to read data_sources/upstream_watches.json: {err}"))
+                }
+            }
+
             let report = json!({
                 "status": if issues.is_empty() { "pass" } else { "fail" },
                 "guides_checked": seeds.len(),
                 "total_citations": total_citations,
+                "calculator_sources_checked": calculator_sources_checked,
+                "upstream_watches_checked": upstream_watches_checked,
                 "unique_primary_urls": unique_urls.len(),
                 "issues": issues,
             });

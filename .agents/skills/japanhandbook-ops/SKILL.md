@@ -34,3 +34,7 @@ Always prefer `./scripts/dev.sh` subcommands over improvising raw Cargo, Docker,
 - Working repo is colocated Git + Jujutsu (`jj 0.46.0`) with `trunk()` aliased to `main`.
 - Before pushing to GitHub, advance the `main` bookmark if needed (`jj bookmark set main -r @-`) and run `jj git push --bookmark main` (or `git push -u origin main`).
 - Remember `.git/hooks/pre-commit` fires on `git commit`, NOT `jj commit` — always run `./scripts/dev.sh gate` or `./scripts/dev.sh stack-gate` before pushing a `jj` stack.
+
+### Upstream Drift Monitoring
+- `./scripts/dev.sh drift --offline`: Validate `data_sources/upstream_watches.json` (schema, 12-tool coverage, authoritative URLs, `param_refs` JSON dot-paths).
+- `./scripts/dev.sh drift`: Run live checks against all e-Gov Law API v2 revisions and official agency HTML pages (`--watch <id>` to target a specific watch).

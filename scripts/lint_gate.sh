@@ -20,7 +20,8 @@ python3 -m py_compile "$ROOT"/scripts/*.py
 python3 -m unittest "$ROOT/scripts/test_worker_and_quality.py"
 python3 "$ROOT/scripts/check_ja_quality.py"
 python3 "$ROOT/scripts/check_zh_quality.py"
-echo "OK  Python ops scripts & JA/ZH-Hans quality gates passed."
+python3 "$ROOT/scripts/check_upstream_drift.py" --offline
+echo "OK  Python ops scripts, JA/ZH-Hans & offline upstream drift gates passed."
 
 echo "4/7 Rust Clippy (-D warnings, --locked)..."
 cargo clippy --manifest-path "$ROOT/Cargo.toml" --locked $OFFLINE_FLAG --all-targets -- -D warnings

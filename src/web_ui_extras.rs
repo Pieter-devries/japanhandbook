@@ -314,6 +314,18 @@ fn render_chips(chips: &[(&str, &str)]) -> String {
 // 1. Take-Home Pay & Furusato Nozei Calculator (/tools/take-home)
 // =============================================================================
 
+fn take_home_kenpo_label(prefecture: &str) -> String {
+    match crate::rules::try_calculator_rules() {
+        Ok(rules) => rules.fy2026_kenpo_rate_labels(prefecture).0,
+        Err(_) => "—".to_string(),
+    }
+}
+
+fn take_home_basic_deduction_yen(tax_year: u32) -> u64 {
+    crate::rules::try_calculator_rules()
+        .map_or(0, |rules| rules.max_basic_deduction_yen(tax_year))
+}
+
 fn render_take_home_form(src: Option<&Value>) -> String {
     let lang = i18n::current_reader_lang();
     let ui = i18n::ui(lang);
@@ -366,13 +378,13 @@ fn render_take_home_form(src: Option<&Value>) -> String {
           <div class="field">
             <label for="th-pref">Prefecture (FY2026 Kyokai Kenpo rate)</label>
             <select id="th-pref" name="prefecture">
-              <option value="tokyo"{p_tyo}>Tokyo — Kanto (FY2026: 4.925% health)</option>
-              <option value="kanagawa"{p_kng}>Kanagawa — Kanto (FY2026: 4.960% health)</option>
-              <option value="saitama"{p_sai}>Saitama — Kanto (FY2026: 4.835% health)</option>
-              <option value="chiba"{p_chb}>Chiba — Kanto (FY2026: 4.865% health)</option>
-              <option value="osaka"{p_osa}>Osaka — Kansai (FY2026: 5.065% health)</option>
-              <option value="kyoto"{p_kyo}>Kyoto — Kansai (FY2026: 4.945% health)</option>
-              <option value="hyogo"{p_hyo}>Hyogo — Kansai (FY2026: 5.060% health)</option>
+              <option value="tokyo"{p_tyo}>Tokyo — Kanto (FY2026: {th_r_tyo} health)</option>
+              <option value="kanagawa"{p_kng}>Kanagawa — Kanto (FY2026: {th_r_kng} health)</option>
+              <option value="saitama"{p_sai}>Saitama — Kanto (FY2026: {th_r_sai} health)</option>
+              <option value="chiba"{p_chb}>Chiba — Kanto (FY2026: {th_r_chb} health)</option>
+              <option value="osaka"{p_osa}>Osaka — Kansai (FY2026: {th_r_osa} health)</option>
+              <option value="kyoto"{p_kyo}>Kyoto — Kansai (FY2026: {th_r_kyo} health)</option>
+              <option value="hyogo"{p_hyo}>Hyogo — Kansai (FY2026: {th_r_hyo} health)</option>
             </select>
           </div>
         </div>
@@ -399,7 +411,7 @@ fn render_take_home_form(src: Option<&Value>) -> String {
               <div class="field">
                 <label for="th-year">Tax rule year</label>
                 <select id="th-year" name="tax_year">
-                  <option value="2026"{y_26}>2026 (¥1,040k Basic Deduction + Child Support)</option>
+                  <option value="2026"{y_26}>2026 (¥{th_y26_basic_k}k Basic Deduction + Child Support)</option>
                   <option value="2025"{y_25}>2025 (comparison mode)</option>
                 </select>
               </div>
@@ -453,6 +465,14 @@ fn render_take_home_form(src: Option<&Value>) -> String {
         p_osa = selected_attr(pref == "osaka"),
         p_kyo = selected_attr(pref == "kyoto"),
         p_hyo = selected_attr(pref == "hyogo"),
+        th_r_tyo = take_home_kenpo_label("tokyo"),
+        th_r_kng = take_home_kenpo_label("kanagawa"),
+        th_r_sai = take_home_kenpo_label("saitama"),
+        th_r_chb = take_home_kenpo_label("chiba"),
+        th_r_osa = take_home_kenpo_label("osaka"),
+        th_r_kyo = take_home_kenpo_label("kyoto"),
+        th_r_hyo = take_home_kenpo_label("hyogo"),
+        th_y26_basic_k = format_int_commas(&(take_home_basic_deduction_yen(2026) / 1_000).to_string()),
         m_emp = checked_attr(mode != "freelancer"),
         m_free = checked_attr(mode == "freelancer"),
         adv_open = adv_open,
@@ -1028,38 +1048,49 @@ fn render_furusato_form(prefill: Option<&Value>, result: Option<&Value>) -> Stri
     };
     let reset_href = build_furusato_url(mode_val, lang, &[]);
 
+    let r_tyo = take_home_kenpo_label("tokyo");
+    let r_kng = take_home_kenpo_label("kanagawa");
+    let r_sai = take_home_kenpo_label("saitama");
+    let r_chb = take_home_kenpo_label("chiba");
+    let r_osa = take_home_kenpo_label("osaka");
+    let r_kyo = take_home_kenpo_label("kyoto");
+    let r_hyo = take_home_kenpo_label("hyogo");
+    let b26 = take_home_basic_deduction_yen(2026);
+    let b26_man = b26 / 10_000;
+    let b26_k = format_int_commas(&(b26 / 1_000).to_string());
+
     let (p_tyo_lbl, p_kng_lbl, p_sai_lbl, p_chb_lbl, p_osa_lbl, p_kyo_lbl, p_hyo_lbl, y26_opt, y25_opt) = match lang {
         ReaderLang::Ja => (
-            "東京都 (4.925%)",
-            "神奈川県 (4.960%)",
-            "埼玉県 (4.835%)",
-            "千葉県 (4.865%)",
-            "大阪府 (5.065%)",
-            "京都府 (4.945%)",
-            "兵庫県 (5.060%)",
-            "2026年 (基礎控除104万円)",
+            format!("東京都 ({r_tyo})"),
+            format!("神奈川県 ({r_kng})"),
+            format!("埼玉県 ({r_sai})"),
+            format!("千葉県 ({r_chb})"),
+            format!("大阪府 ({r_osa})"),
+            format!("京都府 ({r_kyo})"),
+            format!("兵庫県 ({r_hyo})"),
+            format!("2026年 (基礎控除{b26_man}万円)"),
             "2025年",
         ),
         ReaderLang::ZhHans => (
-            "东京都 (4.925%)",
-            "神奈川县 (4.960%)",
-            "埼玉县 (4.835%)",
-            "千叶县 (4.865%)",
-            "大阪府 (5.065%)",
-            "京都府 (4.945%)",
-            "兵库县 (5.060%)",
-            "2026 年 (基础扣除 104 万日元)",
+            format!("东京都 ({r_tyo})"),
+            format!("神奈川县 ({r_kng})"),
+            format!("埼玉县 ({r_sai})"),
+            format!("千叶县 ({r_chb})"),
+            format!("大阪府 ({r_osa})"),
+            format!("京都府 ({r_kyo})"),
+            format!("兵库县 ({r_hyo})"),
+            format!("2026 年 (基础扣除 {b26_man} 万日元)"),
             "2025 年",
         ),
         ReaderLang::En => (
-            "Tokyo (4.925%)",
-            "Kanagawa (4.960%)",
-            "Saitama (4.835%)",
-            "Chiba (4.865%)",
-            "Osaka (5.065%)",
-            "Kyoto (4.945%)",
-            "Hyogo (5.060%)",
-            "2026 (¥1,040k Basic Ded.)",
+            format!("Tokyo ({r_tyo})"),
+            format!("Kanagawa ({r_kng})"),
+            format!("Saitama ({r_sai})"),
+            format!("Chiba ({r_chb})"),
+            format!("Osaka ({r_osa})"),
+            format!("Kyoto ({r_kyo})"),
+            format!("Hyogo ({r_hyo})"),
+            format!("2026 (¥{b26_k}k Basic Ded.)"),
             "2025",
         ),
     };
@@ -1193,13 +1224,13 @@ fn render_furusato_form(prefill: Option<&Value>, result: Option<&Value>) -> Stri
             p_osa = selected_attr(pref == "osaka"),
             p_kyo = selected_attr(pref == "kyoto"),
             p_hyo = selected_attr(pref == "hyogo"),
-            p_tyo_lbl = esc(p_tyo_lbl),
-            p_kng_lbl = esc(p_kng_lbl),
-            p_sai_lbl = esc(p_sai_lbl),
-            p_chb_lbl = esc(p_chb_lbl),
-            p_osa_lbl = esc(p_osa_lbl),
-            p_kyo_lbl = esc(p_kyo_lbl),
-            p_hyo_lbl = esc(p_hyo_lbl),
+            p_tyo_lbl = esc(&p_tyo_lbl),
+            p_kng_lbl = esc(&p_kng_lbl),
+            p_sai_lbl = esc(&p_sai_lbl),
+            p_chb_lbl = esc(&p_chb_lbl),
+            p_osa_lbl = esc(&p_osa_lbl),
+            p_kyo_lbl = esc(&p_kyo_lbl),
+            p_hyo_lbl = esc(&p_hyo_lbl),
         )
     };
 
@@ -1268,7 +1299,7 @@ fn render_furusato_form(prefill: Option<&Value>, result: Option<&Value>) -> Stri
             ideco = esc(&format_int_commas(&ideco_raw)),
             y26 = selected_attr(tax_year != "2025"),
             y25 = selected_attr(tax_year == "2025"),
-            y26_opt = esc(y26_opt),
+            y26_opt = esc(&y26_opt),
             y25_opt = esc(y25_opt),
             deps = esc(&deps_raw),
             sp_chk = checked_attr(has_spouse),
@@ -1300,7 +1331,7 @@ fn render_furusato_form(prefill: Option<&Value>, result: Option<&Value>) -> Stri
             spouse_lbl = esc(spouse_lbl),
             y26 = selected_attr(tax_year != "2025"),
             y25 = selected_attr(tax_year == "2025"),
-            y26_opt = esc(y26_opt),
+            y26_opt = esc(&y26_opt),
             y25_opt = esc(y25_opt),
             deps = esc(&deps_raw),
             sp_chk = checked_attr(has_spouse),

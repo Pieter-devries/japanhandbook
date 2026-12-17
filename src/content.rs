@@ -349,12 +349,14 @@ mod tests {
         assert!(packets.windows(2).all(|w| w[0].0 < w[1].0));
 
         for rel in [
+            "data_sources/calculator_rules.json",
             "data_sources/civic_deadlines.json",
             "data_sources/form_helper.json",
             "data_sources/loans_verified.json",
             "data_sources/local_query_glosses.json",
             "data_sources/mail_decoder.json",
             "data_sources/medicine_import_rules.json",
+            "data_sources/upstream_watches.json",
         ] {
             let raw = read_content_file(rel).unwrap();
             let parsed: serde_json::Value = serde_json::from_str(&raw).unwrap();

@@ -10,12 +10,8 @@ use crate::services::salary_tax::{
 use crate::services::tools::{format_yen, parse_bool, parse_str};
 
 const MAX_YEN: u64 = 500_000_000;
-const MAX_EMPLOYEE_IDECO_MONTHLY: u64 = 23_000;
-const MAX_IDECO_MONTHLY: u64 = 68_000;
 const MAX_DEPENDENTS: u32 = 15;
 const MAX_MUNICIPALITIES: u32 = 50;
-const ONE_STOP_SALARY_CEILING_YEN: u64 = 20_000_000;
-const ONE_STOP_OTHER_INCOME_CEILING_YEN: u64 = 200_000;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum FurusatoMode {
@@ -121,7 +117,7 @@ fn parse_municipalities(body: &Value) -> ApiResult<u32> {
     Ok(val as u32)
 }
 
-fn parse_inputs(body: &Value) -> ApiResult<FurusatoInput> {
+fn parse_inputs(body: &Value, rules: &crate::rules::CalculatorRules) -> ApiResult<FurusatoInput> {
     let mode = FurusatoMode::parse(parse_str(body, "mode"))?;
     let tax_year = parse_tax_year(body)?;
     let pref_raw = parse_str(body, "prefecture")
@@ -136,8 +132,8 @@ fn parse_inputs(body: &Value) -> ApiResult<FurusatoInput> {
     let blue_return_650k = parse_bool(body, "blue_return_650k", false);
 
     let max_ideco = match employment_mode {
-        EmploymentMode::Employee => MAX_EMPLOYEE_IDECO_MONTHLY,
-        EmploymentMode::Freelancer => MAX_IDECO_MONTHLY,
+        EmploymentMode::Employee => rules.take_home.ideco_employee_monthly_cap_yen,
+        EmploymentMode::Freelancer => rules.take_home.ideco_freelancer_monthly_cap_yen,
     };
     let ideco_monthly_yen = parse_validated_u64(body, "ideco_monthly_yen", 0, 0, max_ideco)?;
 
@@ -209,8 +205,13 @@ fn parse_inputs(body: &Value) -> ApiResult<FurusatoInput> {
     let mortgage_credit_yen = parse_validated_u64(body, "mortgage_credit_yen", 0, 0, 2_000_000)?;
     let mortgage_year_1 = parse_bool(body, "mortgage_year_1", false);
     let medical_expenses_yen = parse_validated_u64(body, "medical_expenses_yen", 0, 0, MAX_YEN)?;
-    let insurance_deduction_yen =
-        parse_validated_u64(body, "insurance_deduction_yen", 0, 0, 170_000)?;
+    let insurance_deduction_yen = parse_validated_u64(
+        body,
+        "insurance_deduction_yen",
+        0,
+        0,
+        rules.furusato.insurance_deduction_it_cap_yen,
+    )?;
     let other_income_yen = parse_validated_u64(body, "other_income_yen", 0, 0, MAX_YEN)?;
     let already_donated_yen = parse_validated_u64(body, "already_donated_yen", 0, 0, MAX_YEN)?;
     let municipalities_count = parse_municipalities(body)?;
@@ -242,13 +243,23 @@ fn parse_inputs(body: &Value) -> ApiResult<FurusatoInput> {
     })
 }
 
-fn evaluate_caps(input: &FurusatoInput, mods: Modifiers) -> CapEval {
+fn evaluate_caps(
+    input: &FurusatoInput,
+    mods: Modifiers,
+    rules: &crate::rules::CalculatorRules,
+) -> CapEval {
+    let fn_rules = &rules.furusato;
+    let th_rules = &rules.take_home;
     let med_threshold = |total_income: u64| -> u64 {
-        let five_pct = total_income / 20;
-        100_000u64.min(five_pct)
+        let div = fn_rules.medical_income_divisor.max(1);
+        fn_rules.medical_floor_yen.min(total_income / div)
     };
-    let ins_it = mods.insurance_deduction_yen.min(170_000);
-    let ins_rt = mods.insurance_deduction_yen.min(95_000);
+    let ins_it = mods
+        .insurance_deduction_yen
+        .min(fn_rules.insurance_deduction_it_cap_yen);
+    let ins_rt = mods
+        .insurance_deduction_yen
+        .min(fn_rules.insurance_deduction_rt_cap_yen);
 
     let (taxable_it, taxable_rt, total_income, med_ded, effective_mortgage) = match input.mode {
         FurusatoMode::Gensen => {
@@ -258,7 +269,7 @@ fn evaluate_caps(input: &FurusatoInput, mods: Modifiers) -> CapEval {
             let med_ded = mods
                 .medical_expenses_yen
                 .saturating_sub(med_threshold(total_inc))
-                .min(2_000_000);
+                .min(fn_rules.medical_deduction_cap_yen);
 
             // Employer Box 3 baked in salary-only IT basic/spouse deductions.
             // Reconcile deduction cliffs if other_income_yen > 0 alongside IT->RT gaps,
@@ -276,7 +287,7 @@ fn evaluate_caps(input: &FurusatoInput, mods: Modifiers) -> CapEval {
                 + (i128::from(slip_sp_it) - i128::from(actual_sp_it));
             let rt_diff = (i128::from(slip_basic_it) - i128::from(actual_basic_rt))
                 + (i128::from(slip_sp_it) - i128::from(actual_sp_rt))
-                + i128::from(input.dependents) * 50_000;
+                + i128::from(input.dependents) * fn_rules.gensen_dependent_it_rt_diff_yen;
 
             let it_net = (slip_net_signed
                 + i128::from(mods.other_income_yen)
@@ -308,7 +319,7 @@ fn evaluate_caps(input: &FurusatoInput, mods: Modifiers) -> CapEval {
                 EmploymentMode::Employee => employment_income_deduction(gross, input.tax_year),
                 EmploymentMode::Freelancer => {
                     if input.blue_return_650k {
-                        650_000u64.min(gross)
+                        th_rules.blue_return_etax_deduction_yen.min(gross)
                     } else {
                         0
                     }
@@ -319,7 +330,7 @@ fn evaluate_caps(input: &FurusatoInput, mods: Modifiers) -> CapEval {
             let med_ded = mods
                 .medical_expenses_yen
                 .saturating_sub(med_threshold(total_inc))
-                .min(2_000_000);
+                .min(fn_rules.medical_deduction_cap_yen);
 
             let social_yen = estimate_social_insurance_yen(
                 gross,
@@ -334,8 +345,9 @@ fn evaluate_caps(input: &FurusatoInput, mods: Modifiers) -> CapEval {
             let basic_it = basic_deduction_income_tax(total_inc, input.tax_year);
             let basic_rt = basic_deduction_resident_tax(total_inc);
             let (sp_it, sp_rt) = spouse_deduction(input.has_spouse, total_inc);
-            let dep_it = u64::from(input.dependents) * 380_000;
-            let dep_rt = u64::from(input.dependents) * 330_000;
+            let dep_it = u64::from(input.dependents) * th_rules.dependent_deduction_income_tax_yen;
+            let dep_rt =
+                u64::from(input.dependents) * th_rules.dependent_deduction_resident_tax_yen;
 
             let it_deds = social_yen
                 .saturating_add(ideco_annual)
@@ -365,13 +377,16 @@ fn evaluate_caps(input: &FurusatoInput, mods: Modifiers) -> CapEval {
     let (marginal_rate, bracket_sub) = income_tax_bracket(taxable_it);
     let base_it = ((taxable_it as f64) * marginal_rate - (bracket_sub as f64)).max(0.0);
     let base_it_yen = base_it.floor() as u64;
-    let income_tax_yen = (base_it * 1.021).floor() as u64;
-    let raw_rt_levy_yen = ((taxable_rt as f64) * 0.10).floor() as u64;
+    let income_tax_yen = (base_it * th_rules.income_tax_surtax_multiplier).floor() as u64;
+    let raw_rt_levy_yen =
+        ((taxable_rt as f64) * th_rules.resident_tax.income_levy_rate).floor() as u64;
 
     // Unused mortgage credit spills into Resident Tax income levy up to min(5% RT taxable, ¥97,500)
     // measured against Income Tax before the 2.1% reconstruction surtax.
     let unused_mortgage = effective_mortgage.saturating_sub(base_it_yen);
-    let rt_credit_cap = ((taxable_rt as f64) * 0.05).floor().min(97_500.0) as u64;
+    let rt_credit_cap = ((taxable_rt as f64) * fn_rules.mortgage_rt_spillover_rate)
+        .floor()
+        .min(fn_rules.mortgage_rt_spillover_cap_yen as f64) as u64;
     let rt_mortgage_reduction_yen = unused_mortgage.min(rt_credit_cap);
     let resident_income_levy_yen = raw_rt_levy_yen.saturating_sub(rt_mortgage_reduction_yen);
 
@@ -394,7 +409,11 @@ fn evaluate_caps(input: &FurusatoInput, mods: Modifiers) -> CapEval {
     }
 }
 
-fn build_waterfall(input: &FurusatoInput, final_eval: &CapEval) -> Vec<Value> {
+fn build_waterfall(
+    input: &FurusatoInput,
+    final_eval: &CapEval,
+    rules: &crate::rules::CalculatorRules,
+) -> Vec<Value> {
     let base_mods = Modifiers {
         ideco_monthly_yen: 0,
         medical_expenses_yen: 0,
@@ -403,13 +422,14 @@ fn build_waterfall(input: &FurusatoInput, final_eval: &CapEval) -> Vec<Value> {
         slip_mortgage_credit_yen: 0,
         other_income_yen: 0,
     };
-    let step0 = evaluate_caps(input, base_mods);
+    let step0 = evaluate_caps(input, base_mods, rules);
     let step_ideco = evaluate_caps(
         input,
         Modifiers {
             ideco_monthly_yen: input.ideco_monthly_yen,
             ..base_mods
         },
+        rules,
     );
     let step_med_ins = evaluate_caps(
         input,
@@ -419,6 +439,7 @@ fn build_waterfall(input: &FurusatoInput, final_eval: &CapEval) -> Vec<Value> {
             insurance_deduction_yen: input.insurance_deduction_yen,
             ..base_mods
         },
+        rules,
     );
     let step_mort = evaluate_caps(
         input,
@@ -430,6 +451,7 @@ fn build_waterfall(input: &FurusatoInput, final_eval: &CapEval) -> Vec<Value> {
             slip_mortgage_credit_yen: input.slip_mortgage_credit_yen,
             other_income_yen: 0,
         },
+        rules,
     );
 
     let base_label = match input.mode {
@@ -479,49 +501,12 @@ fn build_waterfall(input: &FurusatoInput, final_eval: &CapEval) -> Vec<Value> {
     rows
 }
 
-fn build_official_sources() -> Vec<Value> {
-    vec![
-        json!({
-            "title": "MIC: Furusato Nozei Official Overview Portal",
-            "url": "https://www.soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/czaisei_seido/furusato/about/",
-            "authority_type": "national_gov"
-        }),
-        json!({
-            "title": "MIC: Furusato Nozei Deduction Formula & One-Stop Rules",
-            "url": "https://www.soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/czaisei_seido/furusato/mechanism/deduction.html",
-            "authority_type": "national_gov"
-        }),
-        json!({
-            "title": "National Tax Agency (NTA): Salaried Employees Required to File (No. 1900 — ¥20M & ¥200k Rules)",
-            "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1900.htm",
-            "authority_type": "national_gov"
-        }),
-        json!({
-            "title": "National Tax Agency (NTA): Employment Income Deduction (No. 1410)",
-            "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1410.htm",
-            "authority_type": "national_gov"
-        }),
-        json!({
-            "title": "National Tax Agency (NTA): Basic Deduction Reform (No. 1199)",
-            "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1199.htm",
-            "authority_type": "national_gov"
-        }),
-        json!({
-            "title": "National Tax Agency (NTA): Medical Expense Deduction (No. 1120)",
-            "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1120.htm",
-            "authority_type": "national_gov"
-        }),
-        json!({
-            "title": "National Tax Agency (NTA): Housing Loan Tax Credit Overview (No. 1213)",
-            "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1213.htm",
-            "authority_type": "national_gov"
-        }),
-    ]
-}
-
 /// Calculate dedicated Furusato Nozei annual ceiling, remaining donation room, and One-Stop eligibility.
 pub fn calculate_furusato_limit(body: &Value) -> ApiResult<Value> {
-    let input = parse_inputs(body)?;
+    let rules = crate::rules::calculator_rules_api()?;
+    let fn_rules = &rules.furusato;
+    let th_rules = &rules.take_home;
+    let input = parse_inputs(body, rules)?;
     let eval = evaluate_caps(&input, Modifiers {
         ideco_monthly_yen: input.ideco_monthly_yen,
         medical_expenses_yen: input.medical_expenses_yen,
@@ -529,7 +514,7 @@ pub fn calculate_furusato_limit(body: &Value) -> ApiResult<Value> {
         mortgage_credit_yen: input.mortgage_credit_yen,
         slip_mortgage_credit_yen: input.slip_mortgage_credit_yen,
         other_income_yen: input.other_income_yen,
-    });
+    }, rules);
 
     let annual_salary_gross = match input.mode {
         FurusatoMode::Quick => input
@@ -538,8 +523,10 @@ pub fn calculate_furusato_limit(body: &Value) -> ApiResult<Value> {
         FurusatoMode::Gensen => {
             if input.slip_gross_provided {
                 input.slip_gross_yen
-            } else if input.slip_after_earned_yen >= 18_050_000 {
-                input.slip_after_earned_yen.saturating_add(1_950_000)
+            } else if input.slip_after_earned_yen >= fn_rules.gensen_max_earned_deduction_threshold_yen {
+                input
+                    .slip_after_earned_yen
+                    .saturating_add(th_rules.employment_income_deduction_cap_yen)
             } else {
                 input.slip_after_earned_yen
             }
@@ -548,13 +535,13 @@ pub fn calculate_furusato_limit(body: &Value) -> ApiResult<Value> {
     let salary_over_20m = match input.mode {
         FurusatoMode::Quick => {
             input.employment_mode == EmploymentMode::Employee
-                && annual_salary_gross > ONE_STOP_SALARY_CEILING_YEN
+                && annual_salary_gross > fn_rules.one_stop_salary_ceiling_yen
         }
         FurusatoMode::Gensen => {
             if input.slip_gross_provided {
-                input.slip_gross_yen > ONE_STOP_SALARY_CEILING_YEN
+                input.slip_gross_yen > fn_rules.one_stop_salary_ceiling_yen
             } else {
-                input.slip_after_earned_yen > 18_050_000
+                input.slip_after_earned_yen > fn_rules.gensen_max_earned_deduction_threshold_yen
             }
         }
     };
@@ -576,7 +563,7 @@ pub fn calculate_furusato_limit(body: &Value) -> ApiResult<Value> {
         reason_codes.push("freelancer");
         kakutei_reasons.push("Freelance / sole proprietor income requires Kakutei Shinkoku");
     }
-    if input.municipalities_count >= 6 {
+    if input.municipalities_count > fn_rules.one_stop_max_municipalities {
         reason_codes.push("over_5_towns");
         kakutei_reasons.push("Donating to 6 or more municipalities exceeds the 5-town One-Stop cap");
     }
@@ -590,7 +577,7 @@ pub fn calculate_furusato_limit(body: &Value) -> ApiResult<Value> {
         reason_codes.push("medical_deduction");
         kakutei_reasons.push("Claiming medical expense deductions requires Kakutei Shinkoku");
     }
-    if input.other_income_yen > ONE_STOP_OTHER_INCOME_CEILING_YEN {
+    if input.other_income_yen > fn_rules.one_stop_other_income_ceiling_yen {
         reason_codes.push("other_income_over_200k");
         kakutei_reasons.push("Non-salary / RSU / side income exceeds ¥200,000 (NTA No. 1900)");
     }
@@ -606,7 +593,9 @@ pub fn calculate_furusato_limit(body: &Value) -> ApiResult<Value> {
     } else {
         "March 15 of the following year"
     };
-    let towns_remaining = 5u32.saturating_sub(input.municipalities_count);
+    let towns_remaining = fn_rules
+        .one_stop_max_municipalities
+        .saturating_sub(input.municipalities_count);
 
     let mut warnings = Vec::new();
     if input.mode == FurusatoMode::Gensen && !input.slip_gross_provided {
@@ -628,14 +617,16 @@ pub fn calculate_furusato_limit(body: &Value) -> ApiResult<Value> {
             );
         }
     }
-    if input.other_income_yen > 0 && input.other_income_yen <= ONE_STOP_OTHER_INCOME_CEILING_YEN {
+    if input.other_income_yen > 0 && input.other_income_yen <= fn_rules.one_stop_other_income_ceiling_yen {
         warnings.push(
             "Non-salary income is ¥200,000 or less: remember that overseas-parent RSUs/equity without Japanese withholding generally require Kakutei Shinkoku, and filing for any reason cancels the ¥200,000 omission rule."
                 .to_string(),
         );
     }
     if input.medical_expenses_yen > 0 && eval.medical_deduction_yen == 0 {
-        let min_threshold = 100_000u64.min(eval.total_income_for_thresholds_yen / 20);
+        let min_threshold = fn_rules
+            .medical_floor_yen
+            .min(eval.total_income_for_thresholds_yen / fn_rules.medical_income_divisor.max(1));
         warnings.push(format!(
             "Entered medical expenses (¥{}) did not exceed your ¥{} self-pay floor under NTA No. 1120, so ¥0 medical deduction was applied.",
             format_yen(input.medical_expenses_yen),
@@ -653,7 +644,7 @@ pub fn calculate_furusato_limit(body: &Value) -> ApiResult<Value> {
             .to_string(),
     );
 
-    let waterfall = build_waterfall(&input, &eval);
+    let waterfall = build_waterfall(&input, &eval, rules);
     let tone = if over_hard_cap_yen > 0 {
         "vermilion"
     } else if !one_stop_eligible {
@@ -755,7 +746,7 @@ pub fn calculate_furusato_limit(body: &Value) -> ApiResult<Value> {
                 "title": "New NISA, iDeCo Retirement Accounts, Public Pensions & Social Security Treaties in Japan"
             }
         ],
-        "official_sources": build_official_sources(),
+        "official_sources": crate::rules::CalculatorRules::sources_to_json(&fn_rules.official_sources),
     }))
 }
 
