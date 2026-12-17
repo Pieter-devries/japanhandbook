@@ -80,7 +80,12 @@ gcloud compute ssh "$VM_NAME" \
     fi
     sudo gzip -dc '${REMOTE_TAR}' | sudo docker load
     cd /opt/japanhandbook
-    sudo docker compose --env-file /etc/japanhandbook/prod.env up -d --remove-orphans
+    if ! sudo grep -Eq '^TRUST_CF_CONNECTING_IP=' /etc/japanhandbook/prod.env \
+      && sudo grep -Eq '^COMPOSE_PROFILES=(\"cloudflare\"|cloudflare)[[:space:]]*$' /etc/japanhandbook/prod.env; then
+      sudo env TRUST_CF_CONNECTING_IP=true docker compose --env-file /etc/japanhandbook/prod.env up -d --remove-orphans
+    else
+      sudo docker compose --env-file /etc/japanhandbook/prod.env up -d --remove-orphans
+    fi
     sudo docker image prune -f >/dev/null
   "
 

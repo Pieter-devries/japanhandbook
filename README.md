@@ -51,9 +51,11 @@ cargo test --release --offline
 | `DATA_DIR` | `./data` | Directory holding `japanhandbook.db` and `vault_blobs/` |
 | `WEB_DIR` | `./web` | Directory holding swappable `tokens.css` & `handbook.css` (live-read from disk, embedded fallback) |
 | `RATE_LIMIT_WINDOW_MS` | `60000` | Per-IP rate-limit window (ms) |
-| `RATE_LIMIT_MAX_REQUESTS` | `60` | Max requests per IP per window on public/general routes |
+| `RATE_LIMIT_MAX_REQUESTS` | `60` | Max requests per IP per window on public/general routes (`240` in Docker/k8s) |
 | `AUTH_RATE_LIMIT_MAX` | `20` | Max requests per IP per window on `/auth/register` & `/auth/login` |
-| `TRUST_PROXY` | `false` | When `true`, trusts first IP in `X-Forwarded-For` |
+| `NOT_FOUND_RATE_LIMIT_MAX` | `30` | Max `404` responses per IP per window before `429` isolation |
+| `TRUST_PROXY` | `false` | When `true`, trusts rightmost valid IP in `X-Forwarded-For` |
+| `TRUST_CF_CONNECTING_IP` | `false` | When `true` alongside `TRUST_PROXY=true`, prefers valid `CF-Connecting-IP` (only enable behind Cloudflare Tunnel/proxy) |
 | `SESSION_TTL_HOURS` | `168` | Session token lifetime (7 days) |
 | `WORKER_THREADS` | `8` | Bounded HTTP worker thread pool size |
 | `LOG_LEVEL` | `info` | `debug \| info \| warn \| error \| silent` |

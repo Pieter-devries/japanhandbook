@@ -34,6 +34,7 @@ impl TestServer {
             data_dir: data_dir.clone(),
             rate_limit_max: 500,
             auth_rate_limit_max: 200,
+            not_found_rate_limit_max: 200,
             worker_threads: 4,
             ..Default::default()
         };

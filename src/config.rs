@@ -41,7 +41,9 @@ pub struct Config {
     pub rate_limit_window_ms: u64,
     pub rate_limit_max: u32,
     pub auth_rate_limit_max: u32,
+    pub not_found_rate_limit_max: u32,
     pub trust_proxy: bool,
+    pub trust_cf_connecting_ip: bool,
     pub secure_cookies: bool,
     pub session_ttl_hours: u64,
     pub log_level: String,
@@ -71,7 +73,9 @@ impl Default for Config {
             rate_limit_window_ms: 60_000,
             rate_limit_max: 60,
             auth_rate_limit_max: 20,
+            not_found_rate_limit_max: 30,
             trust_proxy: false,
+            trust_cf_connecting_ip: false,
             secure_cookies: false,
             session_ttl_hours: 168,
             log_level: "info".to_string(),
@@ -155,8 +159,19 @@ impl Config {
                 }
             }
         }
+        if let Ok(v) = env::var("NOT_FOUND_RATE_LIMIT_MAX") {
+            if let Ok(n) = v.trim().parse::<u32>() {
+                if n >= 1 {
+                    cfg.not_found_rate_limit_max = n;
+                }
+            }
+        }
         if let Ok(v) = env::var("TRUST_PROXY") {
             cfg.trust_proxy = matches!(v.trim().to_lowercase().as_str(), "true" | "1" | "yes");
+        }
+        if let Ok(v) = env::var("TRUST_CF_CONNECTING_IP") {
+            cfg.trust_cf_connecting_ip =
+                matches!(v.trim().to_lowercase().as_str(), "true" | "1" | "yes");
         }
         if let Ok(v) = env::var("SECURE_COOKIES") {
             cfg.secure_cookies = matches!(v.trim().to_lowercase().as_str(), "true" | "1" | "yes");
@@ -286,5 +301,50 @@ mod tests {
         assert!(parse_http_base_url("https://japanhandbook.jp/sub").is_none());
         assert!(parse_http_base_url("https://japanhandbook.jp?x=1").is_none());
         assert!(parse_http_base_url("https://japanhandbook.jp evil").is_none());
+    }
+
+    #[test]
+    fn from_env_parses_trust_cf_and_not_found_limit() {
+        static ENV_LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
+        let _guard = ENV_LOCK.lock().unwrap_or_else(|e| e.into_inner());
+
+        let saved_cf = std::env::var("TRUST_CF_CONNECTING_IP").ok();
+        let saved_nf = std::env::var("NOT_FOUND_RATE_LIMIT_MAX").ok();
+        let saved_tp = std::env::var("TRUST_PROXY").ok();
+
+        std::env::remove_var("TRUST_CF_CONNECTING_IP");
+        std::env::remove_var("NOT_FOUND_RATE_LIMIT_MAX");
+        std::env::remove_var("TRUST_PROXY");
+        let defaults = Config::from_env();
+        assert!(!defaults.trust_proxy);
+        assert!(!defaults.trust_cf_connecting_ip);
+        assert_eq!(defaults.not_found_rate_limit_max, 30);
+
+        std::env::set_var("TRUST_PROXY", "true");
+        std::env::set_var("TRUST_CF_CONNECTING_IP", "yes");
+        std::env::set_var("NOT_FOUND_RATE_LIMIT_MAX", "45");
+        let parsed = Config::from_env();
+        assert!(parsed.trust_proxy);
+        assert!(parsed.trust_cf_connecting_ip);
+        assert_eq!(parsed.not_found_rate_limit_max, 45);
+
+        std::env::set_var("TRUST_CF_CONNECTING_IP", "0");
+        std::env::set_var("NOT_FOUND_RATE_LIMIT_MAX", "0");
+        let zero_clamped = Config::from_env();
+        assert!(!zero_clamped.trust_cf_connecting_ip);
+        assert_eq!(zero_clamped.not_found_rate_limit_max, 30);
+
+        match saved_cf {
+            Some(v) => std::env::set_var("TRUST_CF_CONNECTING_IP", v),
+            None => std::env::remove_var("TRUST_CF_CONNECTING_IP"),
+        }
+        match saved_nf {
+            Some(v) => std::env::set_var("NOT_FOUND_RATE_LIMIT_MAX", v),
+            None => std::env::remove_var("NOT_FOUND_RATE_LIMIT_MAX"),
+        }
+        match saved_tp {
+            Some(v) => std::env::set_var("TRUST_PROXY", v),
+            None => std::env::remove_var("TRUST_PROXY"),
+        }
     }
 }

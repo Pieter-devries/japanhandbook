@@ -65,8 +65,14 @@ spec:
               value: "/tmp"
             - name: TRUST_PROXY
               value: "true"
+            - name: TRUST_CF_CONNECTING_IP
+              value: "false"
             - name: RATE_LIMIT_MAX_REQUESTS
-              value: "120"
+              value: "240"
+            - name: AUTH_RATE_LIMIT_MAX
+              value: "20"
+            - name: NOT_FOUND_RATE_LIMIT_MAX
+              value: "30"
             - name: LOG_LEVEL
               value: "info"
             - name: PUBLIC_BASE_URL

@@ -92,6 +92,7 @@ fn commit1_rate_limiter_rightmost_xff_and_404_limit() {
     let srv = TestServer::start_with(|cfg| {
         cfg.trust_proxy = true;
         cfg.rate_limit_max = 3;
+        cfg.not_found_rate_limit_max = 3;
         cfg.rate_limit_window_ms = 60_000;
     });
 
@@ -121,6 +122,306 @@ fn commit1_rate_limiter_rightmost_xff_and_404_limit() {
         &[("X-Forwarded-For", "198.51.100.88")],
     );
     assert_eq!(r_404_limited.status, 429);
+}
+
+#[test]
+fn commit_cf_connecting_ip_preferred_and_trust_proxy_respected() {
+    // 1. TRUST_PROXY=true prefers validated single CF-Connecting-IP over rotating X-Forwarded-For
+    let srv = TestServer::start_with(|cfg| {
+        cfg.trust_proxy = true;
+        cfg.trust_cf_connecting_ip = true;
+        cfg.rate_limit_max = 2;
+        cfg.rate_limit_window_ms = 60_000;
+    });
+
+    for (idx, xff) in ["198.51.100.1", "198.51.100.2"].iter().enumerate() {
+        let resp = srv.get_with_headers(
+            "/api/v1/guides",
+            &[("CF-Connecting-IP", "203.0.113.50"), ("X-Forwarded-For", xff)],
+        );
+        assert_eq!(resp.status, 200, "request {idx} failed");
+    }
+    let blocked_cf = srv.get_with_headers(
+        "/api/v1/guides",
+        &[
+            ("CF-Connecting-IP", "203.0.113.50"),
+            ("X-Forwarded-For", "198.51.100.3"),
+        ],
+    );
+    assert_eq!(blocked_cf.status, 429);
+
+    // Distinct CF-Connecting-IP behind the exact same X-Forwarded-For gets its own bucket
+    let other_cf = srv.get_with_headers(
+        "/api/v1/guides",
+        &[
+            ("CF-Connecting-IP", "203.0.113.51"),
+            ("X-Forwarded-For", "198.51.100.3"),
+        ],
+    );
+    assert_eq!(other_cf.status, 200);
+
+    // Whitespace around valid CF-Connecting-IP hits the same canonical bucket
+    let ws_cf = srv.get_with_headers(
+        "/api/v1/guides",
+        &[
+            ("CF-Connecting-IP", "  203.0.113.50  "),
+            ("X-Forwarded-For", "198.51.100.4"),
+        ],
+    );
+    assert_eq!(ws_cf.status, 429);
+
+    // Canonical IPv6 forms share the same rate-limit bucket
+    for ip in ["2001:0db8::1", "2001:db8::1"] {
+        let r = srv.get_with_headers("/api/v1/guides", &[("CF-Connecting-IP", ip)]);
+        assert_eq!(r.status, 200);
+    }
+    let blocked_v6 =
+        srv.get_with_headers("/api/v1/guides", &[("CF-Connecting-IP", "2001:0db8:0:0::1")]);
+    assert_eq!(blocked_v6.status, 429);
+
+    // Malformed / bracketed / port-suffixed CF-Connecting-IP falls back to rightmost valid XFF
+    let bracket_v6 = srv.get_with_headers(
+        "/api/v1/guides",
+        &[
+            ("CF-Connecting-IP", "[2001:db8::1]"),
+            ("X-Forwarded-For", "192.0.2.1, 198.51.100.99"),
+        ],
+    );
+    assert_eq!(bracket_v6.status, 200);
+
+    let port_ip = srv.get_with_headers(
+        "/api/v1/guides",
+        &[
+            ("CF-Connecting-IP", "203.0.113.90:443"),
+            ("X-Forwarded-For", "198.51.100.99"),
+        ],
+    );
+    assert_eq!(port_ip.status, 200);
+
+    let fallback_limited = srv.get_with_headers(
+        "/api/v1/guides",
+        &[
+            ("CF-Connecting-IP", "not-an-ip"),
+            ("X-Forwarded-For", "198.51.100.99"),
+        ],
+    );
+    assert_eq!(fallback_limited.status, 429);
+
+    // Duplicate or empty+duplicate CF-Connecting-IP headers are rejected cleanly with 400
+    let (dup_cf_status, _) = send_raw_http(
+        &srv.base_url,
+        b"GET /api/v1/guides HTTP/1.1\r\nHost: localhost\r\nCF-Connecting-IP: 203.0.113.60\r\nCF-Connecting-IP: 203.0.113.61\r\nX-Forwarded-For: 198.51.100.99\r\nConnection: close\r\n\r\n",
+    );
+    assert_eq!(dup_cf_status, 400);
+
+    let (empty_dup_cf_status, _) = send_raw_http(
+        &srv.base_url,
+        b"GET /api/v1/guides HTTP/1.1\r\nHost: localhost\r\nCF-Connecting-IP: \r\nCF-Connecting-IP: 203.0.113.61\r\nConnection: close\r\n\r\n",
+    );
+    assert_eq!(empty_dup_cf_status, 400);
+
+    // Double-malformed (both CF-Connecting-IP and X-Forwarded-For invalid) falls back to remote_ip
+    for _ in 0..2 {
+        let r = srv.get_with_headers(
+            "/api/v1/guides",
+            &[
+                ("CF-Connecting-IP", "bogus"),
+                ("X-Forwarded-For", "also-bogus"),
+            ],
+        );
+        assert_eq!(r.status, 200);
+    }
+    let blocked_remote = srv.get_with_headers(
+        "/api/v1/guides",
+        &[
+            ("CF-Connecting-IP", "bogus"),
+            ("X-Forwarded-For", "also-bogus"),
+        ],
+    );
+    assert_eq!(blocked_remote.status, 429);
+
+    // Auth route respects CF-Connecting-IP when trust_cf_connecting_ip=true
+    let auth_srv = TestServer::start_with(|cfg| {
+        cfg.trust_proxy = true;
+        cfg.trust_cf_connecting_ip = true;
+        cfg.auth_rate_limit_max = 2;
+        cfg.rate_limit_max = 20;
+        cfg.rate_limit_window_ms = 60_000;
+    });
+    for xff in ["198.51.100.1", "198.51.100.2"] {
+        let body = "{\"email\":\"nobody@example.com\",\"password\":\"wrongpassword\"}";
+        let req = format!(
+            "POST /api/v1/auth/login HTTP/1.1\r\nHost: localhost\r\nContent-Type: application/json\r\nContent-Length: {}\r\nCF-Connecting-IP: 203.0.113.75\r\nX-Forwarded-For: {xff}\r\nConnection: close\r\n\r\n{body}",
+            body.len()
+        );
+        let (st, _) = send_raw_http(&auth_srv.base_url, req.as_bytes());
+        assert_eq!(st, 401);
+    }
+    let auth_body = "{\"email\":\"nobody@example.com\",\"password\":\"wrongpassword\"}";
+    let auth_req_3 = format!(
+        "POST /api/v1/auth/login HTTP/1.1\r\nHost: localhost\r\nContent-Type: application/json\r\nContent-Length: {}\r\nCF-Connecting-IP: 203.0.113.75\r\nX-Forwarded-For: 198.51.100.3\r\nConnection: close\r\n\r\n{auth_body}",
+        auth_body.len()
+    );
+    let (auth_st_3, _) = send_raw_http(&auth_srv.base_url, auth_req_3.as_bytes());
+    assert_eq!(auth_st_3, 429);
+
+    // 2. TRUST_PROXY=true + TRUST_CF_CONNECTING_IP=false (Caddy / k8s) ignores spoofed CF-Connecting-IP
+    let proxy_no_cf = TestServer::start_with(|cfg| {
+        cfg.trust_proxy = true;
+        cfg.trust_cf_connecting_ip = false;
+        cfg.rate_limit_max = 2;
+        cfg.rate_limit_window_ms = 60_000;
+    });
+    for spoof_cf in ["203.0.113.10", "203.0.113.11"] {
+        let r = proxy_no_cf.get_with_headers(
+            "/api/v1/guides",
+            &[
+                ("CF-Connecting-IP", spoof_cf),
+                ("X-Forwarded-For", "198.51.100.40"),
+            ],
+        );
+        assert_eq!(r.status, 200);
+    }
+    let blocked_spoof_cf = proxy_no_cf.get_with_headers(
+        "/api/v1/guides",
+        &[
+            ("CF-Connecting-IP", "203.0.113.12"),
+            ("X-Forwarded-For", "198.51.100.40"),
+        ],
+    );
+    assert_eq!(blocked_spoof_cf.status, 429);
+
+    // 3. TRUST_PROXY=false ignores both CF-Connecting-IP (even if flag set) and X-Forwarded-For
+    let untrusted = TestServer::start_with(|cfg| {
+        cfg.trust_proxy = false;
+        cfg.trust_cf_connecting_ip = true;
+        cfg.rate_limit_max = 2;
+        cfg.rate_limit_window_ms = 60_000;
+    });
+    for ip in ["203.0.113.70", "203.0.113.71"] {
+        let r = untrusted.get_with_headers(
+            "/api/v1/guides",
+            &[("CF-Connecting-IP", ip), ("X-Forwarded-For", ip)],
+        );
+        assert_eq!(r.status, 200);
+    }
+    let blocked_untrusted = untrusted.get_with_headers(
+        "/api/v1/guides",
+        &[
+            ("CF-Connecting-IP", "203.0.113.72"),
+            ("X-Forwarded-For", "203.0.113.72"),
+        ],
+    );
+    assert_eq!(blocked_untrusted.status, 429);
+}
+
+#[test]
+fn commit_isolated_not_found_limiter_protects_public_crawl_budget() {
+    let srv = TestServer::start_with(|cfg| {
+        cfg.trust_proxy = true;
+        cfg.trust_cf_connecting_ip = true;
+        cfg.rate_limit_max = 3;
+        cfg.not_found_rate_limit_max = 2;
+        cfg.rate_limit_window_ms = 60_000;
+    });
+
+    // 1. Unmatched 404 probes consume only not_found_limiter (2), leaving public_limiter (3) intact
+    for p in ["/probe-1", "/probe-2"] {
+        let r = srv.get_with_headers(p, &[("CF-Connecting-IP", "203.0.113.80")]);
+        assert_eq!(r.status, 404);
+        assert_eq!(r.header("x-ratelimit-limit"), Some("2"));
+    }
+    let blocked_unmatched = srv.get_with_headers(
+        "/probe-3",
+        &[
+            ("CF-Connecting-IP", "203.0.113.80"),
+            ("Accept", "text/html"),
+        ],
+    );
+    assert_eq!(blocked_unmatched.status, 429);
+    assert_eq!(blocked_unmatched.header("x-ratelimit-limit"), Some("2"));
+    assert_eq!(blocked_unmatched.header("x-ratelimit-remaining"), Some("0"));
+    assert!(blocked_unmatched.header("retry-after").is_some());
+    assert_eq!(
+        blocked_unmatched.header("content-security-policy"),
+        Some("default-src 'self'; script-src 'none'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'")
+    );
+
+    // Same IP still gets its full public_limiter (3) budget
+    for _ in 0..3 {
+        let valid_pub =
+            srv.get_with_headers("/api/v1/guides", &[("CF-Connecting-IP", "203.0.113.80")]);
+        assert_eq!(valid_pub.status, 200);
+        assert_eq!(valid_pub.header("x-ratelimit-limit"), Some("3"));
+    }
+    let over_pub =
+        srv.get_with_headers("/api/v1/guides", &[("CF-Connecting-IP", "203.0.113.80")]);
+    assert_eq!(over_pub.status, 429);
+
+    // 2. Matched-route 404s (both HTML /guides/:slug and API /api/v1/guides/:slug) refund public_limiter
+    // Sending 4 probes (> public rate_limit_max=3) must NOT consume any public_limiter slot!
+    let (st1, raw1) = send_raw_http(
+        &srv.base_url,
+        b"GET /guides/nonexistent-probe-1 HTTP/1.1\r\nHost: localhost\r\nCF-Connecting-IP: 203.0.113.81\r\nConnection: close\r\n\r\n",
+    );
+    assert_eq!(st1, 404);
+    assert_eq!(
+        raw1.lines()
+            .filter(|l| l.to_ascii_lowercase().starts_with("x-ratelimit-limit:"))
+            .count(),
+        1,
+        "Expected exactly one X-RateLimit-Limit header on matched 404, got:\n{raw1}"
+    );
+    assert!(raw1.contains("X-RateLimit-Limit: 2"), "got:\n{raw1}");
+
+    let r2 = srv.get_with_headers(
+        "/api/v1/guides/nonexistent-probe-2",
+        &[("CF-Connecting-IP", "203.0.113.81")],
+    );
+    assert_eq!(r2.status, 404);
+    assert_eq!(r2.header("x-ratelimit-limit"), Some("2"));
+
+    for p in [
+        "/guides/nonexistent-probe-3",
+        "/api/v1/guides/nonexistent-probe-4",
+    ] {
+        let r = srv.get_with_headers(p, &[("CF-Connecting-IP", "203.0.113.81")]);
+        assert_eq!(r.status, 429);
+        assert_eq!(r.header("x-ratelimit-limit"), Some("2"));
+        assert_eq!(r.header("x-ratelimit-remaining"), Some("0"));
+        assert!(r.header("retry-after").is_some());
+    }
+
+    // Same IP still gets ALL 3 legitimate public requests!
+    for idx in 0..3 {
+        let still_ok =
+            srv.get_with_headers("/api/v1/guides", &[("CF-Connecting-IP", "203.0.113.81")]);
+        assert_eq!(still_ok.status, 200, "public slot {idx} was drained by matched 404s");
+        assert_eq!(still_ok.header("x-ratelimit-limit"), Some("3"));
+    }
+
+    // 3. not_found_rate_limit_max is independent even when > rate_limit_max
+    let higher_404 = TestServer::start_with(|cfg| {
+        cfg.trust_proxy = true;
+        cfg.trust_cf_connecting_ip = true;
+        cfg.rate_limit_max = 1;
+        cfg.not_found_rate_limit_max = 3;
+        cfg.rate_limit_window_ms = 60_000;
+    });
+    for idx in 1..=3 {
+        let r = higher_404.get_with_headers(
+            &format!("/api/v1/guides/missing-{idx}"),
+            &[("CF-Connecting-IP", "203.0.113.82")],
+        );
+        assert_eq!(r.status, 404);
+        assert_eq!(r.header("x-ratelimit-limit"), Some("3"));
+    }
+    let blocked_4th = higher_404.get_with_headers(
+        "/api/v1/guides/missing-4",
+        &[("CF-Connecting-IP", "203.0.113.82")],
+    );
+    assert_eq!(blocked_4th.status, 429);
+    assert_eq!(blocked_4th.header("x-ratelimit-limit"), Some("3"));
 }
 
 #[test]
