@@ -64,7 +64,7 @@ services:
           - japanpass
 
   cloudflared:
-    image: cloudflare/cloudflared:latest
+    image: cloudflare/cloudflared:2026.12.2@sha256:1984c699f48667554b8249e4f4953bf3d217ec20a9f6974a3770fb79712087e4
     container_name: japanhandbook-cloudflared
     profiles: ["cloudflare"]
     restart: unless-stopped
@@ -86,7 +86,7 @@ services:
       - internal
 
   cloudflared-quick:
-    image: cloudflare/cloudflared:latest
+    image: cloudflare/cloudflared:2026.12.2@sha256:1984c699f48667554b8249e4f4953bf3d217ec20a9f6974a3770fb79712087e4
     container_name: japanhandbook-quick-tunnel
     profiles: ["quick-tunnel"]
     restart: unless-stopped
@@ -106,7 +106,7 @@ services:
       - internal
 
   caddy:
-    image: caddy:2-alpine
+    image: caddy:2-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
     container_name: japanhandbook-caddy
     profiles: ["caddy"]
     restart: unless-stopped

@@ -10,6 +10,7 @@ from __future__ import annotations
 import concurrent.futures
 import ipaddress
 import json
+import re
 import socket
 import ssl
 import sys
@@ -61,6 +62,9 @@ class SafeRedirectHandler(urllib.request.HTTPRedirectHandler):
         return super().redirect_request(req, fp, code, msg, headers, resolved)
 
 
+PROSE_URL_RE = re.compile(r"""https?://[^\s<>"'()\]】）」`。、]+""", re.IGNORECASE)
+
+
 def extract_urls(obj: object, out: set[str]) -> None:
     if isinstance(obj, dict):
         for k, v in obj.items():
@@ -71,6 +75,11 @@ def extract_urls(obj: object, out: set[str]) -> None:
     elif isinstance(obj, list):
         for item in obj:
             extract_urls(item, out)
+    elif isinstance(obj, str):
+        for m in PROSE_URL_RE.findall(obj):
+            cleaned = m.rstrip(".,;:!?)。、")
+            if cleaned:
+                out.add(cleaned)
 
 
 def probe_url(url: str, timeout: float = 12.0) -> tuple[str, int | None, str]:

@@ -344,6 +344,17 @@ fn validate_guide_payload(guide_val: Option<&Value>) -> ApiResult<ValidatedGuide
         _ => require_str(obj, "last_verified_at", 64)?,
     };
 
+    validate_prose_urls("guide.summary", &summary)?;
+    validate_prose_urls("guide.sections.national_framework", &national_framework)?;
+    validate_prose_urls("guide.sections.local_lookup_playbook", &local_lookup_playbook)?;
+    validate_prose_urls("guide.sections.body_markdown", &body_markdown)?;
+    for trap in &common_traps {
+        validate_prose_urls("guide.sections.common_traps", trap)?;
+    }
+    for ex in &worked_examples {
+        validate_prose_urls("guide.sections.worked_examples.details", &ex.details)?;
+    }
+
     Ok(ValidatedGuidePayload {
         title,
         summary,
@@ -362,6 +373,28 @@ fn validate_guide_payload(guide_val: Option<&Value>) -> ApiResult<ValidatedGuide
         citations,
         last_verified_at,
     })
+}
+
+fn prose_url_regex() -> &'static Regex {
+    static RE: OnceLock<Regex> = OnceLock::new();
+    RE.get_or_init(|| Regex::new(r#"(?i:https?://)[^\s<>"'()\]】）」]+"#).unwrap())
+}
+
+fn validate_prose_urls(field: &str, text: &str) -> ApiResult<()> {
+    for m in prose_url_regex().find_iter(text) {
+        let candidate = m
+            .as_str()
+            .trim_end_matches(['.', ',', ';', ':', ')', ']', '"', '\'', '!', '?']);
+        if !candidate.is_empty() && !crate::citations::is_authoritative_url(candidate) {
+            return Err(ApiError::unprocessable(
+                "INVALID_CITATION_DOMAIN",
+                format!(
+                    "{field} contains a non-HTTPS or non-authoritative URL: {candidate}"
+                ),
+            ));
+        }
+    }
+    Ok(())
 }
 
 const SELECT_PROPOSAL_COLS: &str =
@@ -1022,3 +1055,76 @@ pub fn review_proposal(
     db.invalidate_guides_cache();
     Ok((updated_proposal, Some(merged_guide)))
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn sample_valid_guide(body: &str) -> Value {
+        json!({
+            "title": "Sample Tax Guide",
+            "summary": "Overview of official tax filings.",
+            "region": "kanto",
+            "category": "finance",
+            "topics": ["taxes"],
+            "scope": { "regions": ["kanto"] },
+            "japanese_terms": [],
+            "sections": {
+                "national_framework": "Follow NTA instructions carefully.",
+                "local_lookup_playbook": "Search city hall tax desk.",
+                "worked_examples": [{ "municipality": "Shibuya", "details": "Visit ward tax counter." }],
+                "common_traps": ["Deadlines: file before March 15."],
+                "body_markdown": body
+            },
+            "citations": [{
+                "url": "https://www.nta.go.jp/english/taxes/individual/incometax.htm",
+                "title": "NTA Income Tax",
+                "language": "en"
+            }],
+            "last_verified_at": "2026-12-18"
+        })
+    }
+
+    #[test]
+    fn validate_guide_payload_rejects_bad_prose_urls_and_allows_authoritative_https() {
+        let ok = validate_guide_payload(Some(&sample_valid_guide(
+            "Verify filing instructions at https://www.nta.go.jp/taxes/.",
+        )));
+        assert!(ok.is_ok(), "Authoritative HTTPS prose URL should pass: {ok:?}");
+
+        for bad_url in [
+            "http://www.nta.go.jp/",
+            "https://jaf.or.jp/english",
+            "https://evil.example/phish",
+        ] {
+            let err = validate_guide_payload(Some(&sample_valid_guide(&format!(
+                "Check details at {bad_url}."
+            ))))
+            .expect_err("Expected bad prose URL to fail validation");
+            assert_eq!(err.code, "INVALID_CITATION_DOMAIN", "bad_url={bad_url}");
+        }
+
+        // Also check summary, traps, and worked_examples
+        let mut trap_bad = sample_valid_guide("Valid prose.");
+        trap_bad["sections"]["common_traps"] = json!(["Trap: check http://www.nta.go.jp/"]);
+        assert_eq!(
+            validate_guide_payload(Some(&trap_bad)).unwrap_err().code,
+            "INVALID_CITATION_DOMAIN"
+        );
+
+        let mut summary_bad = sample_valid_guide("Valid prose.");
+        summary_bad["summary"] = json!("See https://evil.example/guide");
+        assert_eq!(
+            validate_guide_payload(Some(&summary_bad)).unwrap_err().code,
+            "INVALID_CITATION_DOMAIN"
+        );
+
+        let mut example_bad = sample_valid_guide("Valid prose.");
+        example_bad["sections"]["worked_examples"][0]["details"] = json!("See https://jaf.or.jp/x");
+        assert_eq!(
+            validate_guide_payload(Some(&example_bad)).unwrap_err().code,
+            "INVALID_CITATION_DOMAIN"
+        );
+    }
+}
+

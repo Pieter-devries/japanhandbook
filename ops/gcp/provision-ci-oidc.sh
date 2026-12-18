@@ -3,6 +3,8 @@
 #
 # Zero static JSON keys. Binds token exchange strictly to:
 #   repository == <GITHUB_REPO> && ref == 'refs/heads/main'
+#   && job_workflow_ref == '<GITHUB_REPO>/.github/workflows/deploy-gcp.yml@refs/heads/main'
+#   && environment == 'production'
 #
 # Usage:
 #   GCP_PROJECT=japanhandbook GITHUB_REPO=owner/repo ./ops/gcp/provision-ci-oidc.sh
@@ -34,9 +36,9 @@ WIF_POOL_NAME="projects/${PROJECT_NUMBER}/locations/global/workloadIdentityPools
 WIF_PROVIDER_NAME="${WIF_POOL_NAME}/providers/${PROVIDER_ID}"
 # Use principalSet by attribute.repository rather than principal://.../subject/... because
 # slashes in `refs/heads/main` do not match GCP IAM subject principals cleanly; the OIDC
-# provider's attributeCondition strictly enforces `assertion.ref == 'refs/heads/main'`.
+# provider's attributeCondition strictly enforces ref, deploy-gcp.yml workflow, and production environment.
 PRINCIPAL="principalSet://iam.googleapis.com/${WIF_POOL_NAME}/attribute.repository/${GITHUB_REPO}"
-CONDITION="assertion.repository == '${GITHUB_REPO}' && assertion.ref == 'refs/heads/main'"
+CONDITION="assertion.repository == '${GITHUB_REPO}' && assertion.ref == 'refs/heads/main' && assertion.job_workflow_ref == '${GITHUB_REPO}/.github/workflows/deploy-gcp.yml@refs/heads/main' && assertion.environment == 'production'"
 
 echo "1/6 Enabling IAM, STS, IAM Credentials, and OS Login APIs on project '${PROJECT}'..."
 gcloud services enable \
@@ -109,14 +111,14 @@ if ! gcloud iam workload-identity-pools providers describe "$PROVIDER_ID" \
     --workload-identity-pool "$POOL_ID" \
     --display-name "GitHub Actions OIDC Provider" \
     --issuer-uri "https://token.actions.githubusercontent.com" \
-    --attribute-mapping "google.subject=assertion.sub,attribute.actor=assertion.actor,attribute.repository=assertion.repository,attribute.ref=assertion.ref" \
+    --attribute-mapping "google.subject=assertion.sub,attribute.actor=assertion.actor,attribute.repository=assertion.repository,attribute.ref=assertion.ref,attribute.job_workflow_ref=assertion.job_workflow_ref,attribute.environment=assertion.environment" \
     --attribute-condition "$CONDITION"
 else
   gcloud iam workload-identity-pools providers update-oidc "$PROVIDER_ID" \
     --project "$PROJECT" \
     --location global \
     --workload-identity-pool "$POOL_ID" \
-    --attribute-mapping "google.subject=assertion.sub,attribute.actor=assertion.actor,attribute.repository=assertion.repository,attribute.ref=assertion.ref" \
+    --attribute-mapping "google.subject=assertion.sub,attribute.actor=assertion.actor,attribute.repository=assertion.repository,attribute.ref=assertion.ref,attribute.job_workflow_ref=assertion.job_workflow_ref,attribute.environment=assertion.environment" \
     --attribute-condition "$CONDITION"
 fi
 
@@ -130,7 +132,7 @@ gcloud iam service-accounts add-iam-policy-binding "$DEPLOYER_SA_EMAIL" \
 echo ""
 echo "================================================================================"
 echo "OK  Keyless GitHub Actions OIDC -> GCP CD provisioned!"
-echo "    Restricted strictly to: ${GITHUB_REPO} (refs/heads/main only)"
+echo "    Restricted strictly to: ${GITHUB_REPO} (refs/heads/main, deploy-gcp.yml, environment=production)"
 echo ""
 echo "Add these 3 GitHub Repository Variables (Settings -> Secrets and variables -> Actions -> Variables):"
 echo "  GCP_PROJECT_ID   = ${PROJECT}"

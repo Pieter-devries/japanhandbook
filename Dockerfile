@@ -1,5 +1,5 @@
 # Multi-stage Pure-Rust build for JapanHandbook (japanhandbook-server + japanhandbook CLI)
-FROM rust:1-bookworm AS builder
+FROM rust:1-bookworm@sha256:348bbd81d9ca743b08e1093f830fb4c0460cedbf34e99689bb8f68872a33efd8 AS builder
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     pkg-config libssl-dev libsqlite3-dev \
@@ -20,9 +20,9 @@ COPY src ./src
 COPY web ./web
 RUN touch src/lib.rs src/main.rs src/bin/japanhandbook.rs && cargo build --release --locked --bins
 
-FROM debian:bookworm-slim AS runtime
+FROM debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e AS runtime
 
-RUN apt-get update && apt-get install -y --no-install-recommends \
+RUN apt-get update && apt-get upgrade -y --no-install-recommends && apt-get install -y --no-install-recommends \
     libsqlite3-0 sqlite3 libssl3 ca-certificates \
     && rm -rf /var/lib/apt/lists/* \
     && useradd -m -u 10001 japanhandbook

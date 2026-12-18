@@ -5,6 +5,10 @@ Wants=network-online.target
 
 [Service]
 Type=oneshot
+TimeoutStartSec=900
+MemoryMax=2G
+TasksMax=64
+CPUQuota=150%
 Environment=PATH=%h/.local/bin:%h/.cargo/bin:/usr/local/bin:/usr/bin:/bin
 WorkingDirectory=%h/Projects/japanhandbook
 ExecStart=/usr/bin/python3 %h/Projects/japanhandbook/scripts/question_pr_worker.py
@@ -19,4 +23,4 @@ ProtectControlGroups=yes
 LockPersonality=yes
 RestrictRealtime=yes
 RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
-ReadWritePaths=%h/Projects/japanhandbook %h/.local/state %h/.gemini %h/.cache
+ReadWritePaths=%h/.local/state %h/.gemini %h/.cache

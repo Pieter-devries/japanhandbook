@@ -673,13 +673,43 @@ fn title_case_slug(s: &str) -> String {
         .join("-")
 }
 
+fn is_disallowed_url_left_boundary(b: u8) -> bool {
+    matches!(
+        b,
+        b'@' | b'.' | b'-' | b'/' | b'=' | b'?' | b':' | b'0'..=b'9' | b'A'..=b'Z' | b'a'..=b'z'
+    )
+}
+
+fn validate_authoritative_inline_url(raw: &str) -> Option<String> {
+    let lower = raw.to_ascii_lowercase();
+    if lower.contains("://") && !lower.starts_with("https://") {
+        return None;
+    }
+    let candidate = if lower.starts_with("https://") {
+        format!("https://{}", &raw[8..])
+    } else {
+        format!("https://{raw}")
+    };
+    let (_, host) = crate::citations::parse_strict_https_url(&candidate).ok()?;
+    crate::citations::infer_authority_type(&host)?;
+    Some(candidate)
+}
+
 fn official_jp_url_prefix_re() -> &'static Regex {
     static RE: OnceLock<Regex> = OnceLock::new();
     RE.get_or_init(|| {
         Regex::new(
-            r"\A(?:https?://)?[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*\.(?:go|lg|or)\.jp(?:/[a-zA-Z0-9._~:/?#\[\]@!$&'*+,;=%-]*)?",
+            r"\A(?:https://)?[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*\.jp(?:/[a-zA-Z0-9._~:/?#\[\]@!$&'*+,;=%-]*)?",
         )
         .expect("valid anchored official jp url regex")
+    })
+}
+
+fn http_url_token_prefix_re() -> &'static Regex {
+    static RE: OnceLock<Regex> = OnceLock::new();
+    RE.get_or_init(|| {
+        Regex::new(r#"\A(?i:https?://)[^\s<>"'()\]】）」]+"#)
+            .expect("valid anchored http url token regex")
     })
 }
 
@@ -688,47 +718,38 @@ fn is_exact_official_jp_url(raw: &str) -> bool {
         && official_jp_url_prefix_re()
             .find(raw)
             .is_some_and(|m| m.start() == 0 && m.end() == raw.len())
+        && validate_authoritative_inline_url(raw).is_some()
 }
 
-fn match_official_jp_url_at(raw: &str, idx: usize) -> Option<&str> {
+fn match_official_jp_url_at(raw: &str, idx: usize) -> Option<(&str, String)> {
     let bytes = raw.as_bytes();
     if idx >= bytes.len() || !bytes[idx].is_ascii_alphanumeric() {
         return None;
     }
-    if idx > 0
-        && matches!(
-            bytes[idx - 1],
-            b'@' | b'.' | b'-' | b'/' | b'0'..=b'9' | b'A'..=b'Z' | b'a'..=b'z'
-        )
-    {
+    if idx > 0 && is_disallowed_url_left_boundary(bytes[idx - 1]) {
         return None;
     }
     let m = official_jp_url_prefix_re().find(&raw[idx..])?;
     let clean = m
         .as_str()
-        .trim_end_matches(['.', ',', ';', ':', ')', ']', '"', '\'']);
+        .trim_end_matches(['.', ',', ';', ':', ')', ']', '"', '\'', '!', '?']);
     if clean.is_empty() {
-        None
-    } else {
-        Some(clean)
+        return None;
     }
+    let href = validate_authoritative_inline_url(clean)?;
+    Some((clean, href))
 }
 
-fn render_inline_portal_link(raw_url: &str) -> String {
-    let href = if raw_url.starts_with("https://") || raw_url.starts_with("http://") {
-        raw_url.to_string()
-    } else {
-        format!("https://{raw_url}")
-    };
+fn render_inline_portal_link(raw_url: &str, href: &str) -> String {
     format!(
         r#"<a class="inline-portal-link" href="{}" target="_blank" rel="noopener">{} &nearr;</a>"#,
-        esc(&href),
+        esc(href),
         esc(raw_url),
     )
 }
 
 /// Converts inline markdown (`**bold**`, `` `code` ``, `[text](https://...)`) to safe HTML,
-/// auto-linking bare or backticked official `.go.jp`/`.lg.jp`/`.or.jp` portals.
+/// auto-linking bare or backticked authoritative official portals from `citations.rs`.
 /// Input must be plain text (NOT pre-escaped); this function escapes all literal text.
 fn render_inline_md(raw: &str) -> String {
     let mut out = String::with_capacity(raw.len());
@@ -762,13 +783,19 @@ fn render_inline_md(raw: &str) -> String {
                 }
             }
         }
-        // Inline code: `...` (auto-link standalone official .go.jp/.lg.jp/.or.jp URLs)
+        // Inline code: `...` (auto-link standalone authoritative official URLs)
         if bytes[i] == b'`' {
             if let Some(rel_end) = raw[i + 1..].find('`') {
                 let inner = &raw[i + 1..i + 1 + rel_end];
                 let trimmed = inner.trim();
                 if is_exact_official_jp_url(trimmed) {
-                    out.push_str(&render_inline_portal_link(trimmed));
+                    if let Some(href) = validate_authoritative_inline_url(trimmed) {
+                        out.push_str(&render_inline_portal_link(trimmed, &href));
+                    } else {
+                        out.push_str("<code>");
+                        out.push_str(&esc(inner));
+                        out.push_str("</code>");
+                    }
                 } else {
                     out.push_str("<code>");
                     out.push_str(&esc(inner));
@@ -809,9 +836,28 @@ fn render_inline_md(raw: &str) -> String {
                 }
             }
         }
-        // Bare official .go.jp / .lg.jp / .or.jp URL
-        if let Some(clean_url) = match_official_jp_url_at(raw, i) {
-            out.push_str(&render_inline_portal_link(clean_url));
+        // Consume explicit http(s):// tokens wholesale so embedded hosts in non-authoritative or http:// URLs cannot re-match
+        if let Some(m) = http_url_token_prefix_re().find(&raw[i..]) {
+            let clean = m
+                .as_str()
+                .trim_end_matches(['.', ',', ';', ':', ')', ']', '"', '\'', '!', '?']);
+            let boundary_ok = i == 0 || !is_disallowed_url_left_boundary(bytes[i - 1]);
+            if !clean.is_empty() {
+                if boundary_ok {
+                    if let Some(href) = validate_authoritative_inline_url(clean) {
+                        out.push_str(&render_inline_portal_link(clean, &href));
+                        i += clean.len();
+                        continue;
+                    }
+                }
+                out.push_str(&esc(clean));
+                i += clean.len();
+                continue;
+            }
+        }
+        // Bare authoritative official .jp portal URL
+        if let Some((clean_url, href)) = match_official_jp_url_at(raw, i) {
+            out.push_str(&render_inline_portal_link(clean_url, &href));
             i += clean_url.len();
             continue;
         }
@@ -1226,60 +1272,79 @@ fn official_jp_url_re() -> &'static Regex {
     static RE: OnceLock<Regex> = OnceLock::new();
     RE.get_or_init(|| {
         Regex::new(
-            r"(?:https?://)?[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)+\.(?:go|lg|or)\.jp(?:/[a-zA-Z0-9._~:/?#\[\]@!$&'*+,;=%-]*)?",
+            r#"(?i:https?://)[^\s<>"'()\]】）」]+|[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*\.jp(?:/[a-zA-Z0-9._~:/?#\[\]@!$&'*+,;=%-]*)?"#,
         )
         .expect("valid official jp url regex")
     })
 }
 
-fn resolve_official_portal(raw: &str, citations: &[Citation]) -> (String, String) {
-    let stripped = raw
-        .trim_start_matches("https://")
-        .trim_start_matches("http://");
+fn resolve_official_portal(
+    raw: &str,
+    validated_href: &str,
+    citations: &[Citation],
+) -> (String, String) {
+    let lower = raw.to_ascii_lowercase();
+    let stripped = if lower.starts_with("https://") {
+        &raw[8..]
+    } else if lower.starts_with("http://") {
+        &raw[7..]
+    } else {
+        raw
+    };
     let needle = stripped.trim_end_matches('/').to_ascii_lowercase();
     let host = needle.split('/').next().unwrap_or(&needle);
 
     if let Some(c) = citations
         .iter()
-        .find(|c| c.url.to_ascii_lowercase().contains(&needle))
+        .find(|c| {
+            crate::citations::is_authoritative_url(&c.url)
+                && c.url.to_ascii_lowercase().contains(&needle)
+        })
         .or_else(|| {
-            citations
-                .iter()
-                .find(|c| c.url.to_ascii_lowercase().contains(host))
+            citations.iter().find(|c| {
+                crate::citations::is_authoritative_url(&c.url)
+                    && c.url.to_ascii_lowercase().contains(host)
+            })
         })
     {
         return (c.url.clone(), truncate_text(&c.title, 56));
     }
 
-    let href = if raw.starts_with("https://") || raw.starts_with("http://") {
-        raw.to_string()
-    } else {
-        format!("https://{raw}")
-    };
-    (href, stripped.to_string())
+    (validated_href.to_string(), stripped.to_string())
 }
 
-/// Escapes plain text while auto-linking official `.go.jp`, `.lg.jp`, and `.or.jp` portals.
+/// Escapes plain text while auto-linking strictly allowlisted HTTPS portals from `citations.rs`.
 fn linkify_official_jp_urls(
     text: &str,
     citations: &[Citation],
     portals: &mut Vec<(String, String)>,
 ) -> String {
     let re = official_jp_url_re();
+    let bytes = text.as_bytes();
     let mut out = String::with_capacity(text.len());
     let mut last = 0usize;
 
     for m in re.find_iter(text) {
         let start = m.start();
         let raw_match = m.as_str();
-        let clean = raw_match.trim_end_matches(['.', ',', ';', ':', ')', ']', '"', '\'']);
+        let clean = raw_match.trim_end_matches(['.', ',', ';', ':', ')', ']', '"', '\'', '!', '?']);
         if clean.is_empty() {
             continue;
         }
         let end = start + clean.len();
+        if start > 0 && is_disallowed_url_left_boundary(bytes[start - 1]) {
+            out.push_str(&esc(&text[last..end]));
+            last = end;
+            continue;
+        }
+        let Some(validated_href) = validate_authoritative_inline_url(clean) else {
+            out.push_str(&esc(&text[last..end]));
+            last = end;
+            continue;
+        };
         out.push_str(&esc(&text[last..start]));
 
-        let (href, label) = resolve_official_portal(clean, citations);
+        let (href, label) = resolve_official_portal(clean, &validated_href, citations);
         if !portals.iter().any(|(_, existing)| existing == &href) {
             portals.push((label, href.clone()));
         }
@@ -11726,7 +11791,7 @@ mod prose_format_tests {
 
     #[test]
     fn render_inline_md_autolinks_official_jp_urls_and_preserves_code_glosses() {
-        let md = "Check `ncd.mhlw.go.jp/en/application2.html`, `impconf.mhlw.go.jp`, `map.bosai.metro.tokyo.lg.jp`, `data.jma.go.jp/multi/`, and (`etsuran2.mlit.go.jp/TAKKEN/`). Bare links like disaportal.gsi.go.jp and jaf.or.jp work too. Keep `一式`, `私道`, `.go.jp`, `example.com`, and info@mhlw.go.jp unlinked. [NTA](https://www.nta.go.jp/) stays a normal link.";
+        let md = "Check `ncd.mhlw.go.jp/en/application2.html`, `impconf.mhlw.go.jp`, `map.bosai.metro.tokyo.lg.jp`, `data.jma.go.jp/multi/`, and (`etsuran2.mlit.go.jp/TAKKEN/`). Bare links like disaportal.gsi.go.jp, clair.or.jp, and houterasu.or.jp work too. Keep `一式`, `私道`, `.go.jp`, `example.com`, info@mhlw.go.jp, jaf.or.jp, http://www.nta.go.jp/, https://evil.example/?u=www.nta.go.jp, next=www.nta.go.jp, and ?host=www.nta.go.jp unlinked, and ignore [Evil](https://evil.example/phish) and [Proto](//evil.example/x). [NTA](https://www.nta.go.jp/) stays a normal link.";
         let html = render_inline_md(md);
 
         for expected in [
@@ -11736,12 +11801,13 @@ mod prose_format_tests {
             r#"<a class="inline-portal-link" href="https://data.jma.go.jp/multi/" target="_blank" rel="noopener">data.jma.go.jp/multi/ &nearr;</a>"#,
             r#"(<a class="inline-portal-link" href="https://etsuran2.mlit.go.jp/TAKKEN/" target="_blank" rel="noopener">etsuran2.mlit.go.jp/TAKKEN/ &nearr;</a>)."#,
             r#"<a class="inline-portal-link" href="https://disaportal.gsi.go.jp" target="_blank" rel="noopener">disaportal.gsi.go.jp &nearr;</a>"#,
-            r#"<a class="inline-portal-link" href="https://jaf.or.jp" target="_blank" rel="noopener">jaf.or.jp &nearr;</a>"#,
+            r#"<a class="inline-portal-link" href="https://clair.or.jp" target="_blank" rel="noopener">clair.or.jp &nearr;</a>"#,
+            r#"<a class="inline-portal-link" href="https://houterasu.or.jp" target="_blank" rel="noopener">houterasu.or.jp &nearr;</a>"#,
             "<code>一式</code>",
             "<code>私道</code>",
             "<code>.go.jp</code>",
             "<code>example.com</code>",
-            "and info@mhlw.go.jp unlinked.",
+            "info@mhlw.go.jp, jaf.or.jp, http://www.nta.go.jp/, https://evil.example/?u=www.nta.go.jp, next=www.nta.go.jp, and ?host=www.nta.go.jp unlinked",
             r#"<a href="https://www.nta.go.jp/" target="_blank" rel="noopener">NTA</a>"#,
         ] {
             assert!(
@@ -11749,8 +11815,26 @@ mod prose_format_tests {
                 "Expected `{expected}` in rendered HTML: {html}"
             );
         }
+        assert!(!html.contains(r#"href="http://"#));
+        assert!(!html.contains(r#"href="https://jaf.or.jp"#));
+        assert!(!html.contains(r#"href="https://evil.example"#));
+        assert!(!html.contains(r#"href="//evil.example"#));
+        assert!(!html.contains(r#"href="https://www.nta.go.jp""#));
         assert!(!html.contains(r#"href="https://.go.jp""#));
         assert!(!html.contains(r#"href="https://mhlw.go.jp""#));
+
+        // Verify prose auto-linking enforces the exact same allowlist and boundary rules
+        let mut portals = Vec::new();
+        let prose_html = linkify_official_jp_urls(
+            "See https://www.nta.go.jp/taxes/ and houterasu.or.jp, but not jaf.or.jp, http://www.nta.go.jp/, https://evil.example/?u=www.nta.go.jp, next=www.nta.go.jp, or ?host=www.nta.go.jp.",
+            &[],
+            &mut portals,
+        );
+        assert!(prose_html.contains(r#"href="https://www.nta.go.jp/taxes/""#));
+        assert!(prose_html.contains(r#"href="https://houterasu.or.jp""#));
+        assert!(!prose_html.contains(r#"href="http://"#));
+        assert!(!prose_html.contains("href=\"https://jaf.or.jp"));
+        assert!(!prose_html.contains(r#"href="https://www.nta.go.jp""#));
     }
 
     #[test]

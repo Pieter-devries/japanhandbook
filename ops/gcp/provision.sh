@@ -74,14 +74,10 @@ if ! gcloud storage buckets describe "gs://${BACKUP_BUCKET}" --project "$PROJECT
 EOF
   gcloud storage buckets update "gs://${BACKUP_BUCKET}" --lifecycle-file="$LIFECYCLE_JSON"
 fi
-# Append-only create+stat permissions on backups (no delete/update) so a compromised VM cannot delete prior backups
+# Write-only object creation permissions on backups (no object list/read/delete) so a compromised VM cannot exfiltrate or delete prior backups
 gcloud storage buckets add-iam-policy-binding "gs://${BACKUP_BUCKET}" \
   --member "serviceAccount:${SA_EMAIL}" \
   --role "roles/storage.objectCreator" \
-  --quiet >/dev/null
-gcloud storage buckets add-iam-policy-binding "gs://${BACKUP_BUCKET}" \
-  --member "serviceAccount:${SA_EMAIL}" \
-  --role "roles/storage.objectViewer" \
   --quiet >/dev/null
 
 echo "4/6 Configuring VPC firewall rules (IAP SSH only; mode=${MODE})..."
@@ -119,7 +115,7 @@ if ! gcloud compute instances describe "$VM_NAME" --zone "$ZONE" --project "$PRO
     --boot-disk-size=20GB \
     --boot-disk-type=pd-standard \
     --service-account="$SA_EMAIL" \
-    --scopes="https://www.googleapis.com/auth/devstorage.read_write,https://www.googleapis.com/auth/logging.write" \
+    --scopes="https://www.googleapis.com/auth/devstorage.write_only,https://www.googleapis.com/auth/logging.write" \
     --tags="$VM_TAG" \
     --shielded-secure-boot \
     --shielded-vtpm \

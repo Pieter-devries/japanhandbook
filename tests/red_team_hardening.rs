@@ -610,17 +610,49 @@ fn commit2_review_preview_toctou_patch_and_request_linking() {
         .unwrap()
         .to_string();
 
-    let guide_payload = json!({
+    // Layer 1 (S13): Non-authoritative https:// URLs in proposal prose reject at ingest (422 INVALID_CITATION_DOMAIN)
+    let bad_prose_guide = json!({
         "title": "Sodai Gomi Guide",
-        "summary": "Summary with safe markdown [Official](https://www.env.go.jp/) and unsafe [Evil](https://evil.example/phish) and [Proto](//evil.example/x).",
+        "summary": "Summary with unsafe [Evil](https://evil.example/phish).",
         "region": "kanto",
         "category": "general",
         "topics": ["trash"],
         "citations": [{ "title": "MOE", "url": "https://www.env.go.jp/", "language": "ja" }],
         "sections": {
-            "national_framework": "Apply before collection [PhishLink](https://evil.example/a) or [ProtocolRel](//evil.example/b).",
+            "national_framework": "Apply before collection [PhishLink](https://evil.example/a).",
             "local_lookup_playbook": "Buy sticker at convenience store.",
-            "body_markdown": "Check https://www.env.go.jp/ and ignore [bad](https://evil.example/c)."
+            "body_markdown": "Ignore [bad](https://evil.example/c)."
+        }
+    });
+    let rejected_bad_prose = srv.json(
+        "POST",
+        "/api/v1/proposals",
+        &[("Authorization", &a_auth)],
+        Some(&json!({
+            "proposal_type": "create_guide",
+            "target_slug": "sodai-gomi-bad-prose-c2",
+            "title": "Reject Non-Authoritative Prose URLs",
+            "rationale": "S13 prose URL ingest check.",
+            "guide": bad_prose_guide
+        })),
+    );
+    assert_eq!(rejected_bad_prose.status, 422);
+    assert_eq!(
+        rejected_bad_prose.json().unwrap()["error"]["code"],
+        "INVALID_CITATION_DOMAIN"
+    );
+
+    let guide_payload = json!({
+        "title": "Sodai Gomi Guide",
+        "summary": "Summary with safe markdown [Official](https://www.env.go.jp/) and unsafe [Proto](//evil.example/x).",
+        "region": "kanto",
+        "category": "general",
+        "topics": ["trash"],
+        "citations": [{ "title": "MOE", "url": "https://www.env.go.jp/", "language": "ja" }],
+        "sections": {
+            "national_framework": "Apply before collection or [ProtocolRel](//evil.example/b).",
+            "local_lookup_playbook": "Buy sticker at convenience store.",
+            "body_markdown": "Check https://www.env.go.jp/ and [Proto2](//evil.example/c)."
         }
     });
 
@@ -1705,6 +1737,41 @@ fn o06_options_returns_204_without_consuming_404_budget_and_405_sets_allow() {
     assert!(
         !raw_opt_body[raw_opt_body.find('\n').unwrap_or(0)..].contains("HTTP/1.1 200"),
         "OPTIONS body must not desync keep-alive into a second HTTP response: {raw_opt_body}"
+    );
+}
+
+#[test]
+fn s07_early_rejections_400_415_429_never_log_raw_my_number_path() {
+    let srv = TestServer::start_with(|cfg| {
+        cfg.rate_limit_max = 2;
+        cfg.not_found_rate_limit_max = 2;
+    });
+
+    // 1. Early 400 (GET with Content-Length > 0, before body/guard runs)
+    let (st_400, _) = send_raw_http(
+        &srv.base_url,
+        b"GET /guides/987654321098 HTTP/1.1\r\nHost: localhost\r\nContent-Length: 1\r\nConnection: close\r\n\r\na",
+    );
+    assert_eq!(st_400, 400);
+
+    // 2. Early 415 (POST with disallowed Content-Type on matched route; consumes 1st Public token)
+    let (st_415, _) = send_raw_http(
+        &srv.base_url,
+        b"POST /requests/987654321098/vote HTTP/1.1\r\nHost: localhost\r\nContent-Type: text/plain\r\nContent-Length: 2\r\nConnection: close\r\n\r\nhi",
+    );
+    assert_eq!(st_415, 415);
+
+    // 3. Exhaust 2nd Public token and trigger early 429 on matched API route carrying 12 digits
+    let warm = srv.get("/api/v1/meta/taxonomy");
+    assert_eq!(warm.status, 200);
+    let r429 = srv.get("/api/v1/guides/987654321098");
+    assert_eq!(r429.status, 429);
+
+    let logs = srv.captured_logs_string();
+    assert!(logs.contains("[REDACTED_MY_NUMBER_POLICY]"));
+    assert!(
+        !logs.contains("987654321098"),
+        "Raw 12-digit path segment leaked into request logs after early rejections: {logs}"
     );
 }
 
