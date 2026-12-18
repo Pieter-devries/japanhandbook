@@ -6,7 +6,7 @@ use crate::error::ApiResult;
 use crate::i18n::{self, ReaderLang};
 use crate::web_ui::{
     checked_attr, domain_meta, esc, form_bool, form_val, format_int_commas, format_yen_ui,
-    human_date, layout, selected_attr, url_enc, ViewerSession,
+    human_date, layout_with_desc, selected_attr, url_enc, ViewerSession,
 };
 
 fn guide_title_index() -> &'static HashMap<String, String> {
@@ -338,7 +338,7 @@ fn take_home_basic_deduction_yen(tax_year: u32) -> u64 {
 fn render_take_home_form(src: Option<&Value>) -> String {
     let lang = i18n::current_reader_lang();
     let ui = i18n::ui(lang);
-    let gross = form_val(src, "annual_gross_yen", "5000000");
+    let gross = crate::web_ui::form_val_preserving_empty(src, "annual_gross_yen", "5000000");
     let bonus = form_val(src, "bonus_annual_yen", "0");
     let default_pref = if src.is_none() {
         crate::areas::current_reader_city()
@@ -771,7 +771,15 @@ pub fn render_take_home_page(
         page_lead = esc(page_lead),
     );
 
-    Ok(layout(page_title, "tools", "", "", viewer, &body))
+    Ok(crate::web_ui::layout_with_desc(
+        page_title,
+        "tools",
+        "",
+        "",
+        viewer,
+        Some(page_lead),
+        &body,
+    ))
 }
 
 // =============================================================================
@@ -810,26 +818,19 @@ fn render_furusato_form(prefill: Option<&Value>, result: Option<&Value>) -> Stri
     );
     let mode_val = if is_gensen { "gensen" } else { "quick" };
 
-    let sal_present = src
-        .and_then(|v| v.get("annual_salary_yen"))
-        .and_then(Value::as_str)
-        .is_some_and(|s| !s.trim().is_empty())
-        || src
-            .and_then(|v| v.get("annual_salary_yen"))
-            .is_some_and(Value::is_number);
+    let sal_present = src.is_some_and(|v| v.get("annual_salary_yen").is_some());
+    let gross_present = src.is_some_and(|v| v.get("annual_gross_yen").is_some());
     let salary_raw = if sal_present {
-        form_val(src, "annual_salary_yen", "7500000")
+        crate::web_ui::form_val_preserving_empty(src, "annual_salary_yen", "7500000")
+    } else if gross_present {
+        crate::web_ui::form_val_preserving_empty(src, "annual_gross_yen", "7500000")
     } else {
-        form_val(src, "annual_gross_yen", "7500000")
+        "7500000".to_string()
     };
     let bonus_raw = form_val(src, "bonus_annual_yen", "0");
-    let default_pref = if src.is_none() {
-        crate::areas::current_reader_city()
-            .map(|a| a.prefecture.to_ascii_lowercase())
-            .unwrap_or_else(|| "tokyo".to_string())
-    } else {
-        "tokyo".to_string()
-    };
+    let default_pref = crate::areas::current_reader_city()
+        .map(|a| a.prefecture.to_ascii_lowercase())
+        .unwrap_or_else(|| "tokyo".to_string());
     let pref_from_src = form_val(src, "prefecture", "");
     let pref = if !pref_from_src.is_empty() {
         pref_from_src
@@ -847,8 +848,8 @@ fn render_furusato_form(prefill: Option<&Value>, result: Option<&Value>) -> Stri
     let blue_ret = form_bool(src, "blue_return_650k", false);
 
     // Gensen slip boxes default to readable example values when opening blank ?mode=gensen tab,
-    // while preserving explicit partial/invalid submissions intact.
-    let slip_has_any = src.is_some_and(|v| {
+    // while preserving explicit cleared/partial submissions on validation errors.
+    let slip_submitted = src.is_some_and(|v| {
         [
             "slip_gross_yen",
             "slip_after_earned_yen",
@@ -856,31 +857,25 @@ fn render_furusato_form(prefill: Option<&Value>, result: Option<&Value>) -> Stri
             "slip_mortgage_credit_yen",
         ]
         .iter()
-        .any(|k| {
-            v.get(k)
-                .and_then(Value::as_str)
-                .is_some_and(|s| !s.trim().is_empty())
-                || v.get(k).is_some_and(Value::is_number)
-        })
+        .any(|k| v.get(k).is_some())
     });
-    let slip_gross = if slip_has_any {
-        let raw = form_val(src, "slip_gross_yen", "");
-        if raw == "0" { String::new() } else { raw }
+    let slip_gross = if slip_submitted {
+        crate::web_ui::form_val_preserving_empty(src, "slip_gross_yen", "")
     } else {
         "9500000".to_string()
     };
-    let slip_after = if slip_has_any {
-        form_val(src, "slip_after_earned_yen", "")
+    let slip_after = if slip_submitted {
+        crate::web_ui::form_val_preserving_empty(src, "slip_after_earned_yen", "")
     } else {
         "7550000".to_string()
     };
-    let slip_ded = if slip_has_any {
-        form_val(src, "slip_total_deductions_yen", "0")
+    let slip_ded = if slip_submitted {
+        crate::web_ui::form_val_preserving_empty(src, "slip_total_deductions_yen", "")
     } else {
         "1820000".to_string()
     };
-    let slip_mort = if slip_has_any {
-        form_val(src, "slip_mortgage_credit_yen", "0")
+    let slip_mort = if slip_submitted {
+        crate::web_ui::form_val_preserving_empty(src, "slip_mortgage_credit_yen", "")
     } else {
         "0".to_string()
     };
@@ -1964,7 +1959,7 @@ pub fn render_furusato_page(
         <p class="flow-step">{nav_tools}</p>
         <h1>{page_title}</h1>
         <p class="lead">{page_lead}</p>
-        <div class="fn-mode-tabs no-print" role="navigation" aria-label="Calculation mode">
+        <div class="fn-mode-tabs no-print" role="navigation" aria-label="{aria_calc_mode}">
           <a class="{q_cls}" href="{quick_href}">{quick_tab_lbl}</a>
           <a class="{g_cls}" href="{gensen_href}">{gensen_tab_lbl}</a>
         </div>
@@ -1980,13 +1975,22 @@ pub fn render_furusato_page(
         nav_tools = esc(ui.nav_tools),
         page_title = esc(page_title),
         page_lead = esc(page_lead),
+        aria_calc_mode = esc(ui.aria_calc_mode),
         quick_href = esc(&quick_href),
         quick_tab_lbl = esc(quick_tab_lbl),
         gensen_href = esc(&gensen_href),
         gensen_tab_lbl = esc(gensen_tab_lbl),
     );
 
-    Ok(layout(page_title, "tools", "", "", viewer, &body))
+    Ok(crate::web_ui::layout_with_desc(
+        page_title,
+        "tools",
+        "",
+        "",
+        viewer,
+        Some(page_lead),
+        &body,
+    ))
 }
 
 // =============================================================================
@@ -1995,7 +1999,7 @@ pub fn render_furusato_page(
 
 fn render_movein_form(prefill: Option<&Value>, result: Option<&Value>) -> String {
     let base = result.and_then(|r| r.get("inputs")).or(prefill);
-    let rent = form_val(base, "monthly_rent_yen", "120000");
+    let rent = crate::web_ui::form_val_preserving_empty(base, "monthly_rent_yen", "120000");
     let mgmt = form_val(base, "management_fee_yen", "8000");
     let lease = form_val(base, "lease_type", "standard").to_ascii_lowercase();
     let net_inc = form_val(base, "monthly_net_income_yen", "");
@@ -2040,7 +2044,7 @@ fn render_movein_form(prefill: Option<&Value>, result: Option<&Value>) -> String
             </div>
           </div>
           <div class="field">
-            <label for="mi-mgmt">Monthly management / common fee (管理費)</label>
+            <label for="mi-mgmt">Monthly management / common fee (<span lang="ja">管理費</span>)</label>
             <div class="input-affix">
               <span>&yen;</span>
               <input id="mi-mgmt" name="management_fee_yen" type="text" inputmode="numeric" autocomplete="off" class="input-yen" value="{mgmt}" />
@@ -2072,18 +2076,18 @@ fn render_movein_form(prefill: Option<&Value>, result: Option<&Value>) -> String
             <p class="meta">Leave any override blank to apply standard defaults for your chosen lease type.</p>
             <div class="field-row">
               <div class="field">
-                <label for="mi-shiki">Security deposit (敷金, months)</label>
+                <label for="mi-shiki">Security deposit (<span lang="ja">敷金</span>, months)</label>
                 <input id="mi-shiki" name="shikikin_months" type="number" min="0" max="12" step="any" value="{shikikin}" placeholder="Auto (1.0 std / 2.0 UR / 0 share)" />
               </div>
               <div class="field">
-                <label for="mi-rei">Key money (礼金, months)</label>
+                <label for="mi-rei">Key money (<span lang="ja">礼金</span>, months)</label>
                 <input id="mi-rei" name="reikin_months" type="number" min="0" max="12" step="any" value="{reikin}" placeholder="Auto (1.0 std / 0 UR)" />
               </div>
             </div>
 
             <div class="field-row">
               <div class="field">
-                <label for="mi-brok">Brokerage fee (仲介手数料, months before 10% tax)</label>
+                <label for="mi-brok">Brokerage fee (<span lang="ja">仲介手数料</span>, months before 10% tax)</label>
                 <input id="mi-brok" name="brokerage_months" type="number" min="0" max="12" step="any" value="{brokerage}" placeholder="Auto (0.5 std / 0 UR)" />
               </div>
               <div class="field">
@@ -2243,6 +2247,8 @@ fn render_movein_breakdown_and_templates(res: &Value) -> String {
         }
     }
 
+    let lang = i18n::current_reader_lang();
+    let ui = i18n::ui(lang);
     format!(
         r#"<section class="result-section">
         <h2>Itemized upfront breakdown</h2>
@@ -2252,7 +2258,7 @@ fn render_movein_breakdown_and_templates(res: &Value) -> String {
         <h2>Send this fee-check message to the leasing agent</h2>
         <div class="notice-template">
           <div class="notice-template-head"><span>Japanese message ready to copy &amp; send</span><span class="pill">Art. 46 check</span></div>
-          <textarea class="notice-template-text" readonly rows="8" lang="ja" aria-label="Japanese negotiation message">{msg_ja}</textarea>
+          <textarea class="notice-template-text" readonly rows="8" lang="ja" aria-label="{aria_neg}">{msg_ja}</textarea>
         </div>
         <details class="disclosure">
           <summary>English translation of this message</summary>
@@ -2263,6 +2269,7 @@ fn render_movein_breakdown_and_templates(res: &Value) -> String {
         <h2>What to do next</h2>
         <ol class="steps-list">{steps_html}</ol>
       </section>"#,
+        aria_neg = esc(ui.aria_jp_negotiation_msg),
         msg_ja = esc(msg_ja),
         msg_en = esc(msg_en),
     )
@@ -2437,7 +2444,15 @@ pub fn render_movein_cost_page(
         page_lead = esc(page_lead),
     );
 
-    Ok(layout(page_title, "tools", "", "", viewer, &body))
+    Ok(crate::web_ui::layout_with_desc(
+        page_title,
+        "tools",
+        "",
+        "",
+        viewer,
+        Some(page_lead),
+        &body,
+    ))
 }
 
 // =============================================================================
@@ -3005,13 +3020,13 @@ pub fn render_mail_decoder_page(
       <form method="GET" action="/tools/mail-decoder" class="search-input-wrap">
         {cat_hidden}
         {urg_hidden}
-        <input name="q" class="search-input" type="search" list="mail-suggest" value="{q_val}" placeholder="{search_ph}" autocomplete="off" aria-label="Search Japanese mail notices" />
+        <input name="q" class="search-input" type="search" list="mail-suggest" value="{q_val}" placeholder="{search_ph}" autocomplete="off" aria-label="{aria_mail_search}" />
         <button type="submit" class="btn btn-primary">{decode_btn}</button>
         {clear_q_link}
       </form>
       {mail_datalist}
       {triage_chips}
-      <nav class="filter-bar" aria-label="Filter mail by category">{cat_chips}</nav>
+      <nav class="filter-bar" aria-label="{aria_mail_filter_cat}">{cat_chips}</nav>
       {selected_html}
       {cards_html}
     </section>"#,
@@ -3019,13 +3034,23 @@ pub fn render_mail_decoder_page(
         nav_tools = esc(ui.nav_tools),
         page_title = esc(page_title),
         lead_text = esc(&lead_text),
+        aria_mail_search = esc(ui.aria_mail_search),
+        aria_mail_filter_cat = esc(ui.aria_mail_filter_cat),
         decode_btn = esc(ui.extras_decode_btn),
         safety = esc(safety),
         search_ph = esc(search_ph),
         q_val = esc(q),
     );
 
-    Ok(layout(page_title, "tools", "", "", viewer, &body))
+    Ok(crate::web_ui::layout_with_desc(
+        page_title,
+        "tools",
+        "",
+        "",
+        viewer,
+        Some(&lead_text),
+        &body,
+    ))
 }
 
 // =============================================================================
@@ -3104,7 +3129,8 @@ fn render_phrase_filters(payload: &Value, q: &str, active_cat: &str) -> String {
     }
 
     format!(
-        r#"<nav class="filter-bar" aria-label="Filter phrases by situation or topic">{chips}</nav>"#
+        r#"<nav class="filter-bar" aria-label="{}">{chips}</nav>"#,
+        esc(ui.aria_phrase_filter)
     )
 }
 
@@ -3256,7 +3282,7 @@ pub fn render_phrases_page(payload: &Value, viewer: Option<&ViewerSession>) -> A
 
       <form method="GET" action="/phrases" class="search-input-wrap no-print">
         {cat_hidden}
-        <input name="q" class="search-input" type="search" value="{q_val}" placeholder="{phrase_ph}" autocomplete="off" aria-label="Search Japanese phrasebook" />
+        <input name="q" class="search-input" type="search" value="{q_val}" placeholder="{phrase_ph}" autocomplete="off" aria-label="{aria_search}" />
         <button type="submit" class="btn btn-primary">{search_btn}</button>
       </form>
 
@@ -3267,6 +3293,7 @@ pub fn render_phrases_page(payload: &Value, viewer: Option<&ViewerSession>) -> A
         eyebrow = esc(ui.extras_phrases_eyebrow),
         page_title = esc(ui.extras_phrases_title),
         lead_text = esc(&lead_text),
+        aria_search = esc(ui.aria_phrase_search),
         search_btn = esc(ui.search_btn),
         phrase_ph = match lang {
             ReaderLang::Ja => "漢字・ひらがな・英語・ローマ字で検索（例：住民票、敷金、保育園）",
@@ -3276,12 +3303,13 @@ pub fn render_phrases_page(payload: &Value, viewer: Option<&ViewerSession>) -> A
         q_val = esc(q),
     );
 
-    Ok(layout(
+    Ok(layout_with_desc(
         ui.extras_phrases_title,
         "tools",
         "",
         "",
         viewer,
+        Some(&lead_text),
         &body,
     ))
 }
@@ -3703,7 +3731,7 @@ pub fn render_calendar_page(
 
       <div class="cluster no-print">
         <a class="btn btn-primary" href="{ics_href}">{ics_cta_label}</a>
-        <div class="segmented" role="group" aria-label="Deadline type">
+        <div class="segmented" role="group" aria-label="{aria_cal_type}">
           <a class="{k_all}"{a_all} href="/calendar?kind=all{filter_param}{extra_params}">{lbl_all} ({all_kind_cnt})</a>
           <a class="{k_ann}"{a_ann} href="/calendar?kind=annual{filter_param}{extra_params}">{lbl_ann} ({ann_cnt})</a>
           <a class="{k_life}"{a_life} href="/calendar?kind=life_event{filter_param}{extra_params}">{lbl_life} ({life_cnt})</a>
@@ -3729,10 +3757,12 @@ pub fn render_calendar_page(
         </div>
       </form>
 
-      <nav class="filter-bar" aria-label="Filter calendar by category">{chips}</nav>
+      <nav class="filter-bar" aria-label="{aria_cal_filter}">{chips}</nav>
       {sections_html}
     </section>"#,
         back_tools = esc(ui.back_all_tools),
+        aria_cal_type = esc(ui.aria_deadline_type),
+        aria_cal_filter = esc(ui.aria_cal_filter_cat),
         eyebrow = esc(ui.extras_calendar_eyebrow),
         page_title = esc(ui.extras_calendar_title),
         lead_text = esc(&lead_text),
@@ -3768,12 +3798,13 @@ pub fn render_calendar_page(
         ed_esc = esc(ed_val),
     );
 
-    Ok(layout(
+    Ok(layout_with_desc(
         ui.extras_calendar_title,
         "tools",
         "",
         "",
         viewer,
+        Some(&lead_text),
         &body,
     ))
 }
@@ -4243,7 +4274,7 @@ fn render_checklist_guides_and_deadlines(payload: &Value) -> String {
             guide_items.push_str(&format!(
                 r#"<div class="checklist-card">
                   <div class="checklist-item-row">
-                    <label class="checklist-check"><input type="checkbox" aria-label="Mark complete: {title}" /></label>
+                    <label class="checklist-check"><input type="checkbox" aria-label="{aria_mark}: {title}" /></label>
                     <div class="checklist-item-body">
                       <strong><a href="{url}">{title}</a></strong> <span class="pill">{dom}</span>
                       <div class="meta">{summary}</div>
@@ -4252,6 +4283,7 @@ fn render_checklist_guides_and_deadlines(payload: &Value) -> String {
                   <div class="checklist-reasons meta">Why matched: {reasons}</div>
                   <div class="search-hints search-chip-list">{hint_pills}</div>
                 </div>"#,
+                aria_mark = esc(i18n::ui(lang).aria_mark_complete_prefix),
                 url = esc(str_at(g, "url")),
                 title = esc(g_title),
                 dom = esc(dom),
@@ -4583,12 +4615,13 @@ pub fn render_checklist_page(
         lead_text = esc(lead_text),
     );
 
-    Ok(layout(
+    Ok(layout_with_desc(
         ui.extras_checklist_title,
         "tools",
         "",
         "",
         viewer,
+        Some(lead_text),
         &body,
     ))
 }
@@ -5025,14 +5058,14 @@ fn render_compare_mobile(areas: &[Value], topics: &[String]) -> String {
     };
 
     cards.push_str(&format!(
-        r#"<div class="compare-card"><h3>{h_struc}</h3><div class="compare-card-grid">{structure}</div></div>
-        <div class="compare-card"><h3>{h_hall}</h3><div class="compare-card-grid">{hall}</div></div>
-        <div class="compare-card"><h3>{h_en}</h3><div class="compare-card-grid">{english}</div></div>
-        <div class="compare-card"><h3>{h_kenpo}</h3><div class="compare-card-grid">{kenpo}</div></div>
-        <div class="compare-card"><h3>{h_daycare}</h3><div class="compare-card-grid">{daycare}</div></div>
-        <div class="compare-card"><h3>{h_solar}</h3><div class="compare-card-grid">{solar}</div></div>
-        <div class="compare-card"><h3>{h_trash}</h3><div class="compare-card-grid">{trash}</div></div>
-        <div class="compare-card"><h3>{h_haz}</h3><div class="compare-card-grid">{hazards}</div></div>"#
+        r#"<div class="compare-card"><h2>{h_struc}</h2><div class="compare-card-grid">{structure}</div></div>
+        <div class="compare-card"><h2>{h_hall}</h2><div class="compare-card-grid">{hall}</div></div>
+        <div class="compare-card"><h2>{h_en}</h2><div class="compare-card-grid">{english}</div></div>
+        <div class="compare-card"><h2>{h_kenpo}</h2><div class="compare-card-grid">{kenpo}</div></div>
+        <div class="compare-card"><h2>{h_daycare}</h2><div class="compare-card-grid">{daycare}</div></div>
+        <div class="compare-card"><h2>{h_solar}</h2><div class="compare-card-grid">{solar}</div></div>
+        <div class="compare-card"><h2>{h_trash}</h2><div class="compare-card-grid">{trash}</div></div>
+        <div class="compare-card"><h2>{h_haz}</h2><div class="compare-card-grid">{hazards}</div></div>"#
     ));
 
     let mut detail_cards = String::new();
@@ -5058,7 +5091,7 @@ fn render_compare_mobile(areas: &[Value], topics: &[String]) -> String {
         }
         let topic_lbl = localized_topic_heading(areas, topic, lang);
         detail_cards.push_str(&format!(
-            r#"<div class="compare-card"><h3>{}</h3><div class="compare-card-grid">{cells}</div></div>"#,
+            r#"<div class="compare-card"><h2>{}</h2><div class="compare-card-grid">{cells}</div></div>"#,
             esc(topic_lbl),
         ));
     }
@@ -5230,8 +5263,9 @@ fn render_compare_desktop(areas: &[Value], topics: &[String]) -> String {
             render_compare_guide_link(a, "Disaster & Evacuation", slug, lang),
         ));
         act_cols.push_str(&format!(
-            r#"<td><div class="stack-sm"><a class="btn btn-secondary btn-sm" href="/checklist?pref={pref_l}&amp;mun={slug}">{lbl_chk} &rarr;</a><a class="meta-link" href="/areas/{slug}">{lbl_hub} &rarr;</a><a class="meta-link" href="/set-city?city={slug}&amp;next=%2Fareas%2F{slug}" rel="nofollow">{set_lbl}</a><span class="meta">{chk_pre} {}</span></div></td>"#,
-            esc(&human_date(str_at(a, "last_verified_at"))),
+            r#"<td><div class="stack-sm"><a class="btn btn-secondary btn-sm" href="/checklist?pref={pref_l}&amp;mun={slug}">{lbl_chk} &rarr;</a><a class="meta-link" href="/areas/{slug}">{lbl_hub} &rarr;</a><a class="meta-link" href="/set-city?city={slug}&amp;next=%2Fareas%2F{slug}" rel="nofollow">{set_lbl}</a><span class="meta">{chk_pre} <time datetime="{ver_iso}">{ver_date}</time></span></div></td>"#,
+            ver_iso = esc(str_at(a, "last_verified_at")),
+            ver_date = esc(&human_date(str_at(a, "last_verified_at"))),
             pref_l = url_enc(&pref_l),
             slug = url_enc(slug),
             set_lbl = esc(ui.areas_set_city),
@@ -5492,12 +5526,13 @@ pub fn render_areas_compare_page(
         lead_text = esc(lead_text),
     );
 
-    Ok(layout(
+    Ok(layout_with_desc(
         ui.extras_compare_title,
         "areas",
         "",
         "",
         viewer,
+        Some(lead_text),
         &body,
     ))
 }
@@ -5971,14 +6006,14 @@ pub fn render_medicine_checker_page(
       <form method="GET" action="/tools/medicine-checker" class="search-input-wrap">
         {cat_hidden}
         {verdict_hidden}
-        <input name="q" class="search-input" type="search" list="med-suggest" value="{q_val}" placeholder="{med_ph}" autocomplete="off" aria-label="Search medications" />
+        <input name="q" class="search-input" type="search" list="med-suggest" value="{q_val}" placeholder="{med_ph}" autocomplete="off" aria-label="{aria_med_search}" />
         <button type="submit" class="btn btn-primary">{check_btn}</button>
         {clear_q_link}
       </form>
       {med_datalist}
       {quick_chips}
-      <nav class="filter-bar" aria-label="Filter medications by rule verdict">{verdict_chips}</nav>
-      <nav class="filter-bar" aria-label="Filter medications by category">{cat_chips}</nav>
+      <nav class="filter-bar" aria-label="{aria_med_verdict}">{verdict_chips}</nav>
+      <nav class="filter-bar" aria-label="{aria_med_cat}">{cat_chips}</nav>
       {selected_html}
       {cards_html}
 
@@ -5995,6 +6030,9 @@ pub fn render_medicine_checker_page(
         nav_tools = esc(ui.nav_tools),
         page_title = esc(page_title),
         lead_text = esc(&lead_text),
+        aria_med_search = esc(ui.aria_med_search),
+        aria_med_verdict = esc(ui.aria_med_filter_verdict),
+        aria_med_cat = esc(ui.aria_med_filter_cat),
         check_btn = esc(ui.extras_check_btn),
         disclaimer = esc(disclaimer),
         med_ph = esc(med_ph),
@@ -6007,7 +6045,15 @@ pub fn render_medicine_checker_page(
         guide_label = esc(str_at(portals, "mhlw_guide_label")),
     );
 
-    Ok(layout(page_title, "tools", "", "", viewer, &body))
+    Ok(layout_with_desc(
+        page_title,
+        "tools",
+        "",
+        "",
+        viewer,
+        Some(&lead_text),
+        &body,
+    ))
 }
 
 // =============================================================================
@@ -6440,7 +6486,7 @@ pub fn render_form_helper_page(
 
       <section class="stack">
         <h2>{forms_h2}</h2>
-        <nav class="filter-bar" aria-label="Select a Japanese government form">{form_tabs_html}</nav>
+        <nav class="filter-bar" aria-label="{aria_form_select}">{form_tabs_html}</nav>
         {forms_html}
       </section>
     </section>"#,
@@ -6448,6 +6494,7 @@ pub fn render_form_helper_page(
         nav_tools = esc(ui.nav_tools),
         page_title = esc(page_title),
         page_lead = esc(page_lead),
+        aria_form_select = esc(ui.aria_form_select),
         btn_wareki = esc(ui.extras_form_helper_btn_to_wareki),
         btn_western = esc(ui.extras_form_helper_btn_to_western),
         disclaimer = esc(disclaimer),
@@ -6462,5 +6509,13 @@ pub fn render_form_helper_page(
         e_m = selected_attr(era_val == "meiji"),
     );
 
-    Ok(layout(page_title, "tools", "", "", viewer, &body))
+    Ok(layout_with_desc(
+        page_title,
+        "tools",
+        "",
+        "",
+        viewer,
+        Some(page_lead),
+        &body,
+    ))
 }

@@ -539,5 +539,43 @@ class UpstreamDriftTests(unittest.TestCase):
             self.assertEqual(res_strict["status"], "drift")
 
 
+class CssHygieneTests(unittest.TestCase):
+    def test_unused_css_candidates_warn_only_by_default_and_fail_with_flag(self) -> None:
+        import contextlib
+        import tempfile
+        import check_css_hygiene
+
+        self.assertEqual(check_css_hygiene.main([]), 0)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "web").mkdir()
+            (root / "src").mkdir()
+            (root / "web" / "tokens.css").write_text(":root { --ink: #111; }\n", encoding="utf-8")
+            (root / "web" / "handbook.css").write_text(
+                ".used-card { color: var(--ink); }\n"
+                ".verdict-custom { color: var(--ink); }\n"
+                ".stale-dead-selector { color: var(--ink); }\n",
+                encoding="utf-8",
+            )
+            (root / "src" / "web_ui.rs").write_text(
+                'pub fn card() -> &\'static str { r#"<div class="used-card"></div>"# }\n',
+                encoding="utf-8",
+            )
+            with mock.patch.object(check_css_hygiene, "ROOT", root):
+                out_default = io.StringIO()
+                with contextlib.redirect_stdout(out_default):
+                    rc_default = check_css_hygiene.main([])
+                self.assertEqual(rc_default, 0)
+                self.assertIn("WARN candidate unused CSS classes", out_default.getvalue())
+                self.assertIn("stale-dead-selector", out_default.getvalue())
+                self.assertNotIn("verdict-custom", out_default.getvalue())
+
+                out_strict = io.StringIO()
+                with contextlib.redirect_stdout(out_strict):
+                    rc_strict = check_css_hygiene.main(["--fail-on-unused"])
+                self.assertEqual(rc_strict, 1)
+
+
 if __name__ == "__main__":
     unittest.main()

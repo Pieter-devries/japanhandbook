@@ -1074,3 +1074,377 @@ fn compact_footer_and_editorial_copy_hygiene() {
         }
     }
 }
+
+#[test]
+fn pr2_calculators_a11y_seo_and_empty_inputs() {
+    let srv = TestServer::start();
+
+    // C01: Move-out flooring cause toggle (normal_wear = ¥0 fair vs tenant_fault = 100% ceiling pending m² invoice) + SSR radio buttons
+    let mo_ssr = srv.get("/tools/moveout-cost").text();
+    assert!(
+        mo_ssr.contains(r#"name="flooring_damage_cause" value="normal_wear""#)
+            && mo_ssr.contains(r#"name="flooring_damage_cause" value="tenant_fault""#),
+        "Move-out SSR must expose flooring_damage_cause radio options"
+    );
+    let mo_normal = srv
+        .json(
+            "POST",
+            "/api/v1/tools/moveout-cost",
+            &[],
+            Some(&json!({
+                "years_lived": 4,
+                "claimed_flooring_jpy": 80_000,
+                "flooring_damage_cause": "normal_wear"
+            })),
+        )
+        .json()
+        .unwrap();
+    assert_eq!(mo_normal["estimated_fair_tenant_share_jpy"], 0);
+    assert_eq!(mo_normal["line_items"][0]["estimated_fair_jpy"], 0);
+
+    let mo_fault = srv
+        .json(
+            "POST",
+            "/api/v1/tools/moveout-cost",
+            &[],
+            Some(&json!({
+                "years_lived": 4,
+                "claimed_flooring_jpy": 80_000,
+                "flooring_damage_cause": "tenant_fault"
+            })),
+        )
+        .json()
+        .unwrap();
+    assert_eq!(mo_fault["estimated_fair_tenant_share_jpy"], 80_000);
+    let floor_rule = mo_fault["line_items"][0]["rule_explanation"]
+        .as_str()
+        .unwrap_or("");
+    assert!(
+        floor_rule.contains("worst-case ceiling") && floor_rule.contains("m²"),
+        "Expected 100% ceiling explanation pending itemized m² invoice, got: {floor_rule}"
+    );
+
+    // C02: Empty Scam Check returns insufficient_data + neutral verdict-elevated banner (never "Looking clear")
+    let empty_scam_api = srv.json("POST", "/api/v1/scam-check/analyze", &[], Some(&json!({})));
+    assert_eq!(empty_scam_api.status, 200);
+    assert_eq!(
+        empty_scam_api.json().unwrap()["risk_level"],
+        "insufficient_data"
+    );
+    let empty_scam_ssr = http_request(
+        &srv.base_url,
+        "POST",
+        "/scam-check",
+        &[
+            ("Content-Type", "application/x-www-form-urlencoded"),
+            ("Accept", "text/html"),
+        ],
+        Some(b""),
+    )
+    .unwrap();
+    assert_eq!(empty_scam_ssr.status, 200);
+    let scam_html = empty_scam_ssr.text();
+    assert!(scam_html.contains("More details needed"));
+    assert!(scam_html.contains("verdict-elevated"));
+    assert!(!scam_html.contains("Looking clear"));
+    assert!(!scam_html.contains("verdict-insufficient_data"));
+
+    // C03: Tax residency non-resident & zero-year Table 2 branches report clear non-triggered OAR & Exit Tax guidance
+    let nonres_tax = srv
+        .json(
+            "POST",
+            "/api/v1/tools/tax-residency",
+            &[],
+            Some(&json!({
+                "currently_living_in_japan": false,
+                "years_in_japan_last_10_years": 0,
+                "visa_table": "table_2",
+                "overseas_assets_jpy": 60_000_000,
+                "exit_tax_securities_jpy": 120_000_000
+            })),
+        )
+        .json()
+        .unwrap();
+    assert_eq!(nonres_tax["residency_status"], "non_resident");
+    assert_eq!(nonres_tax["overseas_asset_report"]["required"], false);
+    assert!(nonres_tax["overseas_asset_report"]["detail"]
+        .as_str()
+        .unwrap()
+        .contains("Not required while you are a Non-Resident"));
+    assert!(nonres_tax["exit_tax"]["detail"]
+        .as_str()
+        .unwrap()
+        .contains("NOT APPLICABLE WHILE NON-RESIDENT"));
+
+    let zero_yr_resident = srv
+        .json(
+            "POST",
+            "/api/v1/tools/tax-residency",
+            &[],
+            Some(&json!({
+                "years_in_japan_last_10_years": 0,
+                "visa_table": "table_2",
+                "overseas_assets_jpy": 60_000_000,
+                "exit_tax_securities_jpy": 120_000_000
+            })),
+        )
+        .json()
+        .unwrap();
+    assert_eq!(zero_yr_resident["residency_status"], "non_permanent_resident");
+    assert_eq!(zero_yr_resident["overseas_asset_report"]["required"], false);
+    assert_eq!(zero_yr_resident["exit_tax"]["at_risk"], false);
+
+    // C04: Extreme/negative calculator & scam-check inputs return clean 400 validation errors
+    for (path, payload) in [
+        (
+            "/api/v1/tools/loan-finder",
+            json!({"purpose": "house_buy", "visa_status": "pr", "term_years": 999}),
+        ),
+        (
+            "/api/v1/tools/loan-finder",
+            json!({"purpose": "house_buy", "visa_status": "pr", "quoted_apr_pct": 999.0}),
+        ),
+        (
+            "/api/v1/tools/moveout-cost",
+            json!({"months_lived": 10_000, "claimed_wallpaper_jpy": 50_000}),
+        ),
+        (
+            "/api/v1/tools/pr-points",
+            json!({"track": "technical", "annual_income_jpy": -100}),
+        ),
+        (
+            "/api/v1/scam-check/analyze",
+            json!({"category": "exterior_gaiko", "quoted_total_jpy": 9_999_999_999_999_u64}),
+        ),
+    ] {
+        let resp = srv.json("POST", path, &[], Some(&payload));
+        assert_eq!(resp.status, 400, "Expected 400 for {path} {payload}: {}", resp.text());
+    }
+
+    // P02: Public GET query preservation (<=512B), stripped stale lang/city, private noindex isolation, open-redirect guard
+    let guides_q_html = srv.get("/guides?q=visa&lang=en").text();
+    assert!(
+        guides_q_html.contains("next=%2Fguides%3Fq%3Dvisa"),
+        "Expected query param preserved in set-lang link and lang stripped"
+    );
+    let set_lang_redir = srv.get("/set-lang?lang=ja&next=%2Fguides%3Fq%3Dvisa%26lang%3Den");
+    assert_eq!(set_lang_redir.status, 302);
+    assert_eq!(
+        set_lang_redir.header("location"),
+        Some("/guides?q=visa")
+    );
+    let set_city_redir =
+        srv.get("/set-city?city=setagaya-ku&next=%2Ftools%2Ftake-home%3Fsalary%3D9000000%26city%3Dminato-ku");
+    assert_eq!(set_city_redir.status, 302);
+    assert_eq!(
+        set_city_redir.header("location"),
+        Some("/tools/take-home?salary=9000000")
+    );
+    let open_redir = srv.get("/set-lang?lang=ja&next=https%3A%2F%2Fevil.example%2Fphish");
+    assert_eq!(open_redir.status, 302);
+    assert_eq!(open_redir.header("location"), Some("/"));
+    let huge_next = format!("/set-lang?lang=ja&next=%2Fguides%3Fq%3D{}", "a".repeat(520));
+    let huge_redir = srv.get(&huge_next);
+    assert_eq!(huge_redir.header("location"), Some("/"));
+    let reset_html = srv.get("/reset-password?token=topsecret").text();
+    assert!(!reset_html.contains("topsecret"));
+    assert!(reset_html.contains(r#"content="noindex, nofollow""#));
+
+    // P03 & P04 & P05: Localized dates + ISO datetime, localized ARIA/lang attrs, counter noindex, contrast tokens, unique SEO descriptions
+    let guide_ja = srv
+        .get("/guides/moving-living-kansai-osaka-kyoto-kobe?lang=ja")
+        .text();
+    assert!(guide_ja.contains(r#"itemprop="dateModified" datetime="202"#));
+    assert!(guide_ja.contains("年") && guide_ja.contains("日"));
+    assert!(guide_ja.contains(r#"aria-label="メイン""#));
+    assert!(guide_ja.contains("暮らしのハンドブック"));
+    let guide_en = srv.get("/guides/moving-living-kansai-osaka-kyoto-kobe").text();
+    assert!(guide_en.contains(r#"<span lang="ja">日本生活ハンドブック</span>"#));
+    let mi_en = srv.get("/tools/movein-cost").text();
+    assert!(mi_en.contains(r#"<span lang="ja">敷金</span>"#));
+
+    let guide_zh = srv
+        .get("/guides/moving-living-kansai-osaka-kyoto-kobe?lang=zh-Hans")
+        .text();
+    assert!(guide_zh.contains("年") && guide_zh.contains("日"));
+    assert!(guide_zh.contains(r#"aria-label="主菜单""#));
+
+    let counter_en = srv.get("/counter/moving-living-kansai-osaka-kyoto-kobe/0").text();
+    assert!(counter_en.contains(r#"<meta name="robots" content="noindex, nofollow" />"#));
+    assert!(counter_en.contains(r#"class="counter-modal-actions" lang="en""#));
+
+    let mut descriptions = std::collections::HashSet::new();
+    for path in [
+        "/",
+        "/guides",
+        "/guides/moving-living-kansai-osaka-kyoto-kobe",
+        "/areas/setagaya-ku",
+        "/packets/applying-for-daycare-hoikuen",
+        "/tools/take-home",
+        "/tools/loan-finder",
+    ] {
+        let html = srv.get(path).text();
+        let marker = r#"<meta name="description" content=""#;
+        let start = html
+            .find(marker)
+            .map(|i| i + marker.len())
+            .unwrap_or_else(|| panic!("Missing meta description on {path}"));
+        let end = html[start..].find('"').unwrap() + start;
+        let desc = &html[start..end];
+        assert!(
+            descriptions.insert(desc.to_string()),
+            "Duplicate meta description on {path}: {desc}"
+        );
+    }
+
+    // P08: Contrast tokens + heading level alignment on compare cards
+    let tokens_css = include_str!("../web/tokens.css");
+    assert!(tokens_css
+        .lines()
+        .any(|l| l.contains("--ink-muted") && l.contains("#615c54")));
+    assert!(tokens_css
+        .lines()
+        .any(|l| l.contains("--accent-vermilion") && l.contains("#b03425")));
+    assert!(tokens_css
+        .lines()
+        .any(|l| l.contains("--text-tab") && l.contains("0.75rem")));
+
+    // P10: GET with ?lang=ja only does not auto-render #result; empty POST required fields show validation error + empty input
+    let take_home_lang_only = srv.get("/tools/take-home?lang=ja").text();
+    assert!(
+        !take_home_lang_only.contains(r#"id="result""#),
+        "GET /tools/take-home?lang=ja must not auto-compute sample results"
+    );
+    let take_home_empty = http_request(
+        &srv.base_url,
+        "POST",
+        "/tools/take-home",
+        &[
+            ("Content-Type", "application/x-www-form-urlencoded"),
+            ("Accept", "text/html"),
+        ],
+        Some(b"annual_gross_yen=&prefecture=tokyo"),
+    )
+    .unwrap();
+    assert_eq!(take_home_empty.status, 200);
+    let th_empty_html = take_home_empty.text();
+    assert!(th_empty_html.contains("Please check your entries"));
+    assert!(!th_empty_html.contains(r#"id="result""#));
+    assert!(th_empty_html.contains(r#"id="th-gross" name="annual_gross_yen" type="text" inputmode="numeric" autocomplete="off" class="input-yen" value="""#));
+
+    // Review parity fixes:
+    // (1) Step-2 empty Scam Check submission yields insufficient_data ("More details needed")
+    let step2_empty = http_request(
+        &srv.base_url,
+        "POST",
+        "/scam-check",
+        &[
+            ("Content-Type", "application/x-www-form-urlencoded"),
+            ("Accept", "text/html"),
+        ],
+        Some(b"situation=big-quote&category=exterior_gaiko"),
+    )
+    .unwrap()
+    .text();
+    assert!(step2_empty.contains("More details needed"));
+    assert!(!step2_empty.contains("No matched patterns"));
+
+    // (2) Malformed/negative numeric input in SSR Scam Check renders inline validation error
+    let step2_bad_num = http_request(
+        &srv.base_url,
+        "POST",
+        "/scam-check",
+        &[
+            ("Content-Type", "application/x-www-form-urlencoded"),
+            ("Accept", "text/html"),
+        ],
+        Some(b"situation=big-quote&category=exterior_gaiko&quoted_total_jpy=-500"),
+    )
+    .unwrap()
+    .text();
+    assert!(
+        step2_bad_num.contains(r#"role="alert""#),
+        "Negative scam quote in SSR form must trigger inline validation alert: {step2_bad_num}"
+    );
+
+    // (3) Furusato preserves saved city cookie on ?lang=ja / ?mode=gensen and preserves cleared inputs on error
+    let furu_ja_cookie = srv
+        .get_with_headers(
+            "/tools/furusato?lang=ja",
+            &[("Cookie", "jp_city=kamakura-shi")],
+        )
+        .text();
+    assert!(furu_ja_cookie.contains(r#"<option value="kanagawa" selected>"#));
+    assert!(!furu_ja_cookie.contains(r#"id="result""#));
+
+    let furu_empty_quick = http_request(
+        &srv.base_url,
+        "POST",
+        "/tools/furusato",
+        &[
+            ("Content-Type", "application/x-www-form-urlencoded"),
+            ("Accept", "text/html"),
+        ],
+        Some(b"mode=quick&annual_salary_yen=&prefecture=tokyo"),
+    )
+    .unwrap()
+    .text();
+    assert!(furu_empty_quick.contains(r#"name="annual_salary_yen" type="text" inputmode="numeric" autocomplete="off" class="input-yen" value="""#));
+    assert!(!furu_empty_quick.contains(r#"value="7,500,000""#));
+
+    let furu_empty_gensen = http_request(
+        &srv.base_url,
+        "POST",
+        "/tools/furusato",
+        &[
+            ("Content-Type", "application/x-www-form-urlencoded"),
+            ("Accept", "text/html"),
+        ],
+        Some(b"mode=gensen&slip_gross_yen=&slip_after_earned_yen=&slip_total_deductions_yen=&slip_mortgage_credit_yen="),
+    )
+    .unwrap()
+    .text();
+    assert!(furu_empty_gensen.contains(r#"id="fn-box2" name="slip_after_earned_yen" type="text" inputmode="numeric" autocomplete="off" class="input-yen" value="""#));
+    assert!(!furu_empty_gensen.contains(r#"value="7,550,000""#));
+
+    // (4) Cleared required fields on pr-points, tax-residency, and moveout-cost reject empty strings cleanly
+    for (path, body, needle) in [
+        (
+            "/tools/pr-points",
+            b"track=technical&education=masters&age=32&work_years=7&annual_income_jpy=".as_slice(),
+            r#"id="pr-income" name="annual_income_jpy" type="text" inputmode="numeric" autocomplete="off" class="input-yen" value="""#,
+        ),
+        (
+            "/tools/tax-residency",
+            b"years_in_japan_last_10_years=&visa_table=table_1".as_slice(),
+            r#"id="tax-years" name="years_in_japan_last_10_years" type="number" min="0" max="10" step="any" value="""#,
+        ),
+        (
+            "/tools/moveout-cost",
+            b"years_lived=&claimed_flooring_jpy=50000".as_slice(),
+            r#"id="mo-years" name="years_lived" type="number" min="0" max="40" step="any" value="""#,
+        ),
+    ] {
+        let html = http_request(
+            &srv.base_url,
+            "POST",
+            path,
+            &[
+                ("Content-Type", "application/x-www-form-urlencoded"),
+                ("Accept", "text/html"),
+            ],
+            Some(body),
+        )
+        .unwrap()
+        .text();
+        assert!(html.contains("Please check your entries"), "{path} missing error banner");
+        assert!(!html.contains(r#"id="result""#), "{path} must not auto-compute when required input cleared");
+        assert!(html.contains(needle), "{path} must preserve empty field: {needle}");
+    }
+
+    // (5) Percent-encoded lang key stripped on preference redirect
+    let enc_lang_redir =
+        srv.get("/set-lang?lang=ja&next=%2Fguides%3Fq%3Dvisa%26%256cang%3Den");
+    assert_eq!(enc_lang_redir.status, 302);
+    assert_eq!(enc_lang_redir.header("location"), Some("/guides?q=visa"));
+}

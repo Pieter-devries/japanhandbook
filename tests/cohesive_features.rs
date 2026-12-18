@@ -839,10 +839,10 @@ fn cohesive_review_regression_guards() {
     assert!(td_cells[1].contains("Weekdays only"));
 
     let hall_start = cmp_chiba_html
-        .find("City hall &amp; weekend/evening hours</h3>")
+        .find("City hall &amp; weekend/evening hours</h2>")
         .expect("Mobile city hall card");
     let hall_end = cmp_chiba_html[hall_start..]
-        .find("English consultation desk</h3>")
+        .find("English consultation desk</h2>")
         .map(|off| hall_start + off)
         .expect("Next card after mobile city hall card");
     let hall_section = &cmp_chiba_html[hall_start..hall_end];
@@ -2306,7 +2306,11 @@ fn seo_sitemap_robots_markdown_negotiation_and_cheap_agent_fact_api() {
     let sitemap = srv.get("/sitemap.xml");
     assert_eq!(sitemap.status, 200);
     let xml = sitemap.text();
-    assert!(xml.contains("<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">"));
+    assert!(xml.contains(
+        r#"<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">"#
+    ));
+    assert!(xml.contains(r#"<xhtml:link rel="alternate" hreflang="ja""#));
+    assert!(xml.contains(r#"<xhtml:link rel="alternate" hreflang="zh-Hans""#));
     assert!(xml.contains("/guides/moving-living-kansai-osaka-kyoto-kobe"));
     assert!(xml.contains("/areas/osaka-shi"));
     assert!(xml.contains("/areas/kyoto-shi"));

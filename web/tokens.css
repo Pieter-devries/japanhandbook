@@ -24,7 +24,7 @@
   /* ---- Ink -------------------------------------------------------------- */
   --ink-primary: #1c1b18;       /* sumi ink */
   --ink-secondary: #4a463f;
-  --ink-muted: #6c675e;         /* AA on paper & white */
+  --ink-muted: #615c54;         /* >=4.5:1 AA even on --bg-paper-deep */
   --ink-inverse: #ffffff;
 
   /* ---- Brand: Japanese indigo (ai-iro) ---------------------------------- */
@@ -36,10 +36,10 @@
   --focus-outline: #1f3a5f;
 
   /* ---- Semantic: traps & critical (restrained vermilion) ---------------- */
-  --accent-vermilion: #b93829;
-  --accent-vermilion-hover: #9c2e21;
+  --accent-vermilion: #b03425;  /* >=4.5:1 AA even on --bg-paper-deep */
+  --accent-vermilion-hover: #962b1f;
   --accent-vermilion-soft: #fbf1ee;
-  --accent-vermilion-line: rgba(185, 56, 41, 0.24);
+  --accent-vermilion-line: rgba(176, 52, 37, 0.24);
 
   /* ---- Semantic: safe / verified (sage) --------------------------------- */
   --accent-sage: #22543d;
@@ -61,7 +61,7 @@
   --font-mono: ui-monospace, "SFMono-Regular", "JetBrains Mono", Menlo, Consolas, monospace;
 
   /* Type scale (mobile base; headings grow fluidly to desktop) */
-  --text-tab: 0.6875rem;  /* 11px — 5-tab mobile bottom nav labels */
+  --text-tab: 0.75rem;    /* 12px — 5-tab mobile bottom nav labels */
   --text-2xs: 0.75rem;    /* 12px — pills, eyebrow, metadata */
   --text-xs: 0.8125rem;   /* 13px — meta */
   --text-sm: 0.9375rem;   /* 15px — UI text */

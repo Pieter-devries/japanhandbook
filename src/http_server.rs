@@ -3041,7 +3041,8 @@ fn safe_relative_next(raw: Option<&str>) -> String {
     let Some(candidate) = raw else {
         return "/".to_string();
     };
-    if !candidate.starts_with('/')
+    if candidate.len() > 512
+        || !candidate.starts_with('/')
         || candidate.starts_with("//")
         || candidate.contains('\\')
         || !candidate.chars().all(|c| c.is_ascii_graphic())
@@ -3049,6 +3050,31 @@ fn safe_relative_next(raw: Option<&str>) -> String {
         return "/".to_string();
     }
     candidate.to_string()
+}
+
+fn sanitize_pref_redirect_next(raw: Option<&str>) -> String {
+    let next = safe_relative_next(raw);
+    let Some((path, qs)) = next.split_once('?') else {
+        return next;
+    };
+    let mut out = path.to_string();
+    let mut first = true;
+    for part in qs.split('&') {
+        let raw_key = part.split('=').next().unwrap_or("");
+        if raw_key.is_empty() {
+            continue;
+        }
+        let key_decoded = percent_decode(raw_key, true)
+            .map(|k| k.to_ascii_lowercase())
+            .unwrap_or_else(|_| raw_key.to_ascii_lowercase());
+        if matches!(key_decoded.as_str(), "lang" | "city") {
+            continue;
+        }
+        out.push(if first { '?' } else { '&' });
+        out.push_str(part);
+        first = false;
+    }
+    out
 }
 
 fn safe_auth_next(raw: Option<&str>) -> String {
@@ -4050,11 +4076,17 @@ fn handle_connection(mut stream: TcpStream, state: &AppState) {
                     }
                     body_val = Some(match route.kind {
                         RouteKind::UiScamCheckPost => web_ui::parse_scam_form_to_json(&pairs),
-                        RouteKind::UiToolTakeHomePost
+                        RouteKind::UiToolPrPointsPost
+                        | RouteKind::UiToolTaxResidencyPost
+                        | RouteKind::UiToolMoveoutCostPost
+                        | RouteKind::UiToolLoanFinderPost
+                        | RouteKind::UiToolTakeHomePost
                         | RouteKind::UiToolFurusatoPost
                         | RouteKind::UiToolMoveinCostPost
-                        | RouteKind::UiToolFormHelperPost
-                        | RouteKind::UiAccountApiKeyCreate => {
+                        | RouteKind::UiToolFormHelperPost => {
+                            web_ui::parse_calculator_form_to_json(&pairs)
+                        }
+                        RouteKind::UiAccountApiKeyCreate => {
                             web_ui::parse_multi_form_to_json(&pairs)
                         }
                         _ => web_ui::parse_request_form_to_json(&pairs),
@@ -4091,12 +4123,41 @@ fn handle_connection(mut stream: TcpStream, state: &AppState) {
                     format!("/{}", segs.join("/"))
                 }
             };
-            let safe_path = if matches!(method.as_str(), "GET" | "HEAD" | "POST")
-                && !norm_path.starts_with("/set-")
-            {
-                safe_relative_next(Some(&norm_path))
-            } else {
+            let is_private_ui_path = matches!(
+                norm_path.as_str(),
+                "/login"
+                    | "/register"
+                    | "/forgot-password"
+                    | "/reset-password"
+                    | "/logout"
+                    | "/account"
+                    | "/vault"
+                    | "/review"
+            );
+            let safe_path = if norm_path.starts_with("/set-") {
                 "/".to_string()
+            } else if matches!(method.as_str(), "GET" | "HEAD") && !is_private_ui_path {
+                let mut full = norm_path.clone();
+                let mut first_q = true;
+                for (k, v) in &query_pairs {
+                    if matches!(k.as_str(), "lang" | "city") {
+                        continue;
+                    }
+                    let sep = if first_q { '?' } else { '&' };
+                    let part = format!(
+                        "{sep}{}={}",
+                        web_ui::url_enc(k),
+                        web_ui::url_enc(v)
+                    );
+                    if full.len() + part.len() > 512 {
+                        break;
+                    }
+                    full.push_str(&part);
+                    first_q = false;
+                }
+                safe_relative_next(Some(&full))
+            } else {
+                safe_relative_next(Some(&norm_path))
             };
             let dispatch_res = crate::i18n::with_reader_lang(reader_lang, || {
                 crate::areas::with_reader_city(reader_city, || {
@@ -4629,7 +4690,7 @@ fn dispatch(
         }
         RouteKind::UiSetCity => {
             verify_same_origin_browser_request(headers)?;
-            let next = safe_relative_next(query_get(query, "next"));
+            let next = sanitize_pref_redirect_next(query_get(query, "next"));
             let city_slug = query_get(query, "city")
                 .map(str::trim)
                 .filter(|c| !c.is_empty() && !c.eq_ignore_ascii_case("clear"))
@@ -4648,7 +4709,7 @@ fn dispatch(
         }
         RouteKind::UiSetLang => {
             verify_same_origin_browser_request(headers)?;
-            let next = safe_relative_next(query_get(query, "next"));
+            let next = sanitize_pref_redirect_next(query_get(query, "next"));
             let lang_opt = query_get(query, "lang")
                 .map(str::trim)
                 .filter(|l| !l.is_empty() && !l.eq_ignore_ascii_case("clear"))
@@ -4714,10 +4775,28 @@ fn dispatch(
             })
         }
         RouteKind::UiToolTakeHomeGet => {
-            let prefill = (!query.is_empty()).then(|| web_ui::parse_multi_form_to_json(query));
-            run_ssr_calculator(prefill.as_ref(), salary_tax::calculate_take_home, |p, r, e| {
-                web_ui_extras::render_take_home_page(p, r, e, viewer_ref)
-            })
+            let has_calc_params = query.iter().any(|(k, _)| {
+                !matches!(
+                    k.as_str(),
+                    "lang"
+                        | "city"
+                        | "utm_source"
+                        | "utm_medium"
+                        | "utm_campaign"
+                        | "gclid"
+                        | "fbclid"
+                )
+            });
+            if has_calc_params {
+                let prefill = web_ui::parse_calculator_form_to_json(query);
+                run_ssr_calculator(Some(&prefill), salary_tax::calculate_take_home, |p, r, e| {
+                    web_ui_extras::render_take_home_page(p, r, e, viewer_ref)
+                })
+            } else {
+                Ok(html_ok(web_ui_extras::render_take_home_page(
+                    None, None, None, viewer_ref,
+                )?))
+            }
         }
         RouteKind::UiToolTakeHomePost => {
             run_ssr_calculator(Some(body_or_empty), salary_tax::calculate_take_home, |p, r, e| {
@@ -4725,7 +4804,6 @@ fn dispatch(
             })
         }
         RouteKind::UiToolFurusatoGet => {
-            let prefill = (!query.is_empty()).then(|| web_ui::parse_multi_form_to_json(query));
             let has_calc_params = query.iter().any(|(k, v)| {
                 if k == "mode" {
                     let m = v.trim().to_ascii_lowercase();
@@ -4748,14 +4826,19 @@ fn dispatch(
                 }
             });
             if has_calc_params {
+                let prefill = web_ui::parse_calculator_form_to_json(query);
                 run_ssr_calculator(
-                    prefill.as_ref(),
+                    Some(&prefill),
                     furusato::calculate_furusato_limit,
                     |p, r, e| web_ui_extras::render_furusato_page(p, r, e, viewer_ref),
                 )
             } else {
+                let mode_prefill = query
+                    .iter()
+                    .any(|(k, _)| k == "mode")
+                    .then(|| web_ui::parse_calculator_form_to_json(query));
                 Ok(html_ok(web_ui_extras::render_furusato_page(
-                    prefill.as_ref(),
+                    mode_prefill.as_ref(),
                     None,
                     None,
                     viewer_ref,
@@ -4770,10 +4853,28 @@ fn dispatch(
             )
         }
         RouteKind::UiToolMoveinCostGet => {
-            let prefill = (!query.is_empty()).then(|| web_ui::parse_multi_form_to_json(query));
-            run_ssr_calculator(prefill.as_ref(), movein_cost::estimate_movein_cost, |p, r, e| {
-                web_ui_extras::render_movein_cost_page(p, r, e, viewer_ref)
-            })
+            let has_calc_params = query.iter().any(|(k, _)| {
+                !matches!(
+                    k.as_str(),
+                    "lang"
+                        | "city"
+                        | "utm_source"
+                        | "utm_medium"
+                        | "utm_campaign"
+                        | "gclid"
+                        | "fbclid"
+                )
+            });
+            if has_calc_params {
+                let prefill = web_ui::parse_calculator_form_to_json(query);
+                run_ssr_calculator(Some(&prefill), movein_cost::estimate_movein_cost, |p, r, e| {
+                    web_ui_extras::render_movein_cost_page(p, r, e, viewer_ref)
+                })
+            } else {
+                Ok(html_ok(web_ui_extras::render_movein_cost_page(
+                    None, None, None, viewer_ref,
+                )?))
+            }
         }
         RouteKind::UiToolMoveinCostPost => run_ssr_calculator(
             Some(body_or_empty),
@@ -4839,7 +4940,7 @@ fn dispatch(
             let params = if matches!(kind, RouteKind::UiToolFormHelperPost) {
                 body_or_empty.clone()
             } else {
-                web_ui::parse_multi_form_to_json(query)
+                web_ui::parse_calculator_form_to_json(query)
             };
             match form_helper::query_form_helper(&params) {
                 Ok(payload) => Ok(html_ok(web_ui_extras::render_form_helper_page(

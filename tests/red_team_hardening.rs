@@ -1183,6 +1183,19 @@ fn commit4_calculators_wareki_scam_checklist_tax_and_calendar() {
         loan_j["amortization_comparison"]["quoted_monthly_jpy"],
         100_000
     );
+    let loan_max = srv.json(
+        "POST",
+        "/api/v1/tools/loan-finder",
+        &[],
+        Some(&json!({
+            "purpose": "house_buy",
+            "visa_status": "pr",
+            "loan_amount_jpy": 10_000_000_000_u64,
+            "term_years": 35,
+            "quoted_apr_pct": 10.0
+        })),
+    );
+    assert_eq!(loan_max.status, 200, "{}", loan_max.text());
     let loan_huge = srv.json(
         "POST",
         "/api/v1/tools/loan-finder",
@@ -1195,7 +1208,20 @@ fn commit4_calculators_wareki_scam_checklist_tax_and_calendar() {
             "quoted_apr_pct": 10.0
         })),
     );
-    assert_eq!(loan_huge.status, 200, "{}", loan_huge.text());
+    assert_eq!(loan_huge.status, 400, "{}", loan_huge.text());
+    let loan_u64_max = srv.json(
+        "POST",
+        "/api/v1/tools/loan-finder",
+        &[],
+        Some(&json!({
+            "purpose": "house_buy",
+            "visa_status": "pr",
+            "loan_amount_jpy": u64::MAX,
+            "term_years": 35,
+            "quoted_apr_pct": 10.0
+        })),
+    );
+    assert_eq!(loan_u64_max.status, 400, "{}", loan_u64_max.text());
 
     // 2. PR points: explicit years_in_japan=0 blocks 1y/3y fast-track eligibility; management salary floor warns
     let pr0 = srv.json(
