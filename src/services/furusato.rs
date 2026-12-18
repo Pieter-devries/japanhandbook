@@ -142,11 +142,22 @@ fn parse_inputs(body: &Value, rules: &crate::rules::CalculatorRules) -> ApiResul
     let has_gross = is_present_non_empty(body, "annual_gross_yen");
     let has_bonus = is_present_non_empty(body, "bonus_annual_yen");
 
+    if mode == FurusatoMode::Quick
+        && !has_salary
+        && !has_gross
+        && (crate::services::salary_tax::is_explicitly_empty(body, "annual_salary_yen")
+            || crate::services::salary_tax::is_explicitly_empty(body, "annual_gross_yen"))
+    {
+        return Err(ApiError::bad_request(
+            "Annual base salary is required — enter an amount above ¥0 (e.g. 7,500,000).",
+        ));
+    }
+
     let (annual_salary_yen, bonus_annual_yen) = if has_salary {
         let sal = parse_validated_u64(body, "annual_salary_yen", 5_000_000, 1, MAX_YEN)?;
         let bon = parse_validated_u64(body, "bonus_annual_yen", 0, 0, MAX_YEN)?;
         let total = sal.checked_add(bon).ok_or_else(|| {
-            ApiError::bad_request("annual_salary_yen + bonus_annual_yen exceeds limit.")
+            ApiError::bad_request("Annual base salary plus annual bonus exceeds the allowed limit.")
         })?;
         if total > MAX_YEN {
             return Err(ApiError::bad_request(
@@ -162,7 +173,7 @@ fn parse_inputs(body: &Value, rules: &crate::rules::CalculatorRules) -> ApiResul
         let bon = parse_validated_u64(body, "bonus_annual_yen", 0, 0, MAX_YEN)?;
         if bon == 0 {
             return Err(ApiError::bad_request(
-                "Enter an annual salary (annual_salary_yen) above ¥0.",
+                "Enter an annual base salary above ¥0.",
             ));
         }
         (0, bon)

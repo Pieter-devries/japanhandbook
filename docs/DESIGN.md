@@ -211,3 +211,18 @@ Provides full request/tunnel observability and automated alerting at zero additi
 3. **Zero-Knowledge Vault & My Number Guard Precision**:
    - `client::vault_crypto` validates canonical `AES-256-GCM`, `PBKDF2-SHA256`, `iterations`, expected `aad`, and constant-time `blob_sha256`, zeroizes plaintext `DecryptedDocument` buffers on `Drop`, and the `japanhandbook` CLI enforces `https://` for non-loopback servers alongside `--api-key-stdin`, `--passphrase-stdin`, and `stty -echo` prompts.
    - `my_number_guard` closes encoded/dotted/split-fragment/URL-path smuggling vectors while excluding valid Corporate Numbers, international JP phone numbers, software versions, calculator currency pairs, vault Base64 payloads, and SSR prose (`assert_form_pairs_with_prose_fields`).
+
+---
+
+## Issue #22 — Calculator Validation, Accessibility, Localized Dates/ARIA & SEO Hygiene
+
+### Design Decisions
+1. **Calculator Accuracy, Bounds & Empty-Input Handling (`C01..C04`, `P10`)**:
+   - `services::tools` and `services::scam_check` enforce finite bounds across PR points, tax residency (`years_in_japan_last_10_years` / `years_on_table2_visa_last_10_years`), move-out (`months_lived` / `years_lived`), loan finder (`loan_amount_jpy <= 10B`, `term_years 1..=40`, `quoted_apr_pct 0..=50`, `down_payment_pct 0..=100`), and scam amounts; `web_ui::render_loan_finder_page` reads unsigned Yen metrics via `Value::as_u64` alongside aligned HTML input caps.
+   - `estimate_moveout_cost` & `render_moveout_cost_page` expose `flooring_damage_cause` (`normal_wear` vs `tenant_fault`, holding billed charges as a ceiling until an itemized per-m² invoice is provided), `check_tax_residency` tailors Overseas Asset Report and Exit Tax explanations for non-residents and non-triggered profiles, and empty `analyze_scam_risk` requests emit `"insufficient_data"` mapped to neutral copy (`"More details needed"`, `verdict-elevated`).
+   - `parse_calculator_form_to_json` and `form_val_preserving_empty` preserve explicitly cleared required inputs (rejecting empty salary, rent, Gensen slip inputs, age, work years, years in Japan, or years lived instead of computing sample defaults), while GET calculator routes skip auto-compute when only `lang`/`city`/UTM query parameters (or bare Furusato `mode` tab switches) are supplied.
+2. **Preference Redirects, Localized Dates/ARIA, Contrast & SEO (`P02..P05`, `P08`, `P09`)**:
+   - Public GET/HEAD `safe_path` preserves non-`lang`/non-`city` query parameters up to `512` bytes while keeping private UI routes on `norm_path` for `noindex, nofollow` and stripping stale `lang`/`city` parameters in `sanitize_pref_redirect_next`.
+   - `web_ui::localized_human_date` formats display dates in `en`, `ja`, and `zh-Hans` while keeping ISO dates on `<time datetime="...">`; `UiStrings` adds 25 localized `aria_*` labels; inline Japanese labels carry `lang="ja"`; `/counter/*` adds `<meta name="robots" content="noindex, nofollow" />` and language attributes on non-Japanese chrome.
+   - `web/tokens.css` raises `--ink-muted` (`#615c54`), `--accent-vermilion` (`#b03425`), and `--text-tab` (`0.75rem`), and `web/handbook.css` + `web_ui_extras.rs` switch `.compare-card` headings to `<h2>`.
+   - `layout_with_desc` emits per-page unique `<meta name="description">` and localized `og:image:alt`; `render_sitemap_xml` emits `xmlns:xhtml` `<xhtml:link rel="alternate" hreflang="...">` entries; `scripts/check_css_hygiene.py` reports candidate unused CSS selectors as non-blocking warnings (plus `--fail-on-unused` for CI/manual checks).

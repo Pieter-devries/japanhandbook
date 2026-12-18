@@ -194,6 +194,90 @@ fn parse_validated_opt_u64(body: &Value, key: &str, label: &str) -> ApiResult<Op
     }
 }
 
+fn reject_explicit_empty(body: &Value, key: &str, label: &str) -> ApiResult<()> {
+    if matches!(body.get(key), Some(Value::String(s)) if s.trim().is_empty()) {
+        return Err(ApiError::bad_request(format!("{label} is required.")));
+    }
+    Ok(())
+}
+
+fn parse_validated_opt_u64_range(
+    body: &Value,
+    key: &str,
+    label: &str,
+    min_val: u64,
+    max_val: u64,
+) -> ApiResult<Option<u64>> {
+    match body.get(key) {
+        None | Some(Value::Null) => Ok(None),
+        Some(Value::String(s)) if s.trim().is_empty() => Ok(None),
+        Some(_) => {
+            let val = parse_u64(body, key).ok_or_else(|| {
+                ApiError::bad_request(format!(
+                    "{label} must be a valid number between {} and {}.",
+                    format_yen(min_val),
+                    format_yen(max_val)
+                ))
+            })?;
+            if val < min_val || val > max_val {
+                return Err(ApiError::bad_request(format!(
+                    "{label} must be between {} and {}.",
+                    format_yen(min_val),
+                    format_yen(max_val)
+                )));
+            }
+            Ok(Some(val))
+        }
+    }
+}
+
+fn parse_validated_opt_u32_range(
+    body: &Value,
+    key: &str,
+    label: &str,
+    min_val: u32,
+    max_val: u32,
+) -> ApiResult<Option<u32>> {
+    let Some(raw) = parse_validated_opt_u64_range(
+        body,
+        key,
+        label,
+        u64::from(min_val),
+        u64::from(max_val),
+    )? else {
+        return Ok(None);
+    };
+    u32::try_from(raw)
+        .map(Some)
+        .map_err(|_| ApiError::bad_request(format!("{label} must be between {min_val} and {max_val}.")))
+}
+
+fn parse_validated_opt_f64_range(
+    body: &Value,
+    key: &str,
+    label: &str,
+    min_val: f64,
+    max_val: f64,
+) -> ApiResult<Option<f64>> {
+    match body.get(key) {
+        None | Some(Value::Null) => Ok(None),
+        Some(Value::String(s)) if s.trim().is_empty() => Ok(None),
+        Some(_) => {
+            let val = parse_f64(body, key).ok_or_else(|| {
+                ApiError::bad_request(format!(
+                    "{label} must be a valid number between {min_val} and {max_val}."
+                ))
+            })?;
+            if !val.is_finite() || val < min_val || val > max_val {
+                return Err(ApiError::bad_request(format!(
+                    "{label} must be between {min_val} and {max_val}."
+                )));
+            }
+            Ok(Some(val))
+        }
+    }
+}
+
 pub(crate) fn parse_f64(body: &Value, key: &str) -> Option<f64> {
     match body.get(key) {
         Some(Value::Number(n)) => n
@@ -253,44 +337,93 @@ pub fn calculate_pr_points(body: &Value) -> ApiResult<Value> {
         .unwrap_or("bachelors")
         .to_ascii_lowercase();
     let dual_degree_bonus = parse_bool(body, "dual_degree_bonus", false);
-    let work_years = parse_u32(body, "work_years").unwrap_or(0).min(60);
-    let age = parse_u32(body, "age").unwrap_or(32).clamp(18, 90);
+    reject_explicit_empty(body, "work_years", "Work experience (years)")?;
+    reject_explicit_empty(body, "age", "Age")?;
+    if body
+        .get("annual_income_man")
+        .is_none_or(|v| v.is_null() || v.as_str().is_some_and(|s| s.trim().is_empty()))
+    {
+        reject_explicit_empty(body, "annual_income_jpy", "Annual gross income")?;
+    }
 
-    let annual_income_jpy =
-        match parse_validated_opt_u64(body, "annual_income_jpy", "Annual gross income")? {
-            Some(v) => v,
-            None => parse_validated_opt_u64(
-                body,
-                "annual_income_man",
-                "Annual gross income (man-yen)",
-            )?
-            .map(|m| m.saturating_mul(10_000))
-            .unwrap_or(0),
-        };
+    let work_years =
+        parse_validated_opt_u32_range(body, "work_years", "Work experience (years)", 0, 60)?
+            .unwrap_or(0);
+    let age = parse_validated_opt_u32_range(body, "age", "Age", 18, 90)?.unwrap_or(32);
+
+    let annual_income_jpy = match parse_validated_opt_u64_range(
+        body,
+        "annual_income_jpy",
+        "Annual gross income",
+        0,
+        10_000_000_000,
+    )? {
+        Some(v) => v,
+        None => parse_validated_opt_u64_range(
+            body,
+            "annual_income_man",
+            "Annual gross income (man-yen)",
+            0,
+            1_000_000,
+        )?
+        .map(|m| m.saturating_mul(10_000))
+        .unwrap_or(0),
+    };
 
     let jlpt_level = parse_str(body, "jlpt_level")
         .unwrap_or("none")
         .to_ascii_uppercase();
     let graduated_japan_university = parse_bool(body, "graduated_japan_university", false);
     let top_world_university = parse_bool(body, "top_world_university", false);
-    let national_licenses_count = parse_u32(body, "national_licenses_count")
-        .unwrap_or_else(|| u32::from(parse_bool(body, "japanese_national_license", false)))
-        .min(5);
+    let national_licenses_count = parse_validated_opt_u32_range(
+        body,
+        "national_licenses_count",
+        "Japanese national licenses",
+        0,
+        10,
+    )?
+    .unwrap_or_else(|| u32::from(parse_bool(body, "japanese_national_license", false)))
+    .min(5);
     let research_achievements = parse_bool(body, "research_achievements", false);
     let innovation_or_sme_bonus = parse_bool(body, "innovation_or_sme_bonus", false);
 
-    let years_in_japan_opt = parse_f64(body, "years_in_japan").map(|y| y.min(80.0));
+    let years_in_japan_opt =
+        parse_validated_opt_f64_range(body, "years_in_japan", "Years lived in Japan", 0.0, 80.0)?;
     let years_in_japan = years_in_japan_opt.unwrap_or(0.0);
-    let years_on_work_visa = parse_f64(body, "years_on_work_visa")
-        .unwrap_or(years_in_japan)
-        .min(years_in_japan_opt.unwrap_or(80.0));
-    let hsp_points_held_years = parse_f64(body, "hsp_points_held_years")
-        .unwrap_or(0.0)
-        .min(years_in_japan_opt.map_or(20.0, |y| y.min(20.0)));
-    let current_visa_length_years = parse_u32(body, "current_visa_length_years").unwrap_or(3);
-    let married_to_japanese_or_pr_years = parse_f64(body, "married_to_japanese_or_pr_years")
-        .unwrap_or(0.0)
-        .min(80.0);
+    let years_on_work_visa = parse_validated_opt_f64_range(
+        body,
+        "years_on_work_visa",
+        "Years on work visa",
+        0.0,
+        80.0,
+    )?
+    .unwrap_or(years_in_japan)
+    .min(years_in_japan_opt.unwrap_or(80.0));
+    let hsp_points_held_years = parse_validated_opt_f64_range(
+        body,
+        "hsp_points_held_years",
+        "Years holding HSP points",
+        0.0,
+        80.0,
+    )?
+    .unwrap_or(0.0)
+    .min(years_in_japan_opt.map_or(20.0, |y| y.min(20.0)));
+    let current_visa_length_years = parse_validated_opt_u32_range(
+        body,
+        "current_visa_length_years",
+        "Current visa duration (years)",
+        1,
+        10,
+    )?
+    .unwrap_or(3);
+    let married_to_japanese_or_pr_years = parse_validated_opt_f64_range(
+        body,
+        "married_to_japanese_or_pr_years",
+        "Years married to a Japanese national or PR",
+        0.0,
+        80.0,
+    )?
+    .unwrap_or(0.0);
 
     let mut breakdown: Vec<Value> = Vec::new();
     let mut warnings: Vec<String> = Vec::new();
@@ -669,12 +802,34 @@ pub fn calculate_pr_points(body: &Value) -> ApiResult<Value> {
 pub fn check_tax_residency(body: &Value) -> ApiResult<Value> {
     let currently_living_in_japan = parse_bool(body, "currently_living_in_japan", true);
     let is_japanese_national = parse_bool(body, "is_japanese_national", false);
-    let months_in_japan = parse_u32(body, "months_in_japan_last_10_years")
-        .or_else(|| {
-            parse_f64(body, "years_in_japan_last_10_years").map(|y| (y * 12.0).round() as u32)
-        })
-        .unwrap_or(0)
-        .min(120);
+    if body
+        .get("months_in_japan_last_10_years")
+        .is_none_or(|v| v.is_null() || v.as_str().is_some_and(|s| s.trim().is_empty()))
+    {
+        reject_explicit_empty(
+            body,
+            "years_in_japan_last_10_years",
+            "Years in Japan in the last 10 years",
+        )?;
+    }
+    let months_in_japan = match parse_validated_opt_u32_range(
+        body,
+        "months_in_japan_last_10_years",
+        "Months in Japan in the last 10 years",
+        0,
+        120,
+    )? {
+        Some(m) => m,
+        None => parse_validated_opt_f64_range(
+            body,
+            "years_in_japan_last_10_years",
+            "Years in Japan in the last 10 years",
+            0.0,
+            10.0,
+        )?
+        .map(|y| (y * 12.0).round() as u32)
+        .unwrap_or(0),
+    };
 
     let has_foreign_source_income = parse_bool(body, "has_foreign_source_income", false);
     let remits_to_japan = parse_bool(body, "remits_to_japan", false);
@@ -740,15 +895,21 @@ pub fn check_tax_residency(body: &Value) -> ApiResult<Value> {
         _ => "table_1",
     };
 
-    let years_on_table2 = parse_f64(body, "years_on_table2_visa_last_10_years")
-        .unwrap_or_else(|| {
-            if visa_table == "table_2" || is_japanese_national {
-                (months_in_japan as f64) / 12.0
-            } else {
-                0.0
-            }
-        })
-        .min(10.0);
+    let years_on_table2 = parse_validated_opt_f64_range(
+        body,
+        "years_on_table2_visa_last_10_years",
+        "Years on a Table 2 visa in the last 10 years",
+        0.0,
+        10.0,
+    )?
+    .unwrap_or_else(|| {
+        if visa_table == "table_2" || is_japanese_national {
+            (months_in_japan as f64) / 12.0
+        } else {
+            0.0
+        }
+    })
+    .min(10.0);
 
     let tr = &crate::rules::calculator_rules_api()?.tax_residency;
 
@@ -789,6 +950,15 @@ pub fn check_tax_residency(body: &Value) -> ApiResult<Value> {
             )
         } else {
             "Not required: Non-Permanent Tax Residents are exempt, and your overseas assets are ¥50,000,000 or less.".to_string()
+        }
+    } else if residency_status == "non_resident" {
+        if overseas_assets_jpy > oar_threshold {
+            format!(
+                "Not required while you are a Non-Resident (not domiciled in Japan on Dec 31), even with ¥{} in overseas assets. Filing applies once you are a Permanent Tax Resident (> 5 years in Japan within 10 years).",
+                format_yen(overseas_assets_jpy)
+            )
+        } else {
+            "Not required: Non-Residents are out of scope, and your overseas assets are ¥50,000,000 or less.".to_string()
         }
     } else if oar_required {
         format!(
@@ -833,6 +1003,15 @@ pub fn check_tax_residency(body: &Value) -> ApiResult<Value> {
             format_yen(exit_tax_securities_jpy),
             years_on_table2
         )
+    } else if !currently_living_in_japan {
+        if exit_tax_securities_jpy >= exit_tax_threshold {
+            format!(
+                "NOT APPLICABLE WHILE NON-RESIDENT: You indicated you are not currently living in Japan, even though you entered ¥{} (≥ ¥100,000,000) in securities. Exit Tax is assessed at the moment a covered resident departs Japan after > 5 years on a Table 2 visa (or as a Japanese national) within the prior 10 years.",
+                format_yen(exit_tax_securities_jpy)
+            )
+        } else {
+            "Not applicable while living outside Japan, and your covered securities are under the ¥100,000,000 threshold.".to_string()
+        }
     } else if exit_tax_securities_jpy >= exit_tax_threshold && visa_table == "table_1" && !is_japanese_national {
         "EXEMPT ON TABLE 1 VISA: Even with ≥ ¥100,000,000 in securities, years lived on Table 1 visas (Work, HSP, Student, Dependent) do NOT count toward the 5-year Exit Tax clock. However, switching to PR or a Spouse visa starts the 5-year Table 2 clock.".to_string()
     } else {
@@ -982,10 +1161,31 @@ pub fn check_tax_residency(body: &Value) -> ApiResult<Value> {
 // -----------------------------------------------------------------------------
 
 pub fn estimate_moveout_cost(body: &Value) -> ApiResult<Value> {
-    let months_lived = parse_u32(body, "months_lived")
-        .or_else(|| parse_f64(body, "years_lived").map(|y| (y * 12.0).round() as u32))
-        .unwrap_or(24)
-        .min(600);
+    if body
+        .get("months_lived")
+        .is_none_or(|v| v.is_null() || v.as_str().is_some_and(|s| s.trim().is_empty()))
+    {
+        reject_explicit_empty(body, "years_lived", "Years lived in apartment")?;
+    }
+    let months_lived = match parse_validated_opt_u32_range(
+        body,
+        "months_lived",
+        "Months lived in apartment",
+        0,
+        960,
+    )? {
+        Some(m) => m,
+        None => parse_validated_opt_f64_range(
+            body,
+            "years_lived",
+            "Years lived in apartment",
+            0.0,
+            80.0,
+        )?
+        .map(|y| (y * 12.0).round() as u32)
+        .unwrap_or(24),
+    }
+    .min(600);
 
     let deposit_paid_jpy =
         parse_validated_opt_u64(body, "deposit_paid_jpy", "Security deposit")?.unwrap_or(0);
@@ -1068,13 +1268,16 @@ pub fn estimate_moveout_cost(body: &Value) -> ApiResult<Value> {
     // 2. Flooring (フローリング)
     if claimed_flooring_jpy > 0 {
         let (fair, rule) = if flooring_cause == "tenant_fault" {
-            // MLIT guideline: tenant pays only for repairing damaged boards/m², not whole-room replacement;
-            // we conservatively estimate 50% if billed for full-room replacement, advising itemized m² check.
+            // MLIT guideline: tenant pays only for repairing damaged boards/m², not whole-room replacement.
+            // Because we do not collect the damaged m² vs room size here, keep 100% of the billed charge
+            // as a worst-case ceiling unless the landlord supplies an itemized per-m² repair breakdown.
             let est = claimed_flooring_jpy;
             (
                 est,
-                "For deep scratches or water damage caused by tenant negligence, MLIT states the tenant owes only repair of the damaged m²/boards — ask for proof they are not charging for whole-room replacement."
-                    .to_string(),
+                format!(
+                    "For deep scratches or water damage caused by tenant negligence, MLIT states the tenant owes only repair of the damaged m²/boards — we hold the billed ¥{} as a worst-case ceiling until you obtain an itemized m² repair invoice proving they are not billing for whole-room replacement.",
+                    format_yen(claimed_flooring_jpy)
+                ),
             )
         } else {
             (
@@ -1461,10 +1664,22 @@ pub fn find_loans(body: &Value) -> ApiResult<Value> {
         ));
     }
 
-    let loan_amount_jpy = match parse_validated_opt_u64(body, "loan_amount_jpy", "Loan amount")? {
+    let loan_amount_jpy = match parse_validated_opt_u64_range(
+        body,
+        "loan_amount_jpy",
+        "Loan amount",
+        0,
+        10_000_000_000,
+    )? {
         Some(v) => Some(v),
-        None => parse_validated_opt_u64(body, "loan_amount_man", "Loan amount (man-yen)")?
-            .map(|m| m.saturating_mul(10_000)),
+        None => parse_validated_opt_u64_range(
+            body,
+            "loan_amount_man",
+            "Loan amount (man-yen)",
+            0,
+            1_000_000,
+        )?
+        .map(|m| m.saturating_mul(10_000)),
     };
     let default_term = match purpose.as_str() {
         "house_buy" | "house_build_exterior" => 35u32,
@@ -1474,11 +1689,18 @@ pub fn find_loans(body: &Value) -> ApiResult<Value> {
         "business_startup" => 7u32,
         _ => 10u32,
     };
-    let term_years = parse_u32(body, "term_years")
-        .unwrap_or(default_term)
-        .clamp(1, 40);
-    let quoted_apr_pct = parse_f64(body, "quoted_apr_pct").map(|a| a.min(50.0));
-    let down_payment_pct = parse_f64(body, "down_payment_pct").map(|d| d.min(100.0));
+    let term_years =
+        parse_validated_opt_u32_range(body, "term_years", "Loan term (years)", 1, 40)?
+            .unwrap_or(default_term);
+    let quoted_apr_pct =
+        parse_validated_opt_f64_range(body, "quoted_apr_pct", "Quoted APR (%)", 0.0, 50.0)?;
+    let down_payment_pct = parse_validated_opt_f64_range(
+        body,
+        "down_payment_pct",
+        "Down payment (%)",
+        0.0,
+        100.0,
+    )?;
 
     let ds = try_loans_dataset()?;
     let cat = ds

@@ -273,7 +273,7 @@ fn convert_western_to_wareki(
     }
     if let Some(m) = month_opt {
         if !(1..=12).contains(&m) {
-            return Err(ApiError::bad_request("month must be between 1 and 12."));
+            return Err(ApiError::bad_request("Month must be between 1 and 12."));
         }
         if let Some(d) = day_opt {
             let max_d = days_in_month(western_year, m);
@@ -429,7 +429,7 @@ fn convert_wareki_to_western(
 
     if let Some(m) = month_opt {
         if !(1..=12).contains(&m) {
-            return Err(ApiError::bad_request("month must be between 1 and 12."));
+            return Err(ApiError::bad_request("Month must be between 1 and 12."));
         }
         if let Some(d) = day_opt {
             let max_d = days_in_month(western_year, m);
@@ -588,36 +588,38 @@ pub fn query_form_helper(body: &Value) -> ApiResult<Value> {
         })?),
     };
 
-    let western_year = parse_opt_i32_strict(body, "western_year", "western_year")?;
-    let month_i = parse_opt_i32_strict(body, "month", "month")?;
-    let day_i = parse_opt_i32_strict(body, "day", "day")?;
+    let western_year = parse_opt_i32_strict(body, "western_year", "Western year")?;
+    let month_i = parse_opt_i32_strict(body, "month", "Month")?;
+    let day_i = parse_opt_i32_strict(body, "day", "Day")?;
     let era = parse_opt_str(body, "era");
-    let era_year = parse_opt_i32_strict(body, "era_year", "era_year")?;
+    let era_year = parse_opt_i32_strict(body, "era_year", "Era year")?;
 
     let month_opt = match month_i {
         None => None,
         Some(m) if m >= 0 => Some(m as u32),
-        Some(_) => return Err(ApiError::bad_request("month must be between 1 and 12.")),
+        Some(_) => return Err(ApiError::bad_request("Month must be between 1 and 12.")),
     };
     let day_opt = match day_i {
         None => None,
         Some(d) if d >= 0 => Some(d as u32),
-        Some(_) => return Err(ApiError::bad_request("day must be between 1 and 31.")),
+        Some(_) => return Err(ApiError::bad_request("Day must be between 1 and 31.")),
     };
 
     let conversion = match mode.as_deref() {
         Some("wareki_to_western") => {
             let e = era.ok_or_else(|| {
-                ApiError::bad_request("Provide era (reiwa, heisei, showa, taisho, or meiji).")
+                ApiError::bad_request(
+                    "Please choose a Japanese era (Reiwa, Heisei, Showa, Taisho, or Meiji).",
+                )
             })?;
             let ey = era_year.ok_or_else(|| {
-                ApiError::bad_request("Provide era_year (positive integer or 元年).")
+                ApiError::bad_request("Please enter an era year (positive integer or 元年).")
             })?;
             Some(convert_wareki_to_western(e, ey, month_opt, day_opt)?)
         }
         Some("western_to_wareki") => {
             let wy = western_year.ok_or_else(|| {
-                ApiError::bad_request("Provide western_year between 1868 and 2100.")
+                ApiError::bad_request("Please enter a Western year between 1868 and 2100.")
             })?;
             Some(convert_western_to_wareki(wy, month_opt, day_opt)?)
         }
@@ -629,12 +631,12 @@ pub fn query_form_helper(body: &Value) -> ApiResult<Value> {
                 } else {
                     let e = era.ok_or_else(|| {
                         ApiError::bad_request(
-                            "Provide era alongside era_year (reiwa, heisei, showa, taisho, or meiji).",
+                            "Please choose a Japanese era alongside the era year (Reiwa, Heisei, Showa, Taisho, or Meiji).",
                         )
                     })?;
                     let ey = era_year.ok_or_else(|| {
                         ApiError::bad_request(
-                            "Provide era_year alongside era (positive integer or 元年).",
+                            "Please enter an era year alongside the Japanese era (positive integer or 元年).",
                         )
                     })?;
                     Some(convert_wareki_to_western(e, ey, month_opt, day_opt)?)
@@ -643,7 +645,7 @@ pub fn query_form_helper(body: &Value) -> ApiResult<Value> {
                 Some(convert_western_to_wareki(wy, month_opt, day_opt)?)
             } else if month_opt.is_some() || day_opt.is_some() {
                 return Err(ApiError::bad_request(
-                    "Provide western_year alongside month/day.",
+                    "Please enter a Western year alongside the month and day.",
                 ));
             } else {
                 None

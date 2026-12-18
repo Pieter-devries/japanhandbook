@@ -543,9 +543,19 @@ fn highlight_snippet_html(text: &str, query: &str) -> String {
     out
 }
 
-pub(crate) fn human_date(iso: &str) -> String {
+pub(crate) fn localized_human_date(iso: &str, lang: ReaderLang) -> String {
     let parts: Vec<&str> = iso.split('-').collect();
     if parts.len() == 3 {
+        let month_num = parts[1].trim_start_matches('0');
+        let day_num = parts[2].trim_start_matches('0');
+        let day_str = if day_num.is_empty() { parts[2] } else { day_num };
+        if matches!(lang, ReaderLang::Ja | ReaderLang::ZhHans) {
+            if parts[1].len() == 2 && parts[1].chars().all(|c| c.is_ascii_digit()) {
+                let m_str = if month_num.is_empty() { parts[1] } else { month_num };
+                return format!("{}年{}月{}日", parts[0], m_str, day_str);
+            }
+            return iso.to_string();
+        }
         let month = match parts[1] {
             "01" => "Jan",
             "02" => "Feb",
@@ -561,11 +571,13 @@ pub(crate) fn human_date(iso: &str) -> String {
             "12" => "Dec",
             _ => return iso.to_string(),
         };
-        let day = parts[2].trim_start_matches('0');
-        let day_str = if day.is_empty() { parts[2] } else { day };
         return format!("{day_str} {month} {}", parts[0]);
     }
     iso.to_string()
+}
+
+pub(crate) fn human_date(iso: &str) -> String {
+    localized_human_date(iso, i18n::current_reader_lang())
 }
 
 fn human_authority(raw: &str) -> &'static str {
@@ -2391,6 +2403,26 @@ pub(crate) fn layout(
     viewer: Option<&ViewerSession>,
     body: &str,
 ) -> String {
+    layout_with_desc(
+        title,
+        active_nav,
+        header_q,
+        extra_dev_links,
+        viewer,
+        None,
+        body,
+    )
+}
+
+pub(crate) fn layout_with_desc(
+    title: &str,
+    active_nav: &str,
+    header_q: &str,
+    extra_dev_links: &str,
+    viewer: Option<&ViewerSession>,
+    meta_desc_override: Option<&str>,
+    body: &str,
+) -> String {
     let lang = i18n::current_reader_lang();
     let ui = i18n::ui(lang);
 
@@ -2521,24 +2553,41 @@ pub(crate) fn layout(
     } else {
         "index, follow, max-snippet:-1"
     };
-    let meta_desc = match lang {
-        ReaderLang::Ja => format!(
-            "{} — 日本（関東・関西）在住の外国人向け公式出典つき生活ガイド・手取り計算・役所手続き・防犯診断。",
-            title
-        ),
-        ReaderLang::ZhHans => format!(
-            "{} — 面向日本（关东・关西）长期外籍居民的官方来源生活指南、税后薪资计算、役所手续与防骗核查。",
-            title
-        ),
-        ReaderLang::En => format!(
-            "{} — Primary-source-backed living guide, calculators, and Kanto & Kansai city-hall handbook for foreign residents in Japan.",
-            title
-        ),
+    let meta_desc = match meta_desc_override.map(str::trim).filter(|s| !s.is_empty()) {
+        Some(d) => truncate_text(d, 160),
+        None => match lang {
+            ReaderLang::Ja => truncate_text(
+                &format!(
+                    "{} — 日本（関東・関西）在住の外国人向け公式出典つき生活ガイド・手取り計算・役所手続き・防犯診断。",
+                    title
+                ),
+                160,
+            ),
+            ReaderLang::ZhHans => truncate_text(
+                &format!(
+                    "{} — 面向日本（关东・关西）长期外籍居民的官方来源生活指南、税后薪资计算、役所手续与防骗核查。",
+                    title
+                ),
+                160,
+            ),
+            ReaderLang::En => truncate_text(
+                &format!(
+                    "{} — Primary-source-backed living guide, calculators, and Kanto & Kansai city-hall handbook for foreign residents in Japan.",
+                    title
+                ),
+                160,
+            ),
+        },
     };
     let og_locale = match lang {
         ReaderLang::Ja => "ja_JP",
         ReaderLang::ZhHans => "zh_CN",
         ReaderLang::En => "en_US",
+    };
+    let og_image_alt = match lang {
+        ReaderLang::Ja => "JapanHandbook — 在日外国人向け公式出典つき暮らしのハンドブック",
+        ReaderLang::ZhHans => "JapanHandbook — 面向在日外籍居民的官方来源生活指南",
+        ReaderLang::En => "JapanHandbook — Official-Source Civic Handbook for Foreign Residents in Japan",
     };
     let og_type = if clean_path.starts_with("/guides/") {
         "article"
@@ -2600,6 +2649,10 @@ pub(crate) fn layout(
         (canonical_block, hreflang_block)
     };
     let og_image_url = format!("{CANONICAL_ORIGIN}/og-card.png");
+    let brand_sub_html = match lang {
+        ReaderLang::En => r#"<span lang="ja">日本生活ハンドブック</span> &middot; Kanto &amp; Kansai"#.to_string(),
+        _ => esc(ui.brand_sub),
+    };
 
     format!(
         r##"<!DOCTYPE html>
@@ -2621,7 +2674,7 @@ pub(crate) fn layout(
   <meta property="og:image" content="{og_image_url}" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="JapanHandbook — Official-Source Civic Handbook for Foreign Residents in Japan" />
+  <meta property="og:image:alt" content="{og_image_alt}" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="{og_image_url}" />
 {canonical_and_og_url}
@@ -2638,11 +2691,11 @@ pub(crate) fn layout(
         <span class="brand-seal" aria-hidden="true">JH</span>
         <span class="brand-text">
           <span class="brand-title">JapanHandbook</span>
-          <span class="brand-sub">{brand_sub}</span>
+          <span class="brand-sub">{brand_sub_html}</span>
         </span>
       </a>
 
-      <nav class="desktop-nav" aria-label="Main navigation">
+      <nav class="desktop-nav" aria-label="{aria_primary_nav}">
         <a class="{nav_handbook}"{cur_handbook} href="/guides">{nav_guides}</a>
         <a class="{nav_areas}"{cur_areas} href="/areas">{nav_areas_lbl}</a>
         <a class="{nav_tools}"{cur_tools} href="/tools">{nav_tools_lbl}</a>
@@ -2701,7 +2754,7 @@ pub(crate) fn layout(
     </div>
   </footer>
 
-  <nav class="mobile-nav" aria-label="Mobile navigation">
+  <nav class="mobile-nav" aria-label="{aria_mobile_nav}">
     <a class="{tab_handbook}"{cur_handbook} href="/guides"><svg class="mobile-tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" /><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" /></svg><span class="mobile-tab-label">{nav_guides}</span></a>
     <a class="{tab_areas}"{cur_areas} href="/areas"><svg class="mobile-tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" /><circle cx="12" cy="10" r="3" /></svg><span class="mobile-tab-label">{nav_areas_lbl}</span></a>
     <a class="{tab_tools}"{cur_tools} href="/tools"><svg class="mobile-tab-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2" /><line x1="8" y1="6" x2="16" y2="6" /><line x1="8" y1="11" x2="10" y2="11" /><line x1="14" y1="11" x2="16" y2="11" /><line x1="8" y1="15" x2="10" y2="15" /><line x1="14" y1="15" x2="16" y2="15" /></svg><span class="mobile-tab-label">{nav_tools_lbl}</span></a>
@@ -2742,7 +2795,8 @@ pub(crate) fn layout(
         nav_ask_us = esc(ui.nav_ask_us),
         nav_ask_short = esc(ui.nav_ask_short),
         skip_to_content = esc(ui.skip_to_content),
-        brand_sub = esc(ui.brand_sub),
+        aria_primary_nav = esc(ui.aria_primary_nav),
+        aria_mobile_nav = esc(ui.aria_mobile_nav),
         footer_tagline = esc(ui.footer_tagline),
         footer_license = esc(ui.footer_license),
         fl_checklist = esc(ui.footer_link_checklist),
@@ -3841,7 +3895,10 @@ fn render_topic_filter_bar(all_guides: &[Guide], active_cat: Option<&str>) -> St
         }
     }
 
-    format!(r#"<nav class="filter-bar" aria-label="Filter by topic">{chips}</nav>"#)
+    format!(
+        r#"<nav class="filter-bar" aria-label="{}">{chips}</nav>"#,
+        esc(ui.aria_filter_topic)
+    )
 }
 
 fn render_guide_card(g: &Guide) -> String {
@@ -4164,12 +4221,14 @@ pub fn render_guides_index_page(
         esc(ui.guides_all_title),
     );
 
-    Ok(layout(
+    let guides_desc = format!("{} — {}", ui.guides_all_title, ui.home_browse_by_topic);
+    Ok(layout_with_desc(
         ui.guides_all_title,
         "handbook",
         "",
         "",
         viewer,
+        Some(&guides_desc),
         &body,
     ))
 }
@@ -4237,7 +4296,15 @@ pub fn render_topic_hub_page(
         scam_cta = scam_cta,
     );
 
-    Ok(layout(title, "handbook", "", "", viewer, &body))
+    Ok(layout_with_desc(
+        title,
+        "handbook",
+        "",
+        "",
+        viewer,
+        Some(desc),
+        &body,
+    ))
 }
 
 pub fn render_journey_page(
@@ -4397,7 +4464,15 @@ pub fn render_journey_page(
         steps_html = steps_html,
     );
 
-    Ok(layout(j_title, "handbook", "", "", viewer, &body))
+    Ok(layout_with_desc(
+        j_title,
+        "handbook",
+        "",
+        "",
+        viewer,
+        Some(journey.desc_for(lang)),
+        &body,
+    ))
 }
 
 pub fn render_guide_page(
@@ -5019,13 +5094,13 @@ pub fn render_guide_page(
         </div>
       </details>
       <div class="handbook-layout">
-        <aside class="sidebar-nav" aria-label="Guides in this topic">{sidebar}</aside>
+        <aside class="sidebar-nav" aria-label="{aria_guides}">{sidebar}</aside>
         <article class="guide-article" itemscope itemtype="https://schema.org/Article">
-          <nav class="breadcrumb" aria-label="Breadcrumb">
+          <nav class="breadcrumb" aria-label="{aria_breadcrumb}">
             <a href="/guides">{nav_guides_lbl}</a>
             <span aria-hidden="true">/</span>
             <a href="/topics/{cat_enc}">{domain_label}</a>
-            <span class="muted">&middot; <span class="hanko-seal" aria-hidden="true">済</span>{checked_lbl} <time itemprop="dateModified" datetime="{checked_date}">{checked_date}</time></span>
+            <span class="muted">&middot; <span class="hanko-seal" aria-hidden="true">済</span>{checked_lbl} <time itemprop="dateModified" datetime="{checked_iso}">{checked_date}</time></span>
           </nav>
           <h1 itemprop="headline">{title}</h1>
           <p class="guide-lead" itemprop="description">{summary}</p>
@@ -5077,7 +5152,7 @@ pub fn render_guide_page(
             <div class="related-grid">{related_cards}</div>
           </section>
         </article>
-        <aside class="right-rail" aria-label="On this page and official sources">
+        <aside class="right-rail" aria-label="{aria_rail}">
           <div class="rail-card">
             <h3 class="rail-title">{h_toc}</h3>
             <ul class="toc-list">
@@ -5111,7 +5186,11 @@ pub fn render_guide_page(
         cat_enc = cat_enc,
         nav_guides_lbl = esc(ui.nav_guides),
         checked_lbl = esc(ui.checked_prefix),
+        checked_iso = esc(&g.last_verified_at),
         checked_date = esc(&checked_date),
+        aria_guides = esc(ui.aria_guides_in_topic),
+        aria_breadcrumb = esc(ui.aria_breadcrumb),
+        aria_rail = esc(ui.aria_on_this_page_sources),
         title = esc(guide_title),
         summary = esc(guide_summary),
         bilingual_notice_html = bilingual_notice_html,
@@ -5146,12 +5225,13 @@ pub fn render_guide_page(
         citations = citations,
     );
 
-    Ok(layout(
+    Ok(layout_with_desc(
         guide_title,
         "handbook",
         "",
         &extra_dev_links,
         viewer,
+        Some(guide_summary),
         &body,
     ))
 }
@@ -5222,6 +5302,11 @@ pub fn render_counter_page(
 
     let lang = i18n::current_reader_lang();
     let ui = i18n::ui(lang);
+    let ui_lang_attr = if lang == ReaderLang::Ja {
+        String::new()
+    } else {
+        format!(r#" lang="{}""#, esc(lang.code()))
+    };
     let tr = i18n::localized_guide_content(&g.slug, lang);
     let (guide_title, _) = localized_guide_copy(&g, lang);
     let phrase_meaning = if matches!(lang, ReaderLang::Ja | ReaderLang::ZhHans) {
@@ -5237,7 +5322,7 @@ pub fn render_counter_page(
         String::new()
     } else {
         format!(
-            r#"<p class="counter-ref-phrase-en">&ldquo;{}&rdquo;</p>"#,
+            r#"<p class="counter-ref-phrase-en"{ui_lang_attr}>&ldquo;{}&rdquo;</p>"#,
             esc(phrase_meaning)
         )
     };
@@ -5264,7 +5349,7 @@ pub fn render_counter_page(
         String::new()
     } else {
         format!(
-            r#" <span class="counter-ref-en">&mdash; {}</span>"#,
+            r#" <span class="counter-ref-en"{ui_lang_attr}>&mdash; {}</span>"#,
             esc(term_meaning)
         )
     };
@@ -5273,7 +5358,10 @@ pub fn render_counter_page(
     {
         String::new()
     } else {
-        format!(r#"<div class="counter-ref-romaji">{}</div>"#, esc(&term.romaji))
+        format!(
+            r#"<div class="counter-ref-romaji"{ui_lang_attr}>{}</div>"#,
+            esc(&term.romaji)
+        )
     };
 
     let slug_enc = url_enc(&g.slug);
@@ -5281,7 +5369,7 @@ pub fn render_counter_page(
     let from_qs = if from_phrases { "?from=phrases" } else { "" };
     let nav_links_html = if from_phrases {
         format!(
-            r#"<div class="cluster">
+            r#"<div class="cluster"{ui_lang_attr}>
         <a class="back-link" href="/phrases">&larr; {back_phrases}</a>
         <a class="back-link" href="/guides/{slug_enc}">{guide_lbl} &rarr;</a>
       </div>"#,
@@ -5290,13 +5378,13 @@ pub fn render_counter_page(
         )
     } else {
         format!(
-            r#"<a class="back-link" href="/guides/{slug_enc}">&larr; {back_guide}</a>"#,
+            r#"<a class="back-link"{ui_lang_attr} href="/guides/{slug_enc}">&larr; {back_guide}</a>"#,
             back_guide = esc(ui.back_to_guide),
         )
     };
     let actions_html = if total > 1 {
         format!(
-            r#"<div class="counter-modal-actions">
+            r#"<div class="counter-modal-actions"{ui_lang_attr}>
       <a class="btn btn-secondary btn-lg" href="/counter/{slug_enc}/{prev}{from_qs}">&larr; {prev_lbl}</a>
       <a class="btn btn-primary btn-lg" href="/counter/{slug_enc}/{next}{from_qs}">{next_lbl} &rarr;</a>
     </div>"#,
@@ -5313,14 +5401,15 @@ pub fn render_counter_page(
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
   <title>{header_hint} — {guide_title}</title>
 {css_links}
 </head>
 <body class="counter-page">
-  <a class="skip-link" href="#main-content">{skip_lbl}</a>
+  <a class="skip-link"{ui_lang_attr} href="#main-content">{skip_lbl}</a>
   <main class="counter-modal" id="main-content" tabindex="-1">
     <div class="counter-modal-top">
-      <span lang="ja"><span class="hanko-seal" aria-hidden="true">窓口</span>窓口でお見せください &middot; {header_hint}</span>
+      <span lang="ja"><span class="hanko-seal" aria-hidden="true">窓口</span>窓口でお見せください &middot; <span{ui_lang_attr}>{header_hint}</span></span>
       {nav_links_html}
     </div>
     <div class="counter-modal-card">
@@ -5645,22 +5734,14 @@ pub fn parse_scam_form_to_json(pairs: &[(String, String)]) -> Value {
             "quoted_total_jpy"
             | "monthly_rent_jpy"
             | "brokerage_fee_jpy"
-            | "cancel_days_before" => {
-                let cleaned = val.replace([',', ' ', '¥', '￥'], "");
-                if let Ok(n) = cleaned.parse::<u64>() {
-                    obj.insert(k.clone(), json!(n));
-                }
-            }
-            "upfront_deposit_pct"
+            | "cancel_days_before"
+            | "upfront_deposit_pct"
             | "cancel_fee_pct"
             | "solar_kw"
             | "battery_kwh"
             | "loan_apr_pct"
             | "planning_move_or_sell_within_years" => {
-                let cleaned = val.replace([',', ' ', '%'], "");
-                if let Ok(n) = cleaned.parse::<f64>() {
-                    obj.insert(k.clone(), json!(n));
-                }
+                obj.insert(k.clone(), Value::String(val.to_string()));
             }
             "message_channel" => {
                 let ch = match val {
@@ -5745,11 +5826,15 @@ pub fn parse_scam_form_to_json(pairs: &[(String, String)]) -> Value {
         obj.insert("notes".to_string(), Value::String(combined_notes));
     }
 
-    obj.insert("using_subsidy".to_string(), Value::Bool(using_subsidy));
-    obj.insert(
-        "has_construction_license_verified".to_string(),
-        Value::Bool(license_verified),
-    );
+    if using_subsidy {
+        obj.insert("using_subsidy".to_string(), Value::Bool(true));
+    }
+    if license_verified {
+        obj.insert(
+            "has_construction_license_verified".to_string(),
+            Value::Bool(true),
+        );
+    }
     obj.insert("signals".to_string(), Value::Array(signals));
     Value::Object(obj)
 }
@@ -6353,6 +6438,7 @@ fn strip_verdict_prefix(headline: &str) -> &str {
         "HIGH RISK — ",
         "ELEVATED CAUTION — ",
         "NO MAJOR STATUTORY RED FLAGS DETECTED — ",
+        "NOT ENOUGH DETAILS TO ASSESS — ",
     ] {
         if let Some(rest) = headline.strip_prefix(prefix) {
             return rest.trim();
@@ -6481,10 +6567,15 @@ fn render_scam_result(
             "A few things are worth checking first",
             stripped_body,
         ),
+        "insufficient_data" => (
+            "More details needed",
+            "We need more details to check this",
+            "Add a quote amount, warning signs, or a brief note on what happened \u{2014} an empty check cannot rule out a scam.",
+        ),
         _ => (
-            "Looking clear",
-            "Nothing here matches a known scam pattern",
-            "That's a good sign. Still get everything in writing before you pay.",
+            "No matched patterns",
+            "No common red flags matched what you entered",
+            "This is not a clean bill of health \u{2014} still check licenses, get an itemized written contract, and compare 2\u{2013}3 quotes before paying.",
         ),
     };
 
@@ -6558,9 +6649,10 @@ fn render_scam_result(
             jp_html.push_str(&format!(
                 r#"<div class="jp-message">
                   <div class="jp-message-head"><span>Copy and send in Japanese</span></div>
-                  <textarea class="jp-message-text" readonly rows="3" lang="ja" aria-label="Japanese message to send">{}</textarea>
+                  <textarea class="jp-message-text" readonly rows="3" lang="ja" aria-label="{}">{}</textarea>
                   <p class="jp-message-en">{}</p>
                 </div>"#,
+                esc(i18n::ui(i18n::current_reader_lang()).aria_jp_msg_send),
                 esc(jp),
                 esc(en)
             ));
@@ -6583,11 +6675,12 @@ fn render_scam_result(
                         <span><strong>{}</strong> <span lang="ja">({})</span></span>
                         <span class="meta">{}</span>
                       </div>
-                      <textarea class="notice-template-text" readonly rows="8" lang="ja" aria-label="Formal Japanese notice template">{}</textarea>
+                      <textarea class="notice-template-text" readonly rows="8" lang="ja" aria-label="{}">{}</textarea>
                     </div>"#,
                     esc(t_title),
                     esc(t_jp),
                     esc(t_when),
+                    esc(i18n::ui(i18n::current_reader_lang()).aria_formal_jp_notice),
                     esc(t_body),
                 ));
             }
@@ -6780,12 +6873,18 @@ fn render_scam_result(
         )
     };
 
+    let verdict_tone = if risk_level == "insufficient_data" {
+        "elevated"
+    } else {
+        risk_level
+    };
+
     format!(
         r#"<div class="flow">
       <a class="back-link" href="/scam-check">&larr; {start_new}</a>
       <p class="flow-step">{step_lbl} &middot; Your result</p>
 
-      <div class="verdict verdict-{risk_level}">
+      <div class="verdict verdict-{verdict_tone}">
         <span class="verdict-eyebrow">{verdict_eyebrow}</span>
         <h1 class="verdict-title">{verdict_title}</h1>
         <p class="verdict-body">{verdict_body}</p>
@@ -6822,7 +6921,7 @@ fn render_scam_result(
     </div>"#,
         start_new = esc(ui.scam_start_new),
         step_lbl = esc(ui.nav_scam_check),
-        risk_level = esc(risk_level),
+        verdict_tone = esc(verdict_tone),
         verdict_eyebrow = esc(verdict_eyebrow),
         verdict_title = esc(verdict_title),
         verdict_body = esc(verdict_body),
@@ -6916,7 +7015,15 @@ pub fn render_scam_check_page(
         render_scam_step1(None, "")
     };
 
-    Ok(layout(ui.scam_page_title, "scam", "", "", viewer, &body))
+    Ok(layout_with_desc(
+        ui.scam_page_title,
+        "scam",
+        "",
+        "",
+        viewer,
+        Some(ui.home_scam_body),
+        &body,
+    ))
 }
 
 pub fn parse_request_form_to_json(pairs: &[(String, String)]) -> Value {
@@ -6940,6 +7047,35 @@ pub fn parse_multi_form_to_json(pairs: &[(String, String)]) -> Value {
         if val.is_empty() {
             continue;
         }
+        match obj.get_mut(k) {
+            None => {
+                obj.insert(k.clone(), Value::String(val.to_string()));
+            }
+            Some(Value::String(prev)) => {
+                let first = std::mem::take(prev);
+                obj.insert(
+                    k.clone(),
+                    Value::Array(vec![Value::String(first), Value::String(val.to_string())]),
+                );
+            }
+            Some(Value::Array(arr)) => {
+                arr.push(Value::String(val.to_string()));
+            }
+            Some(_) => {
+                obj.insert(k.clone(), Value::String(val.to_string()));
+            }
+        }
+    }
+    Value::Object(obj)
+}
+
+/// Parses calculator URL query or form pairs like `parse_multi_form_to_json`,
+/// preserving explicitly submitted empty strings so required fields reject
+/// cleared inputs instead of silently falling back to sample presets.
+pub fn parse_calculator_form_to_json(pairs: &[(String, String)]) -> Value {
+    let mut obj = serde_json::Map::new();
+    for (k, v) in pairs {
+        let val = v.trim();
         match obj.get_mut(k) {
             None => {
                 obj.insert(k.clone(), Value::String(val.to_string()));
@@ -7176,7 +7312,18 @@ pub fn render_requests_page(
                         vote_label
                     )
                 }
-                None => format!(r#"<span class="vote-count" aria-label="{} votes">{}<small>asked</small></span>"#, r.vote_count, r.vote_count),
+                None => {
+                    let vote_aria = match lang {
+                        ReaderLang::Ja => format!("{} 件の投票", r.vote_count),
+                        ReaderLang::ZhHans => format!("{} 票", r.vote_count),
+                        ReaderLang::En => format!("{} votes", r.vote_count),
+                    };
+                    format!(
+                        r#"<span class="vote-count" aria-label="{}">{}<small>asked</small></span>"#,
+                        esc(&vote_aria),
+                        r.vote_count
+                    )
+                }
             };
             req_html.push_str(&format!(
                 r#"<li class="request-row">
@@ -7299,7 +7446,7 @@ pub fn render_requests_page(
         <div class="panel">
           <div class="panel-head">
             <h2 class="panel-title">{list_title}</h2>
-            <div class="segmented" role="group" aria-label="Sort requests">
+            <div class="segmented" role="group" aria-label="{aria_sort}">
               <a class="{votes_cls}"{votes_aria} href="/requests?sort=votes">{sort_votes}</a>
               <a class="{recent_cls}"{recent_aria} href="/requests?sort=recent">{sort_recent}</a>
             </div>
@@ -7314,6 +7461,7 @@ pub fn render_requests_page(
         suggest_title = esc(ui.requests_suggest_title),
         send_btn = esc(ui.requests_send_btn),
         list_title = esc(ui.requests_list_title),
+        aria_sort = esc(ui.aria_sort_requests),
         sort_votes = esc(ui.requests_sort_votes),
         sort_recent = esc(ui.requests_sort_recent),
         notice_html = notice_html,
@@ -7328,12 +7476,13 @@ pub fn render_requests_page(
         proposals_panel = proposals_panel,
     );
 
-    Ok(layout(
+    Ok(layout_with_desc(
         ui.requests_page_title,
         "requests",
         "",
         "",
         viewer,
+        Some(ui.requests_page_lead),
         &body,
     ))
 }
@@ -7916,10 +8065,11 @@ pub fn render_account_page(
         Some(sec) => format!(
             r#"<div class="key-reveal">
               <p><strong>{copy_now_strong}</strong> &mdash; {copy_now_rest}</p>
-              <input class="key-reveal-input" type="text" readonly value="{sec}" aria-label="New personal API key" />
+              <input class="key-reveal-input" type="text" readonly value="{sec}" aria-label="{aria_key}" />
             </div>"#,
             copy_now_strong = esc(copy_now_strong),
             copy_now_rest = esc(copy_now_rest),
+            aria_key = esc(i18n::ui(lang).aria_new_api_key),
             sec = esc(sec),
         ),
         None => String::new(),
@@ -8795,22 +8945,24 @@ pub fn render_areas_index_page(
       </div>
       {saved_banner}
       <div class="areas-toolbar">
-        <nav class="filter-bar" aria-label="Filter by prefecture">{chips}</nav>
+        <nav class="filter-bar" aria-label="{aria_pref}">{chips}</nav>
         <a class="btn btn-secondary btn-sm" href="/areas/compare">{cmp_btn} &rarr;</a>
       </div>
       <div class="area-grid">{cards}</div>
     </section>"#,
         page_title = esc(ui.areas_page_title),
         page_lead = esc(ui.areas_page_lead),
+        aria_pref = esc(ui.aria_filter_prefecture),
         cmp_btn = esc(ui.areas_compare_btn),
     );
 
-    Ok(layout(
+    Ok(layout_with_desc(
         ui.areas_page_title,
         "areas",
         "",
         "",
         viewer,
+        Some(ui.areas_page_lead),
         &body,
     ))
 }
@@ -8946,11 +9098,11 @@ pub fn render_area_detail_page(slug: &str, viewer: Option<&ViewerSession>) -> Ap
 
     let body = format!(
         r#"<section class="stack">
-      <nav class="breadcrumb" aria-label="Breadcrumb">
+      <nav class="breadcrumb" aria-label="{aria_breadcrumb}">
         <a href="/areas">{nav_areas}</a>
         <span aria-hidden="true">/</span>
         <a href="/areas?pref={pref_enc}">{pref}</a>
-        <span class="muted">&middot; {checked_lbl} {checked_date}</span>
+        <span class="muted">&middot; {checked_lbl} <time datetime="{checked_iso}">{checked_date}</time></span>
       </nav>
 
       <div class="page-header">
@@ -9000,9 +9152,11 @@ pub fn render_area_detail_page(slug: &str, viewer: Option<&ViewerSession>) -> Ap
       </div>
     </section>"#,
         nav_areas = esc(ui.nav_areas),
+        aria_breadcrumb = esc(ui.aria_breadcrumb),
         pref_enc = url_enc(&area.prefecture),
         pref = esc(area_pref),
         checked_lbl = esc(ui.checked_prefix),
+        checked_iso = esc(&area.last_verified_at),
         checked_date = esc(&checked_date),
         name = esc(area_name),
         jp = esc(jp_sub),
@@ -9026,7 +9180,15 @@ pub fn render_area_detail_page(slug: &str, viewer: Option<&ViewerSession>) -> Ap
         citations_html = citations_html,
     );
 
-    Ok(layout(area_name, "areas", "", "", viewer, &body))
+    Ok(layout_with_desc(
+        area_name,
+        "areas",
+        "",
+        "",
+        viewer,
+        Some(area_summary),
+        &body,
+    ))
 }
 
 pub fn render_packets_index_page(viewer: Option<&ViewerSession>) -> ApiResult<String> {
@@ -9063,27 +9225,28 @@ pub fn render_packets_index_page(viewer: Option<&ViewerSession>) -> ApiResult<St
         ));
     }
 
+    let packets_lead = format!("{} {}", all.len(), ui.packets_lead_suffix);
     let body = format!(
         r#"<section class="stack">
       <a class="back-link" href="/tools">&larr; {}</a>
       <div class="page-header">
         <h1>{}</h1>
-        <p class="lead">{} {}</p>
+        <p class="lead">{}</p>
       </div>
       <div class="packet-grid">{cards}</div>
     </section>"#,
         esc(ui.back_all_tools),
         esc(ui.packets_page_title),
-        all.len(),
-        esc(ui.packets_lead_suffix),
+        esc(&packets_lead),
     );
 
-    Ok(layout(
+    Ok(layout_with_desc(
         ui.packets_page_title,
         "tools",
         "",
         "",
         viewer,
+        Some(&packets_lead),
         &body,
     ))
 }
@@ -9217,11 +9380,11 @@ pub fn render_packet_detail_page(slug: &str, viewer: Option<&ViewerSession>) -> 
     let body = format!(
         r#"<section class="stack">
       <div class="no-print">
-        <nav class="breadcrumb" aria-label="Breadcrumb">
+        <nav class="breadcrumb" aria-label="{aria_breadcrumb}">
           <a href="/packets">{packets_lbl}</a>
           <span aria-hidden="true">/</span>
           <span>{title}</span>
-          <span class="muted">&middot; {checked_lbl} {checked_date}</span>
+          <span class="muted">&middot; {checked_lbl} <time datetime="{checked_iso}">{checked_date}</time></span>
         </nav>
         <p class="packet-print-tip">{print_tip}</p>
       </div>
@@ -9284,8 +9447,10 @@ pub fn render_packet_detail_page(slug: &str, viewer: Option<&ViewerSession>) -> 
       </div>
     </section>"#,
         packets_lbl = esc(ui.footer_link_packets),
+        aria_breadcrumb = esc(ui.aria_breadcrumb),
         title = esc(pkt_title),
         checked_lbl = esc(ui.checked_prefix),
+        checked_iso = esc(&pkt.last_verified_at),
         checked_date = esc(&checked_date),
         print_tip = esc(print_tip),
         jp_title = esc(&pkt.japanese_title),
@@ -9312,7 +9477,16 @@ pub fn render_packet_detail_page(slug: &str, viewer: Option<&ViewerSession>) -> 
         citations_html = citations_html,
     );
 
-    Ok(layout(pkt_title, "tools", "", "", viewer, &body))
+    let packet_summary = format!("{pkt_title} — {where_to_go} ({deadline})");
+    Ok(layout_with_desc(
+        pkt_title,
+        "tools",
+        "",
+        "",
+        viewer,
+        Some(&packet_summary),
+        &body,
+    ))
 }
 
 pub fn render_tools_index_page(viewer: Option<&ViewerSession>) -> ApiResult<String> {
@@ -9481,12 +9655,13 @@ pub fn render_tools_index_page(viewer: Option<&ViewerSession>) -> ApiResult<Stri
         plan_cards = plan_cards,
     );
 
-    Ok(layout(
+    Ok(layout_with_desc(
         ui.tools_page_title,
         "tools",
         "",
         "",
         viewer,
+        Some(ui.tools_page_lead),
         &body,
     ))
 }
@@ -9586,11 +9761,12 @@ fn render_calc_result_blocks(res: &Value) -> String {
                   <h2>Send this in Japanese</h2>
                   <div class="notice-template">
                     <div class="notice-template-head"><span><strong>{}</strong> <span lang="ja">{}</span></span></div>
-                    <textarea class="notice-template-text" readonly rows="8" lang="ja" aria-label="Japanese notice template">{}</textarea>
+                    <textarea class="notice-template-text" readonly rows="8" lang="ja" aria-label="{}">{}</textarea>
                   </div>
                 </section>"#,
                 esc(t_title),
                 esc(t_jp),
+                esc(i18n::ui(i18n::current_reader_lang()).aria_jp_notice_tpl),
                 esc(t_body),
             );
         }
@@ -9676,6 +9852,14 @@ pub(crate) fn form_val(src: Option<&Value>, key: &str, default: &str) -> String 
         .unwrap_or_else(|| default.to_string())
 }
 
+pub(crate) fn form_val_preserving_empty(src: Option<&Value>, key: &str, default: &str) -> String {
+    match src.and_then(|v| v.get(key)) {
+        Some(Value::String(s)) => s.trim().to_string(),
+        Some(_) => form_val(src, key, default),
+        None => default.to_string(),
+    }
+}
+
 pub(crate) fn form_bool(src: Option<&Value>, key: &str, default: bool) -> bool {
     match src.and_then(|v| v.get(key)) {
         Some(Value::Bool(b)) => *b,
@@ -9743,10 +9927,10 @@ pub fn render_pr_points_page(
 
     let cur_track = form_val(post_input, "track", "technical").to_ascii_lowercase();
     let cur_edu = form_val(post_input, "education", "bachelors").to_ascii_lowercase();
-    let cur_age = form_val(post_input, "age", "32");
-    let cur_work = form_val(post_input, "work_years", "7");
-    let cur_income = form_val(post_input, "annual_income_jpy", "9000000");
-    let cur_years_jp = form_val(post_input, "years_in_japan", "3");
+    let cur_age = form_val_preserving_empty(post_input, "age", "32");
+    let cur_work = form_val_preserving_empty(post_input, "work_years", "7");
+    let cur_income = form_val_preserving_empty(post_input, "annual_income_jpy", "9000000");
+    let cur_years_jp = form_val_preserving_empty(post_input, "years_in_japan", "3");
     let cur_jlpt = form_val(post_input, "jlpt_level", "none").to_ascii_lowercase();
     let grad_jp = form_bool(post_input, "graduated_japan_university", false);
     let top_world = form_bool(post_input, "top_world_university", false);
@@ -9860,7 +10044,15 @@ pub fn render_pr_points_page(
         reset_lbl = esc(ui.reset_btn),
     );
 
-    Ok(layout(page_title, "tools", "", "", viewer, &body))
+    Ok(layout_with_desc(
+        page_title,
+        "tools",
+        "",
+        "",
+        viewer,
+        Some(page_lead),
+        &body,
+    ))
 }
 
 pub fn render_tax_residency_page(
@@ -9890,7 +10082,7 @@ pub fn render_tax_residency_page(
         None => String::new(),
     };
 
-    let cur_years = form_val(post_input, "years_in_japan_last_10_years", "4");
+    let cur_years = form_val_preserving_empty(post_input, "years_in_japan_last_10_years", "4");
     let cur_visa = form_val(post_input, "visa_table", "table_1").to_ascii_lowercase();
     let has_foreign = form_bool(post_input, "has_foreign_source_income", false);
     let remits = form_bool(post_input, "remits_to_japan", false);
@@ -9977,7 +10169,15 @@ pub fn render_tax_residency_page(
         reset_lbl = esc(ui.reset_btn),
     );
 
-    Ok(layout(page_title, "tools", "", "", viewer, &body))
+    Ok(layout_with_desc(
+        page_title,
+        "tools",
+        "",
+        "",
+        viewer,
+        Some(page_lead),
+        &body,
+    ))
 }
 
 pub fn render_moveout_cost_page(
@@ -10007,7 +10207,7 @@ pub fn render_moveout_cost_page(
         None => String::new(),
     };
 
-    let cur_years = form_val(post_input, "years_lived", "4");
+    let cur_years = form_val_preserving_empty(post_input, "years_lived", "4");
     let cur_dep = form_val(post_input, "deposit_paid_jpy", "");
     let cur_wall = form_val(post_input, "claimed_wallpaper_jpy", "");
     let cur_clean = form_val(post_input, "claimed_cleaning_jpy", "");
@@ -10016,6 +10216,8 @@ pub fn render_moveout_cost_page(
     let clean_clause = form_bool(post_input, "cleaning_clause_in_lease", false);
     let keys_lost = form_bool(post_input, "keys_lost", false);
     let cur_floor = form_val(post_input, "claimed_flooring_jpy", "");
+    let cur_floor_cause =
+        form_val(post_input, "flooring_damage_cause", "normal_wear").to_ascii_lowercase();
     let cur_key = form_val(post_input, "claimed_key_change_jpy", "");
 
     let body = format!(
@@ -10097,6 +10299,14 @@ pub fn render_moveout_cost_page(
           </div>
         </div>
 
+        <fieldset class="question">
+          <legend class="question-legend">Reason for flooring charge</legend>
+          <div class="choice-pill-group">
+            <label class="choice-pill"><input type="radio" name="flooring_damage_cause" value="normal_wear"{fc_norm} /><span>Normal furniture dents or sunlight fading</span></label>
+            <label class="choice-pill"><input type="radio" name="flooring_damage_cause" value="tenant_fault"{fc_ten} /><span>Deep scratches, pet damage, or dropped-item gouges</span></label>
+          </div>
+        </fieldset>
+
         <div class="form-actions">
           <button type="submit" class="btn btn-primary btn-lg">Estimate fair cost</button>
           <a class="back-link" href="/tools/moveout-cost">{reset_lbl}</a>
@@ -10120,11 +10330,21 @@ pub fn render_moveout_cost_page(
         chk_clean = checked_attr(clean_clause),
         chk_keys = checked_attr(keys_lost),
         cur_floor = esc(&format_int_commas(&cur_floor)),
+        fc_norm = checked_attr(cur_floor_cause != "tenant_fault"),
+        fc_ten = checked_attr(cur_floor_cause == "tenant_fault"),
         cur_key = esc(&format_int_commas(&cur_key)),
         reset_lbl = esc(ui.reset_btn),
     );
 
-    Ok(layout(page_title, "tools", "", "", viewer, &body))
+    Ok(layout_with_desc(
+        page_title,
+        "tools",
+        "",
+        "",
+        viewer,
+        Some(page_lead),
+        &body,
+    ))
 }
 
 pub(crate) fn format_int_commas(raw: &str) -> String {
@@ -10285,14 +10505,22 @@ pub fn render_loan_finder_page(
 
             let mut amort_html = String::new();
             if let Some(am) = res.get("amortization_comparison").and_then(Value::as_object) {
-                let principal = am.get("loan_amount_jpy").and_then(Value::as_i64).unwrap_or(0);
+                let fmt_u64_yen =
+                    |v: u64| format!("\u{00a5}{}", crate::services::tools::format_yen(v));
+                let principal = am.get("loan_amount_jpy").and_then(Value::as_u64).unwrap_or(0);
                 let years = am.get("term_years").and_then(Value::as_u64).unwrap_or(0);
                 let q_apr = am.get("quoted_apr_pct").and_then(Value::as_f64).unwrap_or(0.0);
                 let b_apr = am.get("benchmark_apr_pct").and_then(Value::as_f64).unwrap_or(0.0);
-                let q_mo = am.get("quoted_monthly_jpy").and_then(Value::as_i64).unwrap_or(0);
-                let b_mo = am.get("benchmark_monthly_jpy").and_then(Value::as_i64).unwrap_or(0);
-                let q_int = am.get("quoted_total_interest_jpy").and_then(Value::as_i64).unwrap_or(0);
-                let b_int = am.get("benchmark_total_interest_jpy").and_then(Value::as_i64).unwrap_or(0);
+                let q_mo = am.get("quoted_monthly_jpy").and_then(Value::as_u64).unwrap_or(0);
+                let b_mo = am.get("benchmark_monthly_jpy").and_then(Value::as_u64).unwrap_or(0);
+                let q_int = am
+                    .get("quoted_total_interest_jpy")
+                    .and_then(Value::as_u64)
+                    .unwrap_or(0);
+                let b_int = am
+                    .get("benchmark_total_interest_jpy")
+                    .and_then(Value::as_u64)
+                    .unwrap_or(0);
                 let diff_int = am.get("interest_difference_jpy").and_then(Value::as_i64).unwrap_or(0);
                 let note = am.get("note").and_then(Value::as_str).unwrap_or("");
                 amort_html = format!(
@@ -10305,11 +10533,11 @@ pub fn render_loan_finder_page(
                         <div class="breakdown-row"><div><strong>Total interest difference</strong><div class="meta">{}</div></div><span>{}</span></div>
                       </div>
                     </section>"#,
-                    esc(&format_yen_ui(principal)),
-                    esc(&format_yen_ui(q_int)),
-                    esc(&format_yen_ui(q_mo)),
-                    esc(&format_yen_ui(b_int)),
-                    esc(&format_yen_ui(b_mo)),
+                    esc(&fmt_u64_yen(principal)),
+                    esc(&fmt_u64_yen(q_int)),
+                    esc(&fmt_u64_yen(q_mo)),
+                    esc(&fmt_u64_yen(b_int)),
+                    esc(&fmt_u64_yen(b_mo)),
                     esc(note),
                     esc(&format_yen_ui(diff_int)),
                 );
@@ -10352,8 +10580,9 @@ pub fn render_loan_finder_page(
                         String::new()
                     } else {
                         format!(
-                            r#"<div class="source-item"><a class="source-link" href="{}" target="_blank" rel="noopener">Official lender page &rarr;</a> <span class="meta">Checked {}</span></div>"#,
+                            r#"<div class="source-item"><a class="source-link" href="{}" target="_blank" rel="noopener">Official lender page &rarr;</a> <span class="meta">Checked <time datetime="{}">{}</time></span></div>"#,
                             esc(src_url),
+                            esc(ver),
                             esc(&human_date(ver))
                         )
                     };
@@ -10565,14 +10794,14 @@ pub fn render_loan_finder_page(
           </div>
           <div class="field">
             <label for="lf-term">Loan term in years (optional)</label>
-            <input id="lf-term" name="term_years" type="number" min="1" max="50" step="1" value="{cur_term}" placeholder="e.g. 35 house, 10 solar, 5 car" />
+            <input id="lf-term" name="term_years" type="number" min="1" max="40" step="1" value="{cur_term}" placeholder="e.g. 35 house, 10 solar, 5 car" />
           </div>
         </div>
 
         <div class="field-row">
           <div class="field">
             <label for="lf-apr">Quoted APR you were offered (optional, %)</label>
-            <input id="lf-apr" name="quoted_apr_pct" type="number" min="0" max="100" step="any" value="{cur_apr}" placeholder="e.g. 4.5 or 1.2" />
+            <input id="lf-apr" name="quoted_apr_pct" type="number" min="0" max="50" step="any" value="{cur_apr}" placeholder="e.g. 4.5 or 1.2" />
             <p class="field-hint">We compare your quoted rate against typical bank rates and Japan&rsquo;s legal interest caps.</p>
           </div>
           <div class="field">
@@ -10616,7 +10845,15 @@ pub fn render_loan_finder_page(
         reset_lbl = esc(ui.reset_btn),
     );
 
-    Ok(layout(page_title, "tools", "", "", viewer, &body))
+    Ok(layout_with_desc(
+        page_title,
+        "tools",
+        "",
+        "",
+        viewer,
+        Some(page_lead),
+        &body,
+    ))
 }
 
 #[cfg(test)]
@@ -10761,5 +10998,13 @@ mod prose_format_tests {
         }
         assert!(!html.contains(r#"href="https://.go.jp""#));
         assert!(!html.contains(r#"href="https://mhlw.go.jp""#));
+    }
+
+    #[test]
+    fn localized_human_date_formats_en_ja_and_zh_hans() {
+        assert_eq!(localized_human_date("2026-12-18", ReaderLang::En), "18 Dec 2026");
+        assert_eq!(localized_human_date("2026-12-18", ReaderLang::Ja), "2026年12月18日");
+        assert_eq!(localized_human_date("2026-12-18", ReaderLang::ZhHans), "2026年12月18日");
+        assert_eq!(localized_human_date("2026-04-05", ReaderLang::Ja), "2026年4月5日");
     }
 }

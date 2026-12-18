@@ -90,6 +90,25 @@ fn has_negative_sign(body: &Value, key: &str) -> bool {
     }
 }
 
+fn movein_field_label(key: &str) -> &str {
+    match key {
+        "monthly_rent_yen" => "Monthly base rent",
+        "management_fee_yen" => "Monthly management fee",
+        "shikikin_months" => "Security deposit (months)",
+        "reikin_months" => "Key money (months)",
+        "brokerage_months" => "Brokerage fee (months)",
+        "guarantor_pct" => "Guarantor company fee (%)",
+        "fire_insurance_yen" => "Fire insurance fee",
+        "lock_change_yen" => "Lock change fee",
+        "move_in_day" => "Move-in day of month",
+        "disinfection_fee_yen" => "Disinfection / pest control fee",
+        "support_24h_yen" => "24-hour support fee",
+        "document_fee_yen" => "Document processing fee",
+        "monthly_net_income_yen" => "Monthly net take-home pay",
+        _ => key,
+    }
+}
+
 fn parse_u64_range(
     body: &Value,
     key: &str,
@@ -100,18 +119,21 @@ fn parse_u64_range(
     if !is_present_non_empty(body, key) {
         return Ok(default);
     }
+    let label = movein_field_label(key);
+    let min_disp = format!("¥{}", format_yen(min_val));
+    let max_disp = format!("¥{}", format_yen(max_val));
     if has_negative_sign(body, key) {
         return Err(ApiError::validation(
-            format!("{key} must be between {min_val} and {max_val}."),
+            format!("{label} must be between {min_disp} and {max_disp}."),
             key,
         ));
     }
     let val = parse_u64(body, key).ok_or_else(|| {
-        ApiError::validation(format!("{key} must be a valid non-negative integer."), key)
+        ApiError::validation(format!("{label} must be a valid non-negative integer."), key)
     })?;
     if !(min_val..=max_val).contains(&val) {
         return Err(ApiError::validation(
-            format!("{key} must be between {min_val} and {max_val}."),
+            format!("{label} must be between {min_disp} and {max_disp}."),
             key,
         ));
     }
@@ -128,18 +150,19 @@ fn parse_f64_range(
     if !is_present_non_empty(body, key) {
         return Ok(default);
     }
+    let label = movein_field_label(key);
     if has_negative_sign(body, key) {
         return Err(ApiError::validation(
-            format!("{key} must be between {min_val} and {max_val}."),
+            format!("{label} must be between {min_val} and {max_val}."),
             key,
         ));
     }
     let val = parse_f64(body, key).ok_or_else(|| {
-        ApiError::validation(format!("{key} must be a valid non-negative number."), key)
+        ApiError::validation(format!("{label} must be a valid non-negative number."), key)
     })?;
     if !(min_val..=max_val).contains(&val) {
         return Err(ApiError::validation(
-            format!("{key} must be between {min_val} and {max_val}."),
+            format!("{label} must be between {min_val} and {max_val}."),
             key,
         ));
     }
@@ -152,16 +175,19 @@ fn parse_move_in_day(body: &Value) -> ApiResult<u32> {
     }
     if has_negative_sign(body, "move_in_day") {
         return Err(ApiError::validation(
-            "move_in_day must be between 1 and 31.",
+            "Move-in day of month must be between 1 and 31.",
             "move_in_day",
         ));
     }
     let day = parse_u32(body, "move_in_day").ok_or_else(|| {
-        ApiError::validation("move_in_day must be between 1 and 31.", "move_in_day")
+        ApiError::validation(
+            "Move-in day of month must be between 1 and 31.",
+            "move_in_day",
+        )
     })?;
     if !(1..=31).contains(&day) {
         return Err(ApiError::validation(
-            "move_in_day must be between 1 and 31.",
+            "Move-in day of month must be between 1 and 31.",
             "move_in_day",
         ));
     }
@@ -174,13 +200,13 @@ fn parse_optional_income(body: &Value) -> ApiResult<Option<u64>> {
     }
     if has_negative_sign(body, "monthly_net_income_yen") {
         return Err(ApiError::validation(
-            "monthly_net_income_yen cannot be negative.",
+            "Monthly net take-home pay cannot be negative.",
             "monthly_net_income_yen",
         ));
     }
     let val = parse_u64(body, "monthly_net_income_yen").ok_or_else(|| {
         ApiError::validation(
-            "monthly_net_income_yen must be a valid integer.",
+            "Monthly net take-home pay must be a valid integer.",
             "monthly_net_income_yen",
         )
     })?;
@@ -191,6 +217,12 @@ fn parse_optional_income(body: &Value) -> ApiResult<Option<u64>> {
 }
 
 fn parse_inputs(body: &Value, mi: &crate::rules::MoveInRules) -> ApiResult<MoveInInput> {
+    if matches!(body.get("monthly_rent_yen"), Some(Value::String(s)) if s.trim().is_empty()) {
+        return Err(ApiError::validation(
+            "Monthly base rent is required — enter an amount in yen (e.g. 120,000).",
+            "monthly_rent_yen",
+        ));
+    }
     let monthly_rent_yen = parse_u64_range(
         body,
         "monthly_rent_yen",

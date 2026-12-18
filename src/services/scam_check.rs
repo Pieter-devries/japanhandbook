@@ -295,7 +295,10 @@ fn clean_scam_numeric(raw: &str, allow_dot: bool) -> Option<String> {
     if trimmed.is_empty() || trimmed.starts_with('-') || trimmed.starts_with('+') {
         return None;
     }
-    let inner = trimmed.trim_start_matches(['¥', '￥']).trim();
+    let inner = trimmed
+        .trim_start_matches(['¥', '￥'])
+        .trim_end_matches('%')
+        .trim();
     if inner.is_empty() || inner.starts_with('-') || inner.starts_with('+') {
         return None;
     }
@@ -320,34 +323,99 @@ fn clean_scam_numeric(raw: &str, allow_dot: bool) -> Option<String> {
     }
 }
 
-fn opt_u64(body: &Value, key: &str) -> Option<u64> {
+fn opt_u64(body: &Value, key: &str, label: &str, max_val: u64) -> ApiResult<Option<u64>> {
     match body.get(key) {
-        Some(Value::Number(n)) => n.as_u64().or_else(|| {
-            n.as_f64()
-                .filter(|f| f.is_finite() && *f >= 0.0 && *f <= 1e15)
-                .map(|f| f.round() as u64)
-        }),
-        Some(Value::String(s)) => {
-            let cleaned = clean_scam_numeric(s, false)?;
-            cleaned.parse::<u64>().ok()
+        None | Some(Value::Null) => Ok(None),
+        Some(Value::String(s)) if s.trim().is_empty() => Ok(None),
+        Some(Value::Number(n)) => {
+            let v = n
+                .as_u64()
+                .or_else(|| {
+                    n.as_f64()
+                        .filter(|f| f.is_finite() && *f >= 0.0 && *f <= (u64::MAX as f64))
+                        .map(|f| f.round() as u64)
+                })
+                .ok_or_else(|| {
+                    ApiError::bad_request(format!(
+                        "{label} must be between 0 and {}.",
+                        format_yen(max_val)
+                    ))
+                })?;
+            if v > max_val {
+                return Err(ApiError::bad_request(format!(
+                    "{label} must be between 0 and {}.",
+                    format_yen(max_val)
+                )));
+            }
+            Ok(Some(v))
         }
-        _ => None,
+        Some(Value::String(s)) => {
+            let cleaned = clean_scam_numeric(s, false).ok_or_else(|| {
+                ApiError::bad_request(format!("{label} must be a valid non-negative integer."))
+            })?;
+            let v = cleaned.parse::<u64>().ok().ok_or_else(|| {
+                ApiError::bad_request(format!(
+                    "{label} must be between 0 and {}.",
+                    format_yen(max_val)
+                ))
+            })?;
+            if v > max_val {
+                return Err(ApiError::bad_request(format!(
+                    "{label} must be between 0 and {}.",
+                    format_yen(max_val)
+                )));
+            }
+            Ok(Some(v))
+        }
+        _ => Err(ApiError::bad_request(format!(
+            "{label} must be a valid non-negative integer."
+        ))),
     }
 }
 
-fn opt_f64(body: &Value, key: &str) -> Option<f64> {
+fn opt_f64(body: &Value, key: &str, label: &str, max_val: f64) -> ApiResult<Option<f64>> {
     match body.get(key) {
-        Some(Value::Number(n)) => n
-            .as_f64()
-            .filter(|f| f.is_finite() && *f >= 0.0 && *f <= 1e15),
+        None | Some(Value::Null) => Ok(None),
+        Some(Value::String(s)) if s.trim().is_empty() => Ok(None),
+        Some(Value::Number(n)) => {
+            let f = n
+                .as_f64()
+                .filter(|f| f.is_finite() && *f >= 0.0)
+                .ok_or_else(|| {
+                    ApiError::bad_request(format!(
+                        "{label} must be between 0 and {max_val}."
+                    ))
+                })?;
+            if f > max_val {
+                return Err(ApiError::bad_request(format!(
+                    "{label} must be between 0 and {max_val}."
+                )));
+            }
+            Ok(Some(f))
+        }
         Some(Value::String(s)) => {
-            let cleaned = clean_scam_numeric(s, true)?;
-            cleaned
+            let cleaned = clean_scam_numeric(s, true).ok_or_else(|| {
+                ApiError::bad_request(format!("{label} must be a valid non-negative number."))
+            })?;
+            let f = cleaned
                 .parse::<f64>()
                 .ok()
-                .filter(|f| f.is_finite() && *f >= 0.0 && *f <= 1e15)
+                .filter(|f| f.is_finite() && *f >= 0.0)
+                .ok_or_else(|| {
+                    ApiError::bad_request(format!(
+                        "{label} must be between 0 and {max_val}."
+                    ))
+                })?;
+            if f > max_val {
+                return Err(ApiError::bad_request(format!(
+                    "{label} must be between 0 and {max_val}."
+                )));
+            }
+            Ok(Some(f))
         }
-        _ => None,
+        _ => Err(ApiError::bad_request(format!(
+            "{label} must be a valid non-negative number."
+        ))),
     }
 }
 
@@ -420,18 +488,23 @@ pub fn analyze_scam_risk(body: &Value) -> ApiResult<Value> {
         }
     };
 
-    let quoted_total_jpy = opt_u64(body, "quoted_total_jpy");
-    let upfront_deposit_pct = opt_f64(body, "upfront_deposit_pct");
-    let solar_kw = opt_f64(body, "solar_kw");
-    let battery_kwh = opt_f64(body, "battery_kwh");
-    let loan_apr_pct = opt_f64(body, "loan_apr_pct");
-    let move_within_years = opt_f64(body, "planning_move_or_sell_within_years");
+    let quoted_total_jpy = opt_u64(body, "quoted_total_jpy", "Quoted total (¥)", 10_000_000_000)?;
+    let upfront_deposit_pct = opt_f64(body, "upfront_deposit_pct", "Upfront deposit (%)", 100.0)?;
+    let solar_kw = opt_f64(body, "solar_kw", "Solar system size (kW)", 500.0)?;
+    let battery_kwh = opt_f64(body, "battery_kwh", "Battery capacity (kWh)", 500.0)?;
+    let loan_apr_pct = opt_f64(body, "loan_apr_pct", "Loan APR (%)", 100.0)?;
+    let move_within_years = opt_f64(
+        body,
+        "planning_move_or_sell_within_years",
+        "Planned move/sell timeframe (years)",
+        100.0,
+    )?;
     let using_subsidy = opt_bool(body, "using_subsidy").unwrap_or(false);
     let license_verified = opt_bool(body, "has_construction_license_verified");
-    let monthly_rent_jpy = opt_u64(body, "monthly_rent_jpy");
-    let brokerage_fee_jpy = opt_u64(body, "brokerage_fee_jpy");
-    let cancel_days_before = opt_u64(body, "cancel_days_before");
-    let cancel_fee_pct = opt_f64(body, "cancel_fee_pct");
+    let monthly_rent_jpy = opt_u64(body, "monthly_rent_jpy", "Monthly rent (¥)", 100_000_000)?;
+    let brokerage_fee_jpy = opt_u64(body, "brokerage_fee_jpy", "Brokerage fee (¥)", 100_000_000)?;
+    let cancel_days_before = opt_u64(body, "cancel_days_before", "Cancellation days before move", 365)?;
+    let cancel_fee_pct = opt_f64(body, "cancel_fee_pct", "Cancellation fee (%)", 100.0)?;
 
     let notes_raw = body
         .get("notes")
@@ -1358,9 +1431,31 @@ pub fn analyze_scam_risk(body: &Value) -> ApiResult<Value> {
     }
 
     // Compute overall score & verdict
+    let has_substantive_input = !notes_raw.trim().is_empty()
+        || !signals.is_empty()
+        || sales_channel != "direct"
+        || quoted_total_jpy.is_some()
+        || upfront_deposit_pct.is_some()
+        || solar_kw.is_some()
+        || battery_kwh.is_some()
+        || loan_apr_pct.is_some()
+        || move_within_years.is_some()
+        || using_subsidy
+        || license_verified == Some(true)
+        || monthly_rent_jpy.is_some()
+        || brokerage_fee_jpy.is_some()
+        || cancel_days_before.is_some()
+        || cancel_fee_pct.is_some();
+
     let raw_score: u32 = flags.iter().map(|f| f.points).sum();
     let risk_score = raw_score.min(100);
-    let risk_level = if risk_score >= 60 || flags.iter().any(|f| f.severity == "critical" && risk_score >= 35) {
+    let risk_level = if flags.is_empty() && !has_substantive_input {
+        "insufficient_data"
+    } else if risk_score >= 60
+        || flags
+            .iter()
+            .any(|f| f.severity == "critical" && risk_score >= 35)
+    {
         "critical"
     } else if risk_score >= 35 {
         "high"
@@ -1371,6 +1466,7 @@ pub fn analyze_scam_risk(body: &Value) -> ApiResult<Value> {
     };
 
     let verdict_headline = match risk_level {
+        "insufficient_data" => "NOT ENOUGH DETAILS TO ASSESS — Add what happened, quoted amounts, or warning signs so we can check for known traps.",
         "critical" => "CRITICAL RISK — Hold off on any bank transfer, don't sign or let work start, and check with official sources first.",
         "high" => "HIGH RISK — Pause before signing or paying, and check the company's license, itemized pricing and contract terms independently.",
         "elevated" => "ELEVATED CAUTION — Clarify the points below in writing and get at least one independent comparison quote before deciding.",

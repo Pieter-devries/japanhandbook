@@ -180,6 +180,32 @@ pub(crate) fn parse_strict_nonneg_u64(body: &Value, key: &str) -> Option<u64> {
     }
 }
 
+fn field_label(key: &str) -> &str {
+    match key {
+        "annual_gross_yen" => "Annual gross compensation",
+        "bonus_annual_yen" => "Annual bonus",
+        "ideco_monthly_yen" => "Monthly iDeCo contribution",
+        "dependents" => "Number of dependents",
+        "tax_year" => "Tax year",
+        "annual_salary_yen" => "Annual base salary",
+        "slip_gross_yen" => "Gensen Box 1 (Gross pay)",
+        "slip_after_earned_yen" => "Gensen Box 2 (Income after deduction)",
+        "slip_total_deductions_yen" => "Gensen Box 3 (Total deductions)",
+        "slip_mortgage_credit_yen" => "Gensen Box 4 (Mortgage credit)",
+        "mortgage_credit_yen" => "Annual mortgage credit",
+        "medical_expenses_yen" => "Annual medical expenses",
+        "insurance_deduction_yen" => "Insurance premium deduction",
+        "other_income_yen" => "Other taxable income",
+        "already_donated_yen" => "Already donated this year",
+        "municipalities_count" | "towns_count" => "Number of municipalities",
+        _ => key,
+    }
+}
+
+pub(crate) fn is_explicitly_empty(body: &Value, key: &str) -> bool {
+    matches!(body.get(key), Some(Value::String(s)) if s.trim().is_empty())
+}
+
 pub(crate) fn parse_validated_u64(
     body: &Value,
     key: &str,
@@ -190,17 +216,28 @@ pub(crate) fn parse_validated_u64(
     if !is_present_non_empty(body, key) {
         return Ok(default);
     }
+    let label = field_label(key);
+    let min_disp = if key.contains("_yen") {
+        format!("¥{}", format_yen(min_val))
+    } else {
+        min_val.to_string()
+    };
+    let max_disp = if key.contains("_yen") {
+        format!("¥{}", format_yen(max_val))
+    } else {
+        max_val.to_string()
+    };
     if has_negative_sign(body, key) {
         return Err(ApiError::bad_request(format!(
-            "{key} must be between {min_val} and {max_val}."
+            "{label} must be between {min_disp} and {max_disp}."
         )));
     }
     let val = parse_strict_nonneg_u64(body, key).ok_or_else(|| {
-        ApiError::bad_request(format!("{key} must be a valid non-negative integer."))
+        ApiError::bad_request(format!("{label} must be a valid non-negative integer."))
     })?;
     if !(min_val..=max_val).contains(&val) {
         return Err(ApiError::bad_request(format!(
-            "{key} must be between {min_val} and {max_val}."
+            "{label} must be between {min_disp} and {max_disp}."
         )));
     }
     Ok(val)
@@ -212,7 +249,7 @@ pub(crate) fn parse_tax_year(body: &Value) -> ApiResult<u32> {
         return Ok(rules.default_tax_year);
     }
     if has_negative_sign(body, "tax_year") {
-        return Err(ApiError::bad_request("Invalid tax_year. Use 2026 or 2025."));
+        return Err(ApiError::bad_request("Invalid tax year. Use 2026 or 2025."));
     }
     if let Some(v) = parse_strict_nonneg_u64(body, "tax_year") {
         if let Ok(y) = u32::try_from(v) {
@@ -221,10 +258,15 @@ pub(crate) fn parse_tax_year(body: &Value) -> ApiResult<u32> {
             }
         }
     }
-    Err(ApiError::bad_request("Invalid tax_year. Use 2026 or 2025."))
+    Err(ApiError::bad_request("Invalid tax year. Use 2026 or 2025."))
 }
 
 fn parse_inputs(body: &Value, rules: &crate::rules::CalculatorRules) -> ApiResult<TakeHomeInput> {
+    if is_explicitly_empty(body, "annual_gross_yen") {
+        return Err(ApiError::bad_request(
+            "Annual gross compensation is required — enter an amount in yen (e.g. 5,000,000).",
+        ));
+    }
     let annual_gross_yen =
         parse_validated_u64(body, "annual_gross_yen", 5_000_000, 1, MAX_ANNUAL_GROSS_YEN)?;
     let bonus_annual_yen =
@@ -252,7 +294,7 @@ fn parse_inputs(body: &Value, rules: &crate::rules::CalculatorRules) -> ApiResul
         && ideco_monthly_yen > rules.take_home.ideco_employee_monthly_cap_yen
     {
         return Err(ApiError::bad_request(
-            "ideco_monthly_yen cannot exceed ¥23,000/mo in employee mode (max ¥23,000 without a corporate pension, or ¥20,000/¥12,000 with a corporate DB/DC plan; switch to freelancer mode for the ¥68,000/mo cap).",
+            "Monthly iDeCo contribution cannot exceed ¥23,000/mo in employee mode (max ¥23,000 without a corporate pension, or ¥20,000/¥12,000 with a corporate DB/DC plan; switch to freelancer mode for the ¥68,000/mo cap).",
         ));
     }
     let blue_return_650k = parse_bool(body, "blue_return_650k", true);

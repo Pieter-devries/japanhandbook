@@ -6993,7 +6993,7 @@ section:has(> .packet-sheet) > .no-print,
   box-shadow: var(--shadow-card);
 }
 
-.compare-card h3 {
+.compare-card h2 {
   font-size: var(--text-base);
   margin: 0 0 var(--space-3);
   padding-bottom: var(--space-2);

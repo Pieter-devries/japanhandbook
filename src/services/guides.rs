@@ -1033,16 +1033,27 @@ pub fn render_sitemap_xml(db: &Db, origin: &str) -> ApiResult<String> {
     let areas = crate::areas::all_areas();
     let packets = crate::packets::all_packets();
 
-    let mut out = String::with_capacity(32 * 1024);
+    let mut out = String::with_capacity(96 * 1024);
     out.push_str(r#"<?xml version="1.0" encoding="UTF-8"?>"#);
     out.push('\n');
-    out.push_str(r#"<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">"#);
+    out.push_str(
+        r#"<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">"#,
+    );
     out.push('\n');
 
     let push_url = |buf: &mut String, path: &str, lastmod: Option<&str>, priority: &str| {
+        let abs = format!("{base}{path}");
+        let abs_esc = xml_escape(&abs);
         buf.push_str("  <url><loc>");
-        buf.push_str(&xml_escape(&format!("{base}{path}")));
+        buf.push_str(&abs_esc);
         buf.push_str("</loc>");
+        if path != "/llms.txt" {
+            let ja_esc = xml_escape(&format!("{abs}?lang=ja"));
+            let zh_esc = xml_escape(&format!("{abs}?lang=zh-Hans"));
+            buf.push_str(&format!(
+                r#"<xhtml:link rel="alternate" hreflang="x-default" href="{abs_esc}" /><xhtml:link rel="alternate" hreflang="en" href="{abs_esc}" /><xhtml:link rel="alternate" hreflang="ja" href="{ja_esc}" /><xhtml:link rel="alternate" hreflang="zh-Hans" href="{zh_esc}" />"#
+            ));
+        }
         if let Some(d) = lastmod.filter(|s| !s.trim().is_empty()) {
             buf.push_str("<lastmod>");
             buf.push_str(&xml_escape(d));
