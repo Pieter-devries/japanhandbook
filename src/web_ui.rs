@@ -2727,6 +2727,7 @@ pub(crate) fn layout_with_desc(
           <li><a href="/packets">{fl_packets}</a></li>
           <li><a href="/areas/compare">{fl_compare}</a></li>
           <li><a href="/vault">{fl_vault}</a></li>
+          <li><a href="/about">{fl_about}</a></li>
           <li><a href="/contribute">{fl_contribute}</a></li>
           {maintainer_footer_link}
         </ul>
@@ -2805,6 +2806,7 @@ pub(crate) fn layout_with_desc(
         fl_packets = esc(ui.footer_link_packets),
         fl_compare = esc(ui.footer_link_compare),
         fl_vault = esc(ui.footer_link_vault),
+        fl_about = esc(ui.footer_link_about),
         fl_contribute = esc(ui.footer_link_contribute),
         fe_police = esc(ui.footer_emerg_police),
         fe_fire = esc(ui.footer_emerg_fire),
@@ -5839,11 +5841,27 @@ pub fn parse_scam_form_to_json(pairs: &[(String, String)]) -> Value {
     Value::Object(obj)
 }
 
+fn t_ui(lang: ReaderLang, key: &str, en: &str) -> String {
+    esc(i18n::tool_text(lang, key, en))
+}
+
+fn t_ui_term(lang: ReaderLang, key: &str, en: &str, ja_term: &str) -> String {
+    let escaped = esc(i18n::tool_text(lang, key, en));
+    let term_html = if lang == ReaderLang::Ja {
+        esc(ja_term)
+    } else {
+        format!(r#"<span lang="ja">{}</span>"#, esc(ja_term))
+    };
+    escaped.replace("{term}", &term_html)
+}
+
 fn render_scam_step1(notice_msg: Option<&str>, prev_notes: &str) -> String {
     let lang = i18n::current_reader_lang();
     let ui = i18n::ui(lang);
     let mut cards = String::new();
     for s in SITUATIONS {
+        let t_key = format!("scam.sit.{}.title", s.id);
+        let d_key = format!("scam.sit.{}.desc", s.id);
         cards.push_str(&format!(
             r#"<li>
               <a class="situation-card" href="/scam-check?situation={}">
@@ -5852,8 +5870,8 @@ fn render_scam_step1(notice_msg: Option<&str>, prev_notes: &str) -> String {
               </a>
             </li>"#,
             url_enc(s.id),
-            esc(s.title),
-            esc(s.desc)
+            t_ui(lang, &t_key, s.title),
+            t_ui(lang, &d_key, s.desc)
         ));
     }
 
@@ -5885,8 +5903,8 @@ fn render_scam_step1(notice_msg: Option<&str>, prev_notes: &str) -> String {
       <form method="POST" action="/scam-check" class="situation-card-free">
         <input type="hidden" name="situation" value="describe" />
         <label for="free-notes">{free_lbl}</label>
-        <textarea id="free-notes" name="notes" rows="4" maxlength="4000" placeholder="For example: a roofer knocked on my door and said my tiles are loose and I need to sign today…">{prev_notes}</textarea>
-        <p class="field-hint">Skip names, addresses, card numbers and your My Number.</p>
+        <textarea id="free-notes" name="notes" rows="4" maxlength="4000" placeholder="{notes_ph}">{prev_notes}</textarea>
+        <p class="field-hint">{notes_hint}</p>
         <button type="submit" class="btn btn-secondary">{check_btn}</button>
       </form>
     </div>"#,
@@ -5894,6 +5912,16 @@ fn render_scam_step1(notice_msg: Option<&str>, prev_notes: &str) -> String {
         heading_html = heading_html,
         lead = esc(ui.scam_step1_lead),
         free_lbl = esc(ui.scam_free_label),
+        notes_ph = t_ui(
+            lang,
+            "scam.step1.notes_ph",
+            "For example: a roofer knocked on my door and said my tiles are loose and I need to sign today…"
+        ),
+        notes_hint = t_ui(
+            lang,
+            "scam.step1.notes_hint",
+            "Skip names, addresses, card numbers and your My Number."
+        ),
         prev_notes = esc(prev_notes),
         check_btn = esc(ui.scam_check_btn),
     )
@@ -5921,11 +5949,11 @@ fn prefill_has_multi(prefill: Option<&Value>, key: &str, val: &str) -> bool {
     }
 }
 
-fn render_yes_no_fieldset(
+fn render_yes_no_fieldset_html(
     prefill: Option<&Value>,
     name: &str,
     yes_val: &str,
-    legend: &str,
+    legend_html: &str,
     hint: Option<&str>,
 ) -> String {
     let hint_html = match hint {
@@ -5940,24 +5968,38 @@ fn render_yes_no_fieldset(
         || prefill_has_signal(prefill, yes_val);
     let is_no = cur == "no";
     let is_unsure = cur == "unsure";
+    let lang = i18n::current_reader_lang();
     format!(
         r#"<fieldset class="question">
-          <legend class="question-legend">{legend}</legend>
+          <legend class="question-legend">{legend_html}</legend>
           {hint_html}
           <div class="option-list">
-            <label class="option-card"><input type="radio" name="{name}" value="{yes_val}"{chk_yes} /><span class="option-text">Yes</span></label>
-            <label class="option-card"><input type="radio" name="{name}" value="no"{chk_no} /><span class="option-text">No</span></label>
-            <label class="option-card"><input type="radio" name="{name}" value="unsure"{chk_un} /><span class="option-text">Not sure</span></label>
+            <label class="option-card"><input type="radio" name="{name}" value="{yes_val}"{chk_yes} /><span class="option-text">{yes_lbl}</span></label>
+            <label class="option-card"><input type="radio" name="{name}" value="no"{chk_no} /><span class="option-text">{no_lbl}</span></label>
+            <label class="option-card"><input type="radio" name="{name}" value="unsure"{chk_un} /><span class="option-text">{unsure_lbl}</span></label>
           </div>
         </fieldset>"#,
-        legend = esc(legend),
+        legend_html = legend_html,
         hint_html = hint_html,
         name = esc(name),
         yes_val = esc(yes_val),
         chk_yes = checked_attr(is_yes),
         chk_no = checked_attr(is_no),
         chk_un = checked_attr(is_unsure),
+        yes_lbl = t_ui(lang, "common.yes", "Yes"),
+        no_lbl = t_ui(lang, "common.no", "No"),
+        unsure_lbl = t_ui(lang, "common.not_sure", "Not sure"),
     )
+}
+
+fn render_yes_no_fieldset(
+    prefill: Option<&Value>,
+    name: &str,
+    yes_val: &str,
+    legend: &str,
+    hint: Option<&str>,
+) -> String {
+    render_yes_no_fieldset_html(prefill, name, yes_val, &esc(legend), hint)
 }
 
 fn render_scam_step2(
@@ -5965,13 +6007,16 @@ fn render_scam_step2(
     prefill: Option<&Value>,
     error: Option<&str>,
 ) -> String {
+    let lang = i18n::current_reader_lang();
+    let ui = i18n::ui(lang);
     let fixed_channel_input = match sit.fixed_channel {
         Some(ch) => format!(r#"<input type="hidden" name="sales_channel" value="{ch}" />"#),
         None => String::new(),
     };
     let err_html = match error.map(str::trim).filter(|s| !s.is_empty()) {
         Some(msg) => format!(
-            r#"<div class="error-summary" role="alert"><h2>Please check your entries</h2><p>{}</p></div>"#,
+            r#"<div class="error-summary" role="alert"><h2>{}</h2><p>{}</p></div>"#,
+            t_ui(lang, "common.check_entries", "Please check your entries"),
             esc(msg)
         ),
         None => String::new(),
@@ -5992,6 +6037,8 @@ fn render_scam_step2(
     let lic_yes = v_lic == "license_verified"
         || form_bool(prefill, "has_construction_license_verified", false);
     let sig = |token: &str| checked_attr(prefill_has_signal(prefill, token));
+    let tick_any = t_ui(lang, "scam.step2.tick_any", "Tick any that apply.");
+    let eg = t_ui(lang, "common.eg_prefix", "e.g.");
 
     let questions_html = match sit.id {
         "door-knock" => format!(
@@ -5999,32 +6046,37 @@ fn render_scam_step2(
             {q1}
             {q2}
             <div class="field">
-              <label for="dk-total">How much did they ask for? (optional)</label>
+              <label for="dk-total">{lbl_total}</label>
               <div class="input-affix">
                 <span>&yen;</span>
-                <input id="dk-total" name="quoted_total_jpy" type="number" min="0" step="1" inputmode="numeric" value="{v_total}" placeholder="e.g. 1500000" />
+                <input id="dk-total" name="quoted_total_jpy" type="number" min="0" step="1" inputmode="numeric" value="{v_total}" placeholder="{eg} 1500000" />
               </div>
             </div>
             <fieldset class="question">
-              <legend class="question-legend">Have you signed or paid anything?</legend>
+              <legend class="question-legend">{signed_legend}</legend>
               <div class="option-list">
-                <label class="option-card"><input type="radio" name="signed_status" value="not_yet"{s_no} /><span class="option-text">Not yet</span></label>
-                <label class="option-card"><input type="radio" name="signed_status" value="within_8_days"{s_w8} /><span class="option-text">Yes, within the last 8 days</span></label>
-                <label class="option-card"><input type="radio" name="signed_status" value="over_8_days"{s_o8} /><span class="option-text">Yes, more than 8 days ago</span></label>
+                <label class="option-card"><input type="radio" name="signed_status" value="not_yet"{s_no} /><span class="option-text">{s_no_lbl}</span></label>
+                <label class="option-card"><input type="radio" name="signed_status" value="within_8_days"{s_w8} /><span class="option-text">{s_w8_lbl}</span></label>
+                <label class="option-card"><input type="radio" name="signed_status" value="over_8_days"{s_o8} /><span class="option-text">{s_o8_lbl}</span></label>
               </div>
             </fieldset>"#,
+            lbl_total = t_ui(lang, "scam.opt.quoted_amount_opt", "How much did they ask for? (optional)"),
+            signed_legend = t_ui(lang, "scam.dk.signed_legend", "Have you signed or paid anything?"),
+            s_no_lbl = t_ui(lang, "scam.dk.s_not_yet", "Not yet"),
+            s_w8_lbl = t_ui(lang, "scam.dk.s_within8", "Yes, within the last 8 days"),
+            s_o8_lbl = t_ui(lang, "scam.dk.s_over8", "Yes, more than 8 days ago"),
             q1 = render_yes_no_fieldset(
                 prefill,
                 "signal_pressure",
                 "same_day_sign_pressure",
-                "Did they push you to decide or sign today?",
+                i18n::tool_text(lang, "scam.dk.q_today", "Did they push you to decide or sign today?"),
                 None
             ),
             q2 = render_yes_no_fieldset(
                 prefill,
                 "signal_rush",
                 "scaffolding_or_rush_install",
-                "Did they say work or scaffolding is already booked?",
+                i18n::tool_text(lang, "scam.dk.q_booked", "Did they say work or scaffolding is already booked?"),
                 None
             ),
             s_no = checked_attr(v_signed != "within_8_days" && v_signed != "over_8_days"),
@@ -6033,50 +6085,68 @@ fn render_scam_step2(
         ),
         "big-quote" => format!(
             r#"<fieldset class="question">
-              <legend class="question-legend">How did you find this company?</legend>
+              <legend class="question-legend">{found_legend}</legend>
               <div class="option-list">
-                <label class="option-card"><input type="radio" name="sales_channel" value="referral_portal"{c_rp} /><span class="option-text">A comparison or matching website</span></label>
-                <label class="option-card"><input type="radio" name="sales_channel" value="door_to_door"{c_dd} /><span class="option-text">They came to my door</span></label>
-                <label class="option-card"><input type="radio" name="sales_channel" value="builder_bundle"{c_bb} /><span class="option-text">My builder or realtor introduced them</span></label>
-                <label class="option-card"><input type="radio" name="sales_channel" value="direct"{c_dir} /><span class="option-text">I found them myself</span></label>
+                <label class="option-card"><input type="radio" name="sales_channel" value="referral_portal"{c_rp} /><span class="option-text">{ch_rp}</span></label>
+                <label class="option-card"><input type="radio" name="sales_channel" value="door_to_door"{c_dd} /><span class="option-text">{ch_dd}</span></label>
+                <label class="option-card"><input type="radio" name="sales_channel" value="builder_bundle"{c_bb} /><span class="option-text">{ch_bb}</span></label>
+                <label class="option-card"><input type="radio" name="sales_channel" value="direct"{c_dir} /><span class="option-text">{ch_dir}</span></label>
               </div>
             </fieldset>
             <div class="field-row">
               <div class="field">
-                <label for="bq-total">Total price (optional)</label>
+                <label for="bq-total">{lbl_total}</label>
                 <div class="input-affix">
                   <span>&yen;</span>
-                  <input id="bq-total" name="quoted_total_jpy" type="number" min="0" step="1" inputmode="numeric" value="{v_total}" placeholder="e.g. 6000000" />
+                  <input id="bq-total" name="quoted_total_jpy" type="number" min="0" step="1" inputmode="numeric" value="{v_total}" placeholder="{eg} 6000000" />
                 </div>
               </div>
               <div class="field">
-                <label for="bq-deposit">Deposit before work starts (optional)</label>
+                <label for="bq-deposit">{lbl_dep}</label>
                 <div class="input-affix">
-                  <input id="bq-deposit" name="upfront_deposit_pct" type="number" min="0" max="100" step="1" inputmode="numeric" value="{v_dep}" placeholder="e.g. 50" />
+                  <input id="bq-deposit" name="upfront_deposit_pct" type="number" min="0" max="100" step="1" inputmode="numeric" value="{v_dep}" placeholder="{eg} 50" />
                   <span>%</span>
                 </div>
               </div>
             </div>
             <fieldset class="question">
-              <legend class="question-legend">Does any of this sound familiar?</legend>
-              <p class="question-hint">Tick any that apply.</p>
+              <legend class="question-legend">{fam_legend}</legend>
+              <p class="question-hint">{tick_any}</p>
               <div class="option-list">
-                <label class="option-card"><input type="checkbox" name="signal" value="all_lump_sum_isshiki"{s1} /><span class="option-text">Most lines just say <span lang="ja">一式</span> (lump sum) with no sizes or quantities</span></label>
-                <label class="option-card"><input type="checkbox" name="signal" value="contract_split_under_5m"{s2} /><span class="option-text">They offered to split it into smaller contracts</span></label>
-                <label class="option-card"><input type="checkbox" name="signal" value="unexplained_back_clauses"{s3} /><span class="option-text">Small print on the back that nobody explained, or a big cancellation fee</span></label>
-                <label class="option-card"><input type="checkbox" name="signal" value="builder_warranty_conflict"{s4} /><span class="option-text">The work touches my house&rsquo;s foundation or pipes</span></label>
-                <label class="option-card"><input type="checkbox" name="signal" value="same_day_sign_pressure"{s5} /><span class="option-text">They want me to sign today</span></label>
+                <label class="option-card"><input type="checkbox" name="signal" value="all_lump_sum_isshiki"{s1} /><span class="option-text">{opt_isshiki}</span></label>
+                <label class="option-card"><input type="checkbox" name="signal" value="contract_split_under_5m"{s2} /><span class="option-text">{opt_split}</span></label>
+                <label class="option-card"><input type="checkbox" name="signal" value="unexplained_back_clauses"{s3} /><span class="option-text">{opt_back}</span></label>
+                <label class="option-card"><input type="checkbox" name="signal" value="builder_warranty_conflict"{s4} /><span class="option-text">{opt_found}</span></label>
+                <label class="option-card"><input type="checkbox" name="signal" value="same_day_sign_pressure"{s5} /><span class="option-text">{opt_today}</span></label>
               </div>
             </fieldset>
             <fieldset class="question">
-              <legend class="question-legend">Have you checked their construction license?</legend>
-              <p class="question-hint">Jobs of &yen;5 million or more need a government license. We&rsquo;ll show you how to check.</p>
+              <legend class="question-legend">{lic_legend}</legend>
+              <p class="question-hint">{lic_hint}</p>
               <div class="option-list">
-                <label class="option-card"><input type="radio" name="signal_license" value="license_verified"{l_y} /><span class="option-text">Yes</span></label>
-                <label class="option-card"><input type="radio" name="signal_license" value="no"{l_n} /><span class="option-text">No</span></label>
-                <label class="option-card"><input type="radio" name="signal_license" value="unsure"{l_u} /><span class="option-text">I didn&rsquo;t know I could</span></label>
+                <label class="option-card"><input type="radio" name="signal_license" value="license_verified"{l_y} /><span class="option-text">{yes_lbl}</span></label>
+                <label class="option-card"><input type="radio" name="signal_license" value="no"{l_n} /><span class="option-text">{no_lbl}</span></label>
+                <label class="option-card"><input type="radio" name="signal_license" value="unsure"{l_u} /><span class="option-text">{unsure_lbl}</span></label>
               </div>
             </fieldset>"#,
+            found_legend = t_ui(lang, "scam.bq.found_legend", "How did you find this company?"),
+            ch_rp = t_ui(lang, "scam.bq.ch_portal", "A comparison or matching website"),
+            ch_dd = t_ui(lang, "scam.bq.ch_door", "They came to my door"),
+            ch_bb = t_ui(lang, "scam.bq.ch_builder", "My builder or realtor introduced them"),
+            ch_dir = t_ui(lang, "scam.bq.ch_direct", "I found them myself"),
+            lbl_total = t_ui(lang, "scam.opt.total_price_opt", "Total price (optional)"),
+            lbl_dep = t_ui(lang, "scam.opt.deposit_pct_opt", "Deposit before work starts (optional)"),
+            fam_legend = t_ui(lang, "scam.bq.familiar_legend", "Does any of this sound familiar?"),
+            opt_isshiki = t_ui_term(lang, "scam.opt.isshiki_tpl", "Most lines just say {term} (lump sum) with no sizes or quantities", "一式"),
+            opt_split = t_ui(lang, "scam.bq.split_contract", "They offered to split it into smaller contracts"),
+            opt_back = t_ui(lang, "scam.opt.back_clauses", "Small print on the back that nobody explained, or a big cancellation fee"),
+            opt_found = t_ui(lang, "scam.bq.foundation", "The work touches my house’s foundation or pipes"),
+            opt_today = t_ui(lang, "scam.opt.sign_today", "They want me to sign today"),
+            lic_legend = t_ui(lang, "scam.bq.lic_legend", "Have you checked their construction license?"),
+            lic_hint = t_ui(lang, "scam.bq.lic_hint", "Jobs of ¥5 million or more need a government license. We’ll show you how to check."),
+            yes_lbl = t_ui(lang, "common.yes", "Yes"),
+            no_lbl = t_ui(lang, "common.no", "No"),
+            unsure_lbl = t_ui(lang, "scam.opt.didnt_know_check", "I didn’t know I could"),
             c_rp = checked_attr(v_channel == "referral_portal"),
             c_dd = checked_attr(v_channel == "door_to_door"),
             c_bb = checked_attr(v_channel == "builder_bundle"),
@@ -6097,44 +6167,56 @@ fn render_scam_step2(
         ),
         "solar" => format!(
             r#"<fieldset class="question">
-              <legend class="question-legend">How did they contact you?</legend>
+              <legend class="question-legend">{contact_legend}</legend>
               <div class="option-list">
-                <label class="option-card"><input type="radio" name="sales_channel" value="door_to_door"{c_dd} /><span class="option-text">At my door</span></label>
-                <label class="option-card"><input type="radio" name="sales_channel" value="phone"{c_ph} /><span class="option-text">By phone</span></label>
-                <label class="option-card"><input type="radio" name="sales_channel" value="referral_portal"{c_rp} /><span class="option-text">Through a comparison or quote website</span></label>
-                <label class="option-card"><input type="radio" name="sales_channel" value="online_ad"{c_ad} /><span class="option-text">Online ad or social media</span></label>
-                <label class="option-card"><input type="radio" name="sales_channel" value="builder_bundle"{c_bb} /><span class="option-text">Through my house builder</span></label>
+                <label class="option-card"><input type="radio" name="sales_channel" value="door_to_door"{c_dd} /><span class="option-text">{ch_dd}</span></label>
+                <label class="option-card"><input type="radio" name="sales_channel" value="phone"{c_ph} /><span class="option-text">{ch_ph}</span></label>
+                <label class="option-card"><input type="radio" name="sales_channel" value="referral_portal"{c_rp} /><span class="option-text">{ch_rp}</span></label>
+                <label class="option-card"><input type="radio" name="sales_channel" value="online_ad"{c_ad} /><span class="option-text">{ch_ad}</span></label>
+                <label class="option-card"><input type="radio" name="sales_channel" value="builder_bundle"{c_bb} /><span class="option-text">{ch_bb}</span></label>
               </div>
             </fieldset>
             <div class="field-row">
               <div class="field">
-                <label for="sol-total">Quoted price (optional)</label>
+                <label for="sol-total">{quoted_lbl}</label>
                 <div class="input-affix">
                   <span>&yen;</span>
-                  <input id="sol-total" name="quoted_total_jpy" type="number" min="0" step="1" inputmode="numeric" value="{v_total}" placeholder="e.g. 2800000" />
+                  <input id="sol-total" name="quoted_total_jpy" type="number" min="0" step="1" inputmode="numeric" value="{v_total}" placeholder="{eg} 2800000" />
                 </div>
               </div>
               <div class="field">
-                <label for="sol-kw">System size in kW (optional)</label>
+                <label for="sol-kw">{kw_lbl}</label>
                 <div class="input-affix">
-                  <input id="sol-kw" name="solar_kw" type="number" min="0" step="any" inputmode="decimal" value="{v_kw}" placeholder="e.g. 5.5" />
+                  <input id="sol-kw" name="solar_kw" type="number" min="0" step="any" inputmode="decimal" value="{v_kw}" placeholder="{eg} 5.5" />
                   <span>kW</span>
                 </div>
-                <p class="field-hint">It&rsquo;s on the quote, e.g. 5.5 kW.</p>
+                <p class="field-hint">{kw_hint}</p>
               </div>
             </div>
             {q_sub}
             {q_move}
             <details class="disclosure"{apr_open}>
-              <summary>Paying with a loan?</summary>
+              <summary>{loan_summary}</summary>
               <div class="field">
-                <label for="sol-apr">Loan interest rate (optional)</label>
+                <label for="sol-apr">{loan_apr_lbl}</label>
                 <div class="input-affix">
-                  <input id="sol-apr" name="loan_apr_pct" type="number" min="0" max="30" step="any" inputmode="decimal" value="{v_apr}" placeholder="e.g. 4.9" />
-                  <span>% APR</span>
+                  <input id="sol-apr" name="loan_apr_pct" type="number" min="0" max="30" step="any" inputmode="decimal" value="{v_apr}" placeholder="{eg} 4.9" />
+                  <span>{apr_unit}</span>
                 </div>
               </div>
             </details>"#,
+            contact_legend = t_ui(lang, "scam.opt.contact_legend", "How did they contact you?"),
+            ch_dd = t_ui(lang, "scam.opt.ch_door", "At my door"),
+            ch_ph = t_ui(lang, "scam.opt.ch_phone", "By phone"),
+            ch_rp = t_ui(lang, "scam.opt.ch_portal", "Through a comparison or quote website"),
+            ch_ad = t_ui(lang, "scam.opt.ch_ad", "Online ad or social media"),
+            ch_bb = t_ui(lang, "scam.opt.ch_builder", "Through my house builder"),
+            quoted_lbl = t_ui(lang, "scam.sol.quoted_label", "Quoted price (optional)"),
+            kw_lbl = t_ui(lang, "scam.sol.kw_label", "System size in kW (optional)"),
+            kw_hint = t_ui(lang, "scam.sol.kw_hint", "It’s on the quote, e.g. 5.5 kW."),
+            loan_summary = t_ui(lang, "scam.sol.loan_summary", "Paying with a loan?"),
+            loan_apr_lbl = t_ui(lang, "scam.sol.loan_apr_label", "Loan interest rate (optional)"),
+            apr_unit = t_ui(lang, "scam.unit.apr", "% APR"),
             c_dd = checked_attr(v_channel == "door_to_door"),
             c_ph = checked_attr(v_channel == "phone"),
             c_rp = checked_attr(v_channel == "referral_portal"),
@@ -6145,53 +6227,65 @@ fn render_scam_step2(
                 prefill,
                 "signal_subsidy",
                 "using_subsidy",
-                "Is a government or city subsidy part of the deal?",
+                i18n::tool_text(lang, "scam.sol.q_subsidy", "Is a government or city subsidy part of the deal?"),
                 None
             ),
             q_move = render_yes_no_fieldset(
                 prefill,
                 "signal_move",
                 "moving_or_selling_soon",
-                "Might you move or sell the house in the next 10 years?",
-                Some("Some subsidies must be repaid if you sell or move early.")
+                i18n::tool_text(lang, "scam.sol.q_move", "Might you move or sell the house in the next 10 years?"),
+                Some(i18n::tool_text(lang, "scam.sol.q_move_hint", "Some subsidies must be repaid if you sell or move early."))
             ),
         ),
         "house-build" => format!(
             r#"<div class="field-row">
               <div class="field">
-                <label for="hb-total">Total price (optional)</label>
+                <label for="hb-total">{lbl_total}</label>
                 <div class="input-affix">
                   <span>&yen;</span>
-                  <input id="hb-total" name="quoted_total_jpy" type="number" min="0" step="1" inputmode="numeric" value="{v_total}" placeholder="e.g. 35000000" />
+                  <input id="hb-total" name="quoted_total_jpy" type="number" min="0" step="1" inputmode="numeric" value="{v_total}" placeholder="{eg} 35000000" />
                 </div>
               </div>
               <div class="field">
-                <label for="hb-deposit">Upfront deposit before work starts (optional)</label>
+                <label for="hb-deposit">{lbl_dep}</label>
                 <div class="input-affix">
-                  <input id="hb-deposit" name="upfront_deposit_pct" type="number" min="0" max="100" step="1" inputmode="numeric" value="{v_dep}" placeholder="e.g. 40" />
+                  <input id="hb-deposit" name="upfront_deposit_pct" type="number" min="0" max="100" step="1" inputmode="numeric" value="{v_dep}" placeholder="{eg} 40" />
                   <span>%</span>
                 </div>
               </div>
             </div>
             <fieldset class="question">
-              <legend class="question-legend">Does any of this sound familiar?</legend>
-              <p class="question-hint">Tick any that apply.</p>
+              <legend class="question-legend">{fam_legend}</legend>
+              <p class="question-hint">{tick_any}</p>
               <div class="option-list">
-                <label class="option-card"><input type="checkbox" name="signal" value="all_lump_sum_isshiki"{s1} /><span class="option-text">Most lines just say <span lang="ja">一式</span> (lump sum) with no sizes or quantities</span></label>
-                <label class="option-card"><input type="checkbox" name="signal" value="unexplained_back_clauses"{s2} /><span class="option-text">Small print on the back that nobody explained, or a big cancellation fee</span></label>
-                <label class="option-card"><input type="checkbox" name="signal" value="builder_warranty_conflict"{s3} /><span class="option-text">Disagreement over waterproofing, foundation or warranty coverage</span></label>
-                <label class="option-card"><input type="checkbox" name="signal" value="same_day_sign_pressure"{s4} /><span class="option-text">They want me to sign today</span></label>
+                <label class="option-card"><input type="checkbox" name="signal" value="all_lump_sum_isshiki"{s1} /><span class="option-text">{opt_isshiki}</span></label>
+                <label class="option-card"><input type="checkbox" name="signal" value="unexplained_back_clauses"{s2} /><span class="option-text">{opt_back}</span></label>
+                <label class="option-card"><input type="checkbox" name="signal" value="builder_warranty_conflict"{s3} /><span class="option-text">{opt_war}</span></label>
+                <label class="option-card"><input type="checkbox" name="signal" value="same_day_sign_pressure"{s4} /><span class="option-text">{opt_today}</span></label>
               </div>
             </fieldset>
             <fieldset class="question">
-              <legend class="question-legend">Have you checked their construction license?</legend>
-              <p class="question-hint">Builds of &yen;5 million or more need an active government license.</p>
+              <legend class="question-legend">{lic_legend}</legend>
+              <p class="question-hint">{lic_hint}</p>
               <div class="option-list">
-                <label class="option-card"><input type="radio" name="signal_license" value="license_verified"{l_y} /><span class="option-text">Yes</span></label>
-                <label class="option-card"><input type="radio" name="signal_license" value="no"{l_n} /><span class="option-text">No</span></label>
-                <label class="option-card"><input type="radio" name="signal_license" value="unsure"{l_u} /><span class="option-text">Not sure</span></label>
+                <label class="option-card"><input type="radio" name="signal_license" value="license_verified"{l_y} /><span class="option-text">{yes_lbl}</span></label>
+                <label class="option-card"><input type="radio" name="signal_license" value="no"{l_n} /><span class="option-text">{no_lbl}</span></label>
+                <label class="option-card"><input type="radio" name="signal_license" value="unsure"{l_u} /><span class="option-text">{unsure_lbl}</span></label>
               </div>
             </fieldset>"#,
+            lbl_total = t_ui(lang, "scam.opt.total_price_opt", "Total price (optional)"),
+            lbl_dep = t_ui(lang, "scam.opt.deposit_pct_opt", "Upfront deposit before work starts (optional)"),
+            fam_legend = t_ui(lang, "scam.hb.familiar_legend", "Does any of this sound familiar?"),
+            opt_isshiki = t_ui_term(lang, "scam.opt.isshiki_tpl", "Most lines just say {term} (lump sum) with no sizes or quantities", "一式"),
+            opt_back = t_ui(lang, "scam.opt.back_clauses", "Small print on the back that nobody explained, or a big cancellation fee"),
+            opt_war = t_ui(lang, "scam.hb.warranty", "Disagreement over waterproofing, foundation or warranty coverage"),
+            opt_today = t_ui(lang, "scam.opt.sign_today", "They want me to sign today"),
+            lic_legend = t_ui(lang, "scam.bq.lic_legend", "Have you checked their construction license?"),
+            lic_hint = t_ui(lang, "scam.hb.lic_hint", "Builds of ¥5 million or more need an active government license."),
+            yes_lbl = t_ui(lang, "common.yes", "Yes"),
+            no_lbl = t_ui(lang, "common.no", "No"),
+            unsure_lbl = t_ui(lang, "common.not_sure", "Not sure"),
             s1 = sig("all_lump_sum_isshiki"),
             s2 = sig("unexplained_back_clauses"),
             s3 = sig("builder_warranty_conflict"),
@@ -6202,29 +6296,38 @@ fn render_scam_step2(
         ),
         "deposit" => format!(
             r#"<fieldset class="question">
-              <legend class="question-legend">What are they charging for?</legend>
-              <p class="question-hint">Tick any that apply.</p>
+              <legend class="question-legend">{charge_legend}</legend>
+              <p class="question-hint">{tick_any}</p>
               <div class="option-list">
-                <label class="option-card"><input type="checkbox" name="signal" value="full_wallpaper_charge_normal_wear"{s1} /><span class="option-text">Replacing all wallpaper or flooring</span></label>
-                <label class="option-card"><input type="checkbox" name="deposit_charge" value="cleaning"{dc1} /><span class="option-text">Cleaning fee not in my contract</span></label>
-                <label class="option-card"><input type="checkbox" name="deposit_charge" value="undamaged"{dc2} /><span class="option-text">Damage I didn&rsquo;t cause</span></label>
+                <label class="option-card"><input type="checkbox" name="signal" value="full_wallpaper_charge_normal_wear"{s1} /><span class="option-text">{opt_wall}</span></label>
+                <label class="option-card"><input type="checkbox" name="deposit_charge" value="cleaning"{dc1} /><span class="option-text">{opt_clean}</span></label>
+                <label class="option-card"><input type="checkbox" name="deposit_charge" value="undamaged"{dc2} /><span class="option-text">{opt_undam}</span></label>
               </div>
             </fieldset>
             <fieldset class="question">
-              <legend class="question-legend">How long did you live there?</legend>
+              <legend class="question-legend">{tenancy_legend}</legend>
               <div class="option-list">
-                <label class="option-card"><input type="radio" name="tenancy_length" value="under_2"{t1} /><span class="option-text">Less than 2 years</span></label>
-                <label class="option-card"><input type="radio" name="tenancy_length" value="2_to_6"{t2} /><span class="option-text">2 to 6 years</span></label>
-                <label class="option-card"><input type="radio" name="tenancy_length" value="over_6"{t3} /><span class="option-text">More than 6 years</span></label>
+                <label class="option-card"><input type="radio" name="tenancy_length" value="under_2"{t1} /><span class="option-text">{t1_lbl}</span></label>
+                <label class="option-card"><input type="radio" name="tenancy_length" value="2_to_6"{t2} /><span class="option-text">{t2_lbl}</span></label>
+                <label class="option-card"><input type="radio" name="tenancy_length" value="over_6"{t3} /><span class="option-text">{t3_lbl}</span></label>
               </div>
             </fieldset>
             <div class="field">
-              <label for="dep-total">How much are they asking for? (optional)</label>
+              <label for="dep-total">{lbl_total}</label>
               <div class="input-affix">
                 <span>&yen;</span>
-                <input id="dep-total" name="quoted_total_jpy" type="number" min="0" step="1" inputmode="numeric" value="{v_total}" placeholder="e.g. 180000" />
+                <input id="dep-total" name="quoted_total_jpy" type="number" min="0" step="1" inputmode="numeric" value="{v_total}" placeholder="{eg} 180000" />
               </div>
             </div>"#,
+            charge_legend = t_ui(lang, "scam.dep.charge_legend", "What are they charging for?"),
+            opt_wall = t_ui(lang, "scam.dep.wallpaper", "Replacing all wallpaper or flooring"),
+            opt_clean = t_ui(lang, "scam.dep.cleaning", "Cleaning fee not in my contract"),
+            opt_undam = t_ui(lang, "scam.dep.undamaged", "Damage I didn’t cause"),
+            tenancy_legend = t_ui(lang, "scam.dep.tenancy_legend", "How long did you live there?"),
+            t1_lbl = t_ui(lang, "scam.dep.t_under2", "Less than 2 years"),
+            t2_lbl = t_ui(lang, "scam.dep.t_2_6", "2 to 6 years"),
+            t3_lbl = t_ui(lang, "scam.dep.t_over6", "More than 6 years"),
+            lbl_total = t_ui(lang, "scam.opt.quoted_amount_opt", "How much are they asking for? (optional)"),
             s1 = sig("full_wallpaper_charge_normal_wear"),
             dc1 = checked_attr(prefill_has_multi(prefill, "deposit_charge", "cleaning")),
             dc2 = checked_attr(prefill_has_multi(prefill, "deposit_charge", "undamaged")),
@@ -6234,25 +6337,35 @@ fn render_scam_step2(
         ),
         "message" => format!(
             r#"<fieldset class="question">
-              <legend class="question-legend">How did it arrive?</legend>
+              <legend class="question-legend">{arrive_legend}</legend>
               <div class="option-list">
-                <label class="option-card"><input type="radio" name="message_channel" value="sms"{mc1} /><span class="option-text">Text message (SMS)</span></label>
-                <label class="option-card"><input type="radio" name="message_channel" value="email"{mc2} /><span class="option-text">Email</span></label>
-                <label class="option-card"><input type="radio" name="message_channel" value="phone"{mc3} /><span class="option-text">Phone call</span></label>
-                <label class="option-card"><input type="radio" name="message_channel" value="letter"{mc4} /><span class="option-text">Letter in the mail</span></label>
+                <label class="option-card"><input type="radio" name="message_channel" value="sms"{mc1} /><span class="option-text">{mc_sms}</span></label>
+                <label class="option-card"><input type="radio" name="message_channel" value="email"{mc2} /><span class="option-text">{mc_email}</span></label>
+                <label class="option-card"><input type="radio" name="message_channel" value="phone"{mc3} /><span class="option-text">{mc_phone}</span></label>
+                <label class="option-card"><input type="radio" name="message_channel" value="letter"{mc4} /><span class="option-text">{mc_letter}</span></label>
               </div>
             </fieldset>
             <fieldset class="question">
-              <legend class="question-legend">What does it ask you to do?</legend>
-              <p class="question-hint">Tick any that apply.</p>
+              <legend class="question-legend">{asks_legend}</legend>
+              <p class="question-hint">{tick_any}</p>
               <div class="option-list">
-                <label class="option-card"><input type="checkbox" name="signal" value="urgent_sms_non_gov_link"{s1} /><span class="option-text">Click a link and pay</span></label>
-                <label class="option-card"><input type="checkbox" name="message_action" value="bank_login"{ma1} /><span class="option-text">Log in to my bank or tax account</span></label>
-                <label class="option-card"><input type="checkbox" name="message_action" value="gift_cards"{ma2} /><span class="option-text">Buy gift cards or pay urgently</span></label>
-                <label class="option-card"><input type="checkbox" name="message_action" value="call_number"{ma3} /><span class="option-text">Call a phone number</span></label>
+                <label class="option-card"><input type="checkbox" name="signal" value="urgent_sms_non_gov_link"{s1} /><span class="option-text">{ma_pay}</span></label>
+                <label class="option-card"><input type="checkbox" name="message_action" value="bank_login"{ma1} /><span class="option-text">{ma_login}</span></label>
+                <label class="option-card"><input type="checkbox" name="message_action" value="gift_cards"{ma2} /><span class="option-text">{ma_gift}</span></label>
+                <label class="option-card"><input type="checkbox" name="message_action" value="call_number"{ma3} /><span class="option-text">{ma_call}</span></label>
               </div>
             </fieldset>
             {q_fx}"#,
+            arrive_legend = t_ui(lang, "scam.msg.arrive_legend", "How did it arrive?"),
+            mc_sms = t_ui(lang, "scam.msg.sms", "Text message (SMS)"),
+            mc_email = t_ui(lang, "scam.msg.email", "Email"),
+            mc_phone = t_ui(lang, "scam.msg.phone", "Phone call"),
+            mc_letter = t_ui(lang, "scam.msg.letter", "Letter in the mail"),
+            asks_legend = t_ui(lang, "scam.msg.asks_legend", "What does it ask you to do?"),
+            ma_pay = t_ui(lang, "scam.msg.click_pay", "Click a link and pay"),
+            ma_login = t_ui(lang, "scam.msg.login", "Log in to my bank or tax account"),
+            ma_gift = t_ui(lang, "scam.msg.gift_cards", "Buy gift cards or pay urgently"),
+            ma_call = t_ui(lang, "scam.msg.call_number", "Call a phone number"),
             mc1 = checked_attr(!matches!(v_msg_ch.as_str(), "email" | "phone" | "letter")),
             mc2 = checked_attr(v_msg_ch == "email"),
             mc3 = checked_attr(v_msg_ch == "phone"),
@@ -6265,61 +6378,73 @@ fn render_scam_step2(
                 prefill,
                 "fx_fee",
                 "yes",
-                "Does it mention a fee in another currency?",
+                i18n::tool_text(lang, "scam.msg.q_fx", "Does it mention a fee in another currency?"),
                 None
             ),
         ),
         "resign" => format!(
             r#"{q1}{q2}{q3}"#,
-            q1 = render_yes_no_fieldset(
+            q1 = render_yes_no_fieldset_html(
                 prefill,
                 "resign_letter",
                 "yes",
-                "Have they asked you to sign a resignation letter (退職届)?",
+                &t_ui_term(
+                    lang,
+                    "scam.res.q1",
+                    "Have they asked you to sign a resignation letter ({term})?",
+                    "退職届",
+                ),
                 None
             ),
             q2 = render_yes_no_fieldset(
                 prefill,
                 "signal_pressure",
                 "same_day_sign_pressure",
-                "Did they give you a short deadline to decide?",
+                i18n::tool_text(lang, "scam.res.q2", "Did they give you a short deadline to decide?"),
                 None
             ),
             q3 = render_yes_no_fieldset(
                 prefill,
                 "unpaid_overtime",
                 "yes",
-                "Is unpaid overtime involved?",
+                i18n::tool_text(lang, "scam.res.q3", "Is unpaid overtime involved?"),
                 None
             ),
         ),
         "real-estate-fees" => format!(
             r#"<div class="field-row">
               <div class="field">
-                <label for="re-rent">Monthly rent (optional)</label>
+                <label for="re-rent">{rent_lbl}</label>
                 <div class="input-affix">
                   <span>&yen;</span>
-                  <input id="re-rent" name="monthly_rent_jpy" type="number" min="0" step="1" inputmode="numeric" value="{v_rent}" placeholder="e.g. 150000" />
+                  <input id="re-rent" name="monthly_rent_jpy" type="number" min="0" step="1" inputmode="numeric" value="{v_rent}" placeholder="{eg} 150000" />
                 </div>
               </div>
               <div class="field">
-                <label for="re-fee">Brokerage fee quoted (optional)</label>
+                <label for="re-fee">{fee_lbl}</label>
                 <div class="input-affix">
                   <span>&yen;</span>
-                  <input id="re-fee" name="brokerage_fee_jpy" type="number" min="0" step="1" inputmode="numeric" value="{v_fee}" placeholder="e.g. 165000" />
+                  <input id="re-fee" name="brokerage_fee_jpy" type="number" min="0" step="1" inputmode="numeric" value="{v_fee}" placeholder="{eg} 165000" />
                 </div>
               </div>
             </div>
             <fieldset class="question">
-              <legend class="question-legend">What is the agent doing?</legend>
-              <p class="question-hint">Tick any that apply.</p>
+              <legend class="question-legend">{re_legend}</legend>
+              <p class="question-hint">{tick_any}</p>
               <div class="option-list">
-                <label class="option-card"><input type="checkbox" name="signal" value="brokerage_over_half_month_no_consent"{s1} /><span class="option-text">Charging a full month&rsquo;s rent as brokerage fee without asking my permission first</span></label>
-                <label class="option-card"><input type="checkbox" name="signal" value="mandatory_junk_fees"{s2} /><span class="option-text">Adding mandatory disinfection, pest spray or 24-hour support fees I didn&rsquo;t ask for</span></label>
-                <label class="option-card"><input type="checkbox" name="signal" value="refusing_application_deposit_refund"{s3} /><span class="option-text">Refusing to refund an application deposit after I withdrew before signing the lease</span></label>
-                <label class="option-card"><input type="checkbox" name="signal" value="same_day_sign_pressure"{s4} /><span class="option-text">Pushing me to sign or pay today</span></label>
+                <label class="option-card"><input type="checkbox" name="signal" value="brokerage_over_half_month_no_consent"{s1} /><span class="option-text">{re_s1}</span></label>
+                <label class="option-card"><input type="checkbox" name="signal" value="mandatory_junk_fees"{s2} /><span class="option-text">{re_s2}</span></label>
+                <label class="option-card"><input type="checkbox" name="signal" value="refusing_application_deposit_refund"{s3} /><span class="option-text">{re_s3}</span></label>
+                <label class="option-card"><input type="checkbox" name="signal" value="same_day_sign_pressure"{s4} /><span class="option-text">{re_s4}</span></label>
               </div>
             </fieldset>"#,
+            rent_lbl = t_ui(lang, "scam.re.rent_label", "Monthly rent (optional)"),
+            fee_lbl = t_ui(lang, "scam.re.fee_label", "Brokerage fee quoted (optional)"),
+            re_legend = t_ui(lang, "scam.re.legend", "What is the agent doing?"),
+            re_s1 = t_ui(lang, "scam.re.brok_full", "Charging a full month’s rent as brokerage fee without asking my permission first"),
+            re_s2 = t_ui(lang, "scam.re.junk", "Adding mandatory disinfection, pest spray or 24-hour support fees I didn’t ask for"),
+            re_s3 = t_ui(lang, "scam.re.app_dep", "Refusing to refund an application deposit after I withdrew before signing the lease"),
+            re_s4 = t_ui(lang, "scam.re.press", "Pushing me to sign or pay today"),
             s1 = sig("brokerage_over_half_month_no_consent"),
             s2 = sig("mandatory_junk_fees"),
             s3 = sig("refusing_application_deposit_refund"),
@@ -6328,30 +6453,38 @@ fn render_scam_step2(
         "moving-quotes" => format!(
             r#"<div class="field-row">
               <div class="field">
-                <label for="mv-days">Days before moving day (if cancelling, optional)</label>
+                <label for="mv-days">{mv_days_lbl}</label>
                 <div class="input-affix">
-                  <input id="mv-days" name="cancel_days_before" type="number" min="0" max="60" step="1" inputmode="numeric" value="{v_days}" placeholder="e.g. 5" />
-                  <span>days</span>
+                  <input id="mv-days" name="cancel_days_before" type="number" min="0" max="60" step="1" inputmode="numeric" value="{v_days}" placeholder="{eg} 5" />
+                  <span>{mv_days_unit}</span>
                 </div>
               </div>
               <div class="field">
-                <label for="mv-pct">Cancellation fee asked (optional)</label>
+                <label for="mv-pct">{mv_pct_lbl}</label>
                 <div class="input-affix">
-                  <input id="mv-pct" name="cancel_fee_pct" type="number" min="0" max="100" step="1" inputmode="numeric" value="{v_pct}" placeholder="e.g. 30" />
+                  <input id="mv-pct" name="cancel_fee_pct" type="number" min="0" max="100" step="1" inputmode="numeric" value="{v_pct}" placeholder="{eg} 30" />
                   <span>%</span>
                 </div>
               </div>
             </div>
             <fieldset class="question">
-              <legend class="question-legend">Does any of this apply?</legend>
-              <p class="question-hint">Tick any that apply.</p>
+              <legend class="question-legend">{mv_legend}</legend>
+              <p class="question-hint">{tick_any}</p>
               <div class="option-list">
-                <label class="option-card"><input type="checkbox" name="signal" value="illegal_cancel_fee_3days"{s1} /><span class="option-text">Charging a cancellation fee more than 3 days before moving day</span></label>
-                <label class="option-card"><input type="checkbox" name="signal" value="upfront_deposit_demanded"{s2} /><span class="option-text">Asking for a deposit before the move</span></label>
-                <label class="option-card"><input type="checkbox" name="signal" value="in_home_sign_pressure"{s3} /><span class="option-text">Pressuring me to sign during an in-home estimate (&ldquo;today-only discount&rdquo;)</span></label>
-                <label class="option-card"><input type="checkbox" name="signal" value="day_of_move_surcharge"{s4} /><span class="option-text">Adding surprise fees on moving day</span></label>
+                <label class="option-card"><input type="checkbox" name="signal" value="illegal_cancel_fee_3days"{s1} /><span class="option-text">{mv_s1}</span></label>
+                <label class="option-card"><input type="checkbox" name="signal" value="upfront_deposit_demanded"{s2} /><span class="option-text">{mv_s2}</span></label>
+                <label class="option-card"><input type="checkbox" name="signal" value="in_home_sign_pressure"{s3} /><span class="option-text">{mv_s3}</span></label>
+                <label class="option-card"><input type="checkbox" name="signal" value="day_of_move_surcharge"{s4} /><span class="option-text">{mv_s4}</span></label>
               </div>
             </fieldset>"#,
+            mv_days_lbl = t_ui(lang, "scam.mv.days_label", "Days before moving day (if cancelling, optional)"),
+            mv_days_unit = t_ui(lang, "scam.unit.days", "days"),
+            mv_pct_lbl = t_ui(lang, "scam.mv.pct_label", "Cancellation fee asked (optional)"),
+            mv_legend = t_ui(lang, "scam.mv.legend", "Does any of this apply?"),
+            mv_s1 = t_ui(lang, "scam.mv.cancel3", "Charging a cancellation fee more than 3 days before moving day"),
+            mv_s2 = t_ui(lang, "scam.mv.upfront", "Asking for a deposit before the move"),
+            mv_s3 = t_ui(lang, "scam.mv.inhome", "Pressuring me to sign during an in-home estimate (“today-only discount”)"),
+            mv_s4 = t_ui(lang, "scam.mv.surcharge", "Adding surprise fees on moving day"),
             s1 = sig("illegal_cancel_fee_3days"),
             s2 = sig("upfront_deposit_demanded"),
             s3 = sig("in_home_sign_pressure"),
@@ -6359,23 +6492,32 @@ fn render_scam_step2(
         ),
         "telecom-nhk" => format!(
             r#"<fieldset class="question">
-              <legend class="question-legend">How did they contact you?</legend>
+              <legend class="question-legend">{contact_legend}</legend>
               <div class="option-list">
-                <label class="option-card"><input type="radio" name="sales_channel" value="door_to_door"{c_dd} /><span class="option-text">At my door</span></label>
-                <label class="option-card"><input type="radio" name="sales_channel" value="phone"{c_ph} /><span class="option-text">By phone</span></label>
-                <label class="option-card"><input type="radio" name="sales_channel" value="direct"{c_dir} /><span class="option-text">In a store or online</span></label>
+                <label class="option-card"><input type="radio" name="sales_channel" value="door_to_door"{c_dd} /><span class="option-text">{ch_door}</span></label>
+                <label class="option-card"><input type="radio" name="sales_channel" value="phone"{c_ph} /><span class="option-text">{ch_phone}</span></label>
+                <label class="option-card"><input type="radio" name="sales_channel" value="direct"{c_dir} /><span class="option-text">{ch_dir}</span></label>
               </div>
             </fieldset>
             <fieldset class="question">
-              <legend class="question-legend">What happened?</legend>
-              <p class="question-hint">Tick any that apply.</p>
+              <legend class="question-legend">{tn_legend}</legend>
+              <p class="question-hint">{tick_any}</p>
               <div class="option-list">
-                <label class="option-card"><input type="checkbox" name="signal" value="fiber_reseller_pitch"{s1} /><span class="option-text">They claimed my building&rsquo;s internet is switching or gave confusing fiber pricing</span></label>
-                <label class="option-card"><input type="checkbox" name="signal" value="within_8_days_telecom"{s2} /><span class="option-text">I signed an internet or phone contract within the last 8 days and want to cancel</span></label>
-                <label class="option-card"><input type="checkbox" name="signal" value="forced_paid_options"{s3} /><span class="option-text">They bundled paid add-on options I don&rsquo;t want</span></label>
-                <label class="option-card"><input type="checkbox" name="signal" value="nhk_no_tv_pressure"{s4} /><span class="option-text">An NHK collector is pressuring me to sign even though I have no TV or tuner</span></label>
+                <label class="option-card"><input type="checkbox" name="signal" value="fiber_reseller_pitch"{s1} /><span class="option-text">{tn_s1}</span></label>
+                <label class="option-card"><input type="checkbox" name="signal" value="within_8_days_telecom"{s2} /><span class="option-text">{tn_s2}</span></label>
+                <label class="option-card"><input type="checkbox" name="signal" value="forced_paid_options"{s3} /><span class="option-text">{tn_s3}</span></label>
+                <label class="option-card"><input type="checkbox" name="signal" value="nhk_no_tv_pressure"{s4} /><span class="option-text">{tn_s4}</span></label>
               </div>
             </fieldset>"#,
+            contact_legend = t_ui(lang, "scam.opt.contact_legend", "How did they contact you?"),
+            ch_door = t_ui(lang, "scam.opt.ch_door", "At my door"),
+            ch_phone = t_ui(lang, "scam.opt.ch_phone", "By phone"),
+            ch_dir = t_ui(lang, "scam.opt.ch_direct", "In a store or online"),
+            tn_legend = t_ui(lang, "scam.tn.legend", "What happened?"),
+            tn_s1 = t_ui(lang, "scam.tn.fiber", "They claimed my building’s internet is switching or gave confusing fiber pricing"),
+            tn_s2 = t_ui(lang, "scam.tn.within8", "I signed an internet or phone contract within the last 8 days and want to cancel"),
+            tn_s3 = t_ui(lang, "scam.tn.options", "They bundled paid add-on options I don’t want"),
+            tn_s4 = t_ui(lang, "scam.tn.nhk", "An NHK collector is pressuring me to sign even though I have no TV or tuner"),
             c_dd = checked_attr(!matches!(v_channel.as_str(), "phone" | "direct")),
             c_ph = checked_attr(v_channel == "phone"),
             c_dir = checked_attr(v_channel == "direct"),
@@ -6386,16 +6528,22 @@ fn render_scam_step2(
         ),
         "job-offer" => format!(
             r#"<fieldset class="question">
-              <legend class="question-legend">What is happening with your offer or contract?</legend>
-              <p class="question-hint">Tick any that apply.</p>
+              <legend class="question-legend">{job_legend}</legend>
+              <p class="question-hint">{tick_any}</p>
               <div class="option-list">
-                <label class="option-card"><input type="checkbox" name="signal" value="naitei_rescinded"{s1} /><span class="option-text">They cancelled a written job offer (内定) after I accepted</span></label>
-                <label class="option-card"><input type="checkbox" name="signal" value="probation_firing_threat"{s2} /><span class="option-text">Threatening sudden dismissal during probation (試用期間) without clear grounds</span></label>
-                <label class="option-card"><input type="checkbox" name="signal" value="broad_noncompete_no_pay"{s3} /><span class="option-text">Broad non-compete clause blocking my career with zero compensation</span></label>
-                <label class="option-card"><input type="checkbox" name="signal" value="quit_penalty_or_visa_repayment"{s4} /><span class="option-text">Penalty fine or visa/training repayment clause if I resign early</span></label>
-                <label class="option-card"><input type="checkbox" name="signal" value="excessive_notice_period"{s5} /><span class="option-text">Requiring 2–3 months&rsquo; resignation notice on a standard permanent contract</span></label>
+                <label class="option-card"><input type="checkbox" name="signal" value="naitei_rescinded"{s1} /><span class="option-text">{j_s1}</span></label>
+                <label class="option-card"><input type="checkbox" name="signal" value="probation_firing_threat"{s2} /><span class="option-text">{j_s2}</span></label>
+                <label class="option-card"><input type="checkbox" name="signal" value="broad_noncompete_no_pay"{s3} /><span class="option-text">{j_s3}</span></label>
+                <label class="option-card"><input type="checkbox" name="signal" value="quit_penalty_or_visa_repayment"{s4} /><span class="option-text">{j_s4}</span></label>
+                <label class="option-card"><input type="checkbox" name="signal" value="excessive_notice_period"{s5} /><span class="option-text">{j_s5}</span></label>
               </div>
             </fieldset>"#,
+            job_legend = t_ui(lang, "scam.job.legend", "What is happening with your offer or contract?"),
+            j_s1 = t_ui_term(lang, "scam.job.naitei", "They cancelled a written job offer ({term}) after I accepted", "内定"),
+            j_s2 = t_ui_term(lang, "scam.job.probation", "Threatening sudden dismissal during probation ({term}) without clear grounds", "試用期間"),
+            j_s3 = t_ui(lang, "scam.job.noncompete", "Broad non-compete clause blocking my career with zero compensation"),
+            j_s4 = t_ui(lang, "scam.job.penalty", "Penalty fine or visa/training repayment clause if I resign early"),
+            j_s5 = t_ui(lang, "scam.job.notice", "Requiring 2–3 months’ resignation notice on a standard permanent contract"),
             s1 = sig("naitei_rescinded"),
             s2 = sig("probation_firing_threat"),
             s3 = sig("broad_noncompete_no_pay"),
@@ -6405,11 +6553,12 @@ fn render_scam_step2(
         _ => String::new(),
     };
 
+    let sit_title_key = format!("scam.sit.{}.title", sit.id);
     format!(
         r#"<div class="flow">
-      <a class="back-link" href="/scam-check">&larr; Choose a different situation</a>
+      <a class="back-link" href="/scam-check">&larr; {back_lbl}</a>
       <div class="page-header">
-        <p class="flow-step">Scam check &middot; Step 2 of 2</p>
+        <p class="flow-step">{step_nav} &middot; {step_suffix}</p>
         <h1>{title}</h1>
       </div>
       {err_html}
@@ -6419,16 +6568,20 @@ fn render_scam_step2(
         {fixed_channel_input}
         {questions_html}
         <div class="form-actions">
-          <button type="submit" class="btn btn-primary btn-lg">See my result</button>
+          <button type="submit" class="btn btn-primary btn-lg">{submit_lbl}</button>
         </div>
       </form>
     </div>"#,
-        title = esc(sit.title),
+        back_lbl = t_ui(lang, "scam.step2.back", "Choose a different situation"),
+        step_nav = esc(ui.nav_scam_check),
+        step_suffix = t_ui(lang, "scam.step2.step_suffix", "Step 2 of 2"),
+        title = t_ui(lang, &sit_title_key, sit.title),
         err_html = err_html,
         sit_id = esc(sit.id),
         cat = esc(sit.category),
         fixed_channel_input = fixed_channel_input,
         questions_html = questions_html,
+        submit_lbl = t_ui(lang, "scam.step2.submit", "See my result"),
     )
 }
 
@@ -6448,88 +6601,178 @@ fn strip_verdict_prefix(headline: &str) -> &str {
 }
 
 fn render_help_contacts(category: &str) -> String {
-    let mut out = String::from(
+    let lang = i18n::current_reader_lang();
+    let mut out = format!(
         r#"<div class="help-contact">
           <a class="help-number" href="tel:188">188</a>
           <div>
-            <strong>Consumer Hotline (<span lang="ja">消費者ホットライン</span>)</strong>
-            <p>Free advice from your local city or ward consumer affairs office anywhere in Japan.</p>
+            <strong>{title}</strong>
+            <p>{desc}</p>
           </div>
         </div>"#,
+        title = t_ui_term(
+            lang,
+            "scam.help.188_title_tpl",
+            "Consumer Hotline ({term})",
+            "消費者ホットライン"
+        ),
+        desc = t_ui(
+            lang,
+            "scam.help.188_desc",
+            "Free advice from your local city or ward consumer affairs office anywhere in Japan."
+        ),
     );
 
     match category {
         "employment_contract" | "job_offer_noncompete" => {
-            out.push_str(
+            out.push_str(&format!(
                 r#"<div class="help-contact">
                   <a class="help-number" href="tel:0120-531-401">0120-531-401</a>
                   <div>
-                    <strong>Labour Standards Inspection Office (<span lang="ja">労働基準監督署</span>)</strong>
-                    <p>Free consultation on unfair dismissal, rescinded offers, illegal penalty clauses and unpaid overtime.</p>
+                    <strong>{title}</strong>
+                    <p>{desc}</p>
                   </div>
                 </div>"#,
-            );
+                title = t_ui_term(
+                    lang,
+                    "scam.help.labor_title_tpl",
+                    "Labour Standards Inspection Office ({term})",
+                    "労働基準監督署"
+                ),
+                desc = t_ui(
+                    lang,
+                    "scam.help.labor_desc",
+                    "Free consultation on unfair dismissal, rescinded offers, illegal penalty clauses and unpaid overtime."
+                ),
+            ));
         }
         "tax_payment_phishing" => {
-            out.push_str(
+            out.push_str(&format!(
                 r#"<div class="help-contact">
                   <a class="help-number" href="tel:#9110">#9110</a>
                   <div>
-                    <strong>Police Consultation Line (<span lang="ja">警察相談専用電話</span>)</strong>
-                    <p>Non-emergency police advice line for suspected phishing, fake tax notices and financial scams.</p>
+                    <strong>{title}</strong>
+                    <p>{desc}</p>
                   </div>
                 </div>"#,
-            );
+                title = t_ui_term(
+                    lang,
+                    "scam.help.police_title_tpl",
+                    "Police Consultation Line ({term})",
+                    "警察相談専用電話"
+                ),
+                desc = t_ui(
+                    lang,
+                    "scam.help.police_desc",
+                    "Non-emergency police advice line for suspected phishing, fake tax notices and financial scams."
+                ),
+            ));
         }
         "exterior_gaiko" | "house_building" | "door_to_door_inspection" => {
-            out.push_str(
+            out.push_str(&format!(
                 r#"<div class="help-contact">
                   <div>
-                    <strong>Prefectural Construction Licensing Desk</strong>
-                    <p>Check whether a contractor quoting &yen;5 million or more holds an active government license before paying any deposit. <a href="https://etsuran2.mlit.go.jp/TAKKEN/" target="_blank" rel="noopener">Search the license registry &rarr;</a></p>
+                    <strong>{title}</strong>
+                    <p>{desc} <a href="https://etsuran2.mlit.go.jp/TAKKEN/" target="_blank" rel="noopener">{link}</a></p>
                   </div>
                 </div>"#,
-            );
+                title = t_ui(
+                    lang,
+                    "scam.help.const_title",
+                    "Prefectural Construction Licensing Desk"
+                ),
+                desc = t_ui(
+                    lang,
+                    "scam.help.const_desc",
+                    "Check whether a contractor quoting ¥5 million or more holds an active government license before paying any deposit."
+                ),
+                link = t_ui(
+                    lang,
+                    "scam.help.const_link",
+                    "Search the license registry →"
+                ),
+            ));
         }
         "solar_battery" => {
-            out.push_str(
+            out.push_str(&format!(
                 r#"<div class="help-contact">
                   <div>
-                    <strong>Your City or Ward Environment Division (<span lang="ja">環境課</span>)</strong>
-                    <p>Confirm solar and battery subsidy repayment rules directly with city hall, not only through the installer.</p>
+                    <strong>{title}</strong>
+                    <p>{desc}</p>
                   </div>
                 </div>"#,
-            );
+                title = t_ui_term(
+                    lang,
+                    "scam.help.env_title_tpl",
+                    "Your City or Ward Environment Division ({term})",
+                    "環境課"
+                ),
+                desc = t_ui(
+                    lang,
+                    "scam.help.env_desc",
+                    "Confirm solar and battery subsidy repayment rules directly with city hall, not only through the installer."
+                ),
+            ));
         }
         "rental_moveout" | "real_estate_fees" => {
-            out.push_str(
+            out.push_str(&format!(
                 r#"<div class="help-contact">
                   <div>
-                    <strong>Prefectural Housing &amp; Real Estate Consultation Desk</strong>
-                    <p>Free guidance on brokerage fee rules, deposit refunds and wear-and-tear guidelines.</p>
+                    <strong>{title}</strong>
+                    <p>{desc}</p>
                   </div>
                 </div>"#,
-            );
+                title = t_ui(
+                    lang,
+                    "scam.help.housing_title",
+                    "Prefectural Housing & Real Estate Consultation Desk"
+                ),
+                desc = t_ui(
+                    lang,
+                    "scam.help.housing_desc",
+                    "Free guidance on brokerage fee rules, deposit refunds and wear-and-tear guidelines."
+                ),
+            ));
         }
         "telecom_nhk" => {
-            out.push_str(
+            out.push_str(&format!(
                 r#"<div class="help-contact">
                   <div>
-                    <strong>Ministry of Internal Affairs Telecom Consumer Advice</strong>
-                    <p>Guidance on the 8-day Initial Contract Cancellation rule for phone and fiber contracts alongside Hotline 188.</p>
+                    <strong>{title}</strong>
+                    <p>{desc}</p>
                   </div>
                 </div>"#,
-            );
+                title = t_ui(
+                    lang,
+                    "scam.help.telecom_title",
+                    "Ministry of Internal Affairs Telecom Consumer Advice"
+                ),
+                desc = t_ui(
+                    lang,
+                    "scam.help.telecom_desc",
+                    "Guidance on the 8-day Initial Contract Cancellation rule for phone and fiber contracts alongside Hotline 188."
+                ),
+            ));
         }
         "moving_quotes" => {
-            out.push_str(
+            out.push_str(&format!(
                 r#"<div class="help-contact">
                   <div>
-                    <strong>Consumer Affairs Center &amp; Transport Bureau</strong>
-                    <p>Confirm standard moving cancellation limits (free up to 3 days before) and report unfair surcharges via Hotline 188.</p>
+                    <strong>{title}</strong>
+                    <p>{desc}</p>
                   </div>
                 </div>"#,
-            );
+                title = t_ui(
+                    lang,
+                    "scam.help.moving_title",
+                    "Consumer Affairs Center & Transport Bureau"
+                ),
+                desc = t_ui(
+                    lang,
+                    "scam.help.moving_desc",
+                    "Confirm standard moving cancellation limits (free up to 3 days before) and report unfair surcharges via Hotline 188."
+                ),
+            ));
         }
         _ => {}
     }
@@ -6544,6 +6787,8 @@ fn render_scam_result(
     signed_status: Option<&str>,
     raw_input: Option<&Value>,
 ) -> String {
+    let lang = i18n::current_reader_lang();
+    let ui = i18n::ui(lang);
     let risk_level = res.get("risk_level").and_then(Value::as_str).unwrap_or("low");
     let category = res
         .get("category")
@@ -6557,34 +6802,76 @@ fn render_scam_result(
 
     let (verdict_eyebrow, verdict_title, verdict_body) = match risk_level {
         "critical" => (
-            "Strong warning",
-            "Stop — don't sign or pay anything yet",
+            i18n::tool_text(lang, "scam.result.crit_eyebrow", "Strong warning"),
+            i18n::tool_text(
+                lang,
+                "scam.result.crit_title",
+                "Stop — don't sign or pay anything yet",
+            ),
             stripped_body,
         ),
-        "high" => ("Caution", "Pause before you sign or pay", stripped_body),
+        "high" => (
+            i18n::tool_text(lang, "scam.result.high_eyebrow", "Caution"),
+            i18n::tool_text(
+                lang,
+                "scam.result.high_title",
+                "Pause before you sign or pay",
+            ),
+            stripped_body,
+        ),
         "elevated" => (
-            "Worth checking",
-            "A few things are worth checking first",
+            i18n::tool_text(lang, "scam.result.elev_eyebrow", "Worth checking"),
+            i18n::tool_text(
+                lang,
+                "scam.result.elev_title",
+                "A few things are worth checking first",
+            ),
             stripped_body,
         ),
         "insufficient_data" => (
-            "More details needed",
-            "We need more details to check this",
-            "Add a quote amount, warning signs, or a brief note on what happened \u{2014} an empty check cannot rule out a scam.",
+            i18n::tool_text(lang, "scam.result.insuf_eyebrow", "More details needed"),
+            i18n::tool_text(
+                lang,
+                "scam.result.insuf_title",
+                "We need more details to check this",
+            ),
+            i18n::tool_text(
+                lang,
+                "scam.result.insuf_body",
+                "Add a quote amount, warning signs, or a brief note on what happened \u{2014} an empty check cannot rule out a scam.",
+            ),
         ),
         _ => (
-            "No matched patterns",
-            "No common red flags matched what you entered",
-            "This is not a clean bill of health \u{2014} still check licenses, get an itemized written contract, and compare 2\u{2013}3 quotes before paying.",
+            i18n::tool_text(lang, "scam.result.low_eyebrow", "No matched patterns"),
+            i18n::tool_text(
+                lang,
+                "scam.result.low_title",
+                "No common red flags matched what you entered",
+            ),
+            i18n::tool_text(
+                lang,
+                "scam.result.low_body",
+                "This is not a clean bill of health \u{2014} still check licenses, get an itemized written contract, and compare 2\u{2013}3 quotes before paying.",
+            ),
         ),
     };
 
     let routed_notice = match routed_situation {
-        Some(sit) => format!(
-            r#"<div class="notice"><div>This sounds like <strong>{}</strong>. <a href="/scam-check?situation={}">Answer 3 quick questions for a sharper check &rarr;</a></div></div>"#,
-            esc(sit.title),
-            url_enc(sit.id)
-        ),
+        Some(sit) => {
+            let sit_key = format!("scam.sit.{}.title", sit.id);
+            format!(
+                r#"<div class="notice"><div>{prefix}<strong>{title}</strong>{mid}<a href="/scam-check?situation={id}">{cta} &rarr;</a></div></div>"#,
+                prefix = t_ui(lang, "scam.result.routed_prefix", "This sounds like "),
+                title = t_ui(lang, &sit_key, sit.title),
+                mid = t_ui(lang, "scam.result.routed_mid", ". "),
+                id = url_enc(sit.id),
+                cta = t_ui(
+                    lang,
+                    "scam.result.routed_cta",
+                    "Answer 3 quick questions for a sharper check"
+                ),
+            )
+        }
         None => String::new(),
     };
 
@@ -6601,15 +6888,36 @@ fn render_scam_result(
 
     let cooling_off_html = if co_elig {
         let extra_status = match signed_status {
-            Some("within_8_days") => " Because you signed within the last 8 days, send your written cancellation notice right away.",
-            Some("over_8_days") => " Even if more than 8 days have passed, the clock does not start if required legal details were missing from the contract — call 188 to check.",
-            Some("not_yet") => " Because you haven't signed yet, you can simply decline or ask for everything in writing.",
+            Some("within_8_days") => i18n::tool_text(
+                lang,
+                "scam.result.co_w8",
+                "Because you signed within the last 8 days, send your written cancellation notice right away.",
+            ),
+            Some("over_8_days") => i18n::tool_text(
+                lang,
+                "scam.result.co_o8",
+                "Even if more than 8 days have passed, the clock does not start if required legal details were missing from the contract — call 188 to check.",
+            ),
+            Some("not_yet") => i18n::tool_text(
+                lang,
+                "scam.result.co_not_yet",
+                "Because you haven't signed yet, you can simply decline or ask for everything in writing.",
+            ),
             _ => "",
         };
+        let extra_trimmed = extra_status.trim();
+        let extra_sep = if extra_trimmed.is_empty() { "" } else { " " };
         format!(
-            r#"<div class="notice notice-sage"><div><strong>You may be able to cancel within 8 days of signing (cooling-off / <span lang="ja">クーリング・オフ</span>).</strong><p>{}{}</p></div></div>"#,
-            esc(co_exp),
-            esc(extra_status)
+            r#"<div class="notice notice-sage"><div><strong>{co_head}</strong><p>{co_exp}{extra_sep}{extra_status}</p></div></div>"#,
+            co_head = t_ui_term(
+                lang,
+                "scam.result.co_head_tpl",
+                "You may be able to cancel within 8 days of signing (cooling-off / {term}).",
+                "クーリング・オフ"
+            ),
+            co_exp = esc(co_exp),
+            extra_sep = extra_sep,
+            extra_status = esc(extra_trimmed)
         )
     } else {
         String::new()
@@ -6631,7 +6939,9 @@ fn render_scam_result(
             extra.push_str(&format!("<li>{}</li>", esc(a)));
         }
         format!(
-            r#"<details class="disclosure"><summary>More steps</summary><div><ol class="steps-list">{extra}</ol></div></details>"#
+            r#"<details class="disclosure"><summary>{summary}</summary><div><ol class="steps-list">{extra}</ol></div></details>"#,
+            summary = t_ui(lang, "scam.result.more_steps", "More steps"),
+            extra = extra,
         )
     } else {
         String::new()
@@ -6648,11 +6958,12 @@ fn render_scam_result(
             let en = q.get("english").and_then(Value::as_str).unwrap_or("");
             jp_html.push_str(&format!(
                 r#"<div class="jp-message">
-                  <div class="jp-message-head"><span>Copy and send in Japanese</span></div>
+                  <div class="jp-message-head"><span>{}</span></div>
                   <textarea class="jp-message-text" readonly rows="3" lang="ja" aria-label="{}">{}</textarea>
                   <p class="jp-message-en">{}</p>
                 </div>"#,
-                esc(i18n::ui(i18n::current_reader_lang()).aria_jp_msg_send),
+                t_ui(lang, "scam.result.copy_send_jp", "Copy and send in Japanese"),
+                esc(ui.aria_jp_msg_send),
                 esc(jp),
                 esc(en)
             ));
@@ -6680,16 +6991,27 @@ fn render_scam_result(
                     esc(t_title),
                     esc(t_jp),
                     esc(t_when),
-                    esc(i18n::ui(i18n::current_reader_lang()).aria_formal_jp_notice),
+                    esc(ui.aria_formal_jp_notice),
                     esc(t_body),
                 ));
             }
             templates_html = format!(
                 r#"<section class="result-section">
-        <h2>Formal Japanese notice templates</h2>
-        <p class="meta no-print">Fill in the bracketed fields, copy into an email or registered postcard, or print this page.</p>
+        <h2>{heading}</h2>
+        <p class="meta no-print">{hint}</p>
         {blocks}
-      </section>"#
+      </section>"#,
+                heading = t_ui(
+                    lang,
+                    "scam.result.formal_tpls",
+                    "Formal Japanese notice templates"
+                ),
+                hint = t_ui(
+                    lang,
+                    "scam.result.formal_tpls_hint",
+                    "Fill in the bracketed fields, copy into an email or registered postcard, or print this page."
+                ),
+                blocks = blocks,
             );
         }
     }
@@ -6702,10 +7024,17 @@ fn render_scam_result(
         .unwrap_or_default();
     let mut flags_html = String::new();
     if flags_arr.is_empty() {
-        flags_html.push_str(
-            r#"<p class="meta">None of the warning signs we check for were triggered.</p>"#,
-        );
+        flags_html.push_str(&format!(
+            r#"<p class="meta">{}</p>"#,
+            t_ui(
+                lang,
+                "scam.result.no_flags",
+                "None of the warning signs we check for were triggered."
+            )
+        ));
     } else {
+        let based_on = t_ui(lang, "scam.result.based_on_prefix", "Based on:");
+        let basis_sep = if lang == ReaderLang::ZhHans { "" } else { " " };
         for f in &flags_arr {
             let raw_sev = f.get("severity").and_then(Value::as_str).unwrap_or("medium");
             let sev = match raw_sev {
@@ -6719,11 +7048,13 @@ fn render_scam_result(
                 r#"<div class="flag-card {}">
                   <span class="flag-title">{}</span>
                   <p class="flag-body">{}</p>
-                  <p class="flag-basis">Based on: {}</p>
+                  <p class="flag-basis">{}{}{}</p>
                 </div>"#,
                 sev,
                 esc(title),
                 esc(exp),
+                based_on,
+                basis_sep,
                 esc(basis)
             ));
         }
@@ -6740,9 +7071,18 @@ fn render_scam_result(
             for c in arr {
                 let status_raw = c.get("status").and_then(Value::as_str).unwrap_or("");
                 let (pill_cls, status_label) = match status_raw {
-                    "critical" => ("pill pill-vermilion", "Needs attention"),
-                    "warning" => ("pill pill-amber", "Worth checking"),
-                    "ok" | "verified" => ("pill pill-sage", "Looks ok"),
+                    "critical" => (
+                        "pill pill-vermilion",
+                        i18n::tool_text(lang, "scam.result.status_critical", "Needs attention"),
+                    ),
+                    "warning" => (
+                        "pill pill-amber",
+                        i18n::tool_text(lang, "scam.result.status_warning", "Worth checking"),
+                    ),
+                    "ok" | "verified" => (
+                        "pill pill-sage",
+                        i18n::tool_text(lang, "scam.result.status_ok", "Looks ok"),
+                    ),
                     _ => ("pill", status_raw),
                 };
                 rows.push_str(&format!(
@@ -6754,7 +7094,9 @@ fn render_scam_result(
                 ));
             }
             checks_disclosure = format!(
-                r#"<details class="disclosure"><summary>What we checked</summary><div>{rows}</div></details>"#
+                r#"<details class="disclosure"><summary>{summary}</summary><div>{rows}</div></details>"#,
+                summary = t_ui(lang, "scam.result.what_checked", "What we checked"),
+                rows = rows,
             );
         }
     }
@@ -6783,16 +7125,17 @@ fn render_scam_result(
         for g in arr {
             let gslug = g.get("slug").and_then(Value::as_str).unwrap_or("");
             let gtitle = g.get("title").and_then(Value::as_str).unwrap_or("");
+            let localized_title = i18n::localized_guide_title_summary(gslug, lang)
+                .map(|(t, _)| t)
+                .unwrap_or(gtitle);
             guides_html.push_str(&format!(
                 r#"<a class="chip" href="/guides/{}">{}</a>"#,
                 url_enc(gslug),
-                esc(gtitle)
+                esc(localized_title)
             ));
         }
     }
 
-    let lang = i18n::current_reader_lang();
-    let ui = i18n::ui(lang);
     let change_answers_html = match situation_id.and_then(find_situation) {
         Some(sit) => {
             let mut qs = format!("situation={}", url_enc(sit.id));
@@ -6837,9 +7180,11 @@ fn render_scam_result(
     } else {
         format!(
             r#"<section class="result-section">
-        <h2>Send this in Japanese</h2>
+        <h2>{heading}</h2>
         {jp_html}
-      </section>"#
+      </section>"#,
+            heading = t_ui(lang, "common.send_in_jp", "Send this in Japanese"),
+            jp_html = jp_html,
         )
     };
     let flags_section = if flags_html.is_empty() {
@@ -6847,9 +7192,11 @@ fn render_scam_result(
     } else {
         format!(
             r#"<section class="result-section">
-        <h2>Why this matters</h2>
+        <h2>{heading}</h2>
         {flags_html}
-      </section>"#
+      </section>"#,
+            heading = t_ui(lang, "scam.result.why_matters", "Why this matters"),
+            flags_html = flags_html,
         )
     };
     let help_section = if help_html.is_empty() {
@@ -6857,9 +7204,11 @@ fn render_scam_result(
     } else {
         format!(
             r#"<section class="result-section">
-        <h2>Who can help</h2>
+        <h2>{heading}</h2>
         {help_html}
-      </section>"#
+      </section>"#,
+            heading = t_ui(lang, "scam.result.who_helps", "Who can help"),
+            help_html = help_html,
         )
     };
     let guides_section = if guides_html.is_empty() {
@@ -6867,9 +7216,11 @@ fn render_scam_result(
     } else {
         format!(
             r#"<section class="result-section">
-        <h2>Related guides</h2>
+        <h2>{heading}</h2>
         <div class="suggestion-chips">{guides_html}</div>
-      </section>"#
+      </section>"#,
+            heading = t_ui(lang, "common.related_guides", "Related guides"),
+            guides_html = guides_html,
         )
     };
 
@@ -6882,7 +7233,7 @@ fn render_scam_result(
     format!(
         r#"<div class="flow">
       <a class="back-link" href="/scam-check">&larr; {start_new}</a>
-      <p class="flow-step">{step_lbl} &middot; Your result</p>
+      <p class="flow-step">{step_lbl} &middot; {eyebrow_suffix}</p>
 
       <div class="verdict verdict-{verdict_tone}">
         <span class="verdict-eyebrow">{verdict_eyebrow}</span>
@@ -6894,7 +7245,7 @@ fn render_scam_result(
       {cooling_off_html}
 
       <section class="result-section">
-        <h2>What to do now</h2>
+        <h2>{what_now}</h2>
         <ol class="steps-list">{main_steps}</ol>
         {more_steps_html}
       </section>
@@ -6907,7 +7258,7 @@ fn render_scam_result(
       <section class="result-section">
         {checks_disclosure}
         <details class="disclosure">
-          <summary>Official sources</summary>
+          <summary>{official_sources}</summary>
           <div>{src_rows}</div>
         </details>
       </section>
@@ -6915,18 +7266,20 @@ fn render_scam_result(
       {guides_section}
 
       <div class="form-actions">
-        <a class="btn btn-secondary" href="/scam-check">Check something else</a>
+        <a class="btn btn-secondary" href="/scam-check">{check_other}</a>
         {change_answers_html}
       </div>
     </div>"#,
         start_new = esc(ui.scam_start_new),
         step_lbl = esc(ui.nav_scam_check),
+        eyebrow_suffix = t_ui(lang, "scam.result.eyebrow_suffix", "Your result"),
         verdict_tone = esc(verdict_tone),
         verdict_eyebrow = esc(verdict_eyebrow),
         verdict_title = esc(verdict_title),
         verdict_body = esc(verdict_body),
         routed_notice = routed_notice,
         cooling_off_html = cooling_off_html,
+        what_now = t_ui(lang, "scam.result.what_now", "What to do now"),
         main_steps = main_steps,
         more_steps_html = more_steps_html,
         jp_section = jp_section,
@@ -6934,8 +7287,10 @@ fn render_scam_result(
         flags_section = flags_section,
         help_section = help_section,
         checks_disclosure = checks_disclosure,
+        official_sources = t_ui(lang, "common.official_sources", "Official sources"),
         src_rows = src_rows,
         guides_section = guides_section,
+        check_other = t_ui(lang, "scam.result.check_other", "Check something else"),
         change_answers_html = change_answers_html,
     )
 }
@@ -6963,9 +7318,11 @@ pub fn render_scam_check_page(
                 .unwrap_or("");
             if notes.is_empty() {
                 render_scam_step1(
-                    Some(
+                    Some(i18n::tool_text(
+                        lang,
+                        "scam.step1.empty_notes_err",
                         "Please write a sentence or two about what happened, or choose a situation above.",
-                    ),
+                    )),
                     "",
                 )
             } else {
@@ -8796,6 +9153,249 @@ japanhandbook match --profile-json '{"prefecture":"tokyo","child_ages":[2]}'</pr
     ))
 }
 
+pub fn render_about_page(viewer: Option<&ViewerSession>) -> ApiResult<String> {
+    let lang = i18n::current_reader_lang();
+    let (
+        page_title,
+        page_desc,
+        lead,
+        s1_title,
+        s1_h1,
+        s1_b1,
+        s1_h2,
+        s1_b2,
+        s2_title,
+        s2_h1,
+        s2_b1,
+        s2_h2,
+        s2_b2,
+        s3_title,
+        s3_h1,
+        s3_b1,
+        s3_h2,
+        s3_b2,
+        s4_title,
+        s4_email_lbl,
+        s4_email_desc,
+        s4_contrib_lbl,
+        s4_contrib_desc,
+        s4_req_lbl,
+        s4_req_desc,
+        s4_sec_lbl,
+        s4_sec_desc,
+        disclaimer_title,
+        disclaimer_body,
+    ) = match lang {
+        ReaderLang::Ja => (
+            "このサイトについて・編集方針と連絡先",
+            "JapanHandbookの編集体制、一次情報（.go.jp / .lg.jp）の検証ルール、プライバシー保護・マイナンバー禁止方針、およびお問い合わせ先。",
+            "日本に住む外国籍住民向けの手続き・暮らし情報を、日本の官公庁・自治体の一次情報に基づいて整理・検証する独立系シビックガイドです。",
+            "1. 編集体制と更新ルール",
+            "出典付きプルリクエストによる審査制（非Wiki型）",
+            "すべての記事修正・追記は匿名で誰でも即時書き換えられるWiki形式ではなく、出典確認とメンテナー審査（/contribute → /review または GitHub Pull Request）を経て公開します。",
+            "オープンソースとコンテンツライセンス",
+            "ソフトウェアは Apache-2.0、解説コンテンツは CC BY-SA 4.0 ライセンスのもとで公開されています。",
+            "2. 一次情報の検証と法改正・制度変更の監視",
+            "官公庁・自治体・法定公開資料の一次出典を必須化",
+            "各ガイド、市区町村ハブ、窓口手続きシート、各種シミュレーターの税率・控除・上限値は、.go.jp / .lg.jp または公的準政府機関の公開ページに紐づけて管理し、推測や出典不明の数値を掲載しません。",
+            "毎週の自動ドリフト監視とリンク切れ検査",
+            "デジタル庁の法令API（e-Gov）および関係省庁・自治体の公式ページを週次で自動点検し、リンク切れ（HTTP 404/410）や制度改正を検知しています。",
+            "3. ゼロトラッキング・ゼロPII・マイナンバー厳禁方針",
+            "ブラウザJavaScriptなし・サーバー非保存の計算設計",
+            "厳格な CSP（script-src 'none'）によりトラッキング用スクリプトを一切読み込まず、給与・ふるさと納税・初期費用・永住ポイント等の試算入力はサーバーへ保存しません。暗号化ボルトは端末側で暗号化されます。",
+            "マイナンバー（個人番号）の送信・保管を厳禁",
+            "URLパス・ヘッダー・JSON・フォームを問わずマイナンバーに該当する番号や記述を検出した場合、HTTP 422（MY_NUMBER_PROHIBITED）で即時に拒否・破棄します。お問い合わせ時にも個人番号や本人確認書類は送らないでください。",
+            "4. 連絡先・訂正依頼・セキュリティ報告",
+            "メールでのお問い合わせ: hello@japanhandbook.jp",
+            "誤りの緊急訂正、プライバシーに関するご相談、編集方針についてのご連絡窓口です。",
+            "出典付きガイド修正提案（/contribute）",
+            "官公庁・自治体の最新公式URLを添えて、既存ガイドの修正提案を送ることができます。",
+            "取り上げてほしいテーマをリクエスト（/requests）",
+            "追加してほしい手続きや疑問を共有し、住民からの要望に投票できます。",
+            "セキュリティ脆弱性の報告（/.well-known/security.txt）",
+            "技術的な脆弱性やセキュリティ上の懸念を発見された場合の手順を案内しています。",
+            "ご利用にあたっての注意",
+            "掲載内容は日本政府・自治体の公開資料を整理した一般情報であり、個別の法律・税務・在留資格に関する専門的助言ではありません。実際の申請や契約前には必ず金融機関・専門家・管轄窓口で最新条件をご確認ください。",
+        ),
+        ReaderLang::ZhHans => (
+            "关于本站与编辑规范",
+            "了解 JapanHandbook 的编辑维护机制、日本政府与自治体一次来源核验规则、隐私与个人番号禁止政策，以及纠错和安全联系渠道。",
+            "面向在日外籍居民的独立公共生活手册，全部指南与计算器参数均对照日本中央省厅、地方自治体及法定公开资料核实。",
+            "1. 编辑维护机制与内容规范",
+            "基于一次来源审核的发布流程（非开放维基）",
+            "本站不采用匿名直接改写的开放维基模式；每项指南补充或修改均须附带日本官方出处，并经由 /contribute 审核队列或 GitHub 拉取请求人工复核后方能上线。",
+            "开源代码与内容双许可",
+            "网站程序代码采用 Apache-2.0 许可，生活指南文本遵循 CC BY-SA 4.0 许可开放查阅。",
+            "2. 一次来源核验与制度变动监测",
+            "严格限定日本官方及法定权威出处",
+            "所有生活指南、市区主页、窗口办事单以及薪资、故乡纳税、永住积分、租房费用和防骗自查规则，均绑定 .go.jp、.lg.jp 或准政府公共机构公开页面，严禁凭空编造税率或法定期限。",
+            "每周自动法规漂移与死链检查",
+            "自动化监测任务每周比对日本数字厅法令接口与相关省厅页面变化，并校验有效链接，及时发现 404 失效地址与税制、签证门槛调整。",
+            "3. 零追踪、零个人敏感信息与严禁个人番号政策",
+            "无浏览器脚本、计算数据不落库",
+            "全站执行严苛内容安全策略（禁用脚本），不加载第三方追踪代码；各类计算器与清单填写内容不会保存在服务器中，私人保险库亦仅在本地客户端加密。",
+            "严格禁止提交或存储个人番号",
+            "任何请求路径、请求头、JSON 数据或表单内容中只要包含个人番号相关数字或字段，系统均会立即以 HTTP 422 拦截拒绝。联系我们时也请勿发送个人番号或证件影像。",
+            "4. 联系渠道、纠错建议与安全报告",
+            "编辑与紧急纠错邮箱：hello@japanhandbook.jp",
+            "用于紧急内容纠错、隐私咨询、版权声明或编辑团队联络。",
+            "提交带官方出处的指南修订（/contribute）",
+            "附带日本中央或地方政府最新链接，直接提交指南修订建议。",
+            "提交新主题与居民提问（/requests）",
+            "分享需要补充的日本生活难题，或为高关注议题投票。",
+            "安全漏洞披露规范（/.well-known/security.txt）",
+            "查阅安全问题报告邮箱与协调披露说明。",
+            "重要声明",
+            "本站提供基于公开官方资料整理的一般性实用信息，不构成正式法律、税务或签证代理意见；涉及具体贷款、合同签署与申报，请以金融机构、执业专业人士及管辖役所窗口最新规定为准。",
+        ),
+        ReaderLang::En => (
+            "About, editorial policy & contact",
+            "How JapanHandbook is maintained, how guides and calculators are verified against official .go.jp and .lg.jp sources, zero-PII & My Number policy, and how to contact us.",
+            "An independent, open-source civic handbook for foreign residents in Japan, checked against official Japanese national and municipal government sources.",
+            "1. Editorial stewardship",
+            "Reviewed Pull-Request model (non-wiki)",
+            "JapanHandbook does not allow anonymous, unreviewed wiki edits. Every new guide or update requires primary Japanese government citations and passes review through /contribute → /review or a public GitHub Pull Request before publishing.",
+            "Dual open-source licensing",
+            "Software source code is licensed under Apache-2.0, and civic reference content is licensed under CC BY-SA 4.0.",
+            "2. Primary-source verification & drift monitoring",
+            "Strict .go.jp, .lg.jp & statutory citations",
+            "Every guide, ward hub, City Hall counter packet, and calculator parameter is tied to live-verified official Japanese government or primary institutional disclosures. Rates, brackets, and deadlines are never invented.",
+            "Automated weekly statutory drift & link checks",
+            "Automated monitors check Japan Digital Agency e-Gov Law API revisions and official agency pages weekly, alongside live HTTP link verification, so broken links (404/410) and annual tax or visa revisions are caught quickly.",
+            "3. Zero tracking, zero PII & My Number prohibition",
+            "Zero browser JavaScript & stateless tools",
+            "Enforced via Content-Security-Policy (script-src 'none'), with no analytics scripts or third-party trackers. Calculator, scam check, and household checklist inputs are not stored server-side; Personal Vault items are encrypted locally before upload.",
+            "Strict My Number prohibition (HTTP 422)",
+            "Requests matching My Number (個人番号) patterns in paths, headers, JSON, or HTML forms are rejected immediately with HTTP 422 MY_NUMBER_PROHIBITED and never logged or stored. Never send your My Number or ID scans in messages.",
+            "4. Contact, corrections & security",
+            "Direct contact: hello@japanhandbook.jp",
+            "Reach the editorial team for urgent error reports, privacy requests, licensing questions, or general inquiries.",
+            "Suggest a cited correction (/contribute)",
+            "Propose an edit to any guide with an official Japanese government source URL for review.",
+            "Request a topic or ask a question (/requests)",
+            "Ask about an uncovered resident procedure or upvote existing resident requests.",
+            "Report a security vulnerability (/.well-known/security.txt)",
+            "Follow our RFC 9116 disclosure policy for reporting security issues.",
+            "General information notice",
+            "Content on JapanHandbook is general civic information summarizing public Japanese sources, not individualized legal, tax, or immigration advice. Always verify current terms directly with the relevant lender, agency, or City Hall counter.",
+        ),
+    };
+
+    let body = format!(
+        r#"<section class="flow stack">
+      <div class="page-header">
+        <h1>{page_title}</h1>
+        <p class="lead">{lead}</p>
+      </div>
+
+      <div class="panel stack">
+        <h2 class="panel-title">{s1_title}</h2>
+        <div class="source-item">
+          <strong>{s1_h1}</strong>
+          <div class="source-meta">{s1_b1}</div>
+        </div>
+        <div class="source-item">
+          <strong>{s1_h2}</strong>
+          <div class="source-meta">{s1_b2}</div>
+        </div>
+      </div>
+
+      <div class="panel stack">
+        <h2 class="panel-title">{s2_title}</h2>
+        <div class="source-item">
+          <strong>{s2_h1}</strong>
+          <div class="source-meta">{s2_b1}</div>
+        </div>
+        <div class="source-item">
+          <strong>{s2_h2}</strong>
+          <div class="source-meta">{s2_b2}</div>
+        </div>
+      </div>
+
+      <div class="panel stack">
+        <h2 class="panel-title">{s3_title}</h2>
+        <div class="source-item">
+          <strong>{s3_h1}</strong>
+          <div class="source-meta">{s3_b1}</div>
+        </div>
+        <div class="source-item">
+          <strong>{s3_h2}</strong>
+          <div class="source-meta">{s3_b2}</div>
+        </div>
+      </div>
+
+      <div class="panel stack">
+        <h2 class="panel-title">{s4_title}</h2>
+        <div class="source-item">
+          <a class="source-link" href="mailto:hello@japanhandbook.jp">{s4_email_lbl}</a>
+          <div class="source-meta">{s4_email_desc}</div>
+        </div>
+        <div class="source-item">
+          <a class="source-link" href="/contribute">{s4_contrib_lbl}</a>
+          <div class="source-meta">{s4_contrib_desc}</div>
+        </div>
+        <div class="source-item">
+          <a class="source-link" href="/requests">{s4_req_lbl}</a>
+          <div class="source-meta">{s4_req_desc}</div>
+        </div>
+        <div class="source-item">
+          <a class="source-link" href="/.well-known/security.txt">{s4_sec_lbl}</a>
+          <div class="source-meta">{s4_sec_desc}</div>
+        </div>
+      </div>
+
+      <div class="notice">
+        <div>
+          <strong>{disclaimer_title}</strong>
+          <p>{disclaimer_body}</p>
+        </div>
+      </div>
+    </section>"#,
+        page_title = esc(page_title),
+        lead = esc(lead),
+        s1_title = esc(s1_title),
+        s1_h1 = esc(s1_h1),
+        s1_b1 = esc(s1_b1),
+        s1_h2 = esc(s1_h2),
+        s1_b2 = esc(s1_b2),
+        s2_title = esc(s2_title),
+        s2_h1 = esc(s2_h1),
+        s2_b1 = esc(s2_b1),
+        s2_h2 = esc(s2_h2),
+        s2_b2 = esc(s2_b2),
+        s3_title = esc(s3_title),
+        s3_h1 = esc(s3_h1),
+        s3_b1 = esc(s3_b1),
+        s3_h2 = esc(s3_h2),
+        s3_b2 = if lang == ReaderLang::En {
+            esc(s3_b2).replace("個人番号", r#"<span lang="ja">個人番号</span>"#)
+        } else {
+            esc(s3_b2)
+        },
+        s4_title = esc(s4_title),
+        s4_email_lbl = esc(s4_email_lbl),
+        s4_email_desc = esc(s4_email_desc),
+        s4_contrib_lbl = esc(s4_contrib_lbl),
+        s4_contrib_desc = esc(s4_contrib_desc),
+        s4_req_lbl = esc(s4_req_lbl),
+        s4_req_desc = esc(s4_req_desc),
+        s4_sec_lbl = esc(s4_sec_lbl),
+        s4_sec_desc = esc(s4_sec_desc),
+        disclaimer_title = esc(disclaimer_title),
+        disclaimer_body = esc(disclaimer_body),
+    );
+
+    Ok(layout_with_desc(
+        page_title,
+        "",
+        "",
+        "",
+        viewer,
+        Some(page_desc),
+        &body,
+    ))
+}
+
 
 pub fn render_areas_index_page(
     pref_filter: Option<&str>,
@@ -9667,6 +10267,8 @@ pub fn render_tools_index_page(viewer: Option<&ViewerSession>) -> ApiResult<Stri
 }
 
 fn render_calc_result_blocks(res: &Value) -> String {
+    let lang = i18n::current_reader_lang();
+    let ui = i18n::ui(lang);
     let level = res
         .get("verdict_level")
         .and_then(Value::as_str)
@@ -9678,7 +10280,7 @@ fn render_calc_result_blocks(res: &Value) -> String {
     let headline = res
         .get("verdict_headline")
         .and_then(Value::as_str)
-        .unwrap_or("Your estimate");
+        .unwrap_or_else(|| i18n::tool_text(lang, "common.your_estimate", "Your estimate"));
     let summary = res
         .get("verdict_summary")
         .and_then(Value::as_str)
@@ -9715,11 +10317,21 @@ fn render_calc_result_blocks(res: &Value) -> String {
                 .and_then(Value::as_str)
                 .unwrap_or("");
             let right = if let Some(pts) = row.get("points").and_then(Value::as_i64) {
-                format!("{pts} pts")
+                if lang == ReaderLang::En {
+                    format!("{pts} pts")
+                } else {
+                    format!("{pts}{}", i18n::tool_text(lang, "common.pts_unit", "pts"))
+                }
             } else if let Some(val) = row.get("value").and_then(Value::as_str) {
                 val.to_string()
             } else if let Some(fair) = row.get("estimated_fair_jpy").and_then(Value::as_u64) {
-                format!("Est. fair: ¥{}", crate::services::tools::format_yen(fair))
+                let fair_sep = if lang == ReaderLang::ZhHans { "" } else { " " };
+                format!(
+                    "{}{}¥{}",
+                    i18n::tool_text(lang, "common.est_fair_prefix", "Est. fair:"),
+                    fair_sep,
+                    crate::services::tools::format_yen(fair)
+                )
             } else {
                 String::new()
             };
@@ -9752,21 +10364,27 @@ fn render_calc_result_blocks(res: &Value) -> String {
 
     let mut notice_tpl_html = String::new();
     if let Some(tpl) = res.get("japanese_notice_template").and_then(Value::as_object) {
-        let t_title = tpl.get("title").and_then(Value::as_str).unwrap_or("Japanese request template");
+        let t_title = tpl
+            .get("title")
+            .and_then(Value::as_str)
+            .unwrap_or_else(|| {
+                i18n::tool_text(lang, "common.jp_request_tpl", "Japanese request template")
+            });
         let t_jp = tpl.get("japanese_title").and_then(Value::as_str).unwrap_or("");
         let t_body = tpl.get("japanese_body").and_then(Value::as_str).unwrap_or("");
         if !t_body.is_empty() {
             notice_tpl_html = format!(
                 r#"<section class="result-section">
-                  <h2>Send this in Japanese</h2>
+                  <h2>{}</h2>
                   <div class="notice-template">
                     <div class="notice-template-head"><span><strong>{}</strong> <span lang="ja">{}</span></span></div>
                     <textarea class="notice-template-text" readonly rows="8" lang="ja" aria-label="{}">{}</textarea>
                   </div>
                 </section>"#,
+                t_ui(lang, "common.send_in_jp", "Send this in Japanese"),
                 esc(t_title),
                 esc(t_jp),
-                esc(i18n::ui(i18n::current_reader_lang()).aria_jp_notice_tpl),
+                esc(ui.aria_jp_notice_tpl),
                 esc(t_body),
             );
         }
@@ -9774,14 +10392,19 @@ fn render_calc_result_blocks(res: &Value) -> String {
 
     let mut related_html = String::new();
     if let Some(arr) = res.get("related_guides").and_then(Value::as_array) {
+        let guide_topic = t_ui(lang, "common.guide_topic", "Guide");
         for g in arr {
             let slug = g.get("slug").and_then(Value::as_str).unwrap_or("");
             let title = g.get("title").and_then(Value::as_str).unwrap_or("");
             if !slug.is_empty() {
+                let localized_title = i18n::localized_guide_title_summary(slug, lang)
+                    .map(|(t, _)| t)
+                    .unwrap_or(title);
                 related_html.push_str(&format!(
-                    r#"<a class="related-card" href="/guides/{}"><span class="related-card-topic">Guide</span><strong class="related-card-title">{}</strong></a>"#,
+                    r#"<a class="related-card" href="/guides/{}"><span class="related-card-topic">{}</span><strong class="related-card-title">{}</strong></a>"#,
                     url_enc(slug),
-                    esc(title)
+                    guide_topic,
+                    esc(localized_title)
                 ));
             }
         }
@@ -9802,38 +10425,43 @@ fn render_calc_result_blocks(res: &Value) -> String {
 
     format!(
         r#"<div class="verdict verdict-{v_cls}">
-        <span class="verdict-eyebrow">Your estimate</span>
+        <span class="verdict-eyebrow">{eyebrow}</span>
         <h2 class="verdict-title">{headline}</h2>
         <p class="verdict-body">{summary}</p>
       </div>
       <div class="calc-stat-grid">{stats_html}</div>
       {warnings_html}
       <section class="result-section">
-        <h2>Breakdown</h2>
+        <h2>{breakdown_lbl}</h2>
         <div class="breakdown-list">{breakdown_html}</div>
       </section>
       <section class="result-section">
-        <h2>What to do next</h2>
+        <h2>{what_next_lbl}</h2>
         <ol class="steps-list">{steps_html}</ol>
       </section>
       {notice_tpl_html}
       <section class="result-section">
-        <h2>Related guides</h2>
+        <h2>{related_lbl}</h2>
         <div class="related-grid">{related_html}</div>
       </section>
       <details class="disclosure">
-        <summary>Official sources</summary>
+        <summary>{sources_lbl}</summary>
         <div>{sources_html}</div>
       </details>"#,
+        eyebrow = t_ui(lang, "common.your_estimate", "Your estimate"),
         v_cls = v_cls,
         headline = esc(headline),
         summary = esc(summary),
         stats_html = stats_html,
         warnings_html = warnings_html,
+        breakdown_lbl = t_ui(lang, "common.breakdown", "Breakdown"),
         breakdown_html = breakdown_html,
+        what_next_lbl = t_ui(lang, "common.what_next", "What to do next"),
         steps_html = steps_html,
         notice_tpl_html = notice_tpl_html,
+        related_lbl = t_ui(lang, "common.related_guides", "Related guides"),
         related_html = related_html,
+        sources_lbl = t_ui(lang, "common.official_sources", "Official sources"),
         sources_html = sources_html,
     )
 }
@@ -9890,9 +10518,11 @@ pub(crate) fn selected_attr(active: bool) -> &'static str {
 }
 
 fn render_calc_error_banner(error: Option<&str>) -> String {
+    let lang = i18n::current_reader_lang();
     match error.map(str::trim).filter(|s| !s.is_empty()) {
         Some(msg) => format!(
-            r#"<div class="error-summary" role="alert"><h2>Please check your entries</h2><p>{}</p></div>"#,
+            r#"<div class="error-summary" role="alert"><h2>{}</h2><p>{}</p></div>"#,
+            t_ui(lang, "common.check_entries", "Please check your entries"),
             esc(msg)
         ),
         None => String::new(),
@@ -9919,8 +10549,9 @@ pub fn render_pr_points_page(
     };
     let result_html = match result {
         Some(res) => format!(
-            r##"<div id="result" class="calc-result-pane stack">{}<div class="no-print calc-edit-jump"><a class="back-link" href="#edit-inputs">Edit inputs &darr;</a></div></div>"##,
-            render_calc_result_blocks(res)
+            r##"<div id="result" class="calc-result-pane stack">{}<div class="no-print calc-edit-jump"><a class="back-link" href="#edit-inputs">{} &darr;</a></div></div>"##,
+            render_calc_result_blocks(res),
+            t_ui(lang, "common.edit_inputs", "Edit inputs"),
         ),
         None => String::new(),
     };
@@ -9952,66 +10583,66 @@ pub fn render_pr_points_page(
         <div class="calc-form-pane panel">
           <form method="POST" action="/tools/pr-points#result" class="flow-form" id="edit-inputs">
         <fieldset class="question">
-          <legend class="question-legend">Work track</legend>
+          <legend class="question-legend">{track_legend}</legend>
           <div class="choice-pill-group">
-            <label class="choice-pill"><input type="radio" name="track" value="technical"{t_tech} /><span>Engineer / specialist</span></label>
-            <label class="choice-pill"><input type="radio" name="track" value="research"{t_res} /><span>Academic research</span></label>
-            <label class="choice-pill"><input type="radio" name="track" value="management"{t_mgmt} /><span>Business management</span></label>
+            <label class="choice-pill"><input type="radio" name="track" value="technical"{t_tech} /><span>{track_tech}</span></label>
+            <label class="choice-pill"><input type="radio" name="track" value="research"{t_res} /><span>{track_res}</span></label>
+            <label class="choice-pill"><input type="radio" name="track" value="management"{t_mgmt} /><span>{track_mgmt}</span></label>
           </div>
         </fieldset>
 
         <fieldset class="question">
-          <legend class="question-legend">Highest degree</legend>
+          <legend class="question-legend">{edu_legend}</legend>
           <div class="choice-pill-group">
-            <label class="choice-pill"><input type="radio" name="education" value="doctorate"{e_phd} /><span>Doctorate (PhD)</span></label>
-            <label class="choice-pill"><input type="radio" name="education" value="masters"{e_ms} /><span>Master&rsquo;s / MBA</span></label>
-            <label class="choice-pill"><input type="radio" name="education" value="bachelors"{e_bs} /><span>Bachelor&rsquo;s</span></label>
-            <label class="choice-pill"><input type="radio" name="education" value="none"{e_none} /><span>No degree</span></label>
+            <label class="choice-pill"><input type="radio" name="education" value="doctorate"{e_phd} /><span>{edu_phd}</span></label>
+            <label class="choice-pill"><input type="radio" name="education" value="masters"{e_ms} /><span>{edu_ms}</span></label>
+            <label class="choice-pill"><input type="radio" name="education" value="bachelors"{e_bs} /><span>{edu_bs}</span></label>
+            <label class="choice-pill"><input type="radio" name="education" value="none"{e_none} /><span>{edu_none}</span></label>
           </div>
         </fieldset>
 
         <div class="field-row field-row-4">
           <div class="field">
-            <label for="pr-age">Age</label>
+            <label for="pr-age">{age_lbl}</label>
             <input id="pr-age" name="age" type="number" min="18" max="80" step="1" value="{cur_age}" required />
           </div>
           <div class="field">
-            <label for="pr-work">Experience (yrs)</label>
+            <label for="pr-work">{work_lbl}</label>
             <input id="pr-work" name="work_years" type="number" min="0" max="50" step="1" value="{cur_work}" required />
           </div>
           <div class="field">
-            <label for="pr-income">Annual gross (¥)</label>
+            <label for="pr-income">{income_lbl}</label>
             <div class="input-affix">
               <span>&yen;</span>
               <input id="pr-income" name="annual_income_jpy" type="text" inputmode="numeric" autocomplete="off" class="input-yen" value="{cur_income}" required />
             </div>
           </div>
           <div class="field">
-            <label for="pr-years-jp">Years in Japan</label>
+            <label for="pr-years-jp">{years_jp_lbl}</label>
             <input id="pr-years-jp" name="years_in_japan" type="number" min="0" max="60" step="any" value="{cur_years_jp}" />
           </div>
         </div>
 
         <fieldset class="question">
-          <legend class="question-legend">Japanese level (JLPT)</legend>
+          <legend class="question-legend">{jlpt_legend}</legend>
           <div class="choice-pill-group">
-            <label class="choice-pill"><input type="radio" name="jlpt_level" value="N1"{j_n1} /><span>JLPT N1 (+15 pts)</span></label>
-            <label class="choice-pill"><input type="radio" name="jlpt_level" value="N2"{j_n2} /><span>JLPT N2 (+10 pts)</span></label>
-            <label class="choice-pill"><input type="radio" name="jlpt_level" value="none"{j_none} /><span>None / below N2</span></label>
+            <label class="choice-pill"><input type="radio" name="jlpt_level" value="N1"{j_n1} /><span>{jlpt_n1}</span></label>
+            <label class="choice-pill"><input type="radio" name="jlpt_level" value="N2"{j_n2} /><span>{jlpt_n2}</span></label>
+            <label class="choice-pill"><input type="radio" name="jlpt_level" value="none"{j_none} /><span>{jlpt_none}</span></label>
           </div>
         </fieldset>
 
         <fieldset class="question">
-          <legend class="question-legend">Bonus qualifications (optional)</legend>
+          <legend class="question-legend">{bonus_legend}</legend>
           <div class="calc-check-grid">
-            <label class="option-card"><input type="checkbox" name="graduated_japan_university" value="true"{chk_jp} /><span class="option-text">Japanese university graduate (+10 pts)</span></label>
-            <label class="option-card"><input type="checkbox" name="top_world_university" value="true"{chk_top} /><span class="option-text">ISA-listed top world university (+10 pts)</span></label>
-            <label class="option-card"><input type="checkbox" name="dual_degree_bonus" value="true"{chk_dual} /><span class="option-text">Multiple degrees in different fields (+5 pts)</span></label>
+            <label class="option-card"><input type="checkbox" name="graduated_japan_university" value="true"{chk_jp} /><span class="option-text">{bonus_jp_uni}</span></label>
+            <label class="option-card"><input type="checkbox" name="top_world_university" value="true"{chk_top} /><span class="option-text">{bonus_top_world}</span></label>
+            <label class="option-card"><input type="checkbox" name="dual_degree_bonus" value="true"{chk_dual} /><span class="option-text">{bonus_dual}</span></label>
           </div>
         </fieldset>
 
         <div class="form-actions">
-          <button type="submit" class="btn btn-primary btn-lg">Calculate my points</button>
+          <button type="submit" class="btn btn-primary btn-lg">{submit_lbl}</button>
           <a class="back-link" href="/tools/pr-points">{reset_lbl}</a>
         </div>
           </form>
@@ -10024,6 +10655,28 @@ pub fn render_pr_points_page(
         page_lead = esc(page_lead),
         err_html = err_html,
         result_html = result_html,
+        track_legend = t_ui(lang, "pr.track_legend", "Work track"),
+        track_tech = t_ui(lang, "pr.track_tech", "Engineer / specialist"),
+        track_res = t_ui(lang, "pr.track_res", "Academic research"),
+        track_mgmt = t_ui(lang, "pr.track_mgmt", "Business management"),
+        edu_legend = t_ui(lang, "pr.edu_legend", "Highest degree"),
+        edu_phd = t_ui(lang, "pr.edu_phd", "Doctorate (PhD)"),
+        edu_ms = t_ui(lang, "pr.edu_ms", "Master’s / MBA"),
+        edu_bs = t_ui(lang, "pr.edu_bs", "Bachelor’s"),
+        edu_none = t_ui(lang, "pr.edu_none", "No degree"),
+        age_lbl = t_ui(lang, "pr.age_label", "Age"),
+        work_lbl = t_ui(lang, "pr.work_label", "Experience (yrs)"),
+        income_lbl = t_ui(lang, "pr.income_label", "Annual gross (¥)"),
+        years_jp_lbl = t_ui(lang, "pr.years_jp_label", "Years in Japan"),
+        jlpt_legend = t_ui(lang, "pr.jlpt_legend", "Japanese level (JLPT)"),
+        jlpt_n1 = t_ui(lang, "pr.jlpt_n1", "JLPT N1 (+15 pts)"),
+        jlpt_n2 = t_ui(lang, "pr.jlpt_n2", "JLPT N2 (+10 pts)"),
+        jlpt_none = t_ui(lang, "pr.jlpt_none", "None / below N2"),
+        bonus_legend = t_ui(lang, "pr.bonus_legend", "Bonus qualifications (optional)"),
+        bonus_jp_uni = t_ui(lang, "pr.bonus_jp_uni", "Japanese university graduate (+10 pts)"),
+        bonus_top_world = t_ui(lang, "pr.bonus_top_world", "ISA-listed top world university (+10 pts)"),
+        bonus_dual = t_ui(lang, "pr.bonus_dual", "Multiple degrees in different fields (+5 pts)"),
+        submit_lbl = t_ui(lang, "pr.submit", "Calculate my points"),
         t_tech = checked_attr(cur_track == "technical"),
         t_res = checked_attr(cur_track == "research"),
         t_mgmt = checked_attr(cur_track == "management"),
@@ -10076,8 +10729,9 @@ pub fn render_tax_residency_page(
     };
     let result_html = match result {
         Some(res) => format!(
-            r##"<div id="result" class="calc-result-pane stack">{}<div class="no-print calc-edit-jump"><a class="back-link" href="#edit-inputs">Edit inputs &darr;</a></div></div>"##,
-            render_calc_result_blocks(res)
+            r##"<div id="result" class="calc-result-pane stack">{}<div class="no-print calc-edit-jump"><a class="back-link" href="#edit-inputs">{} &darr;</a></div></div>"##,
+            render_calc_result_blocks(res),
+            t_ui(lang, "common.edit_inputs", "Edit inputs"),
         ),
         None => String::new(),
     };
@@ -10105,48 +10759,48 @@ pub fn render_tax_residency_page(
         <div class="calc-form-pane panel">
           <form method="POST" action="/tools/tax-residency#result" class="flow-form" id="edit-inputs">
         <div class="field">
-          <label for="tax-years">Total years lived in Japan over the last 10 years</label>
+          <label for="tax-years">{years_lbl}</label>
           <input id="tax-years" name="years_in_japan_last_10_years" type="number" min="0" max="10" step="any" value="{cur_years}" required />
-          <p class="field-hint">Crossing 5 years (60 months) within the last 10 years switches non-Japanese residents to Permanent Tax Resident status.</p>
+          <p class="field-hint">{years_hint}</p>
         </div>
 
         <fieldset class="question">
-          <legend class="question-legend">Visa group</legend>
+          <legend class="question-legend">{visa_legend}</legend>
           <div class="choice-pill-group">
-            <label class="choice-pill"><input type="radio" name="visa_table" value="table_1"{vt_1} /><span>Work, student or dependent (Table 1)</span></label>
-            <label class="choice-pill"><input type="radio" name="visa_table" value="table_2"{vt_2} /><span>PR, Spouse or Long-Term Resident (Table 2)</span></label>
+            <label class="choice-pill"><input type="radio" name="visa_table" value="table_1"{vt_1} /><span>{visa_t1}</span></label>
+            <label class="choice-pill"><input type="radio" name="visa_table" value="table_2"{vt_2} /><span>{visa_t2}</span></label>
           </div>
         </fieldset>
 
         <fieldset class="question">
-          <legend class="question-legend">Foreign income &amp; transfers</legend>
+          <legend class="question-legend">{foreign_legend}</legend>
           <div class="calc-check-grid">
-            <label class="option-card"><input type="checkbox" name="has_foreign_source_income" value="true"{chk_for} /><span class="option-text">Overseas rental, dividend, interest or capital-gains income</span></label>
-            <label class="option-card"><input type="checkbox" name="remits_to_japan" value="true"{chk_rem} /><span class="option-text">Remit money or spend via foreign cards in Japan</span></label>
+            <label class="option-card"><input type="checkbox" name="has_foreign_source_income" value="true"{chk_for} /><span class="option-text">{has_foreign_lbl}</span></label>
+            <label class="option-card"><input type="checkbox" name="remits_to_japan" value="true"{chk_rem} /><span class="option-text">{remits_lbl}</span></label>
           </div>
         </fieldset>
 
         <div class="field-row">
           <div class="field">
-            <label for="tax-overseas">Total overseas assets on Dec 31 (optional, ¥ JPY)</label>
+            <label for="tax-overseas">{overseas_lbl}</label>
             <div class="input-affix">
               <span>&yen;</span>
-              <input id="tax-overseas" name="overseas_assets_jpy" type="text" inputmode="numeric" autocomplete="off" class="input-yen" value="{cur_overseas}" placeholder="e.g. 60,000,000" />
+              <input id="tax-overseas" name="overseas_assets_jpy" type="text" inputmode="numeric" autocomplete="off" class="input-yen" value="{cur_overseas}" placeholder="{overseas_ph}" />
             </div>
-            <p class="field-hint">Reporting applies above ¥50 million for Permanent Tax Residents.</p>
+            <p class="field-hint">{overseas_hint}</p>
           </div>
           <div class="field">
-            <label for="tax-sec">Financial securities subject to Exit Tax (optional, ¥ JPY)</label>
+            <label for="tax-sec">{sec_lbl}</label>
             <div class="input-affix">
               <span>&yen;</span>
-              <input id="tax-sec" name="exit_tax_securities_jpy" type="text" inputmode="numeric" autocomplete="off" class="input-yen" value="{cur_sec}" placeholder="e.g. 120,000,000" />
+              <input id="tax-sec" name="exit_tax_securities_jpy" type="text" inputmode="numeric" autocomplete="off" class="input-yen" value="{cur_sec}" placeholder="{sec_ph}" />
             </div>
-            <p class="field-hint">Applies at ¥100 million+ after 5+ years on a Table 2 visa.</p>
+            <p class="field-hint">{sec_hint}</p>
           </div>
         </div>
 
         <div class="form-actions">
-          <button type="submit" class="btn btn-primary btn-lg">Check my tax status</button>
+          <button type="submit" class="btn btn-primary btn-lg">{submit_lbl}</button>
           <a class="back-link" href="/tools/tax-residency">{reset_lbl}</a>
         </div>
           </form>
@@ -10159,6 +10813,21 @@ pub fn render_tax_residency_page(
         page_lead = esc(page_lead),
         err_html = err_html,
         result_html = result_html,
+        years_lbl = t_ui(lang, "tax.years_label", "Total years lived in Japan over the last 10 years"),
+        years_hint = t_ui(lang, "tax.years_hint", "Crossing 5 years (60 months) within the last 10 years switches non-Japanese residents to Permanent Tax Resident status."),
+        visa_legend = t_ui(lang, "tax.visa_legend", "Visa group"),
+        visa_t1 = t_ui(lang, "tax.visa_t1", "Work, student or dependent (Table 1)"),
+        visa_t2 = t_ui(lang, "tax.visa_t2", "PR, Spouse or Long-Term Resident (Table 2)"),
+        foreign_legend = t_ui(lang, "tax.foreign_legend", "Foreign income & transfers"),
+        has_foreign_lbl = t_ui(lang, "tax.has_foreign", "Overseas rental, dividend, interest or capital-gains income"),
+        remits_lbl = t_ui(lang, "tax.remits", "Remit money or spend via foreign cards in Japan"),
+        overseas_lbl = t_ui(lang, "tax.overseas_label", "Total overseas assets on Dec 31 (optional, ¥ JPY)"),
+        overseas_ph = t_ui(lang, "tax.overseas_ph", "e.g. 60,000,000"),
+        overseas_hint = t_ui(lang, "tax.overseas_hint", "Reporting applies above ¥50 million for Permanent Tax Residents."),
+        sec_lbl = t_ui(lang, "tax.sec_label", "Financial securities subject to Exit Tax (optional, ¥ JPY)"),
+        sec_ph = t_ui(lang, "tax.sec_ph", "e.g. 120,000,000"),
+        sec_hint = t_ui(lang, "tax.sec_hint", "Applies at ¥100 million+ after 5+ years on a Table 2 visa."),
+        submit_lbl = t_ui(lang, "tax.submit", "Check my tax status"),
         cur_years = esc(&cur_years),
         vt_1 = checked_attr(cur_visa != "table_2"),
         vt_2 = checked_attr(cur_visa == "table_2"),
@@ -10201,8 +10870,9 @@ pub fn render_moveout_cost_page(
     };
     let result_html = match result {
         Some(res) => format!(
-            r##"<div id="result" class="calc-result-pane stack">{}<div class="no-print calc-edit-jump"><a class="back-link" href="#edit-inputs">Edit inputs &darr;</a></div></div>"##,
-            render_calc_result_blocks(res)
+            r##"<div id="result" class="calc-result-pane stack">{}<div class="no-print calc-edit-jump"><a class="back-link" href="#edit-inputs">{} &darr;</a></div></div>"##,
+            render_calc_result_blocks(res),
+            t_ui(lang, "common.edit_inputs", "Edit inputs"),
         ),
         None => String::new(),
     };
@@ -10237,78 +10907,78 @@ pub fn render_moveout_cost_page(
           <form method="POST" action="/tools/moveout-cost#result" class="flow-form" id="edit-inputs">
         <div class="field-row">
           <div class="field">
-            <label for="mo-years">Years lived there</label>
+            <label for="mo-years">{years_lbl}</label>
             <input id="mo-years" name="years_lived" type="number" min="0" max="40" step="any" value="{cur_years}" required />
           </div>
           <div class="field">
-            <label for="mo-deposit">Security deposit paid (¥ JPY, optional)</label>
+            <label for="mo-deposit">{dep_lbl}</label>
             <div class="input-affix">
               <span>&yen;</span>
-              <input id="mo-deposit" name="deposit_paid_jpy" type="text" inputmode="numeric" autocomplete="off" class="input-yen" value="{cur_dep}" placeholder="e.g. 200,000" />
+              <input id="mo-deposit" name="deposit_paid_jpy" type="text" inputmode="numeric" autocomplete="off" class="input-yen" value="{cur_dep}" placeholder="{dep_ph}" />
             </div>
           </div>
         </div>
 
         <div class="field-row">
           <div class="field">
-            <label for="mo-wall">Wallpaper charge billed (¥ JPY, optional)</label>
+            <label for="mo-wall">{wall_lbl}</label>
             <div class="input-affix">
               <span>&yen;</span>
-              <input id="mo-wall" name="claimed_wallpaper_jpy" type="text" inputmode="numeric" autocomplete="off" class="input-yen" value="{cur_wall}" placeholder="e.g. 120,000" />
+              <input id="mo-wall" name="claimed_wallpaper_jpy" type="text" inputmode="numeric" autocomplete="off" class="input-yen" value="{cur_wall}" placeholder="{wall_ph}" />
             </div>
           </div>
           <div class="field">
-            <label for="mo-clean">Cleaning fee billed (¥ JPY, optional)</label>
+            <label for="mo-clean">{clean_lbl}</label>
             <div class="input-affix">
               <span>&yen;</span>
-              <input id="mo-clean" name="claimed_cleaning_jpy" type="text" inputmode="numeric" autocomplete="off" class="input-yen" value="{cur_clean}" placeholder="e.g. 55,000" />
+              <input id="mo-clean" name="claimed_cleaning_jpy" type="text" inputmode="numeric" autocomplete="off" class="input-yen" value="{cur_clean}" placeholder="{clean_ph}" />
             </div>
           </div>
         </div>
 
         <fieldset class="question">
-          <legend class="question-legend">Reason for wallpaper charge</legend>
+          <legend class="question-legend">{wall_cause_legend}</legend>
           <div class="choice-pill-group">
-            <label class="choice-pill"><input type="radio" name="wallpaper_damage_cause" value="normal_wear"{wc_norm} /><span>Normal wear &amp; sunlight fading</span></label>
-            <label class="choice-pill"><input type="radio" name="wallpaper_damage_cause" value="tenant_fault"{wc_ten} /><span>Smoking, pet scratches or accidental damage</span></label>
+            <label class="choice-pill"><input type="radio" name="wallpaper_damage_cause" value="normal_wear"{wc_norm} /><span>{wall_norm}</span></label>
+            <label class="choice-pill"><input type="radio" name="wallpaper_damage_cause" value="tenant_fault"{wc_ten} /><span>{wall_ten}</span></label>
           </div>
         </fieldset>
 
         <fieldset class="question">
-          <legend class="question-legend">Extra charges</legend>
+          <legend class="question-legend">{extra_legend}</legend>
           <div class="calc-check-grid">
-            <label class="option-card"><input type="checkbox" name="cleaning_clause_in_lease" value="true"{chk_clean} /><span class="option-text">Fixed tenant-paid cleaning clause in lease</span></label>
-            <label class="option-card"><input type="checkbox" name="keys_lost" value="true"{chk_keys} /><span class="option-text">Lost a key (otherwise landlord&rsquo;s cost)</span></label>
+            <label class="option-card"><input type="checkbox" name="cleaning_clause_in_lease" value="true"{chk_clean} /><span class="option-text">{clean_clause_lbl}</span></label>
+            <label class="option-card"><input type="checkbox" name="keys_lost" value="true"{chk_keys} /><span class="option-text">{keys_lost_lbl}</span></label>
           </div>
         </fieldset>
 
         <div class="field-row">
           <div class="field">
-            <label for="mo-floor">Flooring repair billed (¥ JPY, optional)</label>
+            <label for="mo-floor">{floor_lbl}</label>
             <div class="input-affix">
               <span>&yen;</span>
-              <input id="mo-floor" name="claimed_flooring_jpy" type="text" inputmode="numeric" autocomplete="off" class="input-yen" value="{cur_floor}" placeholder="e.g. 80,000" />
+              <input id="mo-floor" name="claimed_flooring_jpy" type="text" inputmode="numeric" autocomplete="off" class="input-yen" value="{cur_floor}" placeholder="{floor_ph}" />
             </div>
           </div>
           <div class="field">
-            <label for="mo-key">Key exchange billed (¥ JPY, optional)</label>
+            <label for="mo-key">{key_lbl}</label>
             <div class="input-affix">
               <span>&yen;</span>
-              <input id="mo-key" name="claimed_key_change_jpy" type="text" inputmode="numeric" autocomplete="off" class="input-yen" value="{cur_key}" placeholder="e.g. 22,000" />
+              <input id="mo-key" name="claimed_key_change_jpy" type="text" inputmode="numeric" autocomplete="off" class="input-yen" value="{cur_key}" placeholder="{key_ph}" />
             </div>
           </div>
         </div>
 
         <fieldset class="question">
-          <legend class="question-legend">Reason for flooring charge</legend>
+          <legend class="question-legend">{floor_cause_legend}</legend>
           <div class="choice-pill-group">
-            <label class="choice-pill"><input type="radio" name="flooring_damage_cause" value="normal_wear"{fc_norm} /><span>Normal furniture dents or sunlight fading</span></label>
-            <label class="choice-pill"><input type="radio" name="flooring_damage_cause" value="tenant_fault"{fc_ten} /><span>Deep scratches, pet damage, or dropped-item gouges</span></label>
+            <label class="choice-pill"><input type="radio" name="flooring_damage_cause" value="normal_wear"{fc_norm} /><span>{floor_norm}</span></label>
+            <label class="choice-pill"><input type="radio" name="flooring_damage_cause" value="tenant_fault"{fc_ten} /><span>{floor_ten}</span></label>
           </div>
         </fieldset>
 
         <div class="form-actions">
-          <button type="submit" class="btn btn-primary btn-lg">Estimate fair cost</button>
+          <button type="submit" class="btn btn-primary btn-lg">{submit_lbl}</button>
           <a class="back-link" href="/tools/moveout-cost">{reset_lbl}</a>
         </div>
           </form>
@@ -10321,6 +10991,27 @@ pub fn render_moveout_cost_page(
         page_lead = esc(page_lead),
         err_html = err_html,
         result_html = result_html,
+        years_lbl = t_ui(lang, "moveout.years_label", "Years lived there"),
+        dep_lbl = t_ui(lang, "moveout.dep_label", "Security deposit paid (¥ JPY, optional)"),
+        dep_ph = t_ui(lang, "moveout.dep_ph", "e.g. 200,000"),
+        wall_lbl = t_ui(lang, "moveout.wall_label", "Wallpaper charge billed (¥ JPY, optional)"),
+        wall_ph = t_ui(lang, "moveout.wall_ph", "e.g. 120,000"),
+        clean_lbl = t_ui(lang, "moveout.clean_label", "Cleaning fee billed (¥ JPY, optional)"),
+        clean_ph = t_ui(lang, "moveout.clean_ph", "e.g. 55,000"),
+        wall_cause_legend = t_ui(lang, "moveout.wall_cause_legend", "Reason for wallpaper charge"),
+        wall_norm = t_ui(lang, "moveout.wall_norm", "Normal wear & sunlight fading"),
+        wall_ten = t_ui(lang, "moveout.wall_ten", "Smoking, pet scratches or accidental damage"),
+        extra_legend = t_ui(lang, "moveout.extra_legend", "Extra charges"),
+        clean_clause_lbl = t_ui(lang, "moveout.clean_clause", "Fixed tenant-paid cleaning clause in lease"),
+        keys_lost_lbl = t_ui(lang, "moveout.keys_lost", "Lost a key (otherwise landlord’s cost)"),
+        floor_lbl = t_ui(lang, "moveout.floor_label", "Flooring repair billed (¥ JPY, optional)"),
+        floor_ph = t_ui(lang, "moveout.floor_ph", "e.g. 80,000"),
+        key_lbl = t_ui(lang, "moveout.key_label", "Key exchange billed (¥ JPY, optional)"),
+        key_ph = t_ui(lang, "moveout.key_ph", "e.g. 22,000"),
+        floor_cause_legend = t_ui(lang, "moveout.floor_cause_legend", "Reason for flooring charge"),
+        floor_norm = t_ui(lang, "moveout.floor_norm", "Normal furniture dents or sunlight fading"),
+        floor_ten = t_ui(lang, "moveout.floor_ten", "Deep scratches, pet damage, or dropped-item gouges"),
+        submit_lbl = t_ui(lang, "moveout.submit", "Estimate fair cost"),
         cur_years = esc(&cur_years),
         cur_dep = esc(&format_int_commas(&cur_dep)),
         cur_wall = esc(&format_int_commas(&cur_wall)),
@@ -10454,7 +11145,9 @@ pub fn render_loan_finder_page(
             let headline = res
                 .get("verdict_headline")
                 .and_then(Value::as_str)
-                .unwrap_or("Verified loan options");
+                .unwrap_or_else(|| {
+                    i18n::tool_text(lang, "loan.default_headline", "Verified loan options")
+                });
             let summary = res
                 .get("verdict_summary")
                 .and_then(Value::as_str)
@@ -10523,36 +11216,55 @@ pub fn render_loan_finder_page(
                     .unwrap_or(0);
                 let diff_int = am.get("interest_difference_jpy").and_then(Value::as_i64).unwrap_or(0);
                 let note = am.get("note").and_then(Value::as_str).unwrap_or("");
+                let years_str = years.to_string();
+                let principal_val = t_ui(lang, "loan.amort_principal_val_tpl", "{amount} · {years} yrs")
+                    .replace("{amount}", &esc(&fmt_u64_yen(principal)))
+                    .replace("{years}", &years_str);
+                let quoted_lbl = t_ui(lang, "loan.amort_quoted_tpl", "Quoted / higher rate ({apr}% APR)")
+                    .replace("{apr}", &format!("{q_apr:.2}"));
+                let bench_lbl = t_ui(lang, "loan.amort_benchmark_tpl", "Typical bank benchmark ({apr}% APR)")
+                    .replace("{apr}", &format!("{b_apr:.2}"));
+                let total_int_tpl = i18n::tool_text(lang, "loan.amort_total_int_tpl", "Total interest: {amount}");
+                let mo_tpl = i18n::tool_text(lang, "loan.amort_mo_tpl", "{amount}/mo");
+                let q_int_str = esc(&total_int_tpl.replace("{amount}", &fmt_u64_yen(q_int)));
+                let b_int_str = esc(&total_int_tpl.replace("{amount}", &fmt_u64_yen(b_int)));
+                let q_mo_str = esc(&mo_tpl.replace("{amount}", &fmt_u64_yen(q_mo)));
+                let b_mo_str = esc(&mo_tpl.replace("{amount}", &fmt_u64_yen(b_mo)));
                 amort_html = format!(
                     r#"<section class="result-section">
-                      <h2>Repayment &amp; total interest math</h2>
+                      <h2>{amort_heading}</h2>
                       <div class="breakdown-list">
-                        <div class="breakdown-row"><div><strong>Loan principal &amp; term</strong><div class="meta">Level-payment amortization estimate</div></div><span>{} &middot; {years} yrs</span></div>
-                        <div class="breakdown-row"><div><strong>Quoted / higher rate ({q_apr:.2}% APR)</strong><div class="meta">Total interest: {}</div></div><span>{}/mo</span></div>
-                        <div class="breakdown-row"><div><strong>Typical bank benchmark ({b_apr:.2}% APR)</strong><div class="meta">Total interest: {}</div></div><span>{}/mo</span></div>
-                        <div class="breakdown-row"><div><strong>Total interest difference</strong><div class="meta">{}</div></div><span>{}</span></div>
+                        <div class="breakdown-row"><div><strong>{amort_principal}</strong><div class="meta">{amort_principal_meta}</div></div><span>{principal_val}</span></div>
+                        <div class="breakdown-row"><div><strong>{quoted_lbl}</strong><div class="meta">{q_int_str}</div></div><span>{q_mo_str}</span></div>
+                        <div class="breakdown-row"><div><strong>{bench_lbl}</strong><div class="meta">{b_int_str}</div></div><span>{b_mo_str}</span></div>
+                        <div class="breakdown-row"><div><strong>{amort_diff}</strong><div class="meta">{note}</div></div><span>{diff_str}</span></div>
                       </div>
                     </section>"#,
-                    esc(&fmt_u64_yen(principal)),
-                    esc(&fmt_u64_yen(q_int)),
-                    esc(&fmt_u64_yen(q_mo)),
-                    esc(&fmt_u64_yen(b_int)),
-                    esc(&fmt_u64_yen(b_mo)),
-                    esc(note),
-                    esc(&format_yen_ui(diff_int)),
+                    amort_heading = t_ui(lang, "loan.amort_heading", "Repayment & total interest math"),
+                    amort_principal = t_ui(lang, "loan.amort_principal", "Loan principal & term"),
+                    amort_principal_meta = t_ui(lang, "loan.amort_principal_meta", "Level-payment amortization estimate"),
+                    amort_diff = t_ui(lang, "loan.amort_diff", "Total interest difference"),
+                    note = esc(note),
+                    diff_str = esc(&format_yen_ui(diff_int)),
                 );
             }
 
             let mut lenders_html = String::new();
             if let Some(arr) = res.get("eligible_lenders").and_then(Value::as_array) {
+                let row_ltv = t_ui(lang, "loan.row_ltv", "LTV & down payment");
+                let row_lang = t_ui(lang, "loan.row_lang", "Language support");
+                let row_income = t_ui(lang, "loan.row_income", "Income & tenure");
+                let row_rate = t_ui(lang, "loan.row_rate", "Rate & title notes");
+                let official_lender = t_ui(lang, "loan.official_lender", "Official lender page");
+                let checked_prefix = t_ui(lang, "loan.checked_prefix", "Checked");
                 for l in arr {
                     let name = l.get("name").and_then(Value::as_str).unwrap_or("");
                     let jp = l.get("japanese_name").and_then(Value::as_str).unwrap_or("");
                     let status = l.get("eligibility_status").and_then(Value::as_str).unwrap_or("conditional");
                     let status_label = match status {
-                        "eligible" => "Matches profile",
-                        "conditional" => "Conditional",
-                        _ => "Likely ineligible",
+                        "eligible" => i18n::tool_text(lang, "loan.status_eligible", "Matches profile"),
+                        "conditional" => i18n::tool_text(lang, "loan.status_conditional", "Conditional"),
+                        _ => i18n::tool_text(lang, "loan.status_ineligible", "Likely ineligible"),
                     };
                     let elig_note = l.get("eligibility_note").and_then(Value::as_str).unwrap_or("");
                     let ltv = l.get("max_ltv_note").and_then(Value::as_str).unwrap_or("");
@@ -10580,10 +11292,10 @@ pub fn render_loan_finder_page(
                         String::new()
                     } else {
                         format!(
-                            r#"<div class="source-item"><a class="source-link" href="{}" target="_blank" rel="noopener">Official lender page &rarr;</a> <span class="meta">Checked <time datetime="{}">{}</time></span></div>"#,
+                            r#"<div class="source-item"><a class="source-link" href="{}" target="_blank" rel="noopener">{official_lender} &rarr;</a> <span class="meta">{checked_prefix} <time datetime="{}">{}</time></span></div>"#,
                             esc(src_url),
                             esc(ver),
-                            esc(&human_date(ver))
+                            esc(&localized_human_date(ver, lang))
                         )
                     };
                     lenders_html.push_str(&format!(
@@ -10595,10 +11307,10 @@ pub fn render_loan_finder_page(
                           <div class="meta" lang="ja">{}</div>
                           <p>{}</p>
                           <div class="breakdown-list">
-                            <div class="breakdown-row"><div><strong>LTV &amp; down payment</strong><div class="meta">{}</div></div></div>
-                            <div class="breakdown-row"><div><strong>Language support</strong><div class="meta">{}</div></div></div>
-                            <div class="breakdown-row"><div><strong>Income &amp; tenure</strong><div class="meta">{}</div></div></div>
-                            <div class="breakdown-row"><div><strong>Rate &amp; title notes</strong><div class="meta">{} &middot; {}</div></div></div>
+                            <div class="breakdown-row"><div><strong>{row_ltv}</strong><div class="meta">{}</div></div></div>
+                            <div class="breakdown-row"><div><strong>{row_lang}</strong><div class="meta">{}</div></div></div>
+                            <div class="breakdown-row"><div><strong>{row_income}</strong><div class="meta">{}</div></div></div>
+                            <div class="breakdown-row"><div><strong>{row_rate}</strong><div class="meta">{} &middot; {}</div></div></div>
                           </div>
                           {traps_block}
                           {src_block}
@@ -10647,14 +11359,19 @@ pub fn render_loan_finder_page(
 
             let mut related_html = String::new();
             if let Some(arr) = res.get("related_guides").and_then(Value::as_array) {
+                let guide_topic = t_ui(lang, "common.guide_topic", "Guide");
                 for g in arr {
                     let slug = g.get("slug").and_then(Value::as_str).unwrap_or("");
                     let title = g.get("title").and_then(Value::as_str).unwrap_or("");
                     if !slug.is_empty() {
+                        let localized_title = i18n::localized_guide_title_summary(slug, lang)
+                            .map(|(t, _)| t)
+                            .unwrap_or(title);
                         related_html.push_str(&format!(
-                            r#"<a class="related-card" href="/guides/{}"><span class="related-card-topic">Guide</span><strong class="related-card-title">{}</strong></a>"#,
+                            r#"<a class="related-card" href="/guides/{}"><span class="related-card-topic">{}</span><strong class="related-card-title">{}</strong></a>"#,
                             url_enc(slug),
-                            esc(title)
+                            guide_topic,
+                            esc(localized_title)
                         ));
                     }
                 }
@@ -10682,48 +11399,56 @@ pub fn render_loan_finder_page(
               <div class="calc-stat-grid">{stats_html}</div>
               <div class="panel">
                 <div class="breakdown-list">
-                  <div class="breakdown-row"><div><strong>Typical rate band</strong><div class="meta">{typical_apr}</div></div></div>
-                  <div class="breakdown-row"><div><strong>Collateral &amp; title rule</strong><div class="meta">{collateral_title}</div></div></div>
+                  <div class="breakdown-row"><div><strong>{typical_rate_lbl}</strong><div class="meta">{typical_apr}</div></div></div>
+                  <div class="breakdown-row"><div><strong>{collateral_lbl}</strong><div class="meta">{collateral_title}</div></div></div>
                 </div>
               </div>
               {warnings_html}
               {amort_html}
               <section class="result-section stack">
-                <h2>Verified lenders &amp; requirements</h2>
+                <h2>{lenders_heading}</h2>
                 {lenders_html}
               </section>
               <section class="result-section stack">
-                <h2>Traps to watch out for</h2>
+                <h2>{traps_heading}</h2>
                 {traps_html}
               </section>
               <section class="result-section">
-                <h2>What to do next</h2>
+                <h2>{what_next_lbl}</h2>
                 <ol class="steps-list">{steps_html}</ol>
               </section>
               <section class="result-section">
-                <h2>Related guides</h2>
+                <h2>{related_lbl}</h2>
                 <div class="related-grid">{related_html}</div>
               </section>
               <details class="disclosure">
-                <summary>Official government sources</summary>
+                <summary>{gov_sources_lbl}</summary>
                 <div>{sources_html}</div>
               </details>
-              <div class="no-print calc-edit-jump"><a class="back-link" href="#edit-inputs">Edit inputs &darr;</a></div></div>"##,
+              <div class="no-print calc-edit-jump"><a class="back-link" href="#edit-inputs">{edit_inputs} &darr;</a></div></div>"##,
                 v_cls = v_cls,
                 purpose_label = esc(purpose_label),
                 purpose_jp = esc(purpose_jp),
                 headline = esc(headline),
                 summary = esc(summary),
                 stats_html = stats_html,
+                typical_rate_lbl = t_ui(lang, "loan.typical_rate_band", "Typical rate band"),
                 typical_apr = esc(typical_apr),
+                collateral_lbl = t_ui(lang, "loan.collateral_rule", "Collateral & title rule"),
                 collateral_title = esc(collateral_title),
                 warnings_html = warnings_html,
                 amort_html = amort_html,
+                lenders_heading = t_ui(lang, "loan.lenders_heading", "Verified lenders & requirements"),
                 lenders_html = lenders_html,
+                traps_heading = t_ui(lang, "loan.traps_heading", "Traps to watch out for"),
                 traps_html = traps_html,
+                what_next_lbl = t_ui(lang, "common.what_next", "What to do next"),
                 steps_html = steps_html,
+                related_lbl = t_ui(lang, "common.related_guides", "Related guides"),
                 related_html = related_html,
+                gov_sources_lbl = t_ui(lang, "loan.official_gov_sources", "Official government sources"),
                 sources_html = sources_html,
+                edit_inputs = t_ui(lang, "common.edit_inputs", "Edit inputs"),
             )
         }
         None => String::new(),
@@ -10752,66 +11477,66 @@ pub fn render_loan_finder_page(
         <div class="calc-form-pane panel">
           <form method="POST" action="/tools/loan-finder#result" class="flow-form" id="edit-inputs">
         <fieldset class="question">
-          <legend class="question-legend">What are you financing?</legend>
+          <legend class="question-legend">{purpose_legend}</legend>
           <div class="choice-pill-group">
-            <label class="choice-pill"><input type="radio" name="purpose" value="house_buy"{p_hb} /><span>Home / condo</span></label>
-            <label class="choice-pill"><input type="radio" name="purpose" value="house_build_exterior"{p_hbe} /><span>Custom build &amp; exterior</span></label>
-            <label class="choice-pill"><input type="radio" name="purpose" value="solar_reform"{p_sr} /><span>Solar / renovation</span></label>
-            <label class="choice-pill"><input type="radio" name="purpose" value="car"{p_car} /><span>Car (bank vs dealer)</span></label>
-            <label class="choice-pill"><input type="radio" name="purpose" value="education_personal"{p_edu} /><span>Education / personal</span></label>
-            <label class="choice-pill"><input type="radio" name="purpose" value="business_startup"{p_biz} /><span>Startup (JFC)</span></label>
+            <label class="choice-pill"><input type="radio" name="purpose" value="house_buy"{p_hb} /><span>{p_hb_lbl}</span></label>
+            <label class="choice-pill"><input type="radio" name="purpose" value="house_build_exterior"{p_hbe} /><span>{p_hbe_lbl}</span></label>
+            <label class="choice-pill"><input type="radio" name="purpose" value="solar_reform"{p_sr} /><span>{p_sr_lbl}</span></label>
+            <label class="choice-pill"><input type="radio" name="purpose" value="car"{p_car} /><span>{p_car_lbl}</span></label>
+            <label class="choice-pill"><input type="radio" name="purpose" value="education_personal"{p_edu} /><span>{p_edu_lbl}</span></label>
+            <label class="choice-pill"><input type="radio" name="purpose" value="business_startup"{p_biz} /><span>{p_biz_lbl}</span></label>
           </div>
         </fieldset>
 
         <fieldset class="question">
-          <legend class="question-legend">Residency / visa status</legend>
+          <legend class="question-legend">{visa_legend}</legend>
           <div class="choice-pill-group">
-            <label class="choice-pill"><input type="radio" name="visa_status" value="pr"{v_pr} /><span>Permanent Resident</span></label>
-            <label class="choice-pill"><input type="radio" name="visa_status" value="spouse_jp_or_pr"{v_sp} /><span>Spouse of JP / PR</span></label>
-            <label class="choice-pill"><input type="radio" name="visa_status" value="work_visa_3plus"{v_w3} /><span>Work visa (3+ yrs)</span></label>
-            <label class="choice-pill"><input type="radio" name="visa_status" value="work_visa_under3"{v_wu3} /><span>Work visa (&lt;3 yrs)</span></label>
-            <label class="choice-pill"><input type="radio" name="visa_status" value="student_dependent"{v_sd} /><span>Student / Dependent</span></label>
+            <label class="choice-pill"><input type="radio" name="visa_status" value="pr"{v_pr} /><span>{v_pr_lbl}</span></label>
+            <label class="choice-pill"><input type="radio" name="visa_status" value="spouse_jp_or_pr"{v_sp} /><span>{v_sp_lbl}</span></label>
+            <label class="choice-pill"><input type="radio" name="visa_status" value="work_visa_3plus"{v_w3} /><span>{v_w3_lbl}</span></label>
+            <label class="choice-pill"><input type="radio" name="visa_status" value="work_visa_under3"{v_wu3} /><span>{v_wu3_lbl}</span></label>
+            <label class="choice-pill"><input type="radio" name="visa_status" value="student_dependent"{v_sd} /><span>{v_sd_lbl}</span></label>
           </div>
         </fieldset>
 
         <fieldset class="question">
-          <legend class="question-legend">Japanese contract comfort</legend>
+          <legend class="question-legend">{jp_legend}</legend>
           <div class="choice-pill-group">
-            <label class="choice-pill"><input type="radio" name="japanese_ability" value="english_needed"{j_en} /><span>Need English support</span></label>
-            <label class="choice-pill"><input type="radio" name="japanese_ability" value="basic"{j_ba} /><span>Conversational only</span></label>
-            <label class="choice-pill"><input type="radio" name="japanese_ability" value="fluent"{j_fl} /><span>Fluent / JLPT N1</span></label>
+            <label class="choice-pill"><input type="radio" name="japanese_ability" value="english_needed"{j_en} /><span>{j_en_lbl}</span></label>
+            <label class="choice-pill"><input type="radio" name="japanese_ability" value="basic"{j_ba} /><span>{j_ba_lbl}</span></label>
+            <label class="choice-pill"><input type="radio" name="japanese_ability" value="fluent"{j_fl} /><span>{j_fl_lbl}</span></label>
           </div>
         </fieldset>
 
         <div class="field-row">
           <div class="field">
-            <label for="lf-amount">Loan amount (optional, ¥ JPY)</label>
+            <label for="lf-amount">{amt_lbl}</label>
             <div class="input-affix">
               <span>&yen;</span>
-              <input id="lf-amount" name="loan_amount_jpy" type="text" inputmode="numeric" autocomplete="off" class="input-yen" value="{cur_amt}" placeholder="e.g. 50,000,000 or 3,000,000" />
+              <input id="lf-amount" name="loan_amount_jpy" type="text" inputmode="numeric" autocomplete="off" class="input-yen" value="{cur_amt}" placeholder="{amt_ph}" />
             </div>
-            <p class="field-hint">Enter an amount to compare monthly payments and total interest.</p>
+            <p class="field-hint">{amt_hint}</p>
           </div>
           <div class="field">
-            <label for="lf-term">Loan term in years (optional)</label>
-            <input id="lf-term" name="term_years" type="number" min="1" max="40" step="1" value="{cur_term}" placeholder="e.g. 35 house, 10 solar, 5 car" />
+            <label for="lf-term">{term_lbl}</label>
+            <input id="lf-term" name="term_years" type="number" min="1" max="40" step="1" value="{cur_term}" placeholder="{term_ph}" />
           </div>
         </div>
 
         <div class="field-row">
           <div class="field">
-            <label for="lf-apr">Quoted APR you were offered (optional, %)</label>
-            <input id="lf-apr" name="quoted_apr_pct" type="number" min="0" max="50" step="any" value="{cur_apr}" placeholder="e.g. 4.5 or 1.2" />
-            <p class="field-hint">We compare your quoted rate against typical bank rates and Japan&rsquo;s legal interest caps.</p>
+            <label for="lf-apr">{apr_lbl}</label>
+            <input id="lf-apr" name="quoted_apr_pct" type="number" min="0" max="50" step="any" value="{cur_apr}" placeholder="{apr_ph}" />
+            <p class="field-hint">{apr_hint}</p>
           </div>
           <div class="field">
-            <label for="lf-dp">Down payment % (optional, for homes)</label>
-            <input id="lf-dp" name="down_payment_pct" type="number" min="0" max="100" step="1" value="{cur_dp}" placeholder="e.g. 10 or 20" />
+            <label for="lf-dp">{dp_lbl}</label>
+            <input id="lf-dp" name="down_payment_pct" type="number" min="0" max="100" step="1" value="{cur_dp}" placeholder="{dp_ph}" />
           </div>
         </div>
 
         <div class="form-actions">
-          <button type="submit" class="btn btn-primary btn-lg">Compare verified lenders</button>
+          <button type="submit" class="btn btn-primary btn-lg">{submit_lbl}</button>
           <a class="back-link" href="/tools/loan-finder">{reset_lbl}</a>
         </div>
           </form>
@@ -10824,6 +11549,34 @@ pub fn render_loan_finder_page(
         page_lead = esc(page_lead),
         err_html = err_html,
         result_html = result_html,
+        purpose_legend = t_ui(lang, "loan.purpose_legend", "What are you financing?"),
+        p_hb_lbl = t_ui(lang, "loan.p_house_buy", "Home / condo"),
+        p_hbe_lbl = t_ui(lang, "loan.p_house_build", "Custom build & exterior"),
+        p_sr_lbl = t_ui(lang, "loan.p_solar", "Solar / renovation"),
+        p_car_lbl = t_ui(lang, "loan.p_car", "Car (bank vs dealer)"),
+        p_edu_lbl = t_ui(lang, "loan.p_edu", "Education / personal"),
+        p_biz_lbl = t_ui(lang, "loan.p_biz", "Startup (JFC)"),
+        visa_legend = t_ui(lang, "loan.visa_legend", "Residency / visa status"),
+        v_pr_lbl = t_ui(lang, "loan.v_pr", "Permanent Resident"),
+        v_sp_lbl = t_ui(lang, "loan.v_spouse", "Spouse of JP / PR"),
+        v_w3_lbl = t_ui(lang, "loan.v_work3", "Work visa (3+ yrs)"),
+        v_wu3_lbl = t_ui(lang, "loan.v_worku3", "Work visa (<3 yrs)"),
+        v_sd_lbl = t_ui(lang, "loan.v_student", "Student / Dependent"),
+        jp_legend = t_ui(lang, "loan.jp_legend", "Japanese contract comfort"),
+        j_en_lbl = t_ui(lang, "loan.j_en", "Need English support"),
+        j_ba_lbl = t_ui(lang, "loan.j_basic", "Conversational only"),
+        j_fl_lbl = t_ui(lang, "loan.j_fluent", "Fluent / JLPT N1"),
+        amt_lbl = t_ui(lang, "loan.amt_label", "Loan amount (optional, ¥ JPY)"),
+        amt_ph = t_ui(lang, "loan.amt_ph", "e.g. 50,000,000 or 3,000,000"),
+        amt_hint = t_ui(lang, "loan.amt_hint", "Enter an amount to compare monthly payments and total interest."),
+        term_lbl = t_ui(lang, "loan.term_label", "Loan term in years (optional)"),
+        term_ph = t_ui(lang, "loan.term_ph", "e.g. 35 house, 10 solar, 5 car"),
+        apr_lbl = t_ui(lang, "loan.apr_label", "Quoted APR you were offered (optional, %)"),
+        apr_ph = t_ui(lang, "loan.apr_ph", "e.g. 4.5 or 1.2"),
+        apr_hint = t_ui(lang, "loan.apr_hint", "We compare your quoted rate against typical bank rates and Japan’s legal interest caps."),
+        dp_lbl = t_ui(lang, "loan.dp_label", "Down payment % (optional, for homes)"),
+        dp_ph = t_ui(lang, "loan.dp_ph", "e.g. 10 or 20"),
+        submit_lbl = t_ui(lang, "loan.submit", "Compare verified lenders"),
         p_hb = chk(cur_purpose, "house_buy"),
         p_hbe = chk(cur_purpose, "house_build_exterior"),
         p_sr = chk(cur_purpose, "solar_reform"),

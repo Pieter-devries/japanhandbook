@@ -81,8 +81,56 @@ def load_json(path: Path) -> dict:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def check_single_file(path: Path, errors: list[str]) -> None:
+    try:
+        rel = str(path.relative_to(ROOT))
+    except ValueError:
+        rel = str(path)
+    if not path.is_file():
+        errors.append(f"Missing file: {rel}")
+        return
+    tr = load_json(path)
+    if path.name == "tool_ui.json" and isinstance(tr, dict):
+        for tk, tv in tr.items():
+            if not isinstance(tv, str):
+                errors.append(f"{rel} (.{tk}): expected string")
+            else:
+                req_ja = not (tk == "scam.help.police_title_tpl" and tv == "{term}")
+                check_text(rel, f".{tk}", tv, errors, require_ja=req_ja)
+        return
+    def walk_obj(obj, loc: str) -> None:
+        if isinstance(obj, str):
+            req_ja = (
+                not loc.endswith(".example")
+                and not loc.endswith(".phone")
+                and not loc.endswith(".version")
+                and not loc.endswith(".lang")
+                and not loc.endswith(".language")
+                and not loc.endswith(".weekday_hours")
+            )
+            check_text(rel, loc, obj, errors, require_ja=req_ja)
+        elif isinstance(obj, list):
+            for i, x in enumerate(obj):
+                walk_obj(x, f"{loc}[{i}]")
+        elif isinstance(obj, dict):
+            for k, x in obj.items():
+                walk_obj(x, f"{loc}.{k}")
+    walk_obj(tr, "")
+
+
 def main() -> int:
     errors: list[str] = []
+
+    if len(sys.argv) >= 2 and sys.argv[1] == "--files":
+        targets = [Path(p).resolve() for p in sys.argv[2:]]
+        for p in targets:
+            check_single_file(p, errors)
+        if errors:
+            for err in errors[:60]:
+                print(f"[JA QUALITY FAIL] {err}", file=sys.stderr)
+            return 1
+        print(f"OK  Japanese check passed for {len(targets)} file(s).")
+        return 0
 
     # 1. Guides parity + grammar hygiene
     guide_files = sorted((ROOT / "guides").glob("*/*.json"))
@@ -252,6 +300,17 @@ def main() -> int:
                     for k, x in obj.items():
                         walk_obj(x, f"{loc}.{k}")
             walk_obj(tr_map[item_id], f"{tr_key}.{item_id}")
+
+    # 5. Tool UI dictionary check
+    tool_ui_path = JA_ROOT / "tool_ui.json"
+    if tool_ui_path.exists():
+        tool_ui_data = load_json(tool_ui_path)
+        for tk, tv in tool_ui_data.items():
+            if not isinstance(tv, str):
+                errors.append(f"translations/ja/tool_ui.json (.{tk}): expected string")
+            else:
+                req_ja = not (tk == "scam.help.police_title_tpl" and tv == "{term}")
+                check_text("translations/ja/tool_ui.json", f".{tk}", tv, errors, require_ja=req_ja)
 
     if errors:
         for err in errors[:60]:

@@ -192,6 +192,7 @@ pub struct UiStrings {
     pub footer_link_packets: &'static str,
     pub footer_link_compare: &'static str,
     pub footer_link_vault: &'static str,
+    pub footer_link_about: &'static str,
     pub footer_link_contribute: &'static str,
     pub footer_link_review: &'static str,
     pub footer_emerg_police: &'static str,
@@ -434,6 +435,7 @@ const STRINGS_EN: UiStrings = UiStrings {
     footer_link_packets: "Counter packets",
     footer_link_compare: "Compare wards",
     footer_link_vault: "Private vault",
+    footer_link_about: "About & policy",
     footer_link_contribute: "Suggest an edit",
     footer_link_review: "Review queue",
     footer_emerg_police: "police",
@@ -676,6 +678,7 @@ const STRINGS_ZH_HANS: UiStrings = UiStrings {
     footer_link_packets: "役所办事包",
     footer_link_compare: "对比各市区",
     footer_link_vault: "私人加密保险库",
+    footer_link_about: "关于与编辑规范",
     footer_link_contribute: "提交修改建议",
     footer_link_review: "审核队列",
     footer_emerg_police: "报警",
@@ -918,6 +921,7 @@ const STRINGS_JA: UiStrings = UiStrings {
     footer_link_packets: "役所手続きシート",
     footer_link_compare: "市区町村を比較",
     footer_link_vault: "暗号化ボルト",
+    footer_link_about: "このサイトについて",
     footer_link_contribute: "修正を提案する",
     footer_link_review: "レビュー待ち一覧",
     footer_emerg_police: "警察",
@@ -1664,6 +1668,41 @@ pub fn local_query_gloss(query: &str, lang: ReaderLang) -> Option<&'static str> 
     (!resolved.is_empty()).then_some(resolved)
 }
 
+static TOOL_UI_JA: OnceLock<HashMap<String, String>> = OnceLock::new();
+static TOOL_UI_ZH_HANS: OnceLock<HashMap<String, String>> = OnceLock::new();
+
+fn tool_ui_for(lang: ReaderLang) -> Option<&'static HashMap<String, String>> {
+    match lang {
+        ReaderLang::En => None,
+        ReaderLang::Ja => Some(TOOL_UI_JA.get_or_init(|| {
+            match crate::content::read_content_file("translations/ja/tool_ui.json") {
+                Ok(raw) => serde_json::from_str(&raw).unwrap_or_default(),
+                Err(_) => HashMap::new(),
+            }
+        })),
+        ReaderLang::ZhHans => Some(TOOL_UI_ZH_HANS.get_or_init(|| {
+            match crate::content::read_content_file("translations/zh-Hans/tool_ui.json") {
+                Ok(raw) => serde_json::from_str(&raw).unwrap_or_default(),
+                Err(_) => HashMap::new(),
+            }
+        })),
+    }
+}
+
+/// Returns localized tool UI copy from external `$CONTENT_DIR/translations/<lang>/tool_ui.json`,
+/// falling back cleanly to `en_fallback` when in English or if a key is absent.
+pub fn tool_text<'a>(lang: ReaderLang, key: &str, en_fallback: &'a str) -> &'a str {
+    if let Some(map) = tool_ui_for(lang) {
+        if let Some(val) = map.get(key) {
+            let trimmed = val.trim();
+            if !trimmed.is_empty() {
+                return trimmed;
+            }
+        }
+    }
+    en_fallback
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -2192,5 +2231,79 @@ mod tests {
             .expect("zh-Hans form_helper dataset loaded");
         assert!(has_cjk_han(&form_ds.disclaimer));
         assert_eq!(form_ds.forms.len(), 5);
+    }
+
+    #[test]
+    fn tool_ui_translations_have_parity_placeholders_and_complete_rust_coverage() {
+        let ja = tool_ui_for(ReaderLang::Ja).expect("translations/ja/tool_ui.json must load");
+        let zh =
+            tool_ui_for(ReaderLang::ZhHans).expect("translations/zh-Hans/tool_ui.json must load");
+
+        assert!(ja.len() >= 417, "Expected >= 417 ja keys, got {}", ja.len());
+        assert_eq!(ja.len(), zh.len(), "tool_ui.json key count mismatch");
+
+        let placeholder_re = Regex::new(r"\{[a-z_]+\}").unwrap();
+        for (key, ja_val) in ja {
+            assert!(
+                !ja_val.trim().is_empty(),
+                "Empty ja tool_ui value for {key}"
+            );
+            assert!(
+                has_ja_script(ja_val)
+                    || (key == "scam.help.police_title_tpl" && ja_val == "{term}"),
+                "Expected Japanese script in ja tool_ui key {key}: {ja_val}"
+            );
+            let zh_val = zh
+                .get(key)
+                .unwrap_or_else(|| panic!("Missing zh-Hans tool_ui key: {key}"));
+            assert!(
+                !zh_val.trim().is_empty(),
+                "Empty zh-Hans tool_ui value for {key}"
+            );
+            assert!(
+                has_cjk_han(zh_val) || (key == "scam.result.routed_mid" && zh_val == "”。"),
+                "Expected Simplified Chinese characters in zh-Hans tool_ui key {key}: {zh_val}"
+            );
+            assert!(
+                !zh_val.contains(" vs "),
+                "Unlocalized ' vs ' in zh-Hans tool_ui key {key}: {zh_val}"
+            );
+            let mut ja_phs: Vec<&str> = placeholder_re.find_iter(ja_val).map(|m| m.as_str()).collect();
+            let mut zh_phs: Vec<&str> = placeholder_re.find_iter(zh_val).map(|m| m.as_str()).collect();
+            ja_phs.sort_unstable();
+            zh_phs.sort_unstable();
+            assert_eq!(
+                ja_phs, zh_phs,
+                "Template placeholder mismatch for {key}: ja={ja_phs:?} vs zh={zh_phs:?}"
+            );
+        }
+
+        let key_re =
+            Regex::new(r#"\b(?:tool_text|t|t_ui|t_term|t_ui_term)\(\s*[^,]+,\s*"([^"]+)""#)
+                .unwrap();
+        let web_ui_src = include_str!("web_ui.rs");
+        let web_ui_extras_src = include_str!("web_ui_extras.rs");
+        for src in [web_ui_src, web_ui_extras_src] {
+            for cap in key_re.captures_iter(src) {
+                let k = &cap[1];
+                assert!(ja.contains_key(k), "Rust UI key {k} missing from ja/tool_ui.json");
+                assert!(
+                    zh.contains_key(k),
+                    "Rust UI key {k} missing from zh-Hans/tool_ui.json"
+                );
+            }
+        }
+        assert_eq!(
+            tool_text(ReaderLang::En, "common.edit_inputs", "Edit inputs"),
+            "Edit inputs"
+        );
+        assert_ne!(
+            tool_text(ReaderLang::Ja, "common.edit_inputs", "Edit inputs"),
+            "Edit inputs"
+        );
+        assert_ne!(
+            tool_text(ReaderLang::ZhHans, "common.edit_inputs", "Edit inputs"),
+            "Edit inputs"
+        );
     }
 }
