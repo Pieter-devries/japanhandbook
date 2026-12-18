@@ -1,7 +1,7 @@
 use regex::Regex;
 use rusqlite::{params, OptionalExtension};
 use serde_json::{json, Value};
-use std::cell::RefCell;
+use std::cell::{Cell, RefCell};
 use std::collections::BTreeMap;
 use std::sync::OnceLock;
 
@@ -26,8 +26,107 @@ pub struct ViewerSession {
 pub const STRICT_ZERO_JS_CSP: &str = "default-src 'self'; script-src 'none'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'";
 pub const CANONICAL_ORIGIN: &str = "https://japanhandbook.jp";
 
+pub const THEME_COLOR_LIGHT: &str = "#f7f4ed";
+pub const THEME_COLOR_DARK: &str = "#131417";
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
+pub enum ReaderTheme {
+    #[default]
+    Auto,
+    Light,
+    Dark,
+}
+
+impl ReaderTheme {
+    pub const fn code(self) -> &'static str {
+        match self {
+            Self::Auto => "auto",
+            Self::Light => "light",
+            Self::Dark => "dark",
+        }
+    }
+
+    pub const fn supported() -> &'static [Self] {
+        &[Self::Auto, Self::Light, Self::Dark]
+    }
+
+    pub fn from_code(raw: &str) -> Option<Self> {
+        match raw.trim().to_ascii_lowercase().as_str() {
+            "auto" | "system" | "default" => Some(Self::Auto),
+            "light" | "day" => Some(Self::Light),
+            "dark" | "night" => Some(Self::Dark),
+            _ => None,
+        }
+    }
+
+    /// Resolves the active reader theme in deterministic priority order:
+    /// 1. Explicit query parameter (`?theme=`)
+    /// 2. Persisted `jp_theme` cookie
+    /// 3. Default (`ReaderTheme::Auto`, following OS `prefers-color-scheme`)
+    pub fn resolve(query_theme: Option<&str>, cookie_theme: Option<&str>) -> Self {
+        if let Some(raw) = query_theme {
+            let trimmed = raw.trim();
+            if trimmed.eq_ignore_ascii_case("clear") {
+                return Self::Auto;
+            }
+            if let Some(theme) = Self::from_code(trimmed) {
+                return theme;
+            }
+        }
+        if let Some(theme) = cookie_theme.and_then(Self::from_code) {
+            return theme;
+        }
+        Self::default()
+    }
+
+    /// Attribute appended to `<html>` (`""` for `Auto` so default SSR markup stays minimal).
+    pub const fn html_attr(self) -> &'static str {
+        match self {
+            Self::Auto => "",
+            Self::Light => r#" data-theme="light""#,
+            Self::Dark => r#" data-theme="dark""#,
+        }
+    }
+
+    /// `<meta name="color-scheme">` and `<meta name="theme-color">` tags for `<head>`.
+    pub const fn head_color_meta_html(self) -> &'static str {
+        match self {
+            Self::Auto => {
+                "  <meta name=\"color-scheme\" content=\"light dark\" />\n  <meta name=\"theme-color\" content=\"#f7f4ed\" media=\"(prefers-color-scheme: light)\" />\n  <meta name=\"theme-color\" content=\"#131417\" media=\"(prefers-color-scheme: dark)\" />"
+            }
+            Self::Light => {
+                "  <meta name=\"color-scheme\" content=\"light\" />\n  <meta name=\"theme-color\" content=\"#f7f4ed\" />"
+            }
+            Self::Dark => {
+                "  <meta name=\"color-scheme\" content=\"dark\" />\n  <meta name=\"theme-color\" content=\"#131417\" />"
+            }
+        }
+    }
+}
+
 thread_local! {
     static ACTIVE_REQUEST_PATH: RefCell<String> = const { RefCell::new(String::new()) };
+    static ACTIVE_READER_THEME: Cell<ReaderTheme> = const { Cell::new(ReaderTheme::Auto) };
+}
+
+struct ReaderThemeGuard(ReaderTheme);
+
+impl Drop for ReaderThemeGuard {
+    fn drop(&mut self) {
+        ACTIVE_READER_THEME.with(|cell| cell.set(self.0));
+    }
+}
+
+/// Runs `f` with the thread-local active [`ReaderTheme`] set for SSR pages, error pages,
+/// counter modal cards, and ops views.
+pub(crate) fn with_reader_theme<R>(theme: ReaderTheme, f: impl FnOnce() -> R) -> R {
+    let prev = ACTIVE_READER_THEME.with(|cell| cell.replace(theme));
+    let _guard = ReaderThemeGuard(prev);
+    f()
+}
+
+pub(crate) fn current_reader_theme() -> ReaderTheme {
+    ACTIVE_READER_THEME.with(Cell::get)
 }
 
 struct RequestPathGuard(String);
@@ -1730,9 +1829,18 @@ fn prefecture_display_order(pref: &str) -> (u8, &str) {
     (rank, pref)
 }
 
+fn theme_display_label(theme: ReaderTheme, ui: &i18n::UiStrings) -> &'static str {
+    match theme {
+        ReaderTheme::Auto => ui.theme_auto,
+        ReaderTheme::Light => ui.theme_light,
+        ReaderTheme::Dark => ui.theme_dark,
+    }
+}
+
 fn render_quick_prefs_menu(
     lang: ReaderLang,
     active_city: Option<&areas::AreaHub>,
+    theme: ReaderTheme,
     raw_next: &str,
     next_param: &str,
 ) -> String {
@@ -1865,6 +1973,48 @@ fn render_quick_prefs_menu(
         ),
     };
     let compare_lbl = esc(ui.areas_compare_btn);
+    let theme_active_cls = if theme == ReaderTheme::Auto {
+        ""
+    } else {
+        " quick-prefs-btn-active"
+    };
+    let theme_aria = format!("{}: {}", ui.theme_label, theme_display_label(theme, ui));
+    let theme_trigger_icons = match theme {
+        ReaderTheme::Light => {
+            r#"<svg class="quick-prefs-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" /></svg>"#
+        }
+        ReaderTheme::Dark => {
+            r#"<svg class="quick-prefs-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" /></svg>"#
+        }
+        ReaderTheme::Auto => {
+            r#"<svg class="quick-prefs-icon theme-icon-light" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" /></svg><svg class="quick-prefs-icon theme-icon-dark" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" /></svg>"#
+        }
+    };
+    let mut theme_pills = String::new();
+    for opt in ReaderTheme::supported() {
+        let active_cls = if *opt == theme { " active" } else { "" };
+        let cur_attr = if *opt == theme {
+            r#" aria-current="true""#
+        } else {
+            ""
+        };
+        let pill_icon = match opt {
+            ReaderTheme::Auto => {
+                r#"<svg class="theme-pill-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" /></svg>"#
+            }
+            ReaderTheme::Light => {
+                r#"<svg class="theme-pill-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" /></svg>"#
+            }
+            ReaderTheme::Dark => {
+                r#"<svg class="theme-pill-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" /></svg>"#
+            }
+        };
+        theme_pills.push_str(&format!(
+            r#"<a class="quick-prefs-pill{active_cls}" href="/set-theme?theme={code}&amp;next={next_param}" rel="nofollow"{cur_attr}>{pill_icon}<span>{name}</span></a>"#,
+            code = esc(opt.code()),
+            name = esc(theme_display_label(*opt, ui)),
+        ));
+    }
 
     format!(
         r#"<details class="quick-prefs" name="topbar-menu" data-menu="search">
@@ -1905,6 +2055,17 @@ fn render_quick_prefs_menu(
           </div>
         </div>
       </details>
+      <details class="quick-prefs" name="topbar-menu" data-menu="theme">
+        <summary class="quick-prefs-btn quick-prefs-icon-btn{theme_active_cls}" aria-label="{theme_aria}" title="{theme_aria}">
+          {theme_trigger_icons}
+        </summary>
+        <div class="quick-prefs-panel">
+          <div class="quick-prefs-group">
+            <span class="quick-prefs-label">{theme_lbl}</span>
+            <div class="quick-prefs-pills">{theme_pills}</div>
+          </div>
+        </div>
+      </details>
       <details class="quick-prefs" name="topbar-menu" data-menu="lang">
         <summary class="quick-prefs-btn" aria-label="{lang_lbl}" title="{lang_lbl}">
           <svg class="quick-prefs-icon quick-prefs-globe" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M2 12h20" /><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" /></svg>
@@ -1932,6 +2093,11 @@ fn render_quick_prefs_menu(
         city_groups_html = city_groups_html,
         all_areas_lbl = esc(&all_areas_lbl),
         compare_lbl = compare_lbl,
+        theme_active_cls = theme_active_cls,
+        theme_aria = esc(&theme_aria),
+        theme_trigger_icons = theme_trigger_icons,
+        theme_lbl = esc(ui.theme_label),
+        theme_pills = theme_pills,
         lang_lbl = esc(ui.footer_reader_lang_label),
         lang_short = esc(lang_short),
         lang_pills = lang_pills,
@@ -2580,8 +2746,31 @@ pub(crate) fn layout_with_desc(
     };
 
     let active_city = areas::current_reader_city();
-    let quick_prefs_html = render_quick_prefs_menu(lang, active_city, &cur_path, &next_param);
+    let active_theme = current_reader_theme();
+    let quick_prefs_html =
+        render_quick_prefs_menu(lang, active_city, active_theme, &cur_path, &next_param);
     let quick_suggest_html = render_quick_suggest_datalist(lang);
+
+    let footer_theme_html = {
+        let mut links = String::new();
+        for opt in ReaderTheme::supported() {
+            let active = if *opt == active_theme {
+                r#" aria-current="true""#
+            } else {
+                ""
+            };
+            links.push_str(&format!(
+                r#"<a href="/set-theme?theme={code}&amp;next={next_param}" rel="nofollow"{active}>{name}</a>"#,
+                code = esc(opt.code()),
+                next_param = next_param,
+                name = esc(theme_display_label(*opt, ui)),
+            ));
+        }
+        format!(
+            r#"<div class="footer-theme" role="group" aria-label="{lbl}">{links}</div>"#,
+            lbl = esc(ui.theme_label),
+        )
+    };
 
     let footer_city_html = match active_city {
         Some(area) => {
@@ -2721,11 +2910,11 @@ pub(crate) fn layout_with_desc(
 
     format!(
         r##"<!DOCTYPE html>
-<html lang="{lang_code}" data-reader-lang="{lang_code}">
+<html lang="{lang_code}" data-reader-lang="{lang_code}"{theme_attr}>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#f7f4ed" />
+{theme_meta}
   <title>{title} — JapanHandbook</title>
   <meta name="description" content="{meta_desc}" />
   <meta name="robots" content="{robots_meta}" />
@@ -2805,6 +2994,7 @@ pub(crate) fn layout_with_desc(
       <div class="footer-meta">
         <div class="footer-prefs">
           {footer_lang_html}
+          {footer_theme_html}
           {footer_city_html}
         </div>
         <p class="footer-about">{footer_tagline} &middot; {footer_license}</p>
@@ -2881,7 +3071,10 @@ pub(crate) fn layout_with_desc(
         fd_full_text = esc(ui.footer_dev_full_text),
         fd_api = esc(ui.footer_dev_api),
         footer_lang_html = footer_lang_html,
+        footer_theme_html = footer_theme_html,
         footer_city_html = footer_city_html,
+        theme_attr = active_theme.html_attr(),
+        theme_meta = active_theme.head_color_meta_html(),
         header_search_html = header_search_html,
         quick_prefs_html = quick_prefs_html,
         quick_suggest_html = quick_suggest_html,
@@ -5462,12 +5655,14 @@ pub fn render_counter_page(
         String::new()
     };
 
+    let active_theme = current_reader_theme();
     Ok(format!(
         r##"<!DOCTYPE html>
-<html lang="ja">
+<html lang="ja"{theme_attr}>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+{theme_meta}
   <meta name="robots" content="noindex, nofollow" />
   <title>{header_hint} — {guide_title}</title>
 {css_links}
@@ -5506,6 +5701,8 @@ pub fn render_counter_page(
         counter_romaji_html = counter_romaji_html,
         actions_html = actions_html,
         css_links = css_links_html(),
+        theme_attr = active_theme.html_attr(),
+        theme_meta = active_theme.head_color_meta_html(),
     ))
 }
 
