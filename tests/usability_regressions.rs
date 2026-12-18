@@ -1448,3 +1448,200 @@ fn pr2_calculators_a11y_seo_and_empty_inputs() {
     assert_eq!(enc_lang_redir.status, 302);
     assert_eq!(enc_lang_redir.header("location"), Some("/guides?q=visa"));
 }
+
+#[test]
+fn pr3_tool_i18n_and_about_page() {
+    let srv = TestServer::start();
+
+    // P06: /about localized in EN/JA/zh-Hans, footer links, zero PII/JS, and sitemap hreflang
+    for (path, title_needle, footer_home_needle) in [
+        (
+            "/about",
+            "About, editorial policy &amp; contact",
+            "About &amp; policy",
+        ),
+        (
+            "/about?lang=ja",
+            "このサイトについて・編集方針と連絡先",
+            "このサイトについて",
+        ),
+        (
+            "/about?lang=zh-Hans",
+            "关于本站与编辑规范",
+            "关于与编辑规范",
+        ),
+    ] {
+        let resp = srv.get(path);
+        assert_eq!(resp.status, 200, "Expected 200 on {path}");
+        let csp = resp
+            .header("content-security-policy")
+            .unwrap_or_default();
+        assert!(csp.contains("script-src 'none'"), "Missing strict CSP on {path}");
+        let html = resp.text();
+        assert!(html.contains(title_needle), "Missing localized title on {path}");
+        assert!(html.contains("hello@japanhandbook.jp"));
+        assert!(html.contains(r#"href="/contribute""#));
+        assert!(html.contains(r#"href="/requests""#));
+        assert!(html.contains(r#"href="/.well-known/security.txt""#));
+        assert!(!html.contains("<script"));
+        assert!(!html.contains("style="));
+        assert!(!html.to_ascii_lowercase().contains("pieter"));
+        assert!(
+            html.contains(&format!(r#"<a href="/about">{footer_home_needle}</a>"#)),
+            "Footer link label mismatch on {path}"
+        );
+    }
+
+    let sitemap = srv.get("/sitemap.xml");
+    assert_eq!(sitemap.status, 200);
+    let sm_xml = sitemap.text();
+    assert!(sm_xml.contains("<loc>https://japanhandbook.jp/about</loc>"));
+    assert!(sm_xml.contains(r#"href="https://japanhandbook.jp/about?lang=ja""#));
+    assert!(sm_xml.contains(r#"href="https://japanhandbook.jp/about?lang=zh-Hans""#));
+
+    // P01: Tool UI localization (JA & zh-Hans) + valid HTML <option> + localized results
+    let th_ja_get = srv.get("/tools/take-home?lang=ja").text();
+    assert!(th_ja_get.contains("額面年収（円）"));
+    assert!(th_ja_get.contains("青色申告特別控除・e-Tax（個人事業主）"));
+    assert!(th_ja_get.contains("40〜64歳（介護保険料を加算）"));
+    assert!(!th_ja_get.contains(r#"<option value="true"><span"#));
+    assert!(th_ja_get.contains("青色申告"));
+
+    let post_with_lang = |path: &str, cookie: &str, body: &[u8]| {
+        http_request(
+            &srv.base_url,
+            "POST",
+            path,
+            &[
+                ("Content-Type", "application/x-www-form-urlencoded"),
+                ("Accept", "text/html"),
+                ("Cookie", cookie),
+            ],
+            Some(body),
+        )
+        .unwrap()
+        .text()
+    };
+
+    let th_ja_post = post_with_lang(
+        "/tools/take-home",
+        "jp_lang=ja",
+        b"annual_gross_yen=6000000&prefecture=tokyo&employment_mode=employee",
+    );
+    assert!(th_ja_post.contains("手取り給与の試算"));
+    assert!(th_ja_post.contains("税金・社会保険料の年額および月額内訳"));
+    assert!(th_ja_post.contains("ふるさと納税の寄附上限額（目安）"));
+    assert!(th_ja_post.contains("入力を編集"));
+    assert!(!th_ja_post.contains("Annual &amp; monthly tax and insurance breakdown"));
+
+    let mi_ja_get = srv.get("/tools/movein-cost?lang=ja").text();
+    assert!(mi_ja_get.contains("月額賃料（家賃・円）"));
+    let mi_zh_post = post_with_lang(
+        "/tools/movein-cost",
+        "jp_lang=zh-Hans",
+        b"monthly_rent_yen=120000&management_fee_yen=8000&lease_type=standard",
+    );
+    assert!(mi_zh_post.contains("初期资金构成比例（可退押金、预付房租与不可退费用）"));
+    assert!(mi_zh_post.contains("可退还押金"));
+    assert!(mi_zh_post.contains("不可退杂费总计"));
+    assert!(!mi_zh_post.contains(" vs "));
+
+    let pr_ja_get = srv.get("/tools/pr-points?lang=ja").text();
+    assert!(pr_ja_get.contains("申請区分（専門分野）"));
+    let pr_ja_post = post_with_lang(
+        "/tools/pr-points",
+        "jp_lang=ja",
+        b"track=technical&education=masters&age=32&work_years=7&annual_income_jpy=9000000",
+    );
+    assert!(pr_ja_post.contains("試算結果"));
+    assert!(pr_ja_post.contains("内訳"));
+    assert!(pr_ja_post.contains("点"));
+    assert!(!pr_ja_post.contains(">Your estimate<"));
+
+    let tax_ja_get = srv.get("/tools/tax-residency?lang=ja").text();
+    assert!(tax_ja_get.contains("過去10年間の日本居住年数（合計）"));
+
+    let mo_ja_get = srv.get("/tools/moveout-cost?lang=ja").text();
+    assert!(mo_ja_get.contains("居住年数"));
+    let mo_ja_post = post_with_lang(
+        "/tools/moveout-cost",
+        "jp_lang=ja",
+        b"years_lived=4&claimed_wallpaper_jpy=120000",
+    );
+    assert!(mo_ja_post.contains("適正額の目安:"));
+
+    let lf_ja_get = srv.get("/tools/loan-finder?lang=ja").text();
+    assert!(lf_ja_get.contains("ご希望のローン種別"));
+    let lf_ja_post = post_with_lang(
+        "/tools/loan-finder",
+        "jp_lang=ja",
+        b"purpose=house_buy&visa_status=work_visa_3plus&japanese_ability=english_needed&loan_amount_jpy=50000000&term_years=35&quoted_apr_pct=2.8",
+    );
+    assert!(lf_ja_post.contains("毎月返済額と総利息額の比較"));
+    assert!(lf_ja_post.contains("検証済み金融機関と審査条件"));
+    assert!(lf_ja_post.contains("公的機関・公式出典"));
+    assert!(lf_ja_post.contains("確認日"));
+
+    let scam_ja_step1 = srv.get("/scam-check?lang=ja").text();
+    assert!(scam_ja_step1.contains("リフォームや外構工事で高額な見積もりを受け取った"));
+    let scam_ja_step2 = srv.get("/scam-check?situation=big-quote&lang=ja").text();
+    assert!(scam_ja_step2.contains("当てはまるものをすべて選択してください。"));
+    assert!(scam_ja_step2.contains("診断結果を見る"));
+
+    let scam_ja_empty = post_with_lang(
+        "/scam-check",
+        "jp_lang=ja",
+        b"situation=describe&notes=",
+    );
+    assert!(scam_ja_empty.contains("起きた状況を1〜2文で入力するか"));
+    let scam_zh_empty = post_with_lang(
+        "/scam-check",
+        "jp_lang=zh-Hans",
+        b"situation=describe&notes=",
+    );
+    assert!(scam_zh_empty.contains(r#"role="alert""#));
+    assert!(!scam_zh_empty.contains("Please write a sentence"));
+
+    let scam_ja_res = post_with_lang(
+        "/scam-check",
+        "jp_lang=ja",
+        b"situation=big-quote&category=exterior_gaiko&signal=same_day_sign_pressure",
+    );
+    assert!(scam_ja_res.contains("今すぐ取るべき対応"));
+    assert!(scam_ja_res.contains("公的な相談窓口"));
+    assert!(scam_ja_res.contains("消費者ホットライン（局番なし188）"));
+    assert!(scam_ja_res.contains("別の内容を診断する"));
+    assert!(!scam_ja_res.contains(">Official sources<"));
+
+    // Review fixes verification:
+    // (a) /about En wraps 個人番号 in <span lang="ja">
+    let about_en_html = srv.get("/about").text();
+    assert!(about_en_html.contains(r#"<span lang="ja">個人番号</span>"#));
+
+    // (b) scam step2 resign / job-offer wrap Japanese terms in <span lang="ja"> for en & zh-Hans
+    let resign_zh = srv.get("/scam-check?situation=resign&lang=zh-Hans").text();
+    assert!(resign_zh.contains(r#"<span lang="ja">退職届</span>"#));
+    let job_zh = srv.get("/scam-check?situation=job-offer&lang=zh-Hans").text();
+    assert!(job_zh.contains(r#"<span lang="ja">内定</span>"#));
+    assert!(job_zh.contains(r#"<span lang="ja">試用期間</span>"#));
+
+    // (c) cooling-off follow-up preserves space after period in ja/zh-Hans
+    let dk_ja_res = post_with_lang(
+        "/scam-check",
+        "jp_lang=ja",
+        b"situation=door-knock&category=door_to_door_inspection&sales_channel=door_to_door&signed_status=within_8_days&signal=unsolicited_free_inspection",
+    );
+    assert!(dk_ja_res.contains(" 8日以内に該当するため"));
+    assert!(!dk_ja_res.contains(".8日以内"));
+
+    // (d) movein-cost zh-Hans omits extra space after '：' and localizes red flag pill
+    let mi_zh_flag_post = post_with_lang(
+        "/tools/movein-cost",
+        "jp_lang=zh-Hans",
+        b"monthly_rent_yen=120000&brokerage_months=1.1&brokerage_consent_before_listing=false&lease_type=standard&monthly_net_income_yen=300000",
+    );
+    assert!(mi_zh_flag_post.contains("："));
+    assert!(!mi_zh_flag_post.contains("</strong> 您的"));
+    assert!(mi_zh_flag_post.contains("需重点处理") || mi_zh_flag_post.contains("建议确认"));
+}
+

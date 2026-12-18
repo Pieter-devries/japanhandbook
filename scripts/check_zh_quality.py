@@ -176,17 +176,29 @@ def load_json(path: Path) -> dict:
 
 
 def check_single_file(path: Path, errors: list[str]) -> None:
-    rel = str(path.relative_to(ROOT))
-    if not path.exists():
+    try:
+        rel = str(path.relative_to(ROOT))
+    except ValueError:
+        rel = str(path)
+    if not path.is_file():
         errors.append(f"Missing file: {rel}")
         return
     tr = load_json(path)
+    if path.name == "tool_ui.json" and isinstance(tr, dict):
+        for tk, tv in tr.items():
+            if not isinstance(tv, str):
+                errors.append(f"{rel} (.{tk}): expected string")
+            else:
+                req_zh = not (tk == "scam.result.routed_mid" and tv == "”。")
+                check_text(rel, f".{tk}", tv, errors, require_zh=req_zh)
+        return
     def walk_obj(obj, loc: str) -> None:
         if isinstance(obj, str):
             req_zh = (
                 not loc.endswith(".example")
                 and not loc.endswith(".phone")
                 and not loc.endswith(".version")
+                and not loc.endswith(".lang")
                 and not loc.endswith(".language")
                 and not loc.endswith(".weekday_hours")
             )
@@ -380,6 +392,21 @@ def main() -> int:
                     for k, x in obj.items():
                         walk_obj(x, f"{loc}.{k}")
             walk_obj(tr_map[item_id], f"{tr_key}.{item_id}")
+
+    # 5. Tool UI dictionary parity + quality
+    tool_ui_path = ZH_ROOT / "tool_ui.json"
+    if tool_ui_path.exists():
+        ja_tool_ui_path = ROOT / "translations" / "ja" / "tool_ui.json"
+        tool_ui_data = load_json(tool_ui_path)
+        ja_tool_ui_data = load_json(ja_tool_ui_path) if ja_tool_ui_path.exists() else {}
+        if ja_tool_ui_data and set(tool_ui_data.keys()) != set(ja_tool_ui_data.keys()):
+            errors.append("translations/zh-Hans/tool_ui.json: key mismatch with translations/ja/tool_ui.json")
+        for tk, tv in tool_ui_data.items():
+            if not isinstance(tv, str):
+                errors.append(f"translations/zh-Hans/tool_ui.json (.{tk}): expected string")
+            else:
+                req_zh = not (tk == "scam.result.routed_mid" and tv == "”。")
+                check_text("translations/zh-Hans/tool_ui.json", f".{tk}", tv, errors, require_zh=req_zh)
 
     if errors:
         for err in errors[:60]:

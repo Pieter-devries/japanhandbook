@@ -335,6 +335,20 @@ fn take_home_basic_deduction_yen(tax_year: u32) -> u64 {
         .map_or(0, |rules| rules.max_basic_deduction_yen(tax_year))
 }
 
+fn t(lang: ReaderLang, key: &str, en: &str) -> String {
+    esc(i18n::tool_text(lang, key, en))
+}
+
+fn t_term(lang: ReaderLang, key: &str, en: &str, ja_term: &str) -> String {
+    let escaped = esc(i18n::tool_text(lang, key, en));
+    let term_html = if lang == ReaderLang::Ja {
+        esc(ja_term)
+    } else {
+        format!(r#"<span lang="ja">{}</span>"#, esc(ja_term))
+    };
+    escaped.replace("{term}", &term_html)
+}
+
 fn render_take_home_form(src: Option<&Value>) -> String {
     let lang = i18n::current_reader_lang();
     let ui = i18n::ui(lang);
@@ -373,87 +387,94 @@ fn render_take_home_form(src: Option<&Value>) -> String {
         || first_year;
     let adv_open = if open_adv { " open" } else { "" };
 
+    let basic_yen_2026 = take_home_basic_deduction_yen(2026);
+    let th_y26_basic_k = format_int_commas(&(basic_yen_2026 / 1_000).to_string());
+    let th_y26_basic_man = format_int_commas(&(basic_yen_2026 / 10_000).to_string());
+    let pref_opt = |key: &str, en_tpl: &str, slug: &str| {
+        t(lang, key, en_tpl).replace("{rate}", &esc(&take_home_kenpo_label(slug)))
+    };
+
     format!(
         r#"<form method="GET" action="/tools/take-home" class="flow-form">
         <div class="field-row">
           <div class="field">
-            <label for="th-gross">Annual gross compensation (¥ JPY)</label>
+            <label for="th-gross">{gross_label}</label>
             <div class="input-affix">
               <span>&yen;</span>
               <input id="th-gross" name="annual_gross_yen" type="text" inputmode="numeric" autocomplete="off" class="input-yen" value="{gross}" required />
             </div>
-            <p class="field-hint">Total salary + bonuses (or annual business net profit for freelancers).</p>
+            <p class="field-hint">{gross_hint}</p>
           </div>
           <div class="field">
-            <label for="th-pref">Prefecture (FY2026 Kyokai Kenpo rate)</label>
+            <label for="th-pref">{pref_label}</label>
             <select id="th-pref" name="prefecture">
-              <option value="tokyo"{p_tyo}>Tokyo — Kanto (FY2026: {th_r_tyo} health)</option>
-              <option value="kanagawa"{p_kng}>Kanagawa — Kanto (FY2026: {th_r_kng} health)</option>
-              <option value="saitama"{p_sai}>Saitama — Kanto (FY2026: {th_r_sai} health)</option>
-              <option value="chiba"{p_chb}>Chiba — Kanto (FY2026: {th_r_chb} health)</option>
-              <option value="osaka"{p_osa}>Osaka — Kansai (FY2026: {th_r_osa} health)</option>
-              <option value="kyoto"{p_kyo}>Kyoto — Kansai (FY2026: {th_r_kyo} health)</option>
-              <option value="hyogo"{p_hyo}>Hyogo — Kansai (FY2026: {th_r_hyo} health)</option>
+              <option value="tokyo"{p_tyo}>{opt_tyo}</option>
+              <option value="kanagawa"{p_kng}>{opt_kng}</option>
+              <option value="saitama"{p_sai}>{opt_sai}</option>
+              <option value="chiba"{p_chb}>{opt_chb}</option>
+              <option value="osaka"{p_osa}>{opt_osa}</option>
+              <option value="kyoto"{p_kyo}>{opt_kyo}</option>
+              <option value="hyogo"{p_hyo}>{opt_hyo}</option>
             </select>
           </div>
         </div>
 
         <fieldset class="question">
-          <legend class="question-legend">Insurance &amp; tax regime</legend>
+          <legend class="question-legend">{regime_legend}</legend>
           <div class="calc-option-grid">
-            <label class="option-card"><input type="radio" name="employment_mode" value="employee"{m_emp} /><span class="option-text"><strong>Company employee (Shakai Hoken)</strong><small>Employer splits Kyokai Kenpo health &amp; Kosei Nenkin pension 50/50</small></span></label>
-            <label class="option-card"><input type="radio" name="employment_mode" value="freelancer"{m_free} /><span class="option-text"><strong>Freelancer / sole proprietor</strong><small>Municipal NHI benchmark + National Pension + optional Blue Return</small></span></label>
+            <label class="option-card"><input type="radio" name="employment_mode" value="employee"{m_emp} /><span class="option-text"><strong>{emp_title}</strong><small>{emp_desc}</small></span></label>
+            <label class="option-card"><input type="radio" name="employment_mode" value="freelancer"{m_free} /><span class="option-text"><strong>{free_title}</strong><small>{free_desc}</small></span></label>
           </div>
         </fieldset>
 
         <details class="disclosure"{adv_open}>
-          <summary>Adjust bonus, deductions, age 40–64 &amp; Year-1 status (optional)</summary>
+          <summary>{adv_summary}</summary>
           <div class="stack">
             <div class="field-row">
               <div class="field">
-                <label for="th-bonus">Annual bonus portion (¥ JPY, included in gross)</label>
+                <label for="th-bonus">{bonus_label}</label>
                 <div class="input-affix">
                   <span>&yen;</span>
                   <input id="th-bonus" name="bonus_annual_yen" type="text" inputmode="numeric" autocomplete="off" class="input-yen" value="{bonus}" />
                 </div>
               </div>
               <div class="field">
-                <label for="th-year">Tax rule year</label>
+                <label for="th-year">{year_label}</label>
                 <select id="th-year" name="tax_year">
-                  <option value="2026"{y_26}>2026 (¥{th_y26_basic_k}k Basic Deduction + Child Support)</option>
-                  <option value="2025"{y_25}>2025 (comparison mode)</option>
+                  <option value="2026"{y_26}>{opt_2026}</option>
+                  <option value="2025"{y_25}>{opt_2025}</option>
                 </select>
               </div>
             </div>
 
             <div class="field-row">
               <div class="field">
-                <label for="th-ideco">Monthly iDeCo contribution (employee max ¥23,000 / freelancer ¥68,000)</label>
+                <label for="th-ideco">{ideco_label}</label>
                 <div class="input-affix">
                   <span>&yen;</span>
                   <input id="th-ideco" name="ideco_monthly_yen" type="text" inputmode="numeric" autocomplete="off" class="input-yen" value="{ideco}" />
                 </div>
-                <p class="field-hint">Employee limit is ¥23,000/mo max (¥20,000 or ¥12,000 with a corporate pension); freelancers may contribute up to ¥68,000/mo.</p>
+                <p class="field-hint">{ideco_hint}</p>
               </div>
               <div class="field">
-                <label for="th-deps">Qualifying dependents (aged 16+)</label>
+                <label for="th-deps">{deps_label}</label>
                 <input id="th-deps" name="dependents" type="number" min="0" max="15" step="1" value="{deps}" />
-                <p class="field-hint">Children aged 0&ndash;15 receive ¥0 tax deduction (replaced by Child Allowance); ages 19&ndash;22 qualify for ¥630,000 (verify age tiers).</p>
+                <p class="field-hint">{deps_hint}</p>
               </div>
             </div>
 
             <div class="field">
-              <label for="th-blue">Blue Return e-Tax deduction (freelancers)</label>
+              <label for="th-blue">{blue_label}</label>
               <select id="th-blue" name="blue_return_650k">
-                <option value="true"{br_t}>Yes &mdash; ¥650,000 Blue Return (青色申告)</option>
-                <option value="false"{br_f}>No &mdash; White Return / ¥0</option>
+                <option value="true"{br_t}>{blue_yes}</option>
+                <option value="false"{br_f}>{blue_no}</option>
               </select>
             </div>
 
             <div class="calc-check-grid">
-              <label class="option-card"><input type="checkbox" name="age_40_to_64" value="true"{chk_40} /><span class="option-text">Aged 40&ndash;64 (adds Nursing Care / Kaigo insurance)</span></label>
-              <label class="option-card"><input type="checkbox" name="has_spouse" value="true"{chk_sp} /><span class="option-text">Qualifying spouse deduction</span></label>
-              <label class="option-card"><input type="checkbox" name="first_year_in_japan" value="true"{chk_y1} /><span class="option-text">First year in Japan (Year-1 paycheck Resident Tax is ¥0; billed June Year 2)</span></label>
+              <label class="option-card"><input type="checkbox" name="age_40_to_64" value="true"{chk_40} /><span class="option-text">{chk_40_lbl}</span></label>
+              <label class="option-card"><input type="checkbox" name="has_spouse" value="true"{chk_sp} /><span class="option-text">{chk_sp_lbl}</span></label>
+              <label class="option-card"><input type="checkbox" name="first_year_in_japan" value="true"{chk_y1} /><span class="option-text">{chk_y1_lbl}</span></label>
             </div>
           </div>
         </details>
@@ -463,6 +484,38 @@ fn render_take_home_form(src: Option<&Value>) -> String {
           <a class="back-link" href="/tools/take-home">{reset_lbl}</a>
         </div>
       </form>"#,
+        gross_label = t(lang, "takehome.gross_label", "Annual gross compensation (¥ JPY)"),
+        gross_hint = t(lang, "takehome.gross_hint", "Total salary + bonuses (or annual business net profit for freelancers)."),
+        pref_label = t(lang, "takehome.pref_label", "Prefecture (FY2026 Kyokai Kenpo rate)"),
+        opt_tyo = pref_opt("takehome.pref_tyo_tpl", "Tokyo — Kanto (FY2026: {rate} health)", "tokyo"),
+        opt_kng = pref_opt("takehome.pref_kng_tpl", "Kanagawa — Kanto (FY2026: {rate} health)", "kanagawa"),
+        opt_sai = pref_opt("takehome.pref_sai_tpl", "Saitama — Kanto (FY2026: {rate} health)", "saitama"),
+        opt_chb = pref_opt("takehome.pref_chb_tpl", "Chiba — Kanto (FY2026: {rate} health)", "chiba"),
+        opt_osa = pref_opt("takehome.pref_osa_tpl", "Osaka — Kansai (FY2026: {rate} health)", "osaka"),
+        opt_kyo = pref_opt("takehome.pref_kyo_tpl", "Kyoto — Kansai (FY2026: {rate} health)", "kyoto"),
+        opt_hyo = pref_opt("takehome.pref_hyo_tpl", "Hyogo — Kansai (FY2026: {rate} health)", "hyogo"),
+        regime_legend = t(lang, "takehome.regime_legend", "Insurance & tax regime"),
+        emp_title = t(lang, "takehome.emp_title", "Company employee (Shakai Hoken)"),
+        emp_desc = t(lang, "takehome.emp_desc", "Employer splits Kyokai Kenpo health & Kosei Nenkin pension 50/50"),
+        free_title = t(lang, "takehome.free_title", "Freelancer / sole proprietor"),
+        free_desc = t(lang, "takehome.free_desc", "Municipal NHI benchmark + National Pension + optional Blue Return"),
+        adv_summary = t(lang, "takehome.adv_summary", "Adjust bonus, deductions, age 40–64 & Year-1 status (optional)"),
+        bonus_label = t(lang, "takehome.bonus_label", "Annual bonus portion (¥ JPY, included in gross)"),
+        year_label = t(lang, "takehome.year_label", "Tax rule year"),
+        opt_2026 = t(lang, "takehome.year_2026_tpl", "2026 (¥{k}k Basic Deduction + Child Support)")
+            .replace("{k}", &esc(&th_y26_basic_k))
+            .replace("{man}", &esc(&th_y26_basic_man)),
+        opt_2025 = t(lang, "takehome.year_2025", "2025 (comparison mode)"),
+        ideco_label = t(lang, "takehome.ideco_label", "Monthly iDeCo contribution (employee max ¥23,000 / freelancer ¥68,000)"),
+        ideco_hint = t(lang, "takehome.ideco_hint", "Employee limit is ¥23,000/mo max (¥20,000 or ¥12,000 with a corporate pension); freelancers may contribute up to ¥68,000/mo."),
+        deps_label = t(lang, "takehome.deps_label", "Qualifying dependents (aged 16+)"),
+        deps_hint = t(lang, "takehome.deps_hint", "Children aged 0–15 receive ¥0 tax deduction (replaced by Child Allowance); ages 19–22 qualify for ¥630,000 (verify age tiers)."),
+        blue_label = t(lang, "takehome.blue_label", "Blue Return e-Tax deduction (freelancers)"),
+        blue_yes = t(lang, "takehome.blue_yes_tpl", "Yes — ¥650,000 Blue Return ({term})").replace("{term}", "青色申告"),
+        blue_no = t(lang, "takehome.blue_no", "No — White Return / ¥0"),
+        chk_40_lbl = t(lang, "takehome.chk_40_64", "Aged 40–64 (adds Nursing Care / Kaigo insurance)"),
+        chk_sp_lbl = t(lang, "takehome.chk_spouse", "Qualifying spouse deduction"),
+        chk_y1_lbl = t(lang, "takehome.chk_year1", "First year in Japan (Year-1 paycheck Resident Tax is ¥0; billed June Year 2)"),
         submit_lbl = esc(ui.extras_take_home_btn),
         reset_lbl = esc(ui.reset_btn),
         gross = esc(&format_int_commas(&gross)),
@@ -474,14 +527,6 @@ fn render_take_home_form(src: Option<&Value>) -> String {
         p_osa = selected_attr(pref == "osaka"),
         p_kyo = selected_attr(pref == "kyoto"),
         p_hyo = selected_attr(pref == "hyogo"),
-        th_r_tyo = take_home_kenpo_label("tokyo"),
-        th_r_kng = take_home_kenpo_label("kanagawa"),
-        th_r_sai = take_home_kenpo_label("saitama"),
-        th_r_chb = take_home_kenpo_label("chiba"),
-        th_r_osa = take_home_kenpo_label("osaka"),
-        th_r_kyo = take_home_kenpo_label("kyoto"),
-        th_r_hyo = take_home_kenpo_label("hyogo"),
-        th_y26_basic_k = format_int_commas(&(take_home_basic_deduction_yen(2026) / 1_000).to_string()),
         m_emp = checked_attr(mode != "freelancer"),
         m_free = checked_attr(mode == "freelancer"),
         adv_open = adv_open,
@@ -498,6 +543,9 @@ fn render_take_home_form(src: Option<&Value>) -> String {
 }
 
 fn render_take_home_breakdown(res: &Value) -> String {
+    let lang = i18n::current_reader_lang();
+    let per_yr = t(lang, "common.per_yr_suffix", "/yr");
+    let per_mo = t(lang, "common.per_mo_suffix", "/mo");
     let mut rows_html = String::new();
     if let Some(arr) = res.get("breakdown").and_then(Value::as_array) {
         for r in arr {
@@ -512,7 +560,7 @@ fn render_take_home_breakdown(res: &Value) -> String {
                     <strong>{label}</strong> <span class="meta" lang="ja">{jp}</span>
                     <div class="meta">{note}</div>
                   </div>
-                  <span><strong>{ann}</strong>/yr <span class="meta">({mo}/mo)</span></span>
+                  <span><strong>{ann}</strong>{per_yr} <span class="meta">({mo}{per_mo})</span></span>
                 </div>"#,
                 label = esc(label),
                 jp = esc(jp),
@@ -522,15 +570,17 @@ fn render_take_home_breakdown(res: &Value) -> String {
             ));
         }
     }
+    let heading = t(lang, "takehome.breakdown_heading", "Annual & monthly tax and insurance breakdown");
     format!(
         r#"<section class="result-section">
-        <h2>Annual &amp; monthly tax and insurance breakdown</h2>
+        <h2>{heading}</h2>
         <div class="breakdown-list">{rows_html}</div>
       </section>"#
     )
 }
 
 fn render_furusato_panel(res: &Value) -> String {
+    let lang = i18n::current_reader_lang();
     let fg = &res["furusato_guide"];
     let safe = yen_from_val(fg, "safe_cap_yen");
     let hard = yen_from_val(fg, "hard_cap_yen");
@@ -552,19 +602,32 @@ fn render_furusato_panel(res: &Value) -> String {
         r#"<section class="result-section">
         <div class="panel stack">
           <div class="panel-head">
-            <h2>Furusato Nozei donation allowance</h2>
-            <a class="meta-link" href="/tools/furusato">Have a Gensen slip, mortgage credit, or RSUs? Open dedicated Furusato calculator &rarr;</a>
+            <h2>{heading}</h2>
+            <a class="meta-link" href="/tools/furusato">{cta}</a>
           </div>
           <div class="breakdown-list">
-            <div class="breakdown-row"><div><strong>Recommended safe cap</strong><div class="meta">Includes ¥4,000 buffer rounded down to ¥1,000</div></div><span><strong>{safe}</strong></span></div>
-            <div class="breakdown-row"><div><strong>Statutory formula ceiling</strong><div class="meta">Marginal income tax bracket: {marginal:.1}% (+2.1% surtax)</div></div><span>{hard}</span></div>
-            <div class="breakdown-row"><div><strong>Self-paid net cost</strong><div class="meta">Applies when total stays within your ceiling</div></div><span>{cost}</span></div>
-            <div class="breakdown-row"><div><strong>One-Stop Exception deadline</strong><div class="meta">{one_stop}</div></div><span class="pill">Employees &le;5 towns</span></div>
-            <div class="breakdown-row"><div><strong>Kakutei Shinkoku deadline</strong><div class="meta">{kakutei}</div></div><span class="pill">Tax return filers</span></div>
+            <div class="breakdown-row"><div><strong>{safe_title}</strong><div class="meta">{safe_meta}</div></div><span><strong>{safe}</strong></span></div>
+            <div class="breakdown-row"><div><strong>{hard_title}</strong><div class="meta">{hard_meta}</div></div><span>{hard}</span></div>
+            <div class="breakdown-row"><div><strong>{burden_title}</strong><div class="meta">{burden_meta}</div></div><span>{cost}</span></div>
+            <div class="breakdown-row"><div><strong>{onestop_title}</strong><div class="meta">{one_stop}</div></div><span class="pill">{onestop_pill}</span></div>
+            <div class="breakdown-row"><div><strong>{kakutei_title}</strong><div class="meta">{kakutei}</div></div><span class="pill">{kakutei_pill}</span></div>
           </div>
           <ul class="advice-list">{notes_html}</ul>
         </div>
       </section>"#,
+        heading = t(lang, "takehome.furusato_heading", "Furusato Nozei donation allowance"),
+        cta = t(lang, "takehome.furusato_cta", "Have a Gensen slip, mortgage credit, or RSUs? Open dedicated Furusato calculator →"),
+        safe_title = t(lang, "takehome.furusato_safe_title", "Recommended safe cap"),
+        safe_meta = t(lang, "takehome.furusato_safe_meta", "Includes ¥4,000 buffer rounded down to ¥1,000"),
+        hard_title = t(lang, "takehome.furusato_hard_title", "Statutory formula ceiling"),
+        hard_meta = t(lang, "takehome.furusato_hard_meta_tpl", "Marginal income tax bracket: {pct}% (+2.1% surtax)")
+            .replace("{pct}", &format!("{marginal:.1}")),
+        burden_title = t(lang, "takehome.furusato_burden_title", "Self-paid net cost"),
+        burden_meta = t(lang, "takehome.furusato_burden_meta", "Applies when total stays within your ceiling"),
+        onestop_title = t(lang, "takehome.furusato_onestop_title", "One-Stop Exception deadline"),
+        onestop_pill = t(lang, "takehome.furusato_onestop_pill", "Employees ≤5 towns"),
+        kakutei_title = t(lang, "takehome.furusato_kakutei_title", "Kakutei Shinkoku deadline"),
+        kakutei_pill = t(lang, "takehome.furusato_kakutei_pill", "Tax return filers"),
         safe = esc(&safe),
         hard = esc(&hard),
         cost = esc(&cost),
@@ -574,9 +637,10 @@ fn render_furusato_panel(res: &Value) -> String {
 }
 
 fn render_take_home_result(res: &Value) -> String {
+    let lang = i18n::current_reader_lang();
     let v = &res["verdict"];
     let verdict_html = render_verdict(
-        "Estimated take-home pay",
+        i18n::tool_text(lang, "takehome.verdict_eyebrow", "Estimated take-home pay"),
         str_at(v, "tone"),
         str_at(v, "headline"),
         str_at(v, "detail"),
@@ -591,28 +655,40 @@ fn render_take_home_result(res: &Value) -> String {
 
     let stats_html = format!(
         r#"<div class="calc-stat-grid">
-        <div class="calc-stat"><span class="calc-stat-value">{mo_net}</span><span class="calc-stat-label">Monthly net (est.)</span></div>
-        <div class="calc-stat"><span class="calc-stat-value">{ann_net}</span><span class="calc-stat-label">Annual take-home</span></div>
-        <div class="calc-stat"><span class="calc-stat-value">{eff_pct:.1}%</span><span class="calc-stat-label">Total tax &amp; social</span></div>
-        <div class="calc-stat"><span class="calc-stat-value">{furusato}</span><span class="calc-stat-label">Safe Furusato cap</span></div>
+        <div class="calc-stat"><span class="calc-stat-value">{mo_net}</span><span class="calc-stat-label">{lbl_mo}</span></div>
+        <div class="calc-stat"><span class="calc-stat-value">{ann_net}</span><span class="calc-stat-label">{lbl_ann}</span></div>
+        <div class="calc-stat"><span class="calc-stat-value">{eff_pct:.1}%</span><span class="calc-stat-label">{lbl_eff}</span></div>
+        <div class="calc-stat"><span class="calc-stat-value">{furusato}</span><span class="calc-stat-label">{lbl_fur}</span></div>
       </div>"#,
         mo_net = esc(&mo_net_str),
         ann_net = esc(&ann_net_str),
         furusato = esc(&furusato_str),
+        lbl_mo = t(lang, "takehome.stat_monthly", "Monthly net (est.)"),
+        lbl_ann = t(lang, "takehome.stat_annual", "Annual take-home"),
+        lbl_eff = t(lang, "takehome.stat_eff", "Total tax & social"),
+        lbl_fur = t(lang, "takehome.stat_furusato", "Safe Furusato cap"),
     );
 
     let rb = &res["ratio_bars"];
     let ratio_html = render_ratio_bars(
-        "Where every yen of gross pay goes",
+        i18n::tool_text(lang, "takehome.ratio_heading", "Where every yen of gross pay goes"),
         &[
-            ("Net take-home pay", f64_at(rb, "net_pct"), "ratio-net"),
             (
-                "Income & resident taxes",
+                i18n::tool_text(lang, "takehome.ratio_net", "Net take-home pay"),
+                f64_at(rb, "net_pct"),
+                "ratio-net",
+            ),
+            (
+                i18n::tool_text(lang, "takehome.ratio_tax", "Income & resident taxes"),
                 f64_at(rb, "tax_pct"),
                 "ratio-tax",
             ),
             (
-                "Health, pension & employment insurance",
+                i18n::tool_text(
+                    lang,
+                    "takehome.ratio_social",
+                    "Health, pension & employment insurance",
+                ),
                 f64_at(rb, "social_pct"),
                 "ratio-social",
             ),
@@ -622,34 +698,47 @@ fn render_take_home_result(res: &Value) -> String {
     let ded = &res["deductions_applied"];
     let ded_html = format!(
         r#"<details class="disclosure">
-        <summary>Deductions applied in this calculation</summary>
+        <summary>{ded_summary}</summary>
         <div class="breakdown-list">
-          <div class="breakdown-row"><div><strong>Earned income / Blue Return deduction</strong></div><span>{}</span></div>
-          <div class="breakdown-row"><div><strong>Net income after earned deduction</strong></div><span>{}</span></div>
-          <div class="breakdown-row"><div><strong>Basic deduction (Income Tax / Resident Tax)</strong></div><span>{} / {}</span></div>
-          <div class="breakdown-row"><div><strong>Social insurance deduction</strong></div><span>{}</span></div>
-          <div class="breakdown-row"><div><strong>iDeCo annual deduction</strong></div><span>{}</span></div>
-          <div class="breakdown-row"><div><strong>Spouse + dependent deductions (IT)</strong></div><span>{} + {}</span></div>
+          <div class="breakdown-row"><div><strong>{ded_earned}</strong></div><span>{v_earned}</span></div>
+          <div class="breakdown-row"><div><strong>{ded_total}</strong></div><span>{v_total}</span></div>
+          <div class="breakdown-row"><div><strong>{ded_basic}</strong></div><span>{v_bit} / {v_brt}</span></div>
+          <div class="breakdown-row"><div><strong>{ded_soc}</strong></div><span>{v_soc}</span></div>
+          <div class="breakdown-row"><div><strong>{ded_ideco}</strong></div><span>{v_ideco}</span></div>
+          <div class="breakdown-row"><div><strong>{ded_sp_dep}</strong></div><span>{v_sp} + {v_dep}</span></div>
         </div>
       </details>"#,
-        esc(&yen_from_val(ded, "earned_income_deduction_yen")),
-        esc(&yen_from_val(ded, "total_income_yen")),
-        esc(&yen_from_val(ded, "basic_deduction_it_yen")),
-        esc(&yen_from_val(ded, "basic_deduction_rt_yen")),
-        esc(&yen_from_val(ded, "social_insurance_deduction_yen")),
-        esc(&yen_from_val(ded, "ideco_annual_yen")),
-        esc(&yen_from_val(ded, "spouse_deduction_it_yen")),
-        esc(&yen_from_val(ded, "dependent_deduction_it_yen")),
+        ded_summary = t(lang, "takehome.ded_summary", "Deductions applied in this calculation"),
+        ded_earned = t(lang, "takehome.ded_earned", "Earned income / Blue Return deduction"),
+        ded_total = t(lang, "takehome.ded_total_inc", "Net income after earned deduction"),
+        ded_basic = t(lang, "takehome.ded_basic", "Basic deduction (Income Tax / Resident Tax)"),
+        ded_soc = t(lang, "takehome.ded_social", "Social insurance deduction"),
+        ded_ideco = t(lang, "takehome.ded_ideco", "iDeCo annual deduction"),
+        ded_sp_dep = t(lang, "takehome.ded_spouse_dep", "Spouse + dependent deductions (IT)"),
+        v_earned = esc(&yen_from_val(ded, "earned_income_deduction_yen")),
+        v_total = esc(&yen_from_val(ded, "total_income_yen")),
+        v_bit = esc(&yen_from_val(ded, "basic_deduction_it_yen")),
+        v_brt = esc(&yen_from_val(ded, "basic_deduction_rt_yen")),
+        v_soc = esc(&yen_from_val(ded, "social_insurance_deduction_yen")),
+        v_ideco = esc(&yen_from_val(ded, "ideco_annual_yen")),
+        v_sp = esc(&yen_from_val(ded, "spouse_deduction_it_yen")),
+        v_dep = esc(&yen_from_val(ded, "dependent_deduction_it_yen")),
     );
 
+    let handoff_title = t(lang, "takehome.handoff_title_tpl", "House hunting on {amount}/month?")
+        .replace("{amount}", &esc(&mo_net_str));
+    let handoff_body = t(
+        lang,
+        "takehome.handoff_body",
+        "Check apartment move-in cash, Art. 46 0.5-month brokerage limits, and rent affordability.",
+    );
     let handoff_cta = format!(
         r#"<a class="cta-card" href="/tools/movein-cost?monthly_net_income_yen={mo_net}">
         <span class="cta-card-text">
-          <span class="cta-card-title">House hunting on {mo_net_str}/month?</span>
-          <span class="cta-card-body">Check apartment move-in cash, Art. 46 0.5-month brokerage limits, and rent affordability.</span>
+          <span class="cta-card-title">{handoff_title}</span>
+          <span class="cta-card-body">{handoff_body}</span>
         </span>
       </a>"#,
-        mo_net_str = esc(&mo_net_str),
     );
 
     format!(
@@ -659,7 +748,11 @@ fn render_take_home_result(res: &Value) -> String {
         render_furusato_panel(res),
         render_related_guides(res.get("related_guides").and_then(Value::as_array)),
         render_sources_disclosure(
-            "Official NTA, Kyokai Kenpo & pension sources",
+            i18n::tool_text(
+                lang,
+                "takehome.sources_summary",
+                "Official NTA, Kyokai Kenpo & pension sources",
+            ),
             res.get("official_sources").and_then(Value::as_array)
         ),
     )
@@ -744,8 +837,9 @@ pub fn render_take_home_page(
     };
     let result_html = match result {
         Some(res) => format!(
-            r##"<div id="result" class="calc-result-pane stack">{}<div class="no-print calc-edit-jump"><a class="back-link" href="#edit-inputs">Edit inputs &darr;</a></div></div>"##,
-            render_take_home_result(res)
+            r##"<div id="result" class="calc-result-pane stack">{}<div class="no-print calc-edit-jump"><a class="back-link" href="#edit-inputs">{} &darr;</a></div></div>"##,
+            render_take_home_result(res),
+            t(lang, "common.edit_inputs", "Edit inputs"),
         ),
         None => String::new(),
     };
@@ -2037,14 +2131,14 @@ fn render_movein_form(prefill: Option<&Value>, result: Option<&Value>) -> String
         r#"<form method="GET" action="/tools/movein-cost" class="flow-form">
         <div class="field-row">
           <div class="field">
-            <label for="mi-rent">Monthly base rent (¥ JPY)</label>
+            <label for="mi-rent">{rent_lbl}</label>
             <div class="input-affix">
               <span>&yen;</span>
               <input id="mi-rent" name="monthly_rent_yen" type="text" inputmode="numeric" autocomplete="off" class="input-yen" value="{rent}" required />
             </div>
           </div>
           <div class="field">
-            <label for="mi-mgmt">Monthly management / common fee (<span lang="ja">管理費</span>)</label>
+            <label for="mi-mgmt">{mgmt_lbl}</label>
             <div class="input-affix">
               <span>&yen;</span>
               <input id="mi-mgmt" name="management_fee_yen" type="text" inputmode="numeric" autocomplete="off" class="input-yen" value="{mgmt}" />
@@ -2053,81 +2147,81 @@ fn render_movein_form(prefill: Option<&Value>, result: Option<&Value>) -> String
         </div>
 
         <fieldset class="question">
-          <legend class="question-legend">Lease type</legend>
+          <legend class="question-legend">{lease_legend}</legend>
           <div class="calc-option-grid calc-option-grid-3">
-            <label class="option-card"><input type="radio" name="lease_type" value="standard"{l_std} /><span class="option-text"><strong>Standard private rental</strong><small>Defaults: 1 mo deposit, 1 mo key money, 0.5 mo + tax broker, 50% guarantor</small></span></label>
-            <label class="option-card"><input type="radio" name="lease_type" value="ur"{l_ur} /><span class="option-text"><strong>UR Housing (&ldquo;4 Zeros&rdquo;)</strong><small>Defaults: 2 mo refundable deposit, ¥0 key money, ¥0 brokerage, ¥0 guarantor</small></span></label>
-            <label class="option-card"><input type="radio" name="lease_type" value="sharehouse"{l_sh} /><span class="option-text"><strong>Sharehouse</strong><small>Defaults: ¥0 deposit/reikin/brokerage; first month rent + fee only</small></span></label>
+            <label class="option-card"><input type="radio" name="lease_type" value="standard"{l_std} /><span class="option-text"><strong>{lease_std_title}</strong><small>{lease_std_desc}</small></span></label>
+            <label class="option-card"><input type="radio" name="lease_type" value="ur"{l_ur} /><span class="option-text"><strong>{lease_ur_title}</strong><small>{lease_ur_desc}</small></span></label>
+            <label class="option-card"><input type="radio" name="lease_type" value="sharehouse"{l_sh} /><span class="option-text"><strong>{lease_sh_title}</strong><small>{lease_sh_desc}</small></span></label>
           </div>
         </fieldset>
 
         <div class="field">
-          <label for="mi-net">Your monthly net take-home pay (optional, ¥ JPY)</label>
+          <label for="mi-net">{net_lbl}</label>
           <div class="input-affix">
             <span>&yen;</span>
-            <input id="mi-net" name="monthly_net_income_yen" type="text" inputmode="numeric" autocomplete="off" class="input-yen" value="{net_inc}" placeholder="e.g. 327,000 (auto-filled from Take-Home calculator)" />
+            <input id="mi-net" name="monthly_net_income_yen" type="text" inputmode="numeric" autocomplete="off" class="input-yen" value="{net_inc}" placeholder="{net_ph}" />
           </div>
-          <p class="field-hint">Checks rent-to-net-income ratio (&le;25% comfortable, 25–33% tight, &gt;33% strained).</p>
+          <p class="field-hint">{net_hint}</p>
         </div>
 
         <details class="disclosure"{adv_open}>
-          <summary>Customize quoted fees, brokerage cap &amp; optional agency add-ons</summary>
+          <summary>{adv_summary}</summary>
           <div class="stack">
-            <p class="meta">Leave any override blank to apply standard defaults for your chosen lease type.</p>
+            <p class="meta">{adv_meta}</p>
             <div class="field-row">
               <div class="field">
-                <label for="mi-shiki">Security deposit (<span lang="ja">敷金</span>, months)</label>
-                <input id="mi-shiki" name="shikikin_months" type="number" min="0" max="12" step="any" value="{shikikin}" placeholder="Auto (1.0 std / 2.0 UR / 0 share)" />
+                <label for="mi-shiki">{shiki_lbl}</label>
+                <input id="mi-shiki" name="shikikin_months" type="number" min="0" max="12" step="any" value="{shikikin}" placeholder="{shiki_ph}" />
               </div>
               <div class="field">
-                <label for="mi-rei">Key money (<span lang="ja">礼金</span>, months)</label>
-                <input id="mi-rei" name="reikin_months" type="number" min="0" max="12" step="any" value="{reikin}" placeholder="Auto (1.0 std / 0 UR)" />
+                <label for="mi-rei">{rei_lbl}</label>
+                <input id="mi-rei" name="reikin_months" type="number" min="0" max="12" step="any" value="{reikin}" placeholder="{rei_ph}" />
               </div>
             </div>
 
             <div class="field-row">
               <div class="field">
-                <label for="mi-brok">Brokerage fee (<span lang="ja">仲介手数料</span>, months before 10% tax)</label>
-                <input id="mi-brok" name="brokerage_months" type="number" min="0" max="12" step="any" value="{brokerage}" placeholder="Auto (0.5 std / 0 UR)" />
+                <label for="mi-brok">{brok_lbl}</label>
+                <input id="mi-brok" name="brokerage_months" type="number" min="0" max="12" step="any" value="{brokerage}" placeholder="{brok_ph}" />
               </div>
               <div class="field">
-                <label for="mi-guar">Guarantor initial fee (% of monthly total)</label>
-                <input id="mi-guar" name="guarantor_pct" type="number" min="0" max="200" step="1" value="{guarantor}" placeholder="Auto (50% std / 0% UR)" />
+                <label for="mi-guar">{guar_lbl}</label>
+                <input id="mi-guar" name="guarantor_pct" type="number" min="0" max="200" step="1" value="{guarantor}" placeholder="{guar_ph}" />
               </div>
             </div>
 
-            <label class="option-card"><input type="checkbox" name="brokerage_prior_consent" value="true"{chk_con} /><span class="option-text">I signed explicit prior consent before engaging the broker for &gt;0.5 month brokerage</span></label>
+            <label class="option-card"><input type="checkbox" name="brokerage_prior_consent" value="true"{chk_con} /><span class="option-text">{consent_lbl}</span></label>
 
             <div class="field-row">
               <div class="field">
-                <label for="mi-day">Move-in day of month (1&ndash;31)</label>
+                <label for="mi-day">{day_lbl}</label>
                 <input id="mi-day" name="move_in_day" type="number" min="1" max="31" step="1" value="{move_day}" />
               </div>
               <div class="field">
-                <label for="mi-fire">Fire / renter&rsquo;s insurance (¥ JPY)</label>
-                <input id="mi-fire" name="fire_insurance_yen" type="text" inputmode="numeric" autocomplete="off" class="input-yen" value="{fire}" placeholder="Auto (¥18,000 / ¥0 share)" />
+                <label for="mi-fire">{fire_lbl}</label>
+                <input id="mi-fire" name="fire_insurance_yen" type="text" inputmode="numeric" autocomplete="off" class="input-yen" value="{fire}" placeholder="{fire_ph}" />
               </div>
             </div>
 
             <div class="field-row">
               <div class="field">
-                <label for="mi-lock">Lock replacement fee (¥ JPY)</label>
-                <input id="mi-lock" name="lock_change_yen" type="text" inputmode="numeric" autocomplete="off" class="input-yen" value="{lock}" placeholder="Auto (¥22,000 std / ¥0 UR)" />
+                <label for="mi-lock">{lock_lbl}</label>
+                <input id="mi-lock" name="lock_change_yen" type="text" inputmode="numeric" autocomplete="off" class="input-yen" value="{lock}" placeholder="{lock_ph}" />
               </div>
               <div class="field">
-                <label for="mi-dis">Disinfection / pest spray add-on (¥ JPY)</label>
-                <input id="mi-dis" name="disinfection_fee_yen" type="text" inputmode="numeric" autocomplete="off" class="input-yen" value="{disinfect}" placeholder="0 (challenge optional upsells)" />
+                <label for="mi-dis">{dis_lbl}</label>
+                <input id="mi-dis" name="disinfection_fee_yen" type="text" inputmode="numeric" autocomplete="off" class="input-yen" value="{disinfect}" placeholder="{dis_ph}" />
               </div>
             </div>
 
             <div class="field-row">
               <div class="field">
-                <label for="mi-sup">24h hotline / support add-on (¥ JPY)</label>
-                <input id="mi-sup" name="support_24h_yen" type="text" inputmode="numeric" autocomplete="off" class="input-yen" value="{support24}" placeholder="0 (optional upsell)" />
+                <label for="mi-sup">{sup_lbl}</label>
+                <input id="mi-sup" name="support_24h_yen" type="text" inputmode="numeric" autocomplete="off" class="input-yen" value="{support24}" placeholder="{sup_ph}" />
               </div>
               <div class="field">
-                <label for="mi-doc">Admin / document fee (¥ JPY)</label>
-                <input id="mi-doc" name="document_fee_yen" type="text" inputmode="numeric" autocomplete="off" class="input-yen" value="{doc_fee}" placeholder="0 (check against Art. 46 cap)" />
+                <label for="mi-doc">{doc_lbl}</label>
+                <input id="mi-doc" name="document_fee_yen" type="text" inputmode="numeric" autocomplete="off" class="input-yen" value="{doc_fee}" placeholder="{doc_ph}" />
               </div>
             </div>
           </div>
@@ -2138,6 +2232,40 @@ fn render_movein_form(prefill: Option<&Value>, result: Option<&Value>) -> String
           <a class="back-link" href="/tools/movein-cost">{reset_lbl}</a>
         </div>
       </form>"#,
+        rent_lbl = t(lang, "movein.rent_label", "Monthly base rent (¥ JPY)"),
+        mgmt_lbl = t_term(lang, "movein.mgmt_tpl", "Monthly management / common fee ({term})", "管理費"),
+        lease_legend = t(lang, "movein.lease_legend", "Lease type"),
+        lease_std_title = t(lang, "movein.lease_std_title", "Standard private rental"),
+        lease_std_desc = t(lang, "movein.lease_std_desc", "Defaults: 1 mo deposit, 1 mo key money, 0.5 mo + tax broker, 50% guarantor"),
+        lease_ur_title = t(lang, "movein.lease_ur_title", "UR Housing (“4 Zeros”)"),
+        lease_ur_desc = t(lang, "movein.lease_ur_desc", "Defaults: 2 mo refundable deposit, ¥0 key money, ¥0 brokerage, ¥0 guarantor"),
+        lease_sh_title = t(lang, "movein.lease_sh_title", "Sharehouse"),
+        lease_sh_desc = t(lang, "movein.lease_sh_desc", "Defaults: ¥0 deposit/reikin/brokerage; first month rent + fee only"),
+        net_lbl = t(lang, "movein.net_label", "Your monthly net take-home pay (optional, ¥ JPY)"),
+        net_ph = t(lang, "movein.net_ph", "e.g. 327,000 (auto-filled from Take-Home calculator)"),
+        net_hint = t(lang, "movein.net_hint", "Checks rent-to-net-income ratio (≤25% comfortable, 25–33% tight, >33% strained)."),
+        adv_summary = t(lang, "movein.adv_summary", "Customize quoted fees, brokerage cap & optional agency add-ons"),
+        adv_meta = t(lang, "movein.adv_meta", "Leave any override blank to apply standard defaults for your chosen lease type."),
+        shiki_lbl = t_term(lang, "movein.shiki_tpl", "Security deposit ({term}, months)", "敷金"),
+        shiki_ph = t(lang, "movein.shiki_ph", "Auto (1.0 std / 2.0 UR / 0 share)"),
+        rei_lbl = t_term(lang, "movein.rei_tpl", "Key money ({term}, months)", "礼金"),
+        rei_ph = t(lang, "movein.rei_ph", "Auto (1.0 std / 0 UR)"),
+        brok_lbl = t_term(lang, "movein.brok_tpl", "Brokerage fee ({term}, months before 10% tax)", "仲介手数料"),
+        brok_ph = t(lang, "movein.brok_ph", "Auto (0.5 std / 0 UR)"),
+        guar_lbl = t(lang, "movein.guar_label", "Guarantor initial fee (% of monthly total)"),
+        guar_ph = t(lang, "movein.guar_ph", "Auto (50% std / 0% UR)"),
+        consent_lbl = t(lang, "movein.consent_label", "I signed explicit prior consent before engaging the broker for >0.5 month brokerage"),
+        day_lbl = t(lang, "movein.day_label", "Move-in day of month (1–31)"),
+        fire_lbl = t(lang, "movein.fire_label", "Fire / renter’s insurance (¥ JPY)"),
+        fire_ph = t(lang, "movein.fire_ph", "Auto (¥18,000 / ¥0 share)"),
+        lock_lbl = t(lang, "movein.lock_label", "Lock replacement fee (¥ JPY)"),
+        lock_ph = t(lang, "movein.lock_ph", "Auto (¥22,000 std / ¥0 UR)"),
+        dis_lbl = t(lang, "movein.dis_label", "Disinfection / pest spray add-on (¥ JPY)"),
+        dis_ph = t(lang, "movein.dis_ph", "0 (challenge optional upsells)"),
+        sup_lbl = t(lang, "movein.sup_label", "24h hotline / support add-on (¥ JPY)"),
+        sup_ph = t(lang, "movein.sup_ph", "0 (optional upsell)"),
+        doc_lbl = t(lang, "movein.doc_label", "Admin / document fee (¥ JPY)"),
+        doc_ph = t(lang, "movein.doc_ph", "0 (check against Art. 46 cap)"),
         submit_lbl = esc(ui.extras_movein_btn),
         reset_lbl = esc(ui.reset_btn),
         rent = esc(&format_int_commas(&rent)),
@@ -2162,6 +2290,7 @@ fn render_movein_form(prefill: Option<&Value>, result: Option<&Value>) -> String
 }
 
 fn render_movein_flags_and_affordability(res: &Value) -> String {
+    let lang = i18n::current_reader_lang();
     let mut out = String::new();
     if let Some(aff) = res.get("affordability").filter(|v| !v.is_null()) {
         let status = str_at(aff, "status");
@@ -2173,9 +2302,17 @@ fn render_movein_flags_and_affordability(res: &Value) -> String {
         let ratio = f64_at(aff, "rent_to_income_pct");
         let up_mo = f64_at(aff, "upfront_months_of_net_income");
         let summary = str_at(aff, "summary");
+        let aff_head = t(
+            lang,
+            "movein.aff_tpl",
+            "Affordability check ({ratio}% of monthly net · {up_mo} months of net cash upfront):",
+        )
+        .replace("{ratio}", &format!("{ratio:.1}"))
+        .replace("{up_mo}", &format!("{up_mo:.1}"));
+        let aff_sep = if lang == ReaderLang::ZhHans { "" } else { " " };
         out.push_str(&format!(
             r#"<div class="notice {notice_cls}">
-              <div><strong>Affordability check ({ratio:.1}% of monthly net &middot; {up_mo:.1} months of net cash upfront):</strong> {}</div>
+              <div><strong>{aff_head}</strong>{aff_sep}{}</div>
             </div>"#,
             esc(summary),
         ));
@@ -2183,41 +2320,54 @@ fn render_movein_flags_and_affordability(res: &Value) -> String {
 
     if let Some(flags) = res.get("red_flags").and_then(Value::as_array) {
         if !flags.is_empty() {
-            out.push_str(
-                r#"<section class="result-section"><h2>Contract &amp; fee red flags</h2>"#,
-            );
+            let flags_h = t(lang, "movein.flags_heading", "Contract & fee red flags");
+            let audit_cta = t(lang, "movein.flags_audit_cta", "Audit full quote in Scam Check →");
+            out.push_str(&format!(
+                r#"<section class="result-section"><h2>{flags_h}</h2>"#
+            ));
             for f in flags {
                 let sev = str_at(f, "severity");
                 let sev_cls = match sev {
                     "critical" | "high" | "elevated" | "low" => sev,
                     _ => "elevated",
                 };
+                let sev_lbl = match sev_cls {
+                    "critical" => t(lang, "scam.result.status_critical", "critical"),
+                    "high" => t(lang, "scam.result.status_warning", "high"),
+                    "elevated" => t(lang, "scam.result.status_warning", "elevated"),
+                    _ => t(lang, "scam.result.status_ok", "low"),
+                };
                 out.push_str(&format!(
                     r#"<div class="flag-card {sev_cls}">
-                      <div><span class="flag-title">{}</span><span class="pill">{sev_cls}</span></div>
+                      <div><span class="flag-title">{}</span><span class="pill">{sev_lbl}</span></div>
                       <p>{}</p>
                     </div>"#,
                     esc(str_at(f, "title")),
                     esc(str_at(f, "detail")),
                 ));
             }
-            out.push_str(
-                r#"<p><a class="btn btn-secondary btn-sm" href="/scam-check?situation=real-estate-fees">Audit full quote in Scam Check &rarr;</a></p></section>"#,
-            );
+            out.push_str(&format!(
+                r#"<p><a class="btn btn-secondary btn-sm" href="/scam-check?situation=real-estate-fees">{audit_cta}</a></p></section>"#
+            ));
         }
     }
     out
 }
 
 fn render_movein_breakdown_and_templates(res: &Value) -> String {
+    let lang = i18n::current_reader_lang();
+    let ui = i18n::ui(lang);
+    let badge_refund = t(lang, "movein.badge_refund", "Refundable");
+    let badge_prepaid = t(lang, "movein.badge_prepaid", "Prepaid rent");
+    let badge_sunk = t(lang, "movein.badge_sunk", "Sunk fee");
     let mut rows_html = String::new();
     if let Some(arr) = res.get("breakdown").and_then(Value::as_array) {
         for r in arr {
             let cat = str_at(r, "category");
             let badge = match cat {
-                "refundable" => r#"<span class="pill pill-sage">Refundable</span>"#,
-                "prepaid" => r#"<span class="pill pill-indigo">Prepaid rent</span>"#,
-                _ => r#"<span class="pill pill-amber">Sunk fee</span>"#,
+                "refundable" => format!(r#"<span class="pill pill-sage">{badge_refund}</span>"#),
+                "prepaid" => format!(r#"<span class="pill pill-indigo">{badge_prepaid}</span>"#),
+                _ => format!(r#"<span class="pill pill-amber">{badge_sunk}</span>"#),
             };
             rows_html.push_str(&format!(
                 r#"<div class="breakdown-row">
@@ -2247,28 +2397,32 @@ fn render_movein_breakdown_and_templates(res: &Value) -> String {
         }
     }
 
-    let lang = i18n::current_reader_lang();
-    let ui = i18n::ui(lang);
     format!(
         r#"<section class="result-section">
-        <h2>Itemized upfront breakdown</h2>
+        <h2>{breakdown_h}</h2>
         <div class="breakdown-list">{rows_html}</div>
       </section>
       <section class="result-section">
-        <h2>Send this fee-check message to the leasing agent</h2>
+        <h2>{neg_h}</h2>
         <div class="notice-template">
-          <div class="notice-template-head"><span>Japanese message ready to copy &amp; send</span><span class="pill">Art. 46 check</span></div>
+          <div class="notice-template-head"><span>{neg_head}</span><span class="pill">{neg_pill}</span></div>
           <textarea class="notice-template-text" readonly rows="8" lang="ja" aria-label="{aria_neg}">{msg_ja}</textarea>
         </div>
         <details class="disclosure">
-          <summary>English translation of this message</summary>
+          <summary>{neg_en_sum}</summary>
           <div><pre class="playbook-pre">{msg_en}</pre></div>
         </details>
       </section>
       <section class="result-section">
-        <h2>What to do next</h2>
+        <h2>{what_next}</h2>
         <ol class="steps-list">{steps_html}</ol>
       </section>"#,
+        breakdown_h = t(lang, "movein.breakdown_heading", "Itemized upfront breakdown"),
+        neg_h = t(lang, "movein.neg_heading", "Send this fee-check message to the leasing agent"),
+        neg_head = t(lang, "movein.neg_head", "Japanese message ready to copy & send"),
+        neg_pill = t(lang, "movein.neg_pill", "Art. 46 check"),
+        neg_en_sum = t(lang, "movein.neg_en_summary", "English translation of this message"),
+        what_next = t(lang, "common.what_next", "What to do next"),
         aria_neg = esc(ui.aria_jp_negotiation_msg),
         msg_ja = esc(msg_ja),
         msg_en = esc(msg_en),
@@ -2276,54 +2430,80 @@ fn render_movein_breakdown_and_templates(res: &Value) -> String {
 }
 
 fn render_movein_result(res: &Value) -> String {
+    let lang = i18n::current_reader_lang();
     let v = &res["verdict"];
     let verdict_html = render_verdict(
-        "Estimated move-in cash",
+        i18n::tool_text(lang, "movein.verdict_eyebrow", "Estimated move-in cash"),
         str_at(v, "tone"),
         str_at(v, "headline"),
         str_at(v, "detail"),
     );
     let s = &res["summary"];
+    let mult_str = format!("{:.2}", f64_at(s, "rent_multiplier"));
+    let total_lbl = t(lang, "movein.stat_total_tpl", "Total upfront cash ({mult}× rent)")
+        .replace("{mult}", &mult_str);
     let stats_html = format!(
         r#"<div class="calc-stat-grid">
-        <div class="calc-stat"><span class="calc-stat-value">{}</span><span class="calc-stat-label">Total upfront cash ({:.2}&times; rent)</span></div>
-        <div class="calc-stat"><span class="calc-stat-value">{}</span><span class="calc-stat-label">Refundable deposit</span></div>
-        <div class="calc-stat"><span class="calc-stat-value">{}</span><span class="calc-stat-label">Non-refundable sunk fees</span></div>
-        <div class="calc-stat"><span class="calc-stat-value">{}</span><span class="calc-stat-label">Potential UR 4-Zeros savings</span></div>
+        <div class="calc-stat"><span class="calc-stat-value">{}</span><span class="calc-stat-label">{total_lbl}</span></div>
+        <div class="calc-stat"><span class="calc-stat-value">{}</span><span class="calc-stat-label">{lbl_refund}</span></div>
+        <div class="calc-stat"><span class="calc-stat-value">{}</span><span class="calc-stat-label">{lbl_sunk}</span></div>
+        <div class="calc-stat"><span class="calc-stat-value">{}</span><span class="calc-stat-label">{lbl_ur}</span></div>
       </div>"#,
         esc(&yen_from_val(s, "total_upfront_yen")),
-        f64_at(s, "rent_multiplier"),
         esc(&yen_from_val(s, "refundable_yen")),
         esc(&yen_from_val(s, "sunk_fees_yen")),
         esc(&yen_from_val(s, "ur_four_zeros_savings_yen")),
+        lbl_refund = t(lang, "movein.stat_refund", "Refundable deposit"),
+        lbl_sunk = t(lang, "movein.stat_sunk", "Non-refundable sunk fees"),
+        lbl_ur = t(lang, "movein.stat_ur_save", "Potential UR 4-Zeros savings"),
     );
 
     let rb = &res["ratio_bars"];
     let ratio_html = render_ratio_bars(
-        "Upfront cash split: refundable vs. prepaid vs. sunk fees",
+        i18n::tool_text(
+            lang,
+            "movein.ratio_heading",
+            "Upfront cash split: refundable vs. prepaid vs. sunk fees",
+        ),
         &[
             (
-                "Refundable security deposit (Shikikin)",
+                i18n::tool_text(
+                    lang,
+                    "movein.ratio_refund",
+                    "Refundable security deposit (Shikikin)",
+                ),
                 f64_at(rb, "refundable_pct"),
                 "ratio-refund",
             ),
             (
-                "Prepaid rent & management fee",
+                i18n::tool_text(
+                    lang,
+                    "movein.ratio_prepaid",
+                    "Prepaid rent & management fee",
+                ),
                 f64_at(rb, "prepaid_pct"),
                 "ratio-prepaid",
             ),
             (
-                "Sunk fees (key money, broker, guarantor, insurance, add-ons)",
+                i18n::tool_text(
+                    lang,
+                    "movein.ratio_sunk",
+                    "Sunk fees (key money, broker, guarantor, insurance, add-ons)",
+                ),
                 f64_at(rb, "sunk_pct"),
                 "ratio-sunk",
             ),
         ],
     );
 
-    let cross_links = r#"<div class="cluster no-print">
-      <a class="btn btn-secondary btn-sm" href="/tools/moveout-cost">Check move-out deposit rules &rarr;</a>
-      <a class="btn btn-secondary btn-sm" href="/areas/compare">Compare wards &rarr;</a>
-    </div>"#;
+    let cross_links = format!(
+        r#"<div class="cluster no-print">
+      <a class="btn btn-secondary btn-sm" href="/tools/moveout-cost">{}</a>
+      <a class="btn btn-secondary btn-sm" href="/areas/compare">{}</a>
+    </div>"#,
+        t(lang, "movein.link_moveout", "Check move-out deposit rules →"),
+        t(lang, "movein.link_compare", "Compare wards →"),
+    );
 
     format!(
         "{verdict_html}{stats_html}{ratio_html}{}{}{}{}{cross_links}{}{}",
@@ -2333,7 +2513,11 @@ fn render_movein_result(res: &Value) -> String {
         "",
         render_related_guides(res.get("related_guides").and_then(Value::as_array)),
         render_sources_disclosure(
-            "Official MLIT & UR Housing sources",
+            i18n::tool_text(
+                lang,
+                "movein.sources_summary",
+                "Official MLIT & UR Housing sources",
+            ),
             res.get("official_sources").and_then(Value::as_array)
         ),
     )
@@ -2417,8 +2601,9 @@ pub fn render_movein_cost_page(
     };
     let result_html = match result {
         Some(res) => format!(
-            r##"<div id="result" class="calc-result-pane stack">{}<div class="no-print calc-edit-jump"><a class="back-link" href="#edit-inputs">Edit inputs &darr;</a></div></div>"##,
-            render_movein_result(res)
+            r##"<div id="result" class="calc-result-pane stack">{}<div class="no-print calc-edit-jump"><a class="back-link" href="#edit-inputs">{} &darr;</a></div></div>"##,
+            render_movein_result(res),
+            t(lang, "common.edit_inputs", "Edit inputs"),
         ),
         None => String::new(),
     };

@@ -226,3 +226,15 @@ Provides full request/tunnel observability and automated alerting at zero additi
    - `web_ui::localized_human_date` formats display dates in `en`, `ja`, and `zh-Hans` while keeping ISO dates on `<time datetime="...">`; `UiStrings` adds 25 localized `aria_*` labels; inline Japanese labels carry `lang="ja"`; `/counter/*` adds `<meta name="robots" content="noindex, nofollow" />` and language attributes on non-Japanese chrome.
    - `web/tokens.css` raises `--ink-muted` (`#615c54`), `--accent-vermilion` (`#b03425`), and `--text-tab` (`0.75rem`), and `web/handbook.css` + `web_ui_extras.rs` switch `.compare-card` headings to `<h2>`.
    - `layout_with_desc` emits per-page unique `<meta name="description">` and localized `og:image:alt`; `render_sitemap_xml` emits `xmlns:xhtml` `<xhtml:link rel="alternate" hreflang="...">` entries; `scripts/check_css_hygiene.py` reports candidate unused CSS selectors as non-blocking warnings (plus `--fail-on-unused` for CI/manual checks).
+
+---
+
+## Issue #24 — Calculator & Scam-Check UI i18n and `/about` Editorial Policy Page
+
+### Design Decisions
+1. **Runtime-Loaded Tool UI Translations (`translations/{ja,zh-Hans}/tool_ui.json`, `src/i18n.rs`, `src/web_ui.rs`, `src/web_ui_extras.rs`) (`P01`)**:
+   - Externalizes 417 form labels, hints, placeholders, options, result headings, units, hotlines, and related-guide card labels across `/tools/take-home`, `/tools/movein-cost`, `/tools/pr-points`, `/tools/tax-residency`, `/tools/moveout-cost`, `/tools/loan-finder`, and `/scam-check` (Step 1, Step 2 across all 11 scenarios, Result, and Help Contacts) into external JSON dictionaries loaded lazily at runtime via `OnceLock<HashMap<String, String>>` (`i18n::tool_text`).
+   - Preserves English fallback literals directly in Rust so `en` HTML output stays unchanged, avoids `include_str!` binary bloat (keeping stripped `japanhandbook-server <= 6.00 MiB`), and avoids inserting HTML `<span>` tags inside `<option>` elements.
+2. **Editorial Stewardship & Policy Page (`GET /about`, `src/http_server.rs`, `src/services/guides.rs`) (`P06`)**:
+   - Adds a public, zero-JS, zero-PII Pure-Rust SSR `GET /about` page localized in `en`, `ja`, and `zh-Hans`, covering independent civic editorial stewardship, primary `.go.jp`/`.lg.jp` verification cadence, non-advisory disclaimer, zero-PII / strict My Number stance, public contact (`hello@japanhandbook.jp`), `/contribute`, `/requests`, and `/.well-known/security.txt`.
+   - Links `/about` in `.footer-links` (`UiStrings::footer_link_about`) and indexes `/about` with `hreflang` alternates in `/sitemap.xml`.

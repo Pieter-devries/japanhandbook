@@ -1085,6 +1085,7 @@ pub fn render_sitemap_xml(db: &Db, origin: &str) -> ApiResult<String> {
         ("/calendar", "0.8"),
         ("/checklist", "0.8"),
         ("/scam-check", "0.8"),
+        ("/about", "0.7"),
         ("/developers", "0.6"),
         ("/llms.txt", "0.7"),
     ] {

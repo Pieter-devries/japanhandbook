@@ -1193,6 +1193,7 @@ enum RouteKind {
     UiContributePost,
     UiReviewGet,
     UiReviewActionPost(String),
+    UiAbout,
     UiDevelopers,
     Health,
     RobotsTxt,
@@ -1819,6 +1820,15 @@ fn match_route(method: &str, pathname: &str, cfg: &Config) -> Option<MatchedRout
             roles: &[],
             scopes: &[],
             max_body_bytes: 8192,
+            allow_empty_body: true,
+        }),
+        ("GET", ["about"]) => Some(MatchedRoute {
+            kind: RouteKind::UiAbout,
+            bucket: RateBucket::None,
+            auth: AuthPolicy::None,
+            roles: &[],
+            scopes: &[],
+            max_body_bytes: 0,
             allow_empty_body: true,
         }),
         ("GET", ["developers"]) => Some(MatchedRoute {
@@ -3563,6 +3573,7 @@ fn route_uses_ui_viewer(kind: &RouteKind) -> bool {
             | RouteKind::UiContributePost
             | RouteKind::UiReviewGet
             | RouteKind::UiReviewActionPost(_)
+            | RouteKind::UiAbout
             | RouteKind::UiDevelopers
     )
 }
@@ -3584,6 +3595,7 @@ fn is_public_cacheable_ssr(kind: &RouteKind) -> bool {
             | RouteKind::UiPhrases
             | RouteKind::UiCalendar
             | RouteKind::UiCounter(_, _)
+            | RouteKind::UiAbout
             | RouteKind::UiDevelopers
     )
 }
@@ -5527,6 +5539,7 @@ fn dispatch(
                 )?)),
             }
         }
+        RouteKind::UiAbout => Ok(html_ok(web_ui::render_about_page(viewer_ref)?)),
         RouteKind::UiDevelopers => Ok(html_ok(web_ui::render_developers_page(viewer_ref)?)),
         RouteKind::Health => Ok(HttpResponse::json(
             200,
