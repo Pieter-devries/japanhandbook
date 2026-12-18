@@ -258,11 +258,26 @@ pub fn is_forbidden_key(key: &str) -> bool {
 fn is_digit_separator(ch: char) -> bool {
     matches!(
         ch,
-        '-' | ' ' | '\t' | '.' | '_' | '/' | '・' | '\u{30FC}' | '\u{FF65}'
+        '-' | ' ' | '\t' | '\n' | '\r' | '.' | '_' | '/' | '・' | '\u{30FC}' | '\u{FF65}'
     )
 }
 
-fn is_uniform_digit_run_12(chars: &[char], sep: char) -> bool {
+fn is_tight_digit_separator(ch: char) -> bool {
+    matches!(
+        ch,
+        '-' | '.' | '_' | '/' | '・' | '\u{30FC}' | '\u{FF65}'
+    )
+}
+
+fn is_international_jp_mobile_digits(digits: &str, groups: &[usize]) -> bool {
+    groups == [2, 2, 4, 4]
+        && digits.len() == 12
+        && (digits.starts_with("8170")
+            || digits.starts_with("8180")
+            || digits.starts_with("8190"))
+}
+
+fn is_uniform_digit_run_12(chars: &[char], sep: char, allow_jp_mobile_exception: bool) -> bool {
     let mut i = 0usize;
     while i < chars.len() {
         if !chars[i].is_ascii_digit() {
@@ -270,14 +285,20 @@ fn is_uniform_digit_run_12(chars: &[char], sep: char) -> bool {
             continue;
         }
         let mut digit_count = 0usize;
+        let mut digits = String::new();
+        let mut groups: Vec<usize> = Vec::new();
         let mut j = i;
         while j < chars.len() {
-            if chars[j].is_ascii_digit() {
+            let d_start = j;
+            while j < chars.len() && chars[j].is_ascii_digit() {
+                digits.push(chars[j]);
                 digit_count += 1;
                 j += 1;
-                continue;
             }
-            if chars[j] == sep {
+            if j > d_start {
+                groups.push(j - d_start);
+            }
+            if j < chars.len() && chars[j] == sep {
                 let mut k = j;
                 while k < chars.len() && chars[k] == sep {
                     k += 1;
@@ -290,6 +311,24 @@ fn is_uniform_digit_run_12(chars: &[char], sep: char) -> bool {
             break;
         }
         if digit_count == 12 {
+            // Exclude valid dotted IPv4 quads (192.168.100.100) and non-uniform dotted software versions
+            // (e.g. Chrome/131.0.6778.1000) while catching uniform dotted My Numbers like 123.456.789.012.
+            if sep == '.' {
+                let raw_span: String = chars[i..j].iter().collect();
+                let is_uniform_dotted =
+                    groups.len() >= 2 && groups.windows(2).all(|w| w[0] == w[1]);
+                if !is_uniform_dotted || raw_span.parse::<std::net::Ipv4Addr>().is_ok() {
+                    i = j;
+                    continue;
+                }
+            }
+            if allow_jp_mobile_exception
+                && (sep == '-' || sep == ' ')
+                && is_international_jp_mobile_digits(&digits, &groups)
+            {
+                i = j;
+                continue;
+            }
             return true;
         }
         i = j;
@@ -297,29 +336,29 @@ fn is_uniform_digit_run_12(chars: &[char], sep: char) -> bool {
     false
 }
 
-fn has_twelve_digit_pattern(norm: &str) -> bool {
-    let p = patterns();
-    let no_uuid = p.uuid_re.replace_all(norm, " ");
-    let cleaned = p.iso_date_re.replace_all(&no_uuid, " ");
-
-    let chars: Vec<char> = cleaned.chars().collect();
+fn scan_digit_group_runs(
+    chars: &[char],
+    sep_pred: fn(char) -> bool,
+    allow_jp_mobile_exception: bool,
+) -> bool {
     let mut i = 0usize;
     while i < chars.len() {
         if !chars[i].is_ascii_digit() {
             i += 1;
             continue;
         }
-        // Scan maximal run of digit groups separated by valid My Number separators.
         let mut groups: Vec<usize> = Vec::new();
+        let mut digits = String::new();
         let mut j = i;
         while j < chars.len() {
             let d_start = j;
             while j < chars.len() && chars[j].is_ascii_digit() {
+                digits.push(chars[j]);
                 j += 1;
             }
             groups.push(j - d_start);
             let mut k = j;
-            while k < chars.len() && is_digit_separator(chars[k]) {
+            while k < chars.len() && sep_pred(chars[k]) {
                 k += 1;
             }
             if k > j && k < chars.len() && chars[k].is_ascii_digit() {
@@ -328,17 +367,143 @@ fn has_twelve_digit_pattern(norm: &str) -> bool {
             }
             break;
         }
-        if groups.contains(&12) || groups.windows(3).any(|w| w == [4, 4, 4]) {
+        if allow_jp_mobile_exception && is_international_jp_mobile_digits(&digits, &groups) {
+            i = j;
+            continue;
+        }
+        // Require an exact 12-digit span or [4, 4, 4] grouping so 13-digit 1-2345-6789-0123 passes (S03)
+        if groups == [12] || groups == [4, 4, 4] {
             return true;
         }
         i = j;
     }
+    false
+}
 
-    // Also catch arbitrary chunkings (e.g. 3-3-3-3 or 2-2-2-2-2-2) ONLY when using one
-    // consistent non-IPv4/non-path separator so mixed phone+hours or IPv4/URLs never trigger.
-    ['-', ' ', '_', '・', '\u{30FC}', '\u{FF65}']
-        .into_iter()
-        .any(|sep| is_uniform_digit_run_12(&chars, sep))
+fn is_tight_sep_no_slash(ch: char) -> bool {
+    ch != '/' && is_tight_digit_separator(ch)
+}
+
+fn is_sep_no_slash(ch: char) -> bool {
+    ch != '/' && is_digit_separator(ch)
+}
+
+fn has_twelve_digit_pattern_opts(norm: &str, allow_slash: bool) -> bool {
+    let p = patterns();
+    let no_uuid = p.uuid_re.replace_all(norm, " ");
+    let cleaned = p.iso_date_re.replace_all(&no_uuid, " ");
+    let allow_jp_mobile_exception = !p.keyword.is_match(norm);
+
+    let chars: Vec<char> = cleaned.chars().collect();
+    let tight_pred: fn(char) -> bool = if allow_slash {
+        is_tight_digit_separator
+    } else {
+        is_tight_sep_no_slash
+    };
+    let full_pred: fn(char) -> bool = if allow_slash {
+        is_digit_separator
+    } else {
+        is_sep_no_slash
+    };
+
+    if scan_digit_group_runs(&chars, tight_pred, allow_jp_mobile_exception)
+        || scan_digit_group_runs(&chars, full_pred, allow_jp_mobile_exception)
+    {
+        return true;
+    }
+
+    // Also catch arbitrary uniform chunkings (e.g. 3-3-3-3, 123.456.789.012, 1234\n5678\n9012)
+    [
+        '-', ' ', '\t', '\n', '\r', '.', '_', '・', '\u{30FC}', '\u{FF65}',
+    ]
+    .into_iter()
+    .any(|sep| is_uniform_digit_run_12(&chars, sep, allow_jp_mobile_exception))
+}
+
+fn has_twelve_digit_pattern(norm: &str) -> bool {
+    has_twelve_digit_pattern_opts(norm, true)
+}
+
+fn decode_numeric_entities(raw: &str) -> String {
+    if !raw.contains('&') {
+        return raw.to_string();
+    }
+    let bytes = raw.as_bytes();
+    let mut out = String::with_capacity(raw.len());
+    let mut i = 0usize;
+    while i < bytes.len() {
+        if bytes[i] == b'&' {
+            let rem = &raw[i..];
+            if let Some(after_hash) = rem.strip_prefix("&#") {
+                if let Some(semi_rel) = after_hash.find(';').filter(|&pos| pos > 0 && pos <= 32) {
+                    let body = &after_hash[..semi_rel];
+                    let parsed = if let Some(hex) =
+                        body.strip_prefix('x').or_else(|| body.strip_prefix('X'))
+                    {
+                        if !hex.is_empty() && hex.bytes().all(|b| b.is_ascii_hexdigit()) {
+                            let trimmed = hex.trim_start_matches('0');
+                            if trimmed.is_empty() || trimmed.len() > 8 {
+                                None
+                            } else {
+                                u32::from_str_radix(trimmed, 16).ok()
+                            }
+                        } else {
+                            None
+                        }
+                    } else if !body.is_empty() && body.bytes().all(|b| b.is_ascii_digit()) {
+                        let trimmed = body.trim_start_matches('0');
+                        if trimmed.is_empty() || trimmed.len() > 8 {
+                            None
+                        } else {
+                            trimmed.parse::<u32>().ok()
+                        }
+                    } else {
+                        None
+                    };
+                    if let Some(ch) = parsed.filter(|&cp| cp > 0).and_then(char::from_u32) {
+                        out.push(ch);
+                        i += 3 + semi_rel;
+                        continue;
+                    }
+                }
+            } else if rem.starts_with("&nbsp;") {
+                out.push(' ');
+                i += 6;
+                continue;
+            } else if rem.starts_with("&hyphen;") {
+                out.push('-');
+                i += 8;
+                continue;
+            } else if rem.starts_with("&dash;") {
+                out.push('-');
+                i += 6;
+                continue;
+            }
+        }
+        let ch = raw[i..].chars().next().unwrap_or('\0');
+        out.push(ch);
+        i += ch.len_utf8();
+    }
+    out
+}
+
+fn decode_obfuscated_layers(raw: &str) -> String {
+    let mut cur = raw.to_string();
+    for _ in 0..4 {
+        let mut next = if cur.contains('%') {
+            percent_decode_only(&cur)
+        } else {
+            cur.clone()
+        };
+        if next.contains('&') {
+            next = decode_numeric_entities(&next);
+        }
+        if next == cur {
+            break;
+        }
+        cur = next;
+    }
+    cur
 }
 
 fn assert_strict_text(raw: &str) -> ApiResult<()> {
@@ -346,8 +511,8 @@ fn assert_strict_text(raw: &str) -> ApiResult<()> {
     if has_twelve_digit_pattern(&norm) || patterns().keyword.is_match(&norm) {
         return Err(ApiError::my_number_prohibited());
     }
-    if raw.contains('%') {
-        let decoded = percent_decode_lossy(raw);
+    if raw.contains('%') || raw.contains('&') {
+        let decoded = decode_obfuscated_layers(raw);
         if decoded != raw {
             let decoded_norm = normalize_text(&decoded);
             if has_twelve_digit_pattern(&decoded_norm) || patterns().keyword.is_match(&decoded_norm) {
@@ -358,7 +523,7 @@ fn assert_strict_text(raw: &str) -> ApiResult<()> {
     Ok(())
 }
 
-fn percent_decode_lossy(raw: &str) -> String {
+fn percent_decode_impl(raw: &str, plus_as_space: bool) -> String {
     let bytes = raw.as_bytes();
     let mut out = Vec::with_capacity(bytes.len());
     let mut i = 0usize;
@@ -370,7 +535,7 @@ fn percent_decode_lossy(raw: &str) -> String {
                 continue;
             }
         }
-        if bytes[i] == b'+' {
+        if plus_as_space && bytes[i] == b'+' {
             out.push(b' ');
         } else {
             out.push(bytes[i]);
@@ -378,6 +543,14 @@ fn percent_decode_lossy(raw: &str) -> String {
         i += 1;
     }
     String::from_utf8_lossy(&out).into_owned()
+}
+
+fn percent_decode_lossy(raw: &str) -> String {
+    percent_decode_impl(raw, true)
+}
+
+fn percent_decode_only(raw: &str) -> String {
+    percent_decode_impl(raw, false)
 }
 
 fn hex_nibble(b: u8) -> Option<u8> {
@@ -396,7 +569,7 @@ fn inspect_url_query_and_hash(candidate: &str) -> ApiResult<()> {
             Some(h_idx) => (&after_q[..h_idx], Some(&after_q[h_idx + 1..])),
             None => (after_q, None),
         };
-        assert_strict_text(&percent_decode_lossy(query_part))?;
+        assert_strict_text(&decode_obfuscated_layers(&percent_decode_lossy(query_part)))?;
         for pair in query_part.split('&') {
             if pair.is_empty() {
                 continue;
@@ -405,8 +578,8 @@ fn inspect_url_query_and_hash(candidate: &str) -> ApiResult<()> {
                 Some((k, v)) => (k, v),
                 None => (pair, ""),
             };
-            let k_dec = percent_decode_lossy(k);
-            let v_dec = percent_decode_lossy(v);
+            let k_dec = decode_obfuscated_layers(&percent_decode_lossy(k));
+            let v_dec = decode_obfuscated_layers(&percent_decode_lossy(v));
             if is_forbidden_key(&k_dec) {
                 return Err(ApiError::my_number_prohibited());
             }
@@ -414,15 +587,27 @@ fn inspect_url_query_and_hash(candidate: &str) -> ApiResult<()> {
             assert_strict_text(&v_dec)?;
         }
         if let Some(h) = hash_part {
-            assert_strict_text(&percent_decode_lossy(h))?;
+            assert_strict_text(&decode_obfuscated_layers(&percent_decode_lossy(h)))?;
         }
     } else if let Some(h_idx) = candidate.find('#') {
-        assert_strict_text(&percent_decode_lossy(&candidate[h_idx + 1..]))?;
+        assert_strict_text(&decode_obfuscated_layers(&percent_decode_lossy(
+            &candidate[h_idx + 1..],
+        )))?;
     }
     Ok(())
 }
 
-fn assert_proposal_prose(raw: &str) -> ApiResult<()> {
+fn url_path_only(origin_and_path: &str) -> &str {
+    if let Some(scheme_pos) = origin_and_path.find("://") {
+        let after_scheme = &origin_and_path[scheme_pos + 3..];
+        if let Some(slash_pos) = after_scheme.find('/') {
+            return &after_scheme[slash_pos..];
+        }
+    }
+    ""
+}
+
+fn assert_proposal_prose_single(raw: &str) -> ApiResult<()> {
     let p = patterns();
     let mut prose = raw.to_string();
 
@@ -436,9 +621,28 @@ fn assert_proposal_prose(raw: &str) -> ApiResult<()> {
             .next()
             .unwrap_or(candidate);
         if is_authoritative_url(origin_and_path) {
+            // S02: Inspect the URL path itself (raw and decoded) so digits in go.jp paths cannot bypass.
+            let url_path = url_path_only(origin_and_path);
+            let path_decoded = decode_obfuscated_layers(url_path);
+            for path_variant in [url_path, path_decoded.as_str()] {
+                let path_norm = normalize_text(path_variant);
+                if has_twelve_digit_pattern(&path_norm) {
+                    return Err(ApiError::my_number_prohibited());
+                }
+                for km in p.keyword.find_iter(&path_norm) {
+                    let start = floor_char_boundary(&path_norm, km.start().saturating_sub(32));
+                    let end = ceil_char_boundary(&path_norm, (km.end() + 32).min(path_norm.len()));
+                    let window = p.benign_year.replace_all(&path_norm[start..end], " ");
+                    if p.proximity_digit.is_match(&window) {
+                        return Err(ApiError::my_number_prohibited());
+                    }
+                }
+            }
+            // Strip only the validated allowlisted URL (safe after inspecting its path, query, and hash)
+            // so benign "/policies/mynumber" slugs do not trigger false positives near unrelated prose digits.
             prose = prose.replace(origin_and_path, " ");
         } else {
-            assert_strict_text(&percent_decode_lossy(candidate))?;
+            assert_strict_text(&decode_obfuscated_layers(candidate))?;
         }
     }
 
@@ -457,6 +661,21 @@ fn assert_proposal_prose(raw: &str) -> ApiResult<()> {
     }
 
     Ok(())
+}
+
+fn assert_proposal_prose(raw: &str) -> ApiResult<()> {
+    assert_proposal_prose_single(raw)?;
+    if raw.contains('%') || raw.contains('&') {
+        let decoded = decode_obfuscated_layers(raw);
+        if decoded != raw {
+            assert_proposal_prose_single(&decoded)?;
+        }
+    }
+    Ok(())
+}
+
+pub fn assert_prose_text_no_my_number(raw: &str) -> ApiResult<()> {
+    assert_proposal_prose(raw)
 }
 
 fn floor_char_boundary(s: &str, mut idx: usize) -> usize {
@@ -485,6 +704,169 @@ fn is_valid_csrf_digest(key: &str, val: &str) -> bool {
         && val.bytes().all(|b| b.is_ascii_hexdigit())
 }
 
+fn is_benign_numeric_field_key(key: &str) -> bool {
+    let lower = key.trim().to_ascii_lowercase();
+    if lower.is_empty() {
+        return false;
+    }
+    lower.ends_with("_yen")
+        || lower.ends_with("_jpy")
+        || lower.ends_with("_man")
+        || lower.ends_with("_percent")
+        || lower.ends_with("_pct")
+        || lower.ends_with("_rate")
+        || lower.ends_with("_sqm")
+        || lower.ends_with("_months")
+        || lower.ends_with("_years")
+        || lower.ends_with("_age")
+        || matches!(
+            lower.as_str(),
+            "age"
+                | "dependents"
+                | "rent"
+                | "deposit"
+                | "key_money"
+                | "income"
+                | "salary"
+                | "bonus"
+                | "loan"
+                | "years"
+                | "months"
+                | "year"
+                | "month"
+                | "day"
+                | "zip"
+                | "postal_code"
+                | "municipality_code"
+        )
+}
+
+#[derive(Default)]
+struct SplitFragmentTracker {
+    digit_fragments: Vec<(String, Vec<usize>)>,
+    keyword_fragments: Vec<String>,
+}
+
+impl SplitFragmentTracker {
+    fn feed(&mut self, key: &str, val: &str, check_split_keywords: bool) -> ApiResult<()> {
+        if val.is_empty() || val.len() > 64 {
+            return Ok(());
+        }
+        if is_valid_csrf_digest(key, val) {
+            return Ok(());
+        }
+        if !key.is_empty() && is_benign_numeric_field_key(key) {
+            return Ok(());
+        }
+
+        let decoded = decode_obfuscated_layers(val);
+        let norm = normalize_text(&decoded);
+        let trimmed = norm.trim();
+        if trimmed.is_empty() {
+            return Ok(());
+        }
+        let p = patterns();
+        if p.uuid_re.is_match(trimmed) || p.iso_date_re.is_match(trimmed) {
+            return Ok(());
+        }
+
+        if check_split_keywords {
+            let clean_kw: String = trimmed
+                .chars()
+                .filter(|c| !matches!(c, ' ' | '\t' | '\n' | '\r' | '-' | '_'))
+                .collect();
+            if !clean_kw.is_empty() && clean_kw.len() <= 24 {
+                self.keyword_fragments.push(clean_kw);
+                if self.keyword_fragments.len() > 6 {
+                    self.keyword_fragments.remove(0);
+                }
+                let n = self.keyword_fragments.len();
+                for start in 0..n.saturating_sub(1) {
+                    let joined: String = self.keyword_fragments[start..].concat();
+                    let lower = joined.to_lowercase();
+                    if FORBIDDEN_KEY_SUBSTRINGS
+                        .iter()
+                        .any(|kw| lower.contains(kw))
+                    {
+                        return Err(ApiError::my_number_prohibited());
+                    }
+                }
+            }
+        }
+
+        let mut digit_str = String::new();
+        let mut groups: Vec<usize> = Vec::new();
+        let mut cur_group = 0usize;
+        for ch in trimmed.chars() {
+            if ch.is_ascii_digit() {
+                digit_str.push(ch);
+                cur_group += 1;
+            } else if is_digit_separator(ch) {
+                if cur_group > 0 {
+                    groups.push(cur_group);
+                    cur_group = 0;
+                }
+            } else {
+                return Ok(());
+            }
+        }
+        if cur_group > 0 {
+            groups.push(cur_group);
+        }
+
+        if (1..12).contains(&digit_str.len()) {
+            self.digit_fragments.push((digit_str, groups));
+            if self.digit_fragments.len() > 12 {
+                self.digit_fragments.remove(0);
+            }
+            let n = self.digit_fragments.len();
+            // Check sliding windows ending at the newly pushed fragment, as well as two-piece pairs
+            // across non-adjacent keys inside the same object/array.
+            for start in 0..n.saturating_sub(1) {
+                let mut total_len = 0usize;
+                let mut combined_digits = String::new();
+                let mut combined_groups = Vec::new();
+                for (ds, gs) in &self.digit_fragments[start..] {
+                    total_len += ds.len();
+                    combined_digits.push_str(ds);
+                    combined_groups.extend_from_slice(gs);
+                }
+                if total_len == 12
+                    && !is_international_jp_mobile_digits(&combined_digits, &combined_groups)
+                {
+                    return Err(ApiError::my_number_prohibited());
+                }
+            }
+            if n >= 2 {
+                let (last_ds, last_gs) = &self.digit_fragments[n - 1];
+                for (prev_ds, prev_gs) in &self.digit_fragments[..n - 1] {
+                    if prev_ds.len() + last_ds.len() == 12 {
+                        let mut combined_digits = String::with_capacity(12);
+                        combined_digits.push_str(prev_ds);
+                        combined_digits.push_str(last_ds);
+                        let mut combined_groups =
+                            Vec::with_capacity(prev_gs.len() + last_gs.len());
+                        combined_groups.extend_from_slice(prev_gs);
+                        combined_groups.extend_from_slice(last_gs);
+                        if !is_international_jp_mobile_digits(&combined_digits, &combined_groups) {
+                            return Err(ApiError::my_number_prohibited());
+                        }
+                    }
+                }
+            }
+        }
+        Ok(())
+    }
+}
+
+fn is_vault_base64_path(path_parts: &[String], is_vault_route: bool) -> bool {
+    if !is_vault_route {
+        return false;
+    }
+    let joined = path_parts.join(".");
+    patterns().vault_base64_paths.contains(joined.as_str())
+}
+
 fn inspect_string_at_path(
     s: &str,
     path_parts: &[String],
@@ -494,14 +876,20 @@ fn inspect_string_at_path(
     if path_parts.len() == 1 && is_valid_csrf_digest(&path_parts[0], s) {
         return Ok(());
     }
-    let joined = path_parts.join(".");
-    if is_vault_route && patterns().vault_base64_paths.contains(joined.as_str()) {
+    if is_vault_base64_path(path_parts, is_vault_route) {
         if !s.is_empty() && is_strict_base64(s) {
             if patterns().vault_keyword.is_match(s) {
                 return Err(ApiError::my_number_prohibited());
             }
             if s.len() <= 256 || s.bytes().all(|b| b.is_ascii_digit() || b == b'=') {
-                return assert_strict_text(s);
+                // S03: Do not treat Base64 '/' characters as digit separators.
+                let norm = normalize_text(s);
+                if has_twelve_digit_pattern_opts(&norm, false)
+                    || patterns().vault_keyword.is_match(&norm)
+                {
+                    return Err(ApiError::my_number_prohibited());
+                }
+                return Ok(());
             }
             return Ok(());
         }
@@ -529,12 +917,19 @@ fn inspect_body_value(
         }
         Value::String(s) => inspect_string_at_path(s, path_parts, is_prose_route, is_vault_route),
         Value::Array(arr) => {
+            let mut tracker = SplitFragmentTracker::default();
             for item in arr {
                 inspect_body_value(item, path_parts, is_prose_route, is_vault_route)?;
+                if let Value::String(s) = item {
+                    if !is_vault_base64_path(path_parts, is_vault_route) {
+                        tracker.feed("", s, !is_prose_route)?;
+                    }
+                }
             }
             Ok(())
         }
         Value::Object(map) => {
+            let mut tracker = SplitFragmentTracker::default();
             for (k, v) in map {
                 if is_forbidden_key(k) {
                     return Err(ApiError::my_number_prohibited());
@@ -542,6 +937,11 @@ fn inspect_body_value(
                 assert_strict_text(k)?;
                 path_parts.push(k.clone());
                 inspect_body_value(v, path_parts, is_prose_route, is_vault_route)?;
+                if let Value::String(s) = v {
+                    if !is_vault_base64_path(path_parts, is_vault_route) {
+                        tracker.feed(k, s, !is_prose_route)?;
+                    }
+                }
                 path_parts.pop();
             }
             Ok(())
@@ -549,15 +949,18 @@ fn inspect_body_value(
     }
 }
 
+pub const MAX_RAW_JSON_ELEMENTS: usize = 65_536;
+
 struct RawGuardSeed<'a> {
     path_parts: &'a mut Vec<String>,
+    elements_remaining: &'a mut usize,
     is_prose_route: bool,
     is_vault_route: bool,
     depth: usize,
 }
 
 impl<'de, 'a> DeserializeSeed<'de> for RawGuardSeed<'a> {
-    type Value = ();
+    type Value = Option<String>;
 
     fn deserialize<D>(self, deserializer: D) -> Result<Self::Value, D::Error>
     where
@@ -566,90 +969,110 @@ impl<'de, 'a> DeserializeSeed<'de> for RawGuardSeed<'a> {
         if self.depth > 64 {
             return Err(de::Error::custom("JSON_DEPTH_EXCEEDED"));
         }
+        if *self.elements_remaining == 0 {
+            return Err(de::Error::custom("JSON_ELEMENTS_EXCEEDED"));
+        }
+        *self.elements_remaining -= 1;
         deserializer.deserialize_any(self)
     }
 }
 
 impl<'de, 'a> Visitor<'de> for RawGuardSeed<'a> {
-    type Value = ();
+    type Value = Option<String>;
 
     fn expecting(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
         formatter.write_str("any JSON value")
     }
 
-    fn visit_bool<E>(self, _v: bool) -> Result<(), E> {
-        Ok(())
+    fn visit_bool<E>(self, _v: bool) -> Result<Self::Value, E> {
+        Ok(None)
     }
 
-    fn visit_unit<E>(self) -> Result<(), E> {
-        Ok(())
+    fn visit_unit<E>(self) -> Result<Self::Value, E> {
+        Ok(None)
     }
 
-    fn visit_none<E>(self) -> Result<(), E> {
-        Ok(())
+    fn visit_none<E>(self) -> Result<Self::Value, E> {
+        Ok(None)
     }
 
-    fn visit_i64<E: de::Error>(self, v: i64) -> Result<(), E> {
+    fn visit_i64<E: de::Error>(self, v: i64) -> Result<Self::Value, E> {
         if has_twelve_digit_pattern(&v.to_string()) {
             return Err(de::Error::custom("MY_NUMBER_PROHIBITED"));
         }
-        Ok(())
+        Ok(None)
     }
 
-    fn visit_u64<E: de::Error>(self, v: u64) -> Result<(), E> {
+    fn visit_u64<E: de::Error>(self, v: u64) -> Result<Self::Value, E> {
         if has_twelve_digit_pattern(&v.to_string()) {
             return Err(de::Error::custom("MY_NUMBER_PROHIBITED"));
         }
-        Ok(())
+        Ok(None)
     }
 
-    fn visit_f64<E: de::Error>(self, v: f64) -> Result<(), E> {
+    fn visit_f64<E: de::Error>(self, v: f64) -> Result<Self::Value, E> {
         if has_twelve_digit_pattern(&v.to_string()) {
             return Err(de::Error::custom("MY_NUMBER_PROHIBITED"));
         }
-        Ok(())
+        Ok(None)
     }
 
-    fn visit_str<E: de::Error>(self, v: &str) -> Result<(), E> {
+    fn visit_str<E: de::Error>(self, v: &str) -> Result<Self::Value, E> {
         inspect_string_at_path(v, self.path_parts, self.is_prose_route, self.is_vault_route)
-            .map_err(|_| de::Error::custom("MY_NUMBER_PROHIBITED"))
+            .map_err(|_| de::Error::custom("MY_NUMBER_PROHIBITED"))?;
+        if v.len() <= 64 && !is_vault_base64_path(self.path_parts, self.is_vault_route) {
+            Ok(Some(v.to_string()))
+        } else {
+            Ok(None)
+        }
     }
 
-    fn visit_seq<A>(self, mut seq: A) -> Result<(), A::Error>
+    fn visit_seq<A>(self, mut seq: A) -> Result<Self::Value, A::Error>
     where
         A: SeqAccess<'de>,
     {
-        while seq
-            .next_element_seed(RawGuardSeed {
-                path_parts: self.path_parts,
-                is_prose_route: self.is_prose_route,
-                is_vault_route: self.is_vault_route,
-                depth: self.depth + 1,
-            })?
-            .is_some()
-        {}
-        Ok(())
+        let mut tracker = SplitFragmentTracker::default();
+        while let Some(elem) = seq.next_element_seed(RawGuardSeed {
+            path_parts: self.path_parts,
+            elements_remaining: self.elements_remaining,
+            is_prose_route: self.is_prose_route,
+            is_vault_route: self.is_vault_route,
+            depth: self.depth + 1,
+        })? {
+            if let Some(s) = elem {
+                tracker
+                    .feed("", &s, !self.is_prose_route)
+                    .map_err(|_| de::Error::custom("MY_NUMBER_PROHIBITED"))?;
+            }
+        }
+        Ok(None)
     }
 
-    fn visit_map<A>(self, mut map: A) -> Result<(), A::Error>
+    fn visit_map<A>(self, mut map: A) -> Result<Self::Value, A::Error>
     where
         A: MapAccess<'de>,
     {
+        let mut tracker = SplitFragmentTracker::default();
         while let Some(key) = map.next_key::<String>()? {
             if is_forbidden_key(&key) || assert_strict_text(&key).is_err() {
                 return Err(de::Error::custom("MY_NUMBER_PROHIBITED"));
             }
-            self.path_parts.push(key);
+            self.path_parts.push(key.clone());
             let res = map.next_value_seed(RawGuardSeed {
                 path_parts: self.path_parts,
+                elements_remaining: self.elements_remaining,
                 is_prose_route: self.is_prose_route,
                 is_vault_route: self.is_vault_route,
                 depth: self.depth + 1,
             });
             self.path_parts.pop();
-            res?;
+            if let Some(s) = res? {
+                tracker
+                    .feed(&key, &s, !self.is_prose_route)
+                    .map_err(|_| de::Error::custom("MY_NUMBER_PROHIBITED"))?;
+            }
         }
-        Ok(())
+        Ok(None)
     }
 }
 
@@ -660,15 +1083,17 @@ pub fn assert_raw_json_no_my_number(pathname: &str, raw_json: &[u8]) -> ApiResul
         || pathname.starts_with("/api/v1/requests/");
     let is_vault_route = pathname == "/api/v1/vault" || pathname.starts_with("/api/v1/vault/");
     let mut path_parts = Vec::new();
+    let mut elements_remaining = MAX_RAW_JSON_ELEMENTS;
     let mut de = serde_json::Deserializer::from_slice(raw_json);
     let seed = RawGuardSeed {
         path_parts: &mut path_parts,
+        elements_remaining: &mut elements_remaining,
         is_prose_route,
         is_vault_route,
         depth: 0,
     };
     match seed.deserialize(&mut de) {
-        Ok(()) => Ok(()),
+        Ok(_) => Ok(()),
         Err(e) => {
             if e.to_string().contains("MY_NUMBER_PROHIBITED") {
                 Err(ApiError::my_number_prohibited())
@@ -680,6 +1105,14 @@ pub fn assert_raw_json_no_my_number(pathname: &str, raw_json: &[u8]) -> ApiResul
 }
 
 pub fn assert_form_pairs_no_my_number(pairs: &[(String, String)]) -> ApiResult<()> {
+    assert_form_pairs_with_prose_fields(pairs, &[])
+}
+
+pub fn assert_form_pairs_with_prose_fields(
+    pairs: &[(String, String)],
+    prose_fields: &[&str],
+) -> ApiResult<()> {
+    let mut tracker = SplitFragmentTracker::default();
     for (k, v) in pairs {
         if is_forbidden_key(k) {
             return Err(ApiError::my_number_prohibited());
@@ -687,7 +1120,12 @@ pub fn assert_form_pairs_no_my_number(pairs: &[(String, String)]) -> ApiResult<(
         assert_strict_text(k)?;
         // Server-issued 32-hex-char SHA-256 CSRF digests can randomly contain 12 consecutive digits.
         if !is_valid_csrf_digest(k, v) {
-            assert_strict_text(v)?;
+            if prose_fields.iter().any(|field| k == field) {
+                assert_proposal_prose(v)?;
+            } else {
+                assert_strict_text(v)?;
+            }
+            tracker.feed(k, v, prose_fields.is_empty())?;
         }
     }
     Ok(())
@@ -695,11 +1133,12 @@ pub fn assert_form_pairs_no_my_number(pairs: &[(String, String)]) -> ApiResult<(
 
 pub fn assert_request_headers_no_my_number(headers: &HashMap<String, String>) -> ApiResult<()> {
     if let Some(filename) = headers.get("x-filename") {
-        assert_strict_text(&percent_decode_lossy(filename))?;
+        assert_strict_text(&decode_obfuscated_layers(&percent_decode_lossy(filename)))?;
     }
     if let Some(referer) = headers.get("referer") {
         inspect_url_query_and_hash(referer)?;
-        if has_twelve_digit_pattern(&normalize_text(&percent_decode_lossy(referer))) {
+        let decoded_ref = decode_obfuscated_layers(&percent_decode_lossy(referer));
+        if has_twelve_digit_pattern(&normalize_text(&decoded_ref)) {
             return Err(ApiError::my_number_prohibited());
         }
     }
@@ -722,7 +1161,7 @@ pub fn assert_request_headers_no_my_number(headers: &HashMap<String, String>) ->
             }
             assert_strict_text(k_t)?;
             if k_t != "jp_session" && k_t != "__Host-jp_session" {
-                assert_strict_text(&percent_decode_lossy(v))?;
+                assert_strict_text(&decode_obfuscated_layers(&percent_decode_lossy(v)))?;
             }
         }
     }
@@ -879,5 +1318,134 @@ mod tests {
             assert_eq!(j_err.status, 422);
             assert_eq!(j_err.code, "MY_NUMBER_PROHIBITED");
         }
+    }
+
+    #[test]
+    fn closes_s02_bypass_vectors_while_preserving_benign_citations_and_ipv4() {
+        // S02.1: go.jp URL path digits must fail 422, while /policies/mynumber remains allowed
+        let gojp_path = json!({
+            "title": "Official lookup",
+            "rationale": "See https://www.digital.go.jp/123456789012 for example"
+        });
+        assert_eq!(
+            assert_no_my_number("/api/v1/proposals", &[], None, Some(&gojp_path))
+                .unwrap_err()
+                .status,
+            422
+        );
+        let benign_gojp = json!({
+            "title": "My Number policy summary",
+            "rationale": "Official guide at https://www.digital.go.jp/policies/mynumber updated in 2026"
+        });
+        assert!(assert_no_my_number("/api/v1/proposals", &[], None, Some(&benign_gojp)).is_ok());
+
+        // S02.2..5: newline-separated, dotted non-IPv4, double-percent, numeric HTML entities
+        for bypass in [
+            "1234\n5678\n9012",
+            "1234\r\n5678\r\n9012",
+            "123.456.789.012",
+            "%2531%2532%2533%2534%2535%2536%2537%2538%2539%2530%2531%2532",
+            "&#49;&#50;&#51;&#52;&#53;&#54;&#55;&#56;&#57;&#48;&#49;&#50;",
+            "&#000000000049;&#000000000050;&#51;&#52;56789012",
+            "&#x31;&#x32;&#x33;&#x34;-&#x35;&#x36;&#x37;&#x38;-&#x39;&#x30;&#x31;&#x32;",
+        ] {
+            let body = json!({ "note": bypass });
+            let err = assert_no_my_number("/api/v1/vault/items", &[], None, Some(&body))
+                .expect_err(&format!("Expected S02 block for: {bypass}"));
+            assert_eq!(err.status, 422);
+            assert_eq!(err.code, "MY_NUMBER_PROHIBITED");
+
+            let raw_json = serde_json::to_vec(&body).unwrap();
+            let raw_err = assert_raw_json_no_my_number("/api/v1/vault/items", &raw_json)
+                .expect_err(&format!("Expected raw JSON S02 block for: {bypass}"));
+            assert_eq!(raw_err.status, 422);
+        }
+
+        // Valid 12-digit dotted IPv4 continues to pass
+        let valid_ip = json!({ "note": "Gateway 192.168.100.100 reachable" });
+        assert!(assert_no_my_number("/api/v1/vault/items", &[], None, Some(&valid_ip)).is_ok());
+
+        // S02.6: split array & object fields
+        for split_payload in [
+            json!({ "parts": ["1234", "5678", "9012"] }),
+            json!({ "p1": "123456", "p2": "789012" }),
+            json!({ "a": "1234", "b": "unrelated", "c": "5678", "d": "9012" }),
+        ] {
+            let raw_json = serde_json::to_vec(&split_payload).unwrap();
+            assert_eq!(
+                assert_raw_json_no_my_number("/api/v1/vault/items", &raw_json)
+                    .unwrap_err()
+                    .status,
+                422
+            );
+            assert_eq!(
+                assert_no_my_number("/api/v1/vault/items", &[], None, Some(&split_payload))
+                    .unwrap_err()
+                    .status,
+                422
+            );
+        }
+        let split_form = vec![
+            ("p1".to_string(), "1234".to_string()),
+            ("p2".to_string(), "5678".to_string()),
+            ("p3".to_string(), "9012".to_string()),
+        ];
+        assert_eq!(assert_form_pairs_no_my_number(&split_form).unwrap_err().status, 422);
+    }
+
+    #[test]
+    fn reduces_s03_false_positives_for_corporate_id_jp_mobile_base64_and_ssr_prose() {
+        // 13-digit Corporate Number [1, 4, 4, 4] and international JP phone pass without keyword
+        for benign in ["1-2345-6789-0123", "81-90-1234-5678"] {
+            let body = json!({ "note": benign });
+            assert!(
+                assert_no_my_number("/api/v1/vault/items", &[], None, Some(&body)).is_ok(),
+                "Expected benign 13-digit corporate/mobile string to pass: {benign}"
+            );
+        }
+
+        // Calculator budget fields must not false-positive when adjacent values sum to 12 digits
+        let calc_form = vec![
+            ("monthly_rent_jpy".to_string(), "100000".to_string()),
+            ("security_deposit_jpy".to_string(), "100000".to_string()),
+        ];
+        assert!(assert_form_pairs_no_my_number(&calc_form).is_ok());
+
+        // Short vault base64 ciphertext with `/` separating digit substrings passes cleanly
+        let vault_payload = json!({
+            "crypto_envelope": {
+                "alg": "AES-256-GCM",
+                "kdf": "PBKDF2-SHA256",
+                "kdf_salt": "AAECAwQFBgcICQoLDA0ODw==",
+                "kdf_params": { "iterations": 210000 },
+                "iv": "AAECAwQFBgcICQoL",
+                "auth_tag": "AAECAwQFBgcICQoLDA0ODw==",
+                "ciphertext": "1234/5678/9012ab"
+            }
+        });
+        assert!(
+            assert_no_my_number("/api/v1/vault/items", &[], None, Some(&vault_payload)).is_ok()
+        );
+
+        // SSR prose form pairs allow "My Number card" without digits, while still blocking 12 digits
+        let ssr_ok = vec![
+            ("title".to_string(), "How to renew my My Number card?".to_string()),
+            (
+                "question".to_string(),
+                "Where do I apply at Shinjuku ward office?".to_string(),
+            ),
+        ];
+        assert!(assert_form_pairs_with_prose_fields(&ssr_ok, &["title", "question"]).is_ok());
+
+        let ssr_bad = vec![
+            ("title".to_string(), "Question about My Number card".to_string()),
+            ("question".to_string(), "Here it is: 1234-5678-9012".to_string()),
+        ];
+        assert_eq!(
+            assert_form_pairs_with_prose_fields(&ssr_bad, &["title", "question"])
+                .unwrap_err()
+                .status,
+            422
+        );
     }
 }

@@ -44,6 +44,7 @@ pub struct Config {
     pub not_found_rate_limit_max: u32,
     pub trust_proxy: bool,
     pub trust_cf_connecting_ip: bool,
+    pub trusted_proxy_cidrs: Vec<String>,
     pub secure_cookies: bool,
     pub session_ttl_hours: u64,
     pub log_level: String,
@@ -69,6 +70,17 @@ pub struct Config {
     pub alert_cooldown_secs: u64,
 }
 
+pub fn default_trusted_proxy_cidrs() -> Vec<String> {
+    vec![
+        "127.0.0.0/8".to_string(),
+        "::1/128".to_string(),
+        "10.0.0.0/8".to_string(),
+        "172.16.0.0/12".to_string(),
+        "192.168.0.0/16".to_string(),
+        "fc00::/7".to_string(),
+    ]
+}
+
 impl Default for Config {
     fn default() -> Self {
         Self {
@@ -83,6 +95,7 @@ impl Default for Config {
             not_found_rate_limit_max: 30,
             trust_proxy: false,
             trust_cf_connecting_ip: false,
+            trusted_proxy_cidrs: default_trusted_proxy_cidrs(),
             secure_cookies: false,
             session_ttl_hours: 168,
             log_level: "info".to_string(),
@@ -288,6 +301,16 @@ impl Config {
         if let Ok(v) = env::var("TRUST_CF_CONNECTING_IP") {
             cfg.trust_cf_connecting_ip =
                 matches!(v.trim().to_lowercase().as_str(), "true" | "1" | "yes");
+        }
+        if let Ok(v) = env::var("TRUSTED_PROXY_CIDRS") {
+            let parsed: Vec<String> = v
+                .split(',')
+                .map(|s| s.trim().to_string())
+                .filter(|s| !s.is_empty())
+                .collect();
+            if !parsed.is_empty() {
+                cfg.trusted_proxy_cidrs = parsed;
+            }
         }
         if let Ok(v) = env::var("SECURE_COOKIES") {
             cfg.secure_cookies = matches!(v.trim().to_lowercase().as_str(), "true" | "1" | "yes");

@@ -1303,3 +1303,68 @@ fn ja_and_zh_hans_localization_openapi_robots_and_safe_auth_next() {
     assert!(reset_zh.contains("更新密码"));
     assert!(reset_zh.contains(r#"action="/reset-password?lang=zh-Hans""#));
 }
+
+#[test]
+fn s01_password_reset_revokes_existing_api_keys() {
+    let mock = MockResendServer::start();
+    let srv = start_reset_server(&mock, "re_test_mock_key_s01_revokes");
+
+    let (_, session_tok) = srv.register_user("reset_apikey@example.jp", "Reset Key User");
+    let (_, pat) = srv.create_api_key(
+        &session_tok,
+        "reset-revoked-key",
+        Some(&["public:read", "vault:read"]),
+    );
+
+    assert_eq!(
+        srv.get_with_headers("/api/v1/auth/me", &[("X-API-Key", &pat)])
+            .status,
+        200
+    );
+    assert_eq!(
+        srv.get_with_headers("/api/v1/vault/items", &[("Authorization", &format!("Bearer {pat}"))])
+            .status,
+        200
+    );
+
+    let forgot = srv.json(
+        "POST",
+        "/api/v1/auth/forgot-password",
+        &[],
+        Some(&json!({ "email": "reset_apikey@example.jp" })),
+    );
+    assert_eq!(forgot.status, 202);
+    let sent = mock.wait_for_requests(1);
+    let reset_tok = extract_reset_token(&extract_reset_url_from_email(&sent[0]));
+
+    let reset = srv.json(
+        "POST",
+        "/api/v1/auth/reset-password",
+        &[],
+        Some(&json!({
+            "token": reset_tok,
+            "password": "BrandNewResetPassword!2026"
+        })),
+    );
+    assert_eq!(reset.status, 200, "{}", reset.text());
+
+    assert_eq!(
+        srv.get_with_headers("/api/v1/auth/me", &[("X-API-Key", &pat)])
+            .status,
+        401
+    );
+    assert_eq!(
+        srv.get_with_headers("/api/v1/vault/items", &[("Authorization", &format!("Bearer {pat}"))])
+            .status,
+        401
+    );
+    assert_eq!(
+        srv.get_with_headers(
+            "/api/v1/auth/me",
+            &[("Authorization", &format!("Bearer {session_tok}"))]
+        )
+        .status,
+        401
+    );
+}
+

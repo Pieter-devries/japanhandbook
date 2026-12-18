@@ -540,8 +540,26 @@ fn phase3_areas_packets_tools_scam_templates_cookie_auth_csrf_and_cli() {
     assert!(set_cookie.contains("jp_session="));
     assert!(set_cookie.contains("HttpOnly"));
     assert!(set_cookie.contains("SameSite=Lax"));
-    assert!(set_cookie.contains("Secure"));
+    assert!(!set_cookie.contains("Secure"));
     let cookie_hdr = extract_cookie_pair(set_cookie);
+
+    // When trust_proxy=true, forwarded HTTPS enforces __Host-jp_session + ; Secure
+    let trusted_srv = TestServer::start_with(|cfg| cfg.trust_proxy = true);
+    let trusted_reg = http_request(
+        &trusted_srv.base_url,
+        "POST",
+        "/register",
+        &[
+            ("Content-Type", "application/x-www-form-urlencoded"),
+            ("X-Forwarded-Proto", "https"),
+        ],
+        Some(b"email=ssr-trusted%40example.com&display_name=Trusted&password=StrongPassword123!"),
+    )
+    .unwrap();
+    assert_eq!(trusted_reg.status, 303);
+    let trusted_cookie = trusted_reg.header("set-cookie").unwrap();
+    assert!(trusted_cookie.contains("__Host-jp_session="));
+    assert!(trusted_cookie.contains("; Secure"));
 
     let acct = srv.get_with_headers("/account", &[("Cookie", &cookie_hdr)]);
     assert_eq!(acct.status, 200);

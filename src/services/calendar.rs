@@ -62,28 +62,34 @@ pub struct CalendarDataset {
     pub deadlines: Vec<CivicDeadline>,
 }
 
-pub fn calendar_dataset() -> &'static CalendarDataset {
-    static DATASET: OnceLock<CalendarDataset> = OnceLock::new();
-    DATASET.get_or_init(|| {
+pub fn try_calendar_dataset() -> ApiResult<&'static CalendarDataset> {
+    static DATASET: OnceLock<Result<CalendarDataset, String>> = OnceLock::new();
+    let res = DATASET.get_or_init(|| {
         let raw = crate::content::read_content_file("data_sources/civic_deadlines.json")
-            .unwrap_or_else(|e| panic!("Failed to load data_sources/civic_deadlines.json: {e}"));
+            .map_err(|e| format!("Failed to load data_sources/civic_deadlines.json: {e}"))?;
         let ds: CalendarDataset = serde_json::from_str(&raw)
-            .unwrap_or_else(|e| panic!("Invalid data_sources/civic_deadlines.json: {e}"));
+            .map_err(|e| format!("Invalid data_sources/civic_deadlines.json: {e}"))?;
         for d in &ds.deadlines {
-            validate_citations_slice(&d.citations).unwrap_or_else(|e| {
-                panic!("Invalid citations in civic_deadlines entry {}: {e}", d.id)
-            });
+            validate_citations_slice(&d.citations)
+                .map_err(|e| format!("Invalid citations in civic_deadlines entry {}: {e}", d.id))?;
         }
-        ds
-    })
+        Ok(ds)
+    });
+    res.as_ref().map_err(|e| ApiError::internal(e.clone()))
 }
 
 pub fn calendar_categories() -> &'static [CalendarCategoryMeta] {
-    &calendar_dataset().categories
+    match try_calendar_dataset() {
+        Ok(ds) => &ds.categories,
+        Err(_) => &[],
+    }
 }
 
 pub fn all_deadlines() -> &'static [CivicDeadline] {
-    &calendar_dataset().deadlines
+    match try_calendar_dataset() {
+        Ok(ds) => &ds.deadlines,
+        Err(_) => &[],
+    }
 }
 
 pub fn find_deadline(id: &str) -> Option<&'static CivicDeadline> {
@@ -103,6 +109,7 @@ pub fn default_calendar_year() -> i32 {
 }
 
 fn validate_category_filter(category: Option<&str>) -> ApiResult<Option<String>> {
+    let ds = try_calendar_dataset()?;
     let Some(raw) = category.map(str::trim).filter(|s| !s.is_empty()) else {
         return Ok(None);
     };
@@ -110,7 +117,7 @@ fn validate_category_filter(category: Option<&str>) -> ApiResult<Option<String>>
     if low == "all" {
         return Ok(None);
     }
-    if calendar_categories().iter().any(|c| c.id == low) {
+    if ds.categories.iter().any(|c| c.id == low) {
         return Ok(Some(low));
     }
     Err(ApiError::bad_request(
@@ -262,7 +269,7 @@ pub fn list_deadlines_json(
 ) -> ApiResult<Value> {
     let valid_cat = validate_category_filter(category)?;
     let valid_kind = validate_kind_filter(kind)?;
-    let ds = calendar_dataset();
+    let ds = try_calendar_dataset()?;
     let cat_q_filtered = filter_deadlines(valid_cat.as_deref(), None, q);
     let filtered = filter_deadlines(valid_cat.as_deref(), valid_kind.as_deref(), q);
 
@@ -672,7 +679,7 @@ mod tests {
 
     #[test]
     fn civic_deadlines_dataset_covers_annual_and_life_events_with_valid_citations() {
-        let ds = calendar_dataset();
+        let ds = try_calendar_dataset().unwrap();
         assert!(ds.deadlines.len() >= 24);
         assert_eq!(ds.categories.len(), 5);
 

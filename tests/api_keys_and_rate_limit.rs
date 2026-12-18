@@ -15,7 +15,27 @@ fn ac5_personal_api_keys_full_agent_coverage_scopes_and_revocation() {
     let (user, session_tok) = srv.register_user("agent-owner@example.jp", "Agent Owner");
     let session_hdr = format!("Bearer {session_tok}");
 
-    let (key_meta, secret_key) = srv.create_api_key(&session_tok, "my-personal-ai-agent", None);
+    let (default_key_meta, default_secret_key) =
+        srv.create_api_key(&session_tok, "default-scoped-agent", None);
+    let default_scopes = default_key_meta["scopes"].as_array().unwrap();
+    assert_eq!(
+        default_scopes
+            .iter()
+            .filter_map(|v| v.as_str())
+            .collect::<Vec<_>>(),
+        vec!["public:read", "proposals:write"]
+    );
+    let denied_vault = srv.get_with_headers(
+        "/api/v1/vault/items",
+        &[("Authorization", &format!("Bearer {default_secret_key}"))],
+    );
+    assert_eq!(denied_vault.status, 403);
+
+    let (key_meta, secret_key) = srv.create_api_key(
+        &session_tok,
+        "my-personal-ai-agent",
+        Some(&["public:read", "proposals:write", "vault:read", "vault:write"]),
+    );
     let key_id = key_meta["id"].as_str().unwrap().to_string();
     assert!(secret_key.starts_with("jh_pat_"));
     assert_eq!(key_meta["key_prefix"], &secret_key[..14]);
@@ -171,3 +191,76 @@ fn ac5_per_ip_rate_limiting_enforced_on_public_and_auth_buckets() {
     assert_eq!(blocked.status, 429);
     assert_eq!(blocked.json().unwrap()["error"]["code"], "RATE_LIMIT_EXCEEDED");
 }
+
+#[test]
+fn s11_per_account_login_throttling_across_rotating_ips() {
+    let srv = TestServer::start_with(|cfg| {
+        cfg.trust_proxy = true;
+        cfg.rate_limit_max = 100;
+        cfg.auth_rate_limit_max = 100;
+        cfg.rate_limit_window_ms = 60_000;
+    });
+    let _ = srv.register_user("lockout-target@example.jp", "Target User");
+
+    for i in 1..=5 {
+        let xff = format!("203.0.113.{i}");
+        let resp = srv.json(
+            "POST",
+            "/api/v1/auth/login",
+            &[("X-Forwarded-For", &xff)],
+            Some(&json!({
+                "email": "lockout-target@example.jp",
+                "password": "WrongPassword!2026"
+            })),
+        );
+        assert_eq!(resp.status, 401, "Expected 401 on failed login {i}");
+    }
+
+    let throttled = srv.json(
+        "POST",
+        "/api/v1/auth/login",
+        &[("X-Forwarded-For", "198.51.100.77")],
+        Some(&json!({
+            "email": "Lockout-Target@example.jp",
+            "password": "WrongPassword!2026"
+        })),
+    );
+    assert_eq!(throttled.status, 429);
+    assert_eq!(throttled.json().unwrap()["error"]["code"], "RATE_LIMIT_EXCEEDED");
+    let retry: u64 = throttled.header("retry-after").unwrap().parse().unwrap();
+    assert!(retry >= 1);
+
+    // Other accounts remain unaffected across IPs
+    let other = srv.json(
+        "POST",
+        "/api/v1/auth/login",
+        &[("X-Forwarded-For", "198.51.100.78")],
+        Some(&json!({
+            "email": "unrelated-account@example.jp",
+            "password": "WrongPassword!2026"
+        })),
+    );
+    assert_eq!(other.status, 401);
+
+    // SSR POST /login hitting AccountLoginLimiter returns 429 with exactly ONE X-RateLimit-Limit header
+    let body_form = "email=lockout-target%40example.jp&password=WrongPassword%212026";
+    let mut stream = std::net::TcpStream::connect(srv.server.addr).unwrap();
+    use std::io::{Read, Write};
+    let req = format!(
+        "POST /login HTTP/1.1\r\nHost: localhost\r\nX-Forwarded-For: 198.51.100.79\r\nContent-Type: application/x-www-form-urlencoded\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{}",
+        body_form.len(),
+        body_form
+    );
+    stream.write_all(req.as_bytes()).unwrap();
+    stream.flush().unwrap();
+    let mut raw_resp = String::new();
+    stream.read_to_string(&mut raw_resp).unwrap();
+    let head = raw_resp.split("\r\n\r\n").next().unwrap_or("");
+    assert!(head.starts_with("HTTP/1.1 429 "), "{head}");
+    let limit_hdr_count = head
+        .lines()
+        .filter(|l| l.to_ascii_lowercase().starts_with("x-ratelimit-limit:"))
+        .count();
+    assert_eq!(limit_hdr_count, 1, "expected 1 X-RateLimit-Limit header, got: {head}");
+}
+

@@ -2,7 +2,7 @@ use serde_json::{json, Value};
 use std::collections::HashMap;
 use std::io::{BufRead, BufReader, Read, Write};
 use std::net::{IpAddr, Ipv4Addr, Ipv6Addr, Shutdown, SocketAddr, TcpListener, TcpStream};
-use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 use std::sync::{mpsc, Arc, Condvar, Mutex};
 use std::thread;
 use std::time::{Duration, Instant, SystemTime};
@@ -15,8 +15,8 @@ use crate::error::{ApiError, ApiResult};
 use crate::logger::Logger;
 use crate::models::AuthContext;
 use crate::my_number_guard::{
-    assert_form_pairs_no_my_number, assert_no_my_number, assert_raw_json_no_my_number,
-    assert_request_headers_no_my_number,
+    assert_form_pairs_no_my_number, assert_form_pairs_with_prose_fields, assert_no_my_number,
+    assert_raw_json_no_my_number, assert_request_headers_no_my_number,
 };
 use crate::packets;
 use crate::rate_limit::RateLimiter;
@@ -42,11 +42,14 @@ const EMBED_OG_CARD_PNG: &[u8] = include_bytes!("../web/og-card.png");
 const MAX_HEADER_BYTES: usize = 32 * 1024;
 const MAX_LINE_BYTES: usize = 8 * 1024;
 const HEADER_DEADLINE: Duration = Duration::from_secs(5);
-const KEEP_ALIVE_IDLE_TIMEOUT: Duration = Duration::from_secs(5);
+const KEEP_ALIVE_IDLE_TIMEOUT: Duration = Duration::from_secs(2);
 const MAX_KEEP_ALIVE_REQUESTS: usize = 64;
 const BODY_DEADLINE: Duration = Duration::from_secs(15);
 const LARGE_BODY_DEADLINE: Duration = Duration::from_secs(30);
 const MAX_JSON_DEPTH: usize = 64;
+const MAX_JSON_ELEMENTS: usize = 65_536;
+const LARGE_UPLOAD_THRESHOLD: usize = 262_144;
+const MAX_CONCURRENT_LARGE_UPLOADS: usize = 2;
 const FORBIDDEN_JSON_KEYS: &[&str] = &["__proto__", "constructor", "prototype"];
 
 struct CachedCss {
@@ -71,6 +74,9 @@ pub struct AppState {
     pub public_limiter: RateLimiter,
     pub auth_limiter: RateLimiter,
     pub not_found_limiter: RateLimiter,
+    pub account_login_limiter: auth::AccountLoginLimiter,
+    pub active_workers: AtomicUsize,
+    large_upload_inflight: AtomicUsize,
     pub telemetry: Arc<TelemetryCollector>,
     css_cache: Mutex<HashMap<String, CachedCss>>,
     llms_cache: Mutex<Option<CachedLlmsTxt>>,
@@ -85,19 +91,22 @@ impl AppState {
             config.rate_limit_max,
             config.trust_proxy,
         )
-        .with_trust_cf_connecting_ip(config.trust_cf_connecting_ip);
+        .with_trust_cf_connecting_ip(config.trust_cf_connecting_ip)
+        .with_trusted_proxy_cidrs(&config.trusted_proxy_cidrs);
         let auth_limiter = RateLimiter::new(
             config.rate_limit_window_ms,
             config.auth_rate_limit_max,
             config.trust_proxy,
         )
-        .with_trust_cf_connecting_ip(config.trust_cf_connecting_ip);
+        .with_trust_cf_connecting_ip(config.trust_cf_connecting_ip)
+        .with_trusted_proxy_cidrs(&config.trusted_proxy_cidrs);
         let not_found_limiter = RateLimiter::new(
             config.rate_limit_window_ms,
             config.not_found_rate_limit_max,
             config.trust_proxy,
         )
-        .with_trust_cf_connecting_ip(config.trust_cf_connecting_ip);
+        .with_trust_cf_connecting_ip(config.trust_cf_connecting_ip)
+        .with_trusted_proxy_cidrs(&config.trusted_proxy_cidrs);
         Self {
             config,
             db,
@@ -105,6 +114,9 @@ impl AppState {
             public_limiter,
             auth_limiter,
             not_found_limiter,
+            account_login_limiter: auth::AccountLoginLimiter::new(),
+            active_workers: AtomicUsize::new(0),
+            large_upload_inflight: AtomicUsize::new(0),
             telemetry: Arc::new(TelemetryCollector::new()),
             css_cache: Mutex::new(HashMap::new()),
             llms_cache: Mutex::new(None),
@@ -138,6 +150,12 @@ pub struct RunningServer {
 }
 
 impl RunningServer {
+    pub fn is_accept_finished(&self) -> bool {
+        self.accept_handle
+            .as_ref()
+            .is_some_and(thread::JoinHandle::is_finished)
+    }
+
     pub fn shutdown(&mut self) {
         if self.shutdown_flag.swap(true, Ordering::SeqCst) {
             return;
@@ -259,7 +277,15 @@ pub fn start_server(state: Arc<AppState>) -> Result<RunningServer, String> {
                 guard.recv()
             };
             match msg {
-                Ok(Some(stream)) => handle_connection(stream, &state_clone),
+                Ok(Some(stream)) => {
+                    if std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+                        handle_connection(stream, &state_clone);
+                    }))
+                    .is_err()
+                    {
+                        state_clone.logger.log_worker_panic("http_worker");
+                    }
+                }
                 Ok(None) | Err(_) => break,
             }
         });
@@ -276,12 +302,18 @@ pub fn start_server(state: Arc<AppState>) -> Result<RunningServer, String> {
             let Some(app_state) = email_state.upgrade() else {
                 break;
             };
-            auth::dispatch_password_reset_email(
-                &app_state.db,
-                &app_state.config,
-                &app_state.logger,
-                &job,
-            );
+            if std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+                auth::dispatch_password_reset_email(
+                    &app_state.db,
+                    &app_state.config,
+                    &app_state.logger,
+                    &job,
+                );
+            }))
+            .is_err()
+            {
+                app_state.logger.log_worker_panic("email_worker");
+            }
         }
     });
 
@@ -332,7 +364,15 @@ pub fn start_server(state: Arc<AppState>) -> Result<RunningServer, String> {
                         guard.recv()
                     };
                     match msg {
-                        Ok(Some(stream)) => handle_ops_connection(stream, &state_clone),
+                        Ok(Some(stream)) => {
+                            if std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+                                handle_ops_connection(stream, &state_clone);
+                            }))
+                            .is_err()
+                            {
+                                state_clone.logger.log_worker_panic("ops_worker");
+                            }
+                        }
                         Ok(None) | Err(_) => break,
                     }
                 }));
@@ -381,7 +421,13 @@ pub fn start_server(state: Arc<AppState>) -> Result<RunningServer, String> {
                 if do_tunnel {
                     last_tunnel_scrape = Some(Instant::now());
                 }
-                evaluate_origin_alerts(&alert_state, do_tunnel);
+                if std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+                    evaluate_origin_alerts(&alert_state, do_tunnel);
+                }))
+                .is_err()
+                {
+                    alert_state.logger.log_worker_panic("alert_monitor");
+                }
                 if alert_shutdown.load(Ordering::SeqCst) {
                     break;
                 }
@@ -1053,6 +1099,17 @@ impl HttpResponse {
 
     fn with_public_etag(self, if_none_match: Option<&str>) -> Self {
         self.with_public_etag_cc(if_none_match, "public, max-age=60")
+    }
+
+    fn set_cache_control(&mut self, cache_control: &str) {
+        for (k, v) in &mut self.headers {
+            if k.eq_ignore_ascii_case("cache-control") {
+                *v = cache_control.to_string();
+                return;
+            }
+        }
+        self.headers
+            .push(("Cache-Control".to_string(), cache_control.to_string()));
     }
 }
 
@@ -2585,29 +2642,190 @@ fn parse_target(target: &str) -> ApiResult<(String, Vec<(String, String)>)> {
     Ok((decoded_path, query_pairs))
 }
 
-fn assert_safe_json(val: &Value, depth: usize) -> ApiResult<()> {
-    if depth > MAX_JSON_DEPTH {
-        return Err(ApiError::bad_request(
-            "JSON payload exceeds maximum nesting depth",
-        ));
+struct BoundedJsonSeed<'a> {
+    depth: usize,
+    remaining: &'a mut usize,
+}
+
+impl<'de, 'a> serde::de::DeserializeSeed<'de> for BoundedJsonSeed<'a> {
+    type Value = Value;
+
+    fn deserialize<D>(self, deserializer: D) -> Result<Self::Value, D::Error>
+    where
+        D: serde::Deserializer<'de>,
+    {
+        if self.depth > MAX_JSON_DEPTH {
+            return Err(serde::de::Error::custom("JSON_DEPTH_EXCEEDED"));
+        }
+        if *self.remaining == 0 {
+            return Err(serde::de::Error::custom("JSON_ELEMENT_LIMIT"));
+        }
+        *self.remaining -= 1;
+        deserializer.deserialize_any(self)
     }
-    match val {
-        Value::Array(arr) => {
-            for item in arr {
-                assert_safe_json(item, depth + 1)?;
+}
+
+impl<'de, 'a> serde::de::Visitor<'de> for BoundedJsonSeed<'a> {
+    type Value = Value;
+
+    fn expecting(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        formatter.write_str("any JSON value")
+    }
+
+    fn visit_bool<E>(self, v: bool) -> Result<Self::Value, E> {
+        Ok(Value::Bool(v))
+    }
+
+    fn visit_unit<E>(self) -> Result<Self::Value, E> {
+        Ok(Value::Null)
+    }
+
+    fn visit_none<E>(self) -> Result<Self::Value, E> {
+        Ok(Value::Null)
+    }
+
+    fn visit_i64<E>(self, v: i64) -> Result<Self::Value, E> {
+        Ok(Value::Number(v.into()))
+    }
+
+    fn visit_u64<E>(self, v: u64) -> Result<Self::Value, E> {
+        Ok(Value::Number(v.into()))
+    }
+
+    fn visit_f64<E: serde::de::Error>(self, v: f64) -> Result<Self::Value, E> {
+        serde_json::Number::from_f64(v)
+            .map(Value::Number)
+            .ok_or_else(|| serde::de::Error::custom("Invalid non-finite number in JSON"))
+    }
+
+    fn visit_str<E>(self, v: &str) -> Result<Self::Value, E> {
+        Ok(Value::String(v.to_string()))
+    }
+
+    fn visit_string<E>(self, v: String) -> Result<Self::Value, E> {
+        Ok(Value::String(v))
+    }
+
+    fn visit_seq<A>(self, mut seq: A) -> Result<Self::Value, A::Error>
+    where
+        A: serde::de::SeqAccess<'de>,
+    {
+        let mut items = Vec::new();
+        while let Some(elem) = seq.next_element_seed(BoundedJsonSeed {
+            depth: self.depth + 1,
+            remaining: self.remaining,
+        })? {
+            items.push(elem);
+        }
+        Ok(Value::Array(items))
+    }
+
+    fn visit_map<A>(self, mut map: A) -> Result<Self::Value, A::Error>
+    where
+        A: serde::de::MapAccess<'de>,
+    {
+        let mut obj = serde_json::Map::new();
+        while let Some(key) = map.next_key::<String>()? {
+            if FORBIDDEN_JSON_KEYS.contains(&key.as_str()) {
+                return Err(serde::de::Error::custom("JSON_FORBIDDEN_KEY"));
+            }
+            let val = map.next_value_seed(BoundedJsonSeed {
+                depth: self.depth + 1,
+                remaining: self.remaining,
+            })?;
+            obj.insert(key, val);
+        }
+        Ok(Value::Object(obj))
+    }
+}
+
+fn parse_bounded_json_object(buf: &[u8]) -> ApiResult<Value> {
+    use serde::de::DeserializeSeed;
+    let mut remaining = MAX_JSON_ELEMENTS;
+    let mut de = serde_json::Deserializer::from_slice(buf);
+    let seed = BoundedJsonSeed {
+        depth: 0,
+        remaining: &mut remaining,
+    };
+    match seed.deserialize(&mut de) {
+        Ok(val) => {
+            de.end()
+                .map_err(|_| ApiError::bad_request("Trailing characters after JSON payload"))?;
+            if !val.is_object() {
+                return Err(ApiError::bad_request("Request body must be a JSON object"));
+            }
+            Ok(val)
+        }
+        Err(e) => {
+            let msg = e.to_string();
+            if msg.contains("JSON_DEPTH_EXCEEDED") {
+                Err(ApiError::bad_request(
+                    "JSON payload exceeds maximum nesting depth",
+                ))
+            } else if msg.contains("JSON_ELEMENT_LIMIT") {
+                Err(ApiError::bad_request(
+                    "JSON payload exceeds maximum element limit",
+                ))
+            } else if msg.contains("JSON_FORBIDDEN_KEY") {
+                Err(ApiError::bad_request(
+                    "Forbidden object key in JSON payload",
+                ))
+            } else {
+                Err(ApiError::bad_request("Invalid JSON in request body"))
             }
         }
-        Value::Object(map) => {
-            for (k, v) in map {
-                if FORBIDDEN_JSON_KEYS.contains(&k.as_str()) {
-                    return Err(ApiError::bad_request("Forbidden object key in JSON payload"));
-                }
-                assert_safe_json(v, depth + 1)?;
-            }
-        }
-        _ => {}
     }
-    Ok(())
+}
+
+struct LargeUploadPermit<'a>(&'a AtomicUsize);
+
+impl Drop for LargeUploadPermit<'_> {
+    fn drop(&mut self) {
+        self.0.fetch_sub(1, Ordering::AcqRel);
+    }
+}
+
+fn try_acquire_large_upload<'a>(counter: &'a AtomicUsize) -> ApiResult<LargeUploadPermit<'a>> {
+    loop {
+        let cur = counter.load(Ordering::Acquire);
+        if cur >= MAX_CONCURRENT_LARGE_UPLOADS {
+            return Err(ApiError::new(
+                503,
+                "SERVER_BUSY",
+                "Server busy handling large uploads; please retry shortly.",
+            )
+            .with_header("Retry-After", "2"));
+        }
+        if counter
+            .compare_exchange(cur, cur + 1, Ordering::AcqRel, Ordering::Acquire)
+            .is_ok()
+        {
+            return Ok(LargeUploadPermit(counter));
+        }
+    }
+}
+
+struct ActiveWorkerGuard<'a>(&'a AtomicUsize);
+
+impl Drop for ActiveWorkerGuard<'_> {
+    fn drop(&mut self) {
+        self.0.fetch_sub(1, Ordering::AcqRel);
+    }
+}
+
+fn allowed_methods_for_path(pathname: &str, cfg: &Config) -> String {
+    let mut methods: Vec<&'static str> = Vec::new();
+    for m in ["GET", "HEAD", "POST", "PUT", "PATCH", "DELETE"] {
+        if match_route(m, pathname, cfg).is_some() {
+            methods.push(m);
+        }
+    }
+    if methods.is_empty() {
+        String::new()
+    } else {
+        methods.push("OPTIONS");
+        methods.join(", ")
+    }
 }
 
 fn query_get<'a>(pairs: &'a [(String, String)], key: &str) -> Option<&'a str> {
@@ -2871,15 +3089,65 @@ fn csrf_token_for_raw_session(raw_token: &str) -> String {
     sha256_hex(format!("jp-csrf-v1:{raw_token}").as_bytes())[..32].to_string()
 }
 
+fn canonical_site_origin(headers: &HashMap<String, String>, cfg: &Config) -> String {
+    let configured = cfg.public_base_url.trim().trim_end_matches('/');
+    if !configured.is_empty() {
+        configured.to_string()
+    } else {
+        public_request_origin(headers, cfg)
+    }
+}
+
 fn is_forwarded_https(headers: &HashMap<String, String>, cfg: &Config) -> bool {
     if cfg.secure_cookies {
         return true;
+    }
+    if !cfg.trust_proxy {
+        return false;
     }
     headers
         .get("x-forwarded-proto")
         .and_then(|v| v.rsplit(',').next())
         .map(|s| s.trim().eq_ignore_ascii_case("https"))
         .unwrap_or(false)
+}
+
+fn has_auth_credential(auth_ctx: &Option<AuthContext>, headers: &HashMap<String, String>) -> bool {
+    auth_ctx.is_some()
+        || extract_session_cookie(headers).is_some()
+        || headers.contains_key("authorization")
+        || headers.contains_key("x-api-key")
+}
+
+fn is_static_asset_route(kind: &RouteKind) -> bool {
+    matches!(
+        kind,
+        RouteKind::StaticCss(_)
+            | RouteKind::StaticAsset(_)
+            | RouteKind::SecurityTxt
+            | RouteKind::SpeculationRules
+    )
+}
+
+fn is_parameterized_calculator_get(kind: &RouteKind, query: &[(String, String)]) -> bool {
+    let is_calc_get = matches!(
+        kind,
+        RouteKind::UiScamCheckGet
+            | RouteKind::UiToolPrPointsGet
+            | RouteKind::UiToolTaxResidencyGet
+            | RouteKind::UiToolMoveoutCostGet
+            | RouteKind::UiToolLoanFinderGet
+            | RouteKind::UiToolTakeHomeGet
+            | RouteKind::UiToolFurusatoGet
+            | RouteKind::UiToolMoveinCostGet
+            | RouteKind::UiToolMailDecoder
+            | RouteKind::UiToolMedicineChecker
+            | RouteKind::UiToolFormHelperGet
+    );
+    is_calc_get
+        && query
+            .iter()
+            .any(|(k, _)| !matches!(k.as_str(), "lang" | "city"))
 }
 
 fn verify_same_origin_browser_request(headers: &HashMap<String, String>) -> ApiResult<()> {
@@ -2919,7 +3187,9 @@ fn verify_same_origin_browser_request(headers: &HashMap<String, String>) -> ApiR
 fn is_no_store_route(kind: &RouteKind) -> bool {
     matches!(
         kind,
-        RouteKind::UiContributeGet
+        RouteKind::UiSetCity
+            | RouteKind::UiSetLang
+            | RouteKind::UiContributeGet
             | RouteKind::UiContributePost
             | RouteKind::UiAccountGet
             | RouteKind::UiAccountApiKeyCreate
@@ -3312,6 +3582,9 @@ fn client_wants_keep_alive(http_version: &str, headers: &HashMap<String, String>
 }
 
 fn handle_connection(mut stream: TcpStream, state: &AppState) {
+    state.active_workers.fetch_add(1, Ordering::AcqRel);
+    let _worker_guard = ActiveWorkerGuard(&state.active_workers);
+
     let _ = stream.set_nodelay(true);
     let _ = stream.set_read_timeout(Some(HEADER_DEADLINE));
     let _ = stream.set_write_timeout(Some(Duration::from_secs(10)));
@@ -3371,7 +3644,13 @@ fn handle_connection(mut stream: TcpStream, state: &AppState) {
 
         let mut headers: HashMap<String, String> = HashMap::new();
         let mut header_bytes = request_line.len();
-        let header_read_deadline = Instant::now() + HEADER_DEADLINE;
+        // S06: Share one HEADER_DEADLINE across request line and headers on initial request
+        // so slow-line + slow-header attacks cannot double the deadline.
+        let header_read_deadline = if req_idx == 0 {
+            header_deadline
+        } else {
+            Instant::now() + HEADER_DEADLINE
+        };
         loop {
             let line =
                 match read_bounded_line(&mut reader, &stream, header_read_deadline, MAX_LINE_BYTES)
@@ -3477,6 +3756,59 @@ fn handle_connection(mut stream: TcpStream, state: &AppState) {
             let route = match match_route(&method, &pathname, &state.config) {
                 Some(r) => r,
                 None => {
+                    let allow_hdr = allowed_methods_for_path(&pathname, &state.config);
+                    if !allow_hdr.is_empty() {
+                        check_rate_limit(
+                            &state.public_limiter,
+                            &remote_ip,
+                            &headers,
+                            &mut rl_headers,
+                        )
+                        .inspect_err(|e| {
+                            if e.status == 429 {
+                                triggered_rl_bucket = Some(RateLimitBucketKind::Public);
+                            }
+                        })?;
+                        assert_no_my_number(
+                            &pathname,
+                            &query_pairs,
+                            headers.get("x-filename").map(String::as_str),
+                            None,
+                        )?;
+                        assert_request_headers_no_my_number(&headers)?;
+                        if method == "OPTIONS" {
+                            let cl_bad = match headers.get("content-length") {
+                                Some(cl) => match cl.parse::<usize>() {
+                                    Ok(0) => false,
+                                    Ok(_) | Err(_) => true,
+                                },
+                                None => false,
+                            };
+                            if cl_bad {
+                                return Err(ApiError::bad_request(
+                                    "Request body or invalid Content-Length is not permitted for OPTIONS",
+                                ));
+                            }
+                            let mut resp = HttpResponse::no_content();
+                            resp.headers.push(("Allow".to_string(), allow_hdr));
+                            resp.headers
+                                .push(("Cache-Control".to_string(), "private, no-store".to_string()));
+                            if is_forwarded_https(&headers, &state.config) {
+                                resp.headers.push((
+                                    "Strict-Transport-Security".to_string(),
+                                    "max-age=31536000; includeSubDomains".to_string(),
+                                ));
+                            }
+                            return Ok(resp);
+                        }
+                        return Err(ApiError::new(
+                            405,
+                            "METHOD_NOT_ALLOWED",
+                            format!("Method {method} is not allowed for this route"),
+                        )
+                        .with_header("Allow", allow_hdr)
+                        .with_header("Cache-Control", "private, no-store"));
+                    }
                     not_found_or_unmatched = true;
                     check_rate_limit(
                         &state.not_found_limiter,
@@ -3677,6 +4009,11 @@ fn handle_connection(mut stream: TcpStream, state: &AppState) {
             // Step 5a: Bounded incremental body read under wall-clock deadline + My Number body check
             let mut body_val: Option<Value> = None;
             if is_write_method && content_len > 0 {
+                let _large_permit = if content_len > LARGE_UPLOAD_THRESHOLD {
+                    Some(try_acquire_large_upload(&state.large_upload_inflight)?)
+                } else {
+                    None
+                };
                 let timeout = if route.max_body_bytes > 262_144 {
                     LARGE_BODY_DEADLINE
                 } else {
@@ -3687,7 +4024,30 @@ fn handle_connection(mut stream: TcpStream, state: &AppState) {
                     let raw_form = std::str::from_utf8(&buf)
                         .map_err(|_| ApiError::bad_request("Invalid UTF-8 in form body"))?;
                     let pairs = parse_query_pairs(raw_form, false)?;
-                    assert_form_pairs_no_my_number(&pairs)?;
+                    drop(buf);
+                    if matches!(
+                        route.kind,
+                        RouteKind::UiRequestsPost | RouteKind::UiContributePost
+                    ) {
+                        assert_form_pairs_with_prose_fields(
+                            &pairs,
+                            &[
+                                "title",
+                                "question",
+                                "details",
+                                "rationale",
+                                "summary",
+                                "section_heading",
+                                "section_body",
+                                "citation_url",
+                                "citation_title",
+                                "citation_1_title",
+                                "citation_2_title",
+                            ],
+                        )?;
+                    } else {
+                        assert_form_pairs_no_my_number(&pairs)?;
+                    }
                     body_val = Some(match route.kind {
                         RouteKind::UiScamCheckPost => web_ui::parse_scam_form_to_json(&pairs),
                         RouteKind::UiToolTakeHomePost
@@ -3700,22 +4060,23 @@ fn handle_connection(mut stream: TcpStream, state: &AppState) {
                         _ => web_ui::parse_request_form_to_json(&pairs),
                     });
                 } else {
-                    let parsed: Value = serde_json::from_slice(&buf)
-                        .map_err(|_| ApiError::bad_request("Invalid JSON in request body"))?;
-                    if !parsed.is_object() {
-                        return Err(ApiError::bad_request(
-                            "Request body must be a JSON object",
-                        ));
-                    }
-                    assert_safe_json(&parsed, 0)?;
                     assert_raw_json_no_my_number(&pathname, &buf)?;
+                    let parsed = parse_bounded_json_object(&buf)?;
+                    drop(buf);
                     body_val = Some(parsed);
                 }
                 assert_no_my_number(
                     &pathname,
                     &query_pairs,
                     headers.get("x-filename").map(String::as_str),
-                    body_val.as_ref(),
+                    if matches!(
+                        route.kind,
+                        RouteKind::UiRequestsPost | RouteKind::UiContributePost
+                    ) {
+                        None
+                    } else {
+                        body_val.as_ref()
+                    },
                 )?;
             }
 
@@ -3775,18 +4136,80 @@ fn handle_connection(mut stream: TcpStream, state: &AppState) {
                     return Err(err);
                 }
             };
-            // Public ETag / 304 Not Modified for unauthenticated read-only SSR pages
-            if matches!(method.as_str(), "GET" | "HEAD")
-                && resp.status == 200
-                && is_public_cacheable_ssr(&route.kind)
-                && extract_session_cookie(&headers).is_none()
-                && !resp
+
+            let authed = has_auth_credential(&auth_ctx, &headers);
+            let is_explicit_md_route = matches!(
+                route.kind,
+                RouteKind::GuideGetMd(_)
+                    | RouteKind::AreaGetMd(_)
+                    | RouteKind::PacketGetMd(_)
+                    | RouteKind::LlmsTxt
+                    | RouteKind::LlmsFullTxt
+            );
+            let has_md_format_query = query_get(&query_pairs, "format").is_some_and(|f| {
+                matches!(f.trim().to_ascii_lowercase().as_str(), "md" | "markdown")
+            });
+            let is_negotiated_md = !is_explicit_md_route
+                && !has_md_format_query
+                && (resp.content_type.as_deref() == Some("text/markdown; charset=utf-8")
+                    || (resp.status == 304
+                        && prefers_markdown_over_html(
+                            &query_pairs,
+                            headers.get("accept").map(String::as_str),
+                        )));
+            let is_param_calc = is_parameterized_calculator_get(&route.kind, &query_pairs);
+            let is_bare_calc_get = matches!(
+                route.kind,
+                RouteKind::UiScamCheckGet
+                    | RouteKind::UiToolPrPointsGet
+                    | RouteKind::UiToolTaxResidencyGet
+                    | RouteKind::UiToolMoveoutCostGet
+                    | RouteKind::UiToolLoanFinderGet
+                    | RouteKind::UiToolTakeHomeGet
+                    | RouteKind::UiToolFurusatoGet
+                    | RouteKind::UiToolMoveinCostGet
+                    | RouteKind::UiToolMailDecoder
+                    | RouteKind::UiToolMedicineChecker
+                    | RouteKind::UiToolFormHelperGet
+            ) && !is_param_calc;
+
+            if !is_static_asset_route(&route.kind) {
+                if is_no_store_route(&route.kind)
+                    || is_param_calc
+                    || authed
+                    || !matches!(method.as_str(), "GET" | "HEAD")
+                {
+                    resp.set_cache_control("private, no-store");
+                } else if is_negotiated_md {
+                    resp.set_cache_control("private, no-cache");
+                } else if resp.status == 200
+                    && (is_public_cacheable_ssr(&route.kind) || is_bare_calc_get)
+                    && !resp
+                        .headers
+                        .iter()
+                        .any(|(k, _)| k.eq_ignore_ascii_case("etag"))
+                {
+                    let has_pref_cookie = extract_cookie(&headers, "jp_lang").is_some()
+                        || extract_cookie(&headers, "jp_city").is_some();
+                    let accept_lang_non_en = query_get(&query_pairs, "lang").is_none()
+                        && headers.get("accept-language").is_some_and(|al| {
+                            !al.trim().is_empty()
+                                && resolve_request_lang(&[], &headers) != crate::i18n::ReaderLang::En
+                        });
+                    let ssr_cc = if has_pref_cookie || accept_lang_non_en {
+                        "private, max-age=60"
+                    } else {
+                        "public, max-age=60, stale-while-revalidate=300"
+                    };
+                    let inm = headers.get("if-none-match").map(String::as_str);
+                    resp = resp.with_public_etag_cc(inm, ssr_cc);
+                } else if !resp
                     .headers
                     .iter()
-                    .any(|(k, _)| k.eq_ignore_ascii_case("etag"))
-            {
-                let inm = headers.get("if-none-match").map(String::as_str);
-                resp = resp.with_public_etag_cc(inm, "public, max-age=60, stale-while-revalidate=300");
+                    .any(|(k, _)| k.eq_ignore_ascii_case("cache-control"))
+                {
+                    resp.set_cache_control("private, no-store");
+                }
             }
             if is_forwarded_https(&headers, &state.config)
                 && !resp
@@ -3799,15 +4222,6 @@ fn handle_connection(mut stream: TcpStream, state: &AppState) {
                     "max-age=31536000; includeSubDomains".to_string(),
                 ));
             }
-            if (is_no_store_route(&route.kind) || extract_session_cookie(&headers).is_some())
-                && !resp
-                    .headers
-                    .iter()
-                    .any(|(k, _)| k.eq_ignore_ascii_case("cache-control"))
-            {
-                resp.headers
-                    .push(("Cache-Control".to_string(), "private, no-store".to_string()));
-            }
             Ok(resp)
         })();
 
@@ -3817,11 +4231,24 @@ fn handle_connection(mut stream: TcpStream, state: &AppState) {
             Ok(mut resp) => {
                 let status = resp.status;
                 apply_gzip_if_accepted(&mut resp, &headers, is_head);
+                let busy_shed = state.active_workers.load(Ordering::Relaxed) * 2
+                    > state.config.worker_threads.max(2);
                 let keep_alive = status < 400
+                    && !busy_shed
                     && req_idx + 1 < MAX_KEEP_ALIVE_REQUESTS
                     && client_wants_keep_alive(http_version, &headers);
+                let has_resp_retry = status == 429
+                    && resp
+                        .headers
+                        .iter()
+                        .any(|(k, _)| k.eq_ignore_ascii_case("retry-after"));
+                let extra_rl = if has_resp_retry {
+                    &[][..]
+                } else {
+                    &rl_headers[..]
+                };
                 let write_res =
-                    write_response(&mut stream, resp, &request_id, &rl_headers, is_head, keep_alive);
+                    write_response(&mut stream, resp, &request_id, extra_rl, is_head, keep_alive);
                 let safe_logged_path =
                     crate::telemetry::normalize_safe_path(&logged_path, status, None, false);
                 state.logger.log_request(
@@ -4593,11 +5020,13 @@ fn dispatch(
             let reset_notice = if query_get(query, "reset") == Some("1") {
                 Some(match crate::i18n::current_reader_lang() {
                     crate::i18n::ReaderLang::Ja => {
-                        "パスワードを更新しました。新しいパスワードでサインインしてください。"
+                        "パスワードを更新しました。新しいパスワードでサインインしてください。有効なセッションとAPIキーは無効化されました。"
                     }
-                    crate::i18n::ReaderLang::ZhHans => "密码已更新，请使用新密码登录。",
+                    crate::i18n::ReaderLang::ZhHans => {
+                        "密码已更新，请使用新密码登录。所有有效会话和 API 密钥均已吊销。"
+                    }
                     crate::i18n::ReaderLang::En => {
-                        "Your password has been updated. Please sign in with your new password."
+                        "Your password has been updated. Please sign in with your new password. Active sessions and API keys have been revoked."
                     }
                 })
             } else {
@@ -4625,7 +5054,12 @@ fn dispatch(
             let next_prop = next_raw
                 .filter(|s| !s.trim().is_empty())
                 .map(|_| next_target.as_str());
-            match auth::login_user(&state.db, &state.config, body_or_empty) {
+            match auth::login_user_with_limiter(
+                &state.db,
+                &state.config,
+                body_or_empty,
+                Some(&state.account_login_limiter),
+            ) {
                 Ok((_, token)) => {
                     revoke_request_session_cookies(&state.db, headers);
                     let mut resp = HttpResponse::redirect(&next_target);
@@ -4636,11 +5070,18 @@ fn dispatch(
                     ));
                     Ok(resp)
                 }
-                Err(err) => Ok(html_ok(web_ui::render_login_page(
-                    Some(&err.message),
-                    email,
-                    next_prop,
-                )?)),
+                Err(err) => {
+                    let mut resp = html_ok(web_ui::render_login_page(
+                        Some(&err.message),
+                        email,
+                        next_prop,
+                    )?);
+                    if err.status == 429 {
+                        resp.status = 429;
+                        resp.headers.extend(err.headers);
+                    }
+                    Ok(resp)
+                }
             }
         }
         RouteKind::UiRegisterGet => {
@@ -4995,30 +5436,26 @@ fn dispatch(
             }),
         )),
         RouteKind::RobotsTxt => {
-            let origin = public_request_origin(headers, &state.config);
+            let origin = canonical_site_origin(headers, &state.config);
             let txt = guides::render_robots_txt(&origin);
             let mut base = HttpResponse::text(200, "text/plain; charset=utf-8", txt);
             base.headers.push((
                 "Cross-Origin-Resource-Policy".to_string(),
                 "cross-origin".to_string(),
             ));
-            let mut resp = base.with_public_etag_cc(inm, "public, max-age=3600");
-            resp.headers
-                .push(("Vary".to_string(), "Host, X-Forwarded-Proto".to_string()));
+            let resp = base.with_public_etag_cc(inm, "public, max-age=3600");
             Ok(resp)
         }
         RouteKind::SitemapXml => {
-            let origin = public_request_origin(headers, &state.config);
+            let origin = canonical_site_origin(headers, &state.config);
             let xml = guides::render_sitemap_xml(&state.db, &origin)?;
             let mut base = HttpResponse::text(200, "application/xml; charset=utf-8", xml);
             base.headers.push((
                 "Cross-Origin-Resource-Policy".to_string(),
                 "cross-origin".to_string(),
             ));
-            let mut resp =
+            let resp =
                 base.with_public_etag_cc(inm, "public, max-age=300, stale-while-revalidate=3600");
-            resp.headers
-                .push(("Vary".to_string(), "Host, X-Forwarded-Proto".to_string()));
             Ok(resp)
         }
         RouteKind::LlmsTxt => {
@@ -5364,7 +5801,12 @@ fn dispatch(
             ))
         }
         RouteKind::AuthLogin => {
-            let (user, session_token) = auth::login_user(&state.db, &state.config, body_or_empty)?;
+            let (user, session_token) = auth::login_user_with_limiter(
+                &state.db,
+                &state.config,
+                body_or_empty,
+                Some(&state.account_login_limiter),
+            )?;
             Ok(HttpResponse::json(
                 200,
                 &json!({ "user": user, "session_token": session_token }),
@@ -5391,7 +5833,7 @@ fn dispatch(
                 200,
                 &json!({
                     "ok": true,
-                    "message": "Your password has been updated. Please sign in with your new password."
+                    "message": "Your password has been updated. Please sign in with your new password. Active sessions and API keys have been revoked."
                 }),
             );
             resp.headers.push((
@@ -5401,7 +5843,7 @@ fn dispatch(
             Ok(resp)
         }
         RouteKind::AuthLogout => {
-            let a = auth_ctx.unwrap();
+            let a = auth_ctx.ok_or_else(|| ApiError::unauthorized("Authentication required"))?;
             if let Some(sid) = &a.session_id {
                 auth::logout_session(&state.db, sid)?;
             }
@@ -5413,7 +5855,7 @@ fn dispatch(
             Ok(resp)
         }
         RouteKind::AuthMe => {
-            let a = auth_ctx.unwrap();
+            let a = auth_ctx.ok_or_else(|| ApiError::unauthorized("Authentication required"))?;
             Ok(HttpResponse::json(
                 200,
                 &json!({
@@ -5425,7 +5867,7 @@ fn dispatch(
         }
         // API keys
         RouteKind::ApiKeysCreate => {
-            let a = auth_ctx.unwrap();
+            let a = auth_ctx.ok_or_else(|| ApiError::unauthorized("Authentication required"))?;
             let (meta, secret_key) = auth::create_api_key(&state.db, &a.user.id, body_or_empty)?;
             Ok(HttpResponse::json(
                 201,
@@ -5433,12 +5875,12 @@ fn dispatch(
             ))
         }
         RouteKind::ApiKeysList => {
-            let a = auth_ctx.unwrap();
+            let a = auth_ctx.ok_or_else(|| ApiError::unauthorized("Authentication required"))?;
             let items = auth::list_api_keys(&state.db, &a.user.id)?;
             Ok(HttpResponse::json(200, &json!({ "items": items })))
         }
         RouteKind::ApiKeyRevoke(id) => {
-            let a = auth_ctx.unwrap();
+            let a = auth_ctx.ok_or_else(|| ApiError::unauthorized("Authentication required"))?;
             let (key_id, revoked_at) = auth::revoke_api_key(&state.db, &a.user.id, &id)?;
             Ok(HttpResponse::json(
                 200,
@@ -5447,7 +5889,7 @@ fn dispatch(
         }
         // Proposals
         RouteKind::ProposalsCreate => {
-            let a = auth_ctx.unwrap();
+            let a = auth_ctx.ok_or_else(|| ApiError::unauthorized("Authentication required"))?;
             let prop = proposals::create_proposal(&state.db, &a.user.id, body_or_empty)?;
             Ok(HttpResponse::json(201, &json!({ "proposal": prop })))
         }
@@ -5470,12 +5912,12 @@ fn dispatch(
             Ok(HttpResponse::json(200, &json!({ "proposal": prop })))
         }
         RouteKind::ProposalUpdate(id) => {
-            let a = auth_ctx.unwrap();
+            let a = auth_ctx.ok_or_else(|| ApiError::unauthorized("Authentication required"))?;
             let prop = proposals::update_proposal(&state.db, &id, &a.user.id, body_or_empty)?;
             Ok(HttpResponse::json(200, &json!({ "proposal": prop })))
         }
         RouteKind::ProposalReview(id) => {
-            let a = auth_ctx.unwrap();
+            let a = auth_ctx.ok_or_else(|| ApiError::unauthorized("Authentication required"))?;
             let (prop, maybe_guide) =
                 proposals::review_proposal(&state.db, &id, &a.user.id, body_or_empty)?;
             if let Some(guide) = maybe_guide {
@@ -5489,7 +5931,7 @@ fn dispatch(
         }
         // Info Requests
         RouteKind::RequestsCreate => {
-            let a = auth_ctx.unwrap();
+            let a = auth_ctx.ok_or_else(|| ApiError::unauthorized("Authentication required"))?;
             let req_item = requests::create_info_request(&state.db, &a.user.id, body_or_empty)?;
             Ok(HttpResponse::json(201, &json!({ "request": req_item })))
         }
@@ -5519,7 +5961,7 @@ fn dispatch(
             Ok(HttpResponse::json(200, &json!({ "request": req_item })))
         }
         RouteKind::RequestVote(id) => {
-            let a = auth_ctx.unwrap();
+            let a = auth_ctx.ok_or_else(|| ApiError::unauthorized("Authentication required"))?;
             let req_item = requests::vote_info_request(&state.db, &id, &a.user.id, body)?;
             Ok(HttpResponse::json(200, &json!({ "request": req_item })))
         }
@@ -5529,56 +5971,56 @@ fn dispatch(
         }
         // Vault items
         RouteKind::VaultItemsCreate => {
-            let a = auth_ctx.unwrap();
+            let a = auth_ctx.ok_or_else(|| ApiError::unauthorized("Authentication required"))?;
             let item = vault::create_vault_item(&state.db, &a.user.id, body_or_empty)?;
             Ok(HttpResponse::json(201, &json!({ "item": item })))
         }
         RouteKind::VaultItemsList => {
-            let a = auth_ctx.unwrap();
+            let a = auth_ctx.ok_or_else(|| ApiError::unauthorized("Authentication required"))?;
             let items = vault::list_vault_items(&state.db, &a.user.id, query_get(query, "item_kind"))?;
             Ok(HttpResponse::json(200, &json!({ "items": items })))
         }
         RouteKind::VaultItemGet(id) => {
-            let a = auth_ctx.unwrap();
+            let a = auth_ctx.ok_or_else(|| ApiError::unauthorized("Authentication required"))?;
             let item = vault::get_vault_item(&state.db, &a.user.id, &id)?;
             Ok(HttpResponse::json(200, &json!({ "item": item })))
         }
         RouteKind::VaultItemUpdate(id) => {
-            let a = auth_ctx.unwrap();
+            let a = auth_ctx.ok_or_else(|| ApiError::unauthorized("Authentication required"))?;
             let item = vault::update_vault_item(&state.db, &a.user.id, &id, body_or_empty)?;
             Ok(HttpResponse::json(200, &json!({ "item": item })))
         }
         RouteKind::VaultItemDelete(id) => {
-            let a = auth_ctx.unwrap();
+            let a = auth_ctx.ok_or_else(|| ApiError::unauthorized("Authentication required"))?;
             vault::delete_vault_item(&state.db, &a.user.id, &id)?;
             Ok(HttpResponse::no_content())
         }
         // Vault documents
         RouteKind::VaultDocsCreate => {
-            let a = auth_ctx.unwrap();
+            let a = auth_ctx.ok_or_else(|| ApiError::unauthorized("Authentication required"))?;
             let doc =
                 vault::create_vault_document(&state.db, &state.config, &a.user.id, body_or_empty)?;
             Ok(HttpResponse::json(201, &json!({ "document": doc })))
         }
         RouteKind::VaultDocsList => {
-            let a = auth_ctx.unwrap();
+            let a = auth_ctx.ok_or_else(|| ApiError::unauthorized("Authentication required"))?;
             let docs =
                 vault::list_vault_documents(&state.db, &a.user.id, query_get(query, "doc_kind"))?;
             Ok(HttpResponse::json(200, &json!({ "documents": docs })))
         }
         RouteKind::VaultDocGet(id) => {
-            let a = auth_ctx.unwrap();
+            let a = auth_ctx.ok_or_else(|| ApiError::unauthorized("Authentication required"))?;
             let doc = vault::get_vault_document(&state.db, &a.user.id, &id)?;
             Ok(HttpResponse::json(200, &json!({ "document": doc })))
         }
         RouteKind::VaultDocBlob(id) => {
-            let a = auth_ctx.unwrap();
+            let a = auth_ctx.ok_or_else(|| ApiError::unauthorized("Authentication required"))?;
             let bytes =
                 vault::read_vault_document_blob(&state.db, &state.config, &a.user.id, &id)?;
             Ok(HttpResponse::binary(200, bytes))
         }
         RouteKind::VaultDocDelete(id) => {
-            let a = auth_ctx.unwrap();
+            let a = auth_ctx.ok_or_else(|| ApiError::unauthorized("Authentication required"))?;
             vault::delete_vault_document(&state.db, &state.config, &a.user.id, &id)?;
             Ok(HttpResponse::no_content())
         }
@@ -5712,7 +6154,7 @@ fn write_response(
     keep_alive: bool,
 ) -> std::io::Result<()> {
     let conn_hdr = if keep_alive {
-        "Connection: keep-alive\r\nKeep-Alive: timeout=5, max=64\r\n"
+        "Connection: keep-alive\r\nKeep-Alive: timeout=2, max=64\r\n"
     } else {
         "Connection: close\r\n"
     };
@@ -5816,6 +6258,14 @@ fn write_error_with_override(
     resp.headers.extend(err.headers.clone());
     // Avoid duplicating X-RateLimit headers when ApiError::rate_limited already carries them
     let extra = if err.status == 429 { &[][..] } else { rl_headers };
+    let has_cc = extra
+        .iter()
+        .chain(resp.headers.iter())
+        .any(|(k, _)| k.eq_ignore_ascii_case("cache-control"));
+    if !has_cc {
+        resp.headers
+            .push(("Cache-Control".to_string(), "private, no-store".to_string()));
+    }
     let res = write_response(stream, resp, request_id, extra, omit_body, false);
     if res.is_ok() {
         graceful_close_after_error(stream);
@@ -5838,7 +6288,7 @@ mod tests {
             data_dir: dir.clone(),
             web_dir: std::path::PathBuf::from("./web"),
             log_level: "silent".to_string(),
-            worker_threads: 2,
+            worker_threads: 4,
             ..Default::default()
         };
         let db = Db::open(&cfg.db_path()).unwrap();

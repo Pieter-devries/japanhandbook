@@ -98,6 +98,22 @@ impl Db {
             "DELETE FROM api_keys WHERE user_id IN (SELECT id FROM users WHERE lower(email) IN ('community-guest@japanhandbook.local', 'community-guest@japanpass.local'))",
             [],
         )?;
+        let mut has_prop_req_id = false;
+        {
+            let mut stmt = conn.prepare("PRAGMA table_info(change_proposals)")?;
+            let rows = stmt.query_map([], |r| r.get::<_, String>(1))?;
+            for col in rows {
+                if col? == "request_id" {
+                    has_prop_req_id = true;
+                }
+            }
+        }
+        if !has_prop_req_id {
+            conn.execute(
+                "ALTER TABLE change_proposals ADD COLUMN request_id TEXT",
+                [],
+            )?;
+        }
         Ok(())
     }
 

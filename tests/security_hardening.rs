@@ -441,3 +441,200 @@ fn tier2_security_headers_host_cookie_clear_site_data_and_security_txt() {
     );
 }
 
+#[test]
+fn s04_vault_documents_rejects_dense_json_element_flood() {
+    let srv = TestServer::start();
+    let (_, tok) = srv.register_user("dense-json@example.jp", "Dense Json");
+    let auth_hdr = format!("Bearer {tok}");
+
+    let mut dense = String::from("[");
+    for i in 0..66_000 {
+        if i > 0 {
+            dense.push(',');
+        }
+        dense.push('1');
+    }
+    dense.push(']');
+
+    let resp = http_request(
+        &srv.base_url,
+        "POST",
+        "/api/v1/vault/documents",
+        &[
+            ("Authorization", &auth_hdr),
+            ("Content-Type", "application/json"),
+        ],
+        Some(dense.as_bytes()),
+    )
+    .expect("dense json request");
+    assert_eq!(resp.status, 400, "expected 400 for >65536 JSON elements, got {}", resp.status);
+}
+
+#[test]
+fn s08_canonical_origin_ignores_spoofed_host_and_untrusted_proto() {
+    use std::io::{Read, Write};
+    use std::net::TcpStream;
+
+    let srv = TestServer::start();
+
+    let send_spoofed_host = |path: &str| -> String {
+        let mut stream = TcpStream::connect(srv.server.addr).expect("connect raw tcp");
+        let raw = format!(
+            "GET {path} HTTP/1.1\r\nHost: evil.example\r\nX-Forwarded-Proto: http\r\nConnection: close\r\n\r\n"
+        );
+        stream.write_all(raw.as_bytes()).expect("write request");
+        stream.flush().expect("flush");
+        let mut buf = Vec::new();
+        stream.read_to_end(&mut buf).expect("read response");
+        String::from_utf8_lossy(&buf).into_owned()
+    };
+
+    let robots_raw = send_spoofed_host("/robots.txt");
+    let (robots_head, robots_body) = robots_raw.split_once("\r\n\r\n").expect("http split");
+    assert!(robots_head.starts_with("HTTP/1.1 200 OK"), "{robots_head}");
+    assert!(!robots_head.to_ascii_lowercase().contains("vary: host"));
+    assert!(robots_body.contains("https://japanhandbook.jp/sitemap.xml"));
+    assert!(!robots_body.contains("evil.example"));
+
+    let sitemap_raw = send_spoofed_host("/sitemap.xml");
+    let (sitemap_head, sitemap_body) = sitemap_raw.split_once("\r\n\r\n").expect("http split");
+    assert!(sitemap_head.starts_with("HTTP/1.1 200 OK"), "{sitemap_head}");
+    assert!(!sitemap_head.to_ascii_lowercase().contains("vary: host"));
+    assert!(sitemap_body.contains("https://japanhandbook.jp/guides"));
+    assert!(!sitemap_body.contains("evil.example"));
+
+    let set_city = srv.get_with_headers("/set-city?city=setagaya-ku", &[("X-Forwarded-Proto", "https")]);
+    assert_eq!(set_city.status, 302);
+    assert!(!set_city.header("set-cookie").unwrap().contains("; Secure"));
+    assert!(set_city.header("strict-transport-security").is_none());
+}
+
+#[test]
+fn s09_explicit_cache_control_headers_across_routes() {
+    let srv = TestServer::start();
+    let (_, tok) = srv.register_user("cache-matrix@example.jp", "Cache Matrix");
+    let (_, pat) = srv.create_api_key(&tok, "cache-key", None);
+
+    // Errors -> private, no-store
+    assert_eq!(
+        srv.get("/nonexistent-s09-route").header("cache-control"),
+        Some("private, no-store")
+    );
+    assert_eq!(
+        srv.get("/api/v1/vault/items").header("cache-control"),
+        Some("private, no-store")
+    );
+
+    // Parameterized calculator GETs, /set-lang, /set-city -> private, no-store
+    assert_eq!(
+        srv.get("/tools/take-home?annual_gross_yen=5000000")
+            .header("cache-control"),
+        Some("private, no-store")
+    );
+    assert_eq!(
+        srv.get("/set-lang?lang=ja").header("cache-control"),
+        Some("private, no-store")
+    );
+    assert_eq!(
+        srv.get("/set-city?city=setagaya-ku").header("cache-control"),
+        Some("private, no-store")
+    );
+
+    // API key requests on personal/read endpoints -> private, no-store
+    assert_eq!(
+        srv.get_with_headers("/api/v1/requests", &[("X-API-Key", &pat)])
+            .header("cache-control"),
+        Some("private, no-store")
+    );
+    assert_eq!(
+        srv.get_with_headers("/api/v1/proposals?mine=true", &[("X-API-Key", &pat)])
+            .header("cache-control"),
+        Some("private, no-store")
+    );
+
+    // Negotiated Markdown on guide route -> private, no-cache
+    assert_eq!(
+        srv.get_with_headers(
+            "/guides/rental-contracts-tenant-rights-disputes-kanto",
+            &[("Accept", "text/markdown")]
+        )
+        .header("cache-control"),
+        Some("private, no-cache")
+    );
+
+    // Cookie/header-personalized SSR -> private, max-age=60
+    assert_eq!(
+        srv.get_with_headers("/", &[("Cookie", "jp_lang=ja")])
+            .header("cache-control"),
+        Some("private, max-age=60")
+    );
+
+    // Dynamic /health, unauthenticated dynamic endpoints & mutating POSTs -> private, no-store
+    assert_eq!(
+        srv.get("/health").header("cache-control"),
+        Some("private, no-store")
+    );
+    assert_eq!(
+        srv.get("/requests").header("cache-control"),
+        Some("private, no-store")
+    );
+    assert_eq!(
+        srv.get("/checklist").header("cache-control"),
+        Some("private, no-store")
+    );
+    assert_eq!(
+        srv.json(
+            "POST",
+            "/api/v1/scam-check/analyze",
+            &[],
+            Some(&json!({ "category": "exterior_gaiko", "sales_channel": "direct", "notes": "hello" }))
+        )
+        .header("cache-control"),
+        Some("private, no-store")
+    );
+
+    // Canonical bare SSR and bare calculator GET -> public, max-age=60, stale-while-revalidate=300
+    let home = srv.get("/");
+    assert_eq!(
+        home.header("cache-control"),
+        Some("public, max-age=60, stale-while-revalidate=300")
+    );
+    let home_etag = home.header("etag").unwrap().to_string();
+    let html_over_md_304 = srv.get_with_headers(
+        "/",
+        &[
+            ("Accept", "text/html, text/markdown;q=0.5"),
+            ("If-None-Match", &home_etag),
+        ],
+    );
+    assert_eq!(html_over_md_304.status, 304);
+    assert_ne!(
+        html_over_md_304.header("cache-control"),
+        Some("private, no-cache")
+    );
+    assert_eq!(
+        srv.get("/tools/take-home").header("cache-control"),
+        Some("public, max-age=60, stale-while-revalidate=300")
+    );
+}
+
+#[test]
+fn s04_raw_guard_seed_stops_at_max_json_elements() {
+    let mut dense = String::from("[");
+    for i in 0..65_600 {
+        if i > 0 {
+            dense.push(',');
+        }
+        dense.push('1');
+    }
+    dense.push(']');
+    let err = japanhandbook::my_number_guard::assert_raw_json_no_my_number(
+        "/api/v1/vault/documents",
+        dense.as_bytes(),
+    )
+    .expect_err("RawGuardSeed must reject > MAX_RAW_JSON_ELEMENTS");
+    assert_eq!(err.status, 400);
+}
+
+
+

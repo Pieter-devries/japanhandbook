@@ -1,7 +1,9 @@
 use std::collections::HashMap;
+use std::net::{IpAddr, Ipv6Addr};
 use std::sync::Mutex;
 use std::time::{SystemTime, UNIX_EPOCH};
 
+use crate::config::default_trusted_proxy_cidrs;
 use crate::error::{ApiError, ApiResult};
 
 #[derive(Debug, Clone)]
@@ -17,6 +19,97 @@ pub struct RateLimitInfo {
     pub reset_epoch_secs: u64,
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum IpCidr {
+    V4 { network: u32, mask: u32 },
+    V6 { network: u128, mask: u128 },
+}
+
+fn normalize_ip(ip: IpAddr) -> IpAddr {
+    match ip {
+        IpAddr::V6(v6) => {
+            if let Some(v4) = v6.to_ipv4_mapped() {
+                IpAddr::V4(v4)
+            } else {
+                IpAddr::V6(v6)
+            }
+        }
+        other => other,
+    }
+}
+
+impl IpCidr {
+    fn parse(raw: &str) -> Option<Self> {
+        let trimmed = raw.trim();
+        if trimmed.is_empty() {
+            return None;
+        }
+        let (addr_str, prefix_opt) = match trimmed.split_once('/') {
+            Some((a, p)) => (a.trim(), Some(p.trim())),
+            None => (trimmed, None),
+        };
+        let ip = normalize_ip(addr_str.parse::<IpAddr>().ok()?);
+        match ip {
+            IpAddr::V4(v4) => {
+                let prefix: u32 = match prefix_opt {
+                    Some(p) => p.parse().ok()?,
+                    None => 32,
+                };
+                if prefix > 32 {
+                    return None;
+                }
+                let mask = if prefix == 0 {
+                    0u32
+                } else {
+                    u32::MAX << (32 - prefix)
+                };
+                Some(Self::V4 {
+                    network: u32::from(v4) & mask,
+                    mask,
+                })
+            }
+            IpAddr::V6(v6) => {
+                let prefix: u32 = match prefix_opt {
+                    Some(p) => p.parse().ok()?,
+                    None => 128,
+                };
+                if prefix > 128 {
+                    return None;
+                }
+                let mask = if prefix == 0 {
+                    0u128
+                } else {
+                    u128::MAX << (128 - prefix)
+                };
+                Some(Self::V6 {
+                    network: u128::from(v6) & mask,
+                    mask,
+                })
+            }
+        }
+    }
+
+    fn contains(&self, ip: IpAddr) -> bool {
+        match (self, normalize_ip(ip)) {
+            (Self::V4 { network, mask }, IpAddr::V4(v4)) => (u32::from(v4) & *mask) == *network,
+            (Self::V6 { network, mask }, IpAddr::V6(v6)) => (u128::from(v6) & *mask) == *network,
+            _ => false,
+        }
+    }
+}
+
+fn bucket_key_for_ip(ip: IpAddr) -> String {
+    match normalize_ip(ip) {
+        IpAddr::V4(v4) => v4.to_string(),
+        IpAddr::V6(v6) => {
+            // Bucket IPv6 addresses by /64 prefix so single-host SLAAC /128 rotation cannot bypass limits
+            let segs = v6.segments();
+            let masked = Ipv6Addr::new(segs[0], segs[1], segs[2], segs[3], 0, 0, 0, 0);
+            format!("{masked}/64")
+        }
+    }
+}
+
 /// Lightweight, bounded in-memory per-IP fixed-window rate limiter.
 /// Executes strictly before JSON body buffering, scrypt hashing, or SQLite reads.
 pub struct RateLimiter {
@@ -25,17 +118,23 @@ pub struct RateLimiter {
     max_entries: usize,
     trust_proxy: bool,
     trust_cf_connecting_ip: bool,
+    trusted_proxy_cidrs: Vec<IpCidr>,
     buckets: Mutex<HashMap<String, BucketEntry>>,
 }
 
 impl RateLimiter {
     pub fn new(window_ms: u64, max_requests: u32, trust_proxy: bool) -> Self {
+        let default_cidrs = default_trusted_proxy_cidrs()
+            .iter()
+            .filter_map(|s| IpCidr::parse(s))
+            .collect();
         Self {
             window_ms: window_ms.max(100),
             max_requests: max_requests.max(1),
             max_entries: 10_000,
             trust_proxy,
             trust_cf_connecting_ip: false,
+            trusted_proxy_cidrs: default_cidrs,
             buckets: Mutex::new(HashMap::new()),
         }
     }
@@ -45,25 +144,35 @@ impl RateLimiter {
         self
     }
 
+    pub fn with_trusted_proxy_cidrs(mut self, cidrs: &[String]) -> Self {
+        self.trusted_proxy_cidrs = cidrs.iter().filter_map(|s| IpCidr::parse(s)).collect();
+        self
+    }
+
+    fn is_trusted_proxy_peer(&self, peer_ip: IpAddr) -> bool {
+        self.trusted_proxy_cidrs
+            .iter()
+            .any(|cidr| cidr.contains(peer_ip))
+    }
+
     pub fn extract_ip(
         &self,
         remote_ip: &str,
         cf_connecting_ip: Option<&str>,
         x_forwarded_for: Option<&str>,
     ) -> String {
-        let fallback = remote_ip
-            .trim()
-            .parse::<std::net::IpAddr>()
-            .map(|ip| ip.to_string())
-            .unwrap_or_else(|_| remote_ip.trim().to_string());
-        if self.trust_proxy {
+        let parsed_peer = remote_ip.trim().parse::<IpAddr>().ok();
+        let fallback = parsed_peer
+            .map(bucket_key_for_ip)
+            .unwrap_or_else(|| remote_ip.trim().to_string());
+        if self.trust_proxy && parsed_peer.is_some_and(|ip| self.is_trusted_proxy_peer(ip)) {
             if self.trust_cf_connecting_ip {
                 if let Some(cf_ip) = cf_connecting_ip
                     .map(str::trim)
                     .filter(|s| !s.is_empty())
-                    .and_then(|s| s.parse::<std::net::IpAddr>().ok())
+                    .and_then(|s| s.parse::<IpAddr>().ok())
                 {
-                    return cf_ip.to_string();
+                    return bucket_key_for_ip(cf_ip);
                 }
             }
             if let Some(xff) = x_forwarded_for {
@@ -71,9 +180,9 @@ impl RateLimiter {
                     .rsplit(',')
                     .map(str::trim)
                     .find(|s| !s.is_empty())
-                    .and_then(|s| s.parse::<std::net::IpAddr>().ok())
+                    .and_then(|s| s.parse::<IpAddr>().ok())
                 {
-                    return rightmost.to_string();
+                    return bucket_key_for_ip(rightmost);
                 }
             }
         }
@@ -164,7 +273,7 @@ mod tests {
     use super::*;
 
     #[test]
-    fn extract_ip_gates_cf_header_and_canonicalizes_ipv6() {
+    fn extract_ip_gates_cf_header_canonicalizes_ipv6_slash64_and_enforces_trusted_proxy_cidrs() {
         let proxy_only = RateLimiter::new(60_000, 10, true);
         assert_eq!(
             proxy_only.extract_ip("127.0.0.1", Some("203.0.113.5"), Some("198.51.100.7")),
@@ -172,9 +281,19 @@ mod tests {
         );
 
         let cf_enabled = proxy_only.with_trust_cf_connecting_ip(true);
+        // S11: IPv6 addresses in the same /64 prefix share one rate-limit bucket
         assert_eq!(
             cf_enabled.extract_ip("127.0.0.1", Some("  2001:0db8::1 "), Some("198.51.100.7")),
-            "2001:db8::1"
+            "2001:db8::/64"
+        );
+        assert_eq!(
+            cf_enabled.extract_ip("127.0.0.1", Some("2001:db8::cafe:1234"), None),
+            "2001:db8::/64"
+        );
+        // S11: IPv4-mapped IPv6 maps to canonical IPv4
+        assert_eq!(
+            cf_enabled.extract_ip("127.0.0.1", Some("::ffff:203.0.113.1"), None),
+            "203.0.113.1"
         );
         assert_eq!(
             cf_enabled.extract_ip("127.0.0.1", Some("[2001:db8::1]"), Some("198.51.100.7")),
@@ -183,6 +302,17 @@ mod tests {
         assert_eq!(
             cf_enabled.extract_ip("127.0.0.1", Some("bad"), Some("bad")),
             "127.0.0.1"
+        );
+
+        // S08: Untrusted direct peer IP cannot spoof CF-Connecting-IP or X-Forwarded-For even with trust_proxy=true
+        assert_eq!(
+            cf_enabled.extract_ip("203.0.113.10", Some("198.51.100.1"), Some("198.51.100.2")),
+            "203.0.113.10"
+        );
+        // Docker bridge proxy peer (172.16.0.0/12) IS trusted by default
+        assert_eq!(
+            cf_enabled.extract_ip("172.18.0.2", Some("198.51.100.9"), None),
+            "198.51.100.9"
         );
 
         let no_proxy = RateLimiter::new(60_000, 10, false).with_trust_cf_connecting_ip(true);

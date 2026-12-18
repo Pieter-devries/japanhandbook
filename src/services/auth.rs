@@ -1,8 +1,9 @@
 use regex::Regex;
 use rusqlite::{params, OptionalExtension};
 use serde_json::{json, Value};
-use std::collections::HashSet;
-use std::sync::OnceLock;
+use std::collections::{HashMap, HashSet};
+use std::sync::{Mutex, OnceLock};
+use std::time::{SystemTime, UNIX_EPOCH};
 
 use crate::config::Config;
 use crate::crypto::{
@@ -360,7 +361,137 @@ pub fn bootstrap_maintainer(
     Ok(user)
 }
 
+const ACCOUNT_LOGIN_WINDOW_MS: u64 = 900_000;
+const ACCOUNT_LOGIN_MAX_FAILURES: u32 = 5;
+const ACCOUNT_LOGIN_MAX_ENTRIES: usize = 10_000;
+
+#[derive(Debug, Clone, Copy)]
+struct AccountLoginBucket {
+    failures: u32,
+    reset_at_ms: u64,
+}
+
+pub struct AccountLoginLimiter {
+    window_ms: u64,
+    max_failures: u32,
+    max_entries: usize,
+    buckets: Mutex<HashMap<String, AccountLoginBucket>>,
+}
+
+impl Default for AccountLoginLimiter {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
+impl AccountLoginLimiter {
+    pub fn new() -> Self {
+        Self {
+            window_ms: ACCOUNT_LOGIN_WINDOW_MS,
+            max_failures: ACCOUNT_LOGIN_MAX_FAILURES,
+            max_entries: ACCOUNT_LOGIN_MAX_ENTRIES,
+            buckets: Mutex::new(HashMap::new()),
+        }
+    }
+
+    pub fn with_window_and_limit(window_ms: u64, max_failures: u32) -> Self {
+        Self {
+            window_ms: window_ms.max(100),
+            max_failures: max_failures.max(1),
+            max_entries: ACCOUNT_LOGIN_MAX_ENTRIES,
+            buckets: Mutex::new(HashMap::new()),
+        }
+    }
+
+    fn now_ms() -> u64 {
+        SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .unwrap_or_default()
+            .as_millis() as u64
+    }
+
+    fn canonical_key(email: &str) -> String {
+        email.trim().to_lowercase()
+    }
+
+    pub fn check_allowed(&self, email: &str) -> ApiResult<()> {
+        let key = Self::canonical_key(email);
+        if key.is_empty() {
+            return Ok(());
+        }
+        let now_ms = Self::now_ms();
+        let mut map = self.buckets.lock().unwrap_or_else(|e| e.into_inner());
+        if let Some(entry) = map.get(&key).copied() {
+            if entry.reset_at_ms > now_ms {
+                if entry.failures >= self.max_failures {
+                    let retry_after = ((entry.reset_at_ms - now_ms) / 1000).max(1);
+                    let reset_epoch_secs = entry.reset_at_ms.div_ceil(1000);
+                    return Err(ApiError::rate_limited(
+                        retry_after,
+                        self.max_failures,
+                        reset_epoch_secs,
+                    ));
+                }
+            } else {
+                map.remove(&key);
+            }
+        }
+        Ok(())
+    }
+
+    pub fn record_failure(&self, email: &str) {
+        let key = Self::canonical_key(email);
+        if key.is_empty() {
+            return;
+        }
+        let now_ms = Self::now_ms();
+        let mut map = self.buckets.lock().unwrap_or_else(|e| e.into_inner());
+        if map.len() >= self.max_entries {
+            map.retain(|_, v| v.reset_at_ms > now_ms);
+            if !map.contains_key(&key) && map.len() >= self.max_entries {
+                let evict_count = (self.max_entries / 10).max(1);
+                let mut candidates: Vec<(String, u32, u64)> = map
+                    .iter()
+                    .map(|(k, v)| (k.clone(), v.failures, v.reset_at_ms))
+                    .collect();
+                candidates.sort_by_key(|(_, count, reset_at)| (*count, *reset_at));
+                for (k, _, _) in candidates.into_iter().take(evict_count) {
+                    map.remove(&k);
+                }
+            }
+        }
+        let entry = map.entry(key).or_insert(AccountLoginBucket {
+            failures: 0,
+            reset_at_ms: now_ms.saturating_add(self.window_ms),
+        });
+        if entry.reset_at_ms <= now_ms {
+            entry.failures = 1;
+            entry.reset_at_ms = now_ms.saturating_add(self.window_ms);
+        } else {
+            entry.failures = entry.failures.saturating_add(1);
+        }
+    }
+
+    pub fn clear(&self, email: &str) {
+        let key = Self::canonical_key(email);
+        if key.is_empty() {
+            return;
+        }
+        let mut map = self.buckets.lock().unwrap_or_else(|e| e.into_inner());
+        map.remove(&key);
+    }
+}
+
 pub fn login_user(db: &Db, config: &Config, payload: &Value) -> ApiResult<(UserPublic, String)> {
+    login_user_with_limiter(db, config, payload, None)
+}
+
+pub fn login_user_with_limiter(
+    db: &Db,
+    config: &Config,
+    payload: &Value,
+    limiter: Option<&AccountLoginLimiter>,
+) -> ApiResult<(UserPublic, String)> {
     let obj = payload
         .as_object()
         .ok_or_else(|| ApiError::validation("email and password are required", "body"))?;
@@ -390,6 +521,10 @@ pub fn login_user(db: &Db, config: &Config, payload: &Value) -> ApiResult<(UserP
         return Err(ApiError::unauthorized("Invalid email or password"));
     }
 
+    if let Some(lim) = limiter {
+        lim.check_allowed(&email)?;
+    }
+
     let row: Option<(String, String, Option<String>, String, String, String)> = {
         let conn = db.lock();
         conn.query_row(
@@ -402,11 +537,21 @@ pub fn login_user(db: &Db, config: &Config, payload: &Value) -> ApiResult<(UserP
 
     let Some((id, email, display_name, stored_hash, role, created_at)) = row else {
         let _ = verify_password_gated(password, dummy_password_hash())?;
+        if let Some(lim) = limiter {
+            lim.record_failure(&email);
+        }
         return Err(ApiError::unauthorized("Invalid email or password"));
     };
 
     if !verify_password_gated(password, &stored_hash)? {
+        if let Some(lim) = limiter {
+            lim.record_failure(&email);
+        }
         return Err(ApiError::unauthorized("Invalid email or password"));
+    }
+
+    if let Some(lim) = limiter {
+        lim.clear(&email);
     }
 
     let mut conn = db.lock();
@@ -473,10 +618,7 @@ pub fn create_api_key(db: &Db, user_id: &str, payload: &Value) -> ApiResult<(Api
         .to_string();
 
     let scopes: Vec<String> = match obj.get("scopes") {
-        None => ALLOWED_API_KEY_SCOPES
-            .iter()
-            .map(|s| (*s).to_string())
-            .collect(),
+        None => vec!["public:read".to_string(), "proposals:write".to_string()],
         Some(Value::Array(arr)) if !arr.is_empty() => {
             let mut seen = HashSet::new();
             let mut out = Vec::with_capacity(arr.len());
@@ -1018,6 +1160,11 @@ pub fn complete_password_reset(db: &Db, body: &Value) -> ApiResult<()> {
 
     tx.execute(
         "UPDATE sessions SET revoked_at = ?1 WHERE user_id = ?2 AND revoked_at IS NULL",
+        params![&now, &user_id],
+    )?;
+
+    tx.execute(
+        "UPDATE api_keys SET revoked_at = ?1 WHERE user_id = ?2 AND revoked_at IS NULL",
         params![&now, &user_id],
     )?;
 

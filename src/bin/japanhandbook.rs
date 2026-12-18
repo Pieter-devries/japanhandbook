@@ -15,8 +15,9 @@ use japanhandbook::services::{auth, guides};
 use serde_json::{json, Value};
 use std::collections::HashSet;
 use std::fs;
-use std::io::Write;
+use std::io::{IsTerminal, Write};
 use std::path::{Path, PathBuf};
+use std::process::{Command, Stdio};
 
 #[derive(Parser)]
 #[command(
@@ -37,14 +38,41 @@ struct Cli {
     #[arg(long, env = "JAPANHANDBOOK_API_KEY", global = true)]
     api_key: Option<String>,
 
+    /// Read personal API key (one line) from stdin instead of passing --api-key on argv
+    #[arg(long, global = true)]
+    api_key_stdin: bool,
+
     #[command(subcommand)]
     command: Commands,
+}
+
+struct ZeroizingSecret(String);
+
+impl ZeroizingSecret {
+    fn as_str(&self) -> &str {
+        &self.0
+    }
+}
+
+impl Drop for ZeroizingSecret {
+    fn drop(&mut self) {
+        let mut bytes = std::mem::take(&mut self.0).into_bytes();
+        zeroize_bytes(&mut bytes);
+    }
 }
 
 struct ResolvedCli {
     url: String,
     data_dir: PathBuf,
-    api_key: Option<String>,
+    api_key: Option<ZeroizingSecret>,
+}
+
+fn argv_has_flag(flag: &str) -> bool {
+    let prefix = format!("{flag}=");
+    std::env::args_os().any(|a| {
+        let s = a.to_string_lossy();
+        s == flag || s.starts_with(&prefix)
+    })
 }
 
 fn resolve_env_opt(explicit: Option<String>, legacy_env: &str) -> Option<String> {
@@ -59,11 +87,85 @@ fn resolve_env_opt(explicit: Option<String>, legacy_env: &str) -> Option<String>
         })
 }
 
-fn resolve_vault_passphrase(explicit: Option<String>) -> Result<String, String> {
-    resolve_env_opt(explicit, "JLG_VAULT_PASSPHRASE").ok_or_else(|| {
-        "Provide --passphrase or set JAPANHANDBOOK_VAULT_PASSPHRASE (or JLG_VAULT_PASSPHRASE)"
-            .to_string()
-    })
+fn read_secret_line_from_stdin(label: &str) -> Result<ZeroizingSecret, String> {
+    let mut line = String::new();
+    let n = std::io::stdin()
+        .read_line(&mut line)
+        .map_err(|e| format!("Failed reading {label} from stdin: {e}"))?;
+    if n == 0 {
+        return Err(format!("Expected {label} on stdin, got EOF"));
+    }
+    while line.ends_with(['\n', '\r']) {
+        line.pop();
+    }
+    let trimmed = line.trim().to_string();
+    let mut raw_bytes = line.into_bytes();
+    zeroize_bytes(&mut raw_bytes);
+    if trimmed.is_empty() {
+        return Err(format!("{label} read from stdin cannot be empty"));
+    }
+    Ok(ZeroizingSecret(trimmed))
+}
+
+struct SttyEchoGuard;
+
+impl Drop for SttyEchoGuard {
+    fn drop(&mut self) {
+        let _ = Command::new("stty")
+            .arg("echo")
+            .stdin(Stdio::inherit())
+            .stdout(Stdio::null())
+            .stderr(Stdio::null())
+            .status();
+    }
+}
+
+fn prompt_hidden_passphrase_tty() -> Result<ZeroizingSecret, String> {
+    let status = Command::new("stty")
+        .arg("-echo")
+        .stdin(Stdio::inherit())
+        .stdout(Stdio::null())
+        .stderr(Stdio::null())
+        .status()
+        .map_err(|e| format!("Failed disabling terminal echo via stty: {e}"))?;
+    if !status.success() {
+        return Err(
+            "Unable to disable terminal echo; set JAPANHANDBOOK_VAULT_PASSPHRASE or use --passphrase-stdin"
+                .to_string(),
+        );
+    }
+    let _guard = SttyEchoGuard;
+    let mut err = std::io::stderr();
+    let _ = err.write_all(b"Vault passphrase: ");
+    let _ = err.flush();
+    let secret = read_secret_line_from_stdin("vault passphrase")?;
+    let _ = err.write_all(b"\n");
+    let _ = err.flush();
+    Ok(secret)
+}
+
+fn resolve_vault_passphrase(
+    explicit: Option<String>,
+    passphrase_stdin: bool,
+) -> Result<ZeroizingSecret, String> {
+    if passphrase_stdin {
+        return read_secret_line_from_stdin("vault passphrase");
+    }
+    if argv_has_flag("--passphrase") {
+        eprintln!(
+            "Warning: passing --passphrase on the command line exposes secrets in process listings; prefer --passphrase-stdin, interactive prompt, or JAPANHANDBOOK_VAULT_PASSPHRASE."
+        );
+    }
+    if let Some(p) = resolve_env_opt(explicit, "JLG_VAULT_PASSPHRASE") {
+        return Ok(ZeroizingSecret(p));
+    }
+    if std::io::stdin().is_terminal() {
+        return prompt_hidden_passphrase_tty();
+    }
+    Err(
+        "Provide --passphrase-stdin, set JAPANHANDBOOK_VAULT_PASSPHRASE, or run interactively in a TTY"
+            .to_string(),
+    )
 }
 
 #[derive(Subcommand)]
@@ -334,11 +436,15 @@ enum VaultCmd {
         json: String,
         #[arg(long, env = "JAPANHANDBOOK_VAULT_PASSPHRASE")]
         passphrase: Option<String>,
+        #[arg(long)]
+        passphrase_stdin: bool,
     },
     GetItem {
         id: String,
         #[arg(long, env = "JAPANHANDBOOK_VAULT_PASSPHRASE")]
         passphrase: Option<String>,
+        #[arg(long)]
+        passphrase_stdin: bool,
     },
     PutDoc {
         #[arg(long, default_value = "other")]
@@ -351,6 +457,8 @@ enum VaultCmd {
         notes: String,
         #[arg(long, env = "JAPANHANDBOOK_VAULT_PASSPHRASE")]
         passphrase: Option<String>,
+        #[arg(long)]
+        passphrase_stdin: bool,
     },
     GetDoc {
         id: String,
@@ -358,6 +466,8 @@ enum VaultCmd {
         out: PathBuf,
         #[arg(long, env = "JAPANHANDBOOK_VAULT_PASSPHRASE")]
         passphrase: Option<String>,
+        #[arg(long)]
+        passphrase_stdin: bool,
     },
 }
 
@@ -476,11 +586,21 @@ fn post_json_and_print(
 fn run() -> Result<(), String> {
     let raw_cli = Cli::parse();
     let command = raw_cli.command;
+    let api_key = if raw_cli.api_key_stdin {
+        Some(read_secret_line_from_stdin("API key")?)
+    } else {
+        if argv_has_flag("--api-key") {
+            eprintln!(
+                "Warning: passing --api-key on the command line exposes secrets in process listings; prefer --api-key-stdin or JAPANHANDBOOK_API_KEY."
+            );
+        }
+        resolve_env_opt(raw_cli.api_key, "JLG_API_KEY").map(ZeroizingSecret)
+    };
     let cli = ResolvedCli {
         url: resolve_env_opt(raw_cli.url, "JLG_URL")
             .unwrap_or_else(|| "http://127.0.0.1:3000".to_string()),
         data_dir: raw_cli.data_dir,
-        api_key: resolve_env_opt(raw_cli.api_key, "JLG_API_KEY"),
+        api_key,
     };
 
     match command {
@@ -836,8 +956,11 @@ fn run() -> Result<(), String> {
             } => {
                 let key = cli
                     .api_key
-                    .as_deref()
-                    .ok_or_else(|| "Provide --api-key or JAPANHANDBOOK_API_KEY".to_string())?;
+                    .as_ref()
+                    .map(ZeroizingSecret::as_str)
+                    .ok_or_else(|| {
+                        "Provide --api-key-stdin, JAPANHANDBOOK_API_KEY, or --api-key".to_string()
+                    })?;
                 let auth_val = format!("Bearer {key}");
                 let body = json!({
                     "title": title,
@@ -861,20 +984,26 @@ fn run() -> Result<(), String> {
             }
         },
         Commands::Vault { action } => {
-            let key = cli.api_key.as_deref().ok_or_else(|| {
-                "Provide --api-key or JAPANHANDBOOK_API_KEY for vault commands".to_string()
-            })?;
+            let key = cli
+                .api_key
+                .as_ref()
+                .map(ZeroizingSecret::as_str)
+                .ok_or_else(|| {
+                    "Provide --api-key-stdin, JAPANHANDBOOK_API_KEY, or --api-key for vault commands"
+                        .to_string()
+                })?;
             let auth_val = format!("Bearer {key}");
             match action {
                 VaultCmd::PutItem {
                     kind,
                     json: raw_json,
                     passphrase,
+                    passphrase_stdin,
                 } => {
-                    let passphrase = resolve_vault_passphrase(passphrase)?;
+                    let passphrase = resolve_vault_passphrase(passphrase, passphrase_stdin)?;
                     let parsed: Value = serde_json::from_str(&raw_json)
                         .map_err(|e| format!("Invalid --json payload: {e}"))?;
-                    let derived = derive_vault_key(&passphrase, None, None)?;
+                    let derived = derive_vault_key(passphrase.as_str(), None, None)?;
                     let env = encrypt_vault_json(&derived, &parsed, Some("jh-vault-v1"), 1)?;
                     let body = json!({ "item_kind": kind, "crypto_envelope": env });
                     let resp = http_json(
@@ -889,8 +1018,12 @@ fn run() -> Result<(), String> {
                     }
                     println!("{}", serde_json::to_string_pretty(&resp.json()?).unwrap());
                 }
-                VaultCmd::GetItem { id, passphrase } => {
-                    let passphrase = resolve_vault_passphrase(passphrase)?;
+                VaultCmd::GetItem {
+                    id,
+                    passphrase,
+                    passphrase_stdin,
+                } => {
+                    let passphrase = resolve_vault_passphrase(passphrase, passphrase_stdin)?;
                     let safe_id = validate_path_segment(&id, "vault item id")?;
                     let resp = http_request(
                         &cli.url,
@@ -903,7 +1036,8 @@ fn run() -> Result<(), String> {
                         return Err(format!("HTTP {}: {}", resp.status, resp.text()));
                     }
                     let item = resp.json()?;
-                    let decrypted = decrypt_vault_json(&passphrase, item.get("item").unwrap_or(&item))?;
+                    let decrypted =
+                        decrypt_vault_json(passphrase.as_str(), item.get("item").unwrap_or(&item))?;
                     println!("{}", serde_json::to_string_pretty(&decrypted).unwrap());
                 }
                 VaultCmd::PutDoc {
@@ -912,14 +1046,15 @@ fn run() -> Result<(), String> {
                     mime,
                     notes,
                     passphrase,
+                    passphrase_stdin,
                 } => {
-                    let passphrase = resolve_vault_passphrase(passphrase)?;
+                    let passphrase = resolve_vault_passphrase(passphrase, passphrase_stdin)?;
                     let mut bytes = fs::read(&file).map_err(|e| format!("Failed reading file: {e}"))?;
                     let filename = file
                         .file_name()
                         .and_then(|s| s.to_str())
                         .unwrap_or("document.bin");
-                    let derived = derive_vault_key(&passphrase, None, None)?;
+                    let derived = derive_vault_key(passphrase.as_str(), None, None)?;
                     let enc_res = encrypt_vault_document(&derived, filename, &mime, &notes, &bytes);
                     zeroize_bytes(&mut bytes);
                     let mut payload = enc_res?;
@@ -943,8 +1078,9 @@ fn run() -> Result<(), String> {
                     id,
                     out,
                     passphrase,
+                    passphrase_stdin,
                 } => {
-                    let passphrase = resolve_vault_passphrase(passphrase)?;
+                    let passphrase = resolve_vault_passphrase(passphrase, passphrase_stdin)?;
                     let safe_id = validate_path_segment(&id, "vault document id")?;
                     let meta_resp = http_request(
                         &cli.url,
@@ -966,8 +1102,11 @@ fn run() -> Result<(), String> {
                     if blob_resp.status != 200 {
                         return Err(format!("HTTP {}: {}", blob_resp.status, blob_resp.text()));
                     }
-                    let mut decrypted =
-                        decrypt_vault_document(&passphrase, &meta_resp.json()?, &blob_resp.body)?;
+                    let mut decrypted = decrypt_vault_document(
+                        passphrase.as_str(),
+                        &meta_resp.json()?,
+                        &blob_resp.body,
+                    )?;
                     let byte_count = decrypted.content.len();
                     let write_res = write_private_file(&out, &decrypted.content);
                     zeroize_bytes(&mut decrypted.content);
