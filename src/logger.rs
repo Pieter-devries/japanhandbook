@@ -24,6 +24,16 @@ impl Level {
             _ => Self::Info,
         }
     }
+
+    fn gcp_severity(self) -> &'static str {
+        match self {
+            Self::Debug => "DEBUG",
+            Self::Info => "INFO",
+            Self::Warn => "WARNING",
+            Self::Error => "ERROR",
+            Self::Silent => "DEFAULT",
+        }
+    }
 }
 
 /// PII-safe structured JSON logger.
@@ -65,6 +75,7 @@ impl Logger {
         };
         obj.insert("ts".to_string(), json!(now_iso8601()));
         obj.insert("level".to_string(), json!(level_name));
+        obj.insert("severity".to_string(), json!(level.gcp_severity()));
 
         let line = serde_json::Value::Object(obj).to_string();
         if let Some(sink) = &self.sink {
@@ -121,6 +132,18 @@ impl Logger {
         );
     }
 
+    pub fn log_ops_server_started(&self, host: &str, port: u16) {
+        self.emit(
+            Level::Info,
+            "info",
+            json!({
+                "event": "ops_server_started",
+                "host": sanitize_log_field(host),
+                "port": port,
+            }),
+        );
+    }
+
     pub fn log_server_stopped(&self) {
         self.emit(
             Level::Info,
@@ -150,6 +173,30 @@ impl Logger {
             json!({
                 "event": "password_reset_send_failed",
                 "token_id": sanitize_log_field(token_id),
+                "reason": sanitize_log_field(reason),
+            }),
+        );
+    }
+
+    pub fn log_ops_alert_sent(&self, kind: &str, email_id: &str) {
+        self.emit(
+            Level::Warn,
+            "warn",
+            json!({
+                "event": "ops_alert_sent",
+                "kind": sanitize_log_field(kind),
+                "email_id": sanitize_log_field(email_id),
+            }),
+        );
+    }
+
+    pub fn log_ops_alert_failed(&self, kind: &str, reason: &str) {
+        self.emit(
+            Level::Error,
+            "error",
+            json!({
+                "event": "ops_alert_failed",
+                "kind": sanitize_log_field(kind),
                 "reason": sanitize_log_field(reason),
             }),
         );

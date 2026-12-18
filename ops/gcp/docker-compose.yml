@@ -1,3 +1,9 @@
+x-logging: &default-logging
+  driver: "${DOCKER_LOG_DRIVER:-gcplogs}"
+  options:
+    mode: "non-blocking"
+    max-buffer-size: "4m"
+
 services:
   japanhandbook:
     image: japanhandbook:latest
@@ -12,6 +18,7 @@ services:
     pids_limit: 128
     mem_limit: 256m
     cpus: 1.0
+    logging: *default-logging
     tmpfs:
       - /tmp:rw,noexec,nosuid,size=32m
     environment:
@@ -32,6 +39,13 @@ services:
       RESEND_API_KEY: "${RESEND_API_KEY:-}"
       EMAIL_FROM: "${EMAIL_FROM:-JapanHandbook <noreply@japanhandbook.jp>}"
       EMAIL_REPLY_TO: "${EMAIL_REPLY_TO:-support@japanhandbook.jp}"
+      OPS_PORT: "${OPS_PORT:-3001}"
+      OPS_BIND_HOST: "${OPS_BIND_HOST:-0.0.0.0}"
+      CLOUDFLARED_METRICS_URL: "${CLOUDFLARED_METRICS_URL:-}"
+      ALERT_EMAIL_TO: "${ALERT_EMAIL_TO:-support@japanhandbook.jp}"
+      ALERT_5XX_THRESHOLD: "${ALERT_5XX_THRESHOLD:-5}"
+      ALERT_429_THRESHOLD: "${ALERT_429_THRESHOLD:-50}"
+      ALERT_COOLDOWN_SECS: "${ALERT_COOLDOWN_SECS:-900}"
     volumes:
       - /var/lib/japanhandbook/data:/data
     ports:
@@ -61,7 +75,8 @@ services:
       - no-new-privileges:true
     pids_limit: 64
     mem_limit: 128m
-    command: ["tunnel", "--no-autoupdate", "run"]
+    logging: *default-logging
+    command: ["tunnel", "--no-autoupdate", "--metrics", "0.0.0.0:20241", "run"]
     environment:
       TUNNEL_TOKEN: "${TUNNEL_TOKEN:-}"
     depends_on:
@@ -82,6 +97,7 @@ services:
       - no-new-privileges:true
     pids_limit: 64
     mem_limit: 128m
+    logging: *default-logging
     command: ["tunnel", "--no-autoupdate", "--url", "http://japanhandbook:3000"]
     depends_on:
       japanhandbook:
@@ -102,6 +118,7 @@ services:
       - no-new-privileges:true
     pids_limit: 64
     mem_limit: 128m
+    logging: *default-logging
     environment:
       JAPANHANDBOOK_DOMAIN: "${JAPANHANDBOOK_DOMAIN:-japanhandbook.jp}"
     ports:

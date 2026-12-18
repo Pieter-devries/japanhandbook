@@ -80,12 +80,42 @@ gcloud compute ssh "$VM_NAME" \
     fi
     sudo gzip -dc '${REMOTE_TAR}' | sudo docker load
     cd /opt/japanhandbook
-    if ! sudo grep -Eq '^TRUST_CF_CONNECTING_IP=' /etc/japanhandbook/prod.env \
-      && sudo grep -Eq '^COMPOSE_PROFILES=(\"cloudflare\"|cloudflare)[[:space:]]*$' /etc/japanhandbook/prod.env; then
-      sudo env TRUST_CF_CONNECTING_IP=true docker compose --env-file /etc/japanhandbook/prod.env up -d --remove-orphans
-    else
-      sudo docker compose --env-file /etc/japanhandbook/prod.env up -d --remove-orphans
+    EXTRA_COMPOSE_ENV=()
+    if sudo grep -Eq '^[[:space:]]*(export[[:space:]]+)?COMPOSE_PROFILES=[^#]*\<cloudflare\>' /etc/japanhandbook/prod.env; then
+      if ! sudo grep -Eq '^[[:space:]]*(export[[:space:]]+)?TRUST_CF_CONNECTING_IP=' /etc/japanhandbook/prod.env; then
+        EXTRA_COMPOSE_ENV+=(TRUST_CF_CONNECTING_IP=true)
+      fi
+      if ! sudo grep -Eq '^[[:space:]]*(export[[:space:]]+)?CLOUDFLARED_METRICS_URL=' /etc/japanhandbook/prod.env; then
+        EXTRA_COMPOSE_ENV+=(CLOUDFLARED_METRICS_URL=http://cloudflared:20241/metrics)
+      fi
     fi
+    COMPOSE_ERR=\$(mktemp /tmp/japanhandbook-compose.XXXXXX)
+    COMPOSE_OK=0
+    if [ \"\${#EXTRA_COMPOSE_ENV[@]}\" -gt 0 ]; then
+      if sudo env \"\${EXTRA_COMPOSE_ENV[@]}\" docker compose --env-file /etc/japanhandbook/prod.env up -d --remove-orphans >\"\$COMPOSE_ERR\" 2>&1; then
+        COMPOSE_OK=1
+      fi
+    else
+      if sudo docker compose --env-file /etc/japanhandbook/prod.env up -d --remove-orphans >\"\$COMPOSE_ERR\" 2>&1; then
+        COMPOSE_OK=1
+      fi
+    fi
+    cat \"\$COMPOSE_ERR\"
+    if [ \"\$COMPOSE_OK\" -ne 1 ]; then
+      if ! sudo grep -Eq '^[[:space:]]*(export[[:space:]]+)?DOCKER_LOG_DRIVER=' /etc/japanhandbook/prod.env && grep -qiE 'gcplogs|logging driver|logging\.googleapis\.com|metadata' \"\$COMPOSE_ERR\"; then
+        rm -f \"\$COMPOSE_ERR\"
+        echo 'WARN: gcplogs unavailable (check logging.googleapis.com API); falling back to local log driver.' >&2
+        if [ \"\${#EXTRA_COMPOSE_ENV[@]}\" -gt 0 ]; then
+          sudo env \"\${EXTRA_COMPOSE_ENV[@]}\" DOCKER_LOG_DRIVER=local docker compose --env-file /etc/japanhandbook/prod.env up -d --remove-orphans
+        else
+          sudo DOCKER_LOG_DRIVER=local docker compose --env-file /etc/japanhandbook/prod.env up -d --remove-orphans
+        fi
+      else
+        rm -f \"\$COMPOSE_ERR\"
+        exit 1
+      fi
+    fi
+    rm -f \"\$COMPOSE_ERR\"
     sudo docker image prune -f >/dev/null
   "
 

@@ -121,42 +121,24 @@ fn retry_delay_for_status(attempt: usize, retry_after_hdr: Option<&str>) -> Dura
     }
 }
 
-pub fn send_password_reset_email(
+fn send_resend_payload(
     config: &Config,
-    to_email: &str,
-    reset_url: &str,
-    token_id: &str,
-    lang: ReaderLang,
+    payload: &Value,
+    idempotency_key: &str,
 ) -> Result<String, String> {
     let Some(ref secret) = config.resend_api_key else {
         return Err("RESEND_API_KEY is not configured".to_string());
     };
 
-    let (subject, html, text) = build_password_reset_message(
-        reset_url,
-        &config.email_reply_to,
-        config.password_reset_ttl_minutes,
-        lang,
-    );
-
-    let payload = json!({
-        "from": config.email_from,
-        "to": [to_email],
-        "reply_to": config.email_reply_to,
-        "subject": subject,
-        "html": html,
-        "text": text,
-    });
     let auth_header = format!("Bearer {}", secret.expose());
-    let idempotency_key = format!("password-reset/{token_id}");
     let headers = [
         ("Authorization", auth_header.as_str()),
-        ("Idempotency-Key", idempotency_key.as_str()),
+        ("Idempotency-Key", idempotency_key),
         ("User-Agent", "japanhandbook/1.0"),
     ];
 
     for attempt in 0..3usize {
-        match http_json(&config.resend_api_base_url, "POST", "/emails", &headers, Some(&payload)) {
+        match http_json(&config.resend_api_base_url, "POST", "/emails", &headers, Some(payload)) {
             Ok(resp) if (200..300).contains(&resp.status) => {
                 let email_id = resp
                     .json()
@@ -192,4 +174,86 @@ pub fn send_password_reset_email(
     }
 
     Err("Resend API send attempts exhausted".to_string())
+}
+
+pub fn send_password_reset_email(
+    config: &Config,
+    to_email: &str,
+    reset_url: &str,
+    token_id: &str,
+    lang: ReaderLang,
+) -> Result<String, String> {
+    if config.resend_api_key.is_none() {
+        return Err("RESEND_API_KEY is not configured".to_string());
+    }
+
+    let (subject, html, text) = build_password_reset_message(
+        reset_url,
+        &config.email_reply_to,
+        config.password_reset_ttl_minutes,
+        lang,
+    );
+
+    let payload = json!({
+        "from": config.email_from,
+        "to": [to_email],
+        "reply_to": config.email_reply_to,
+        "subject": subject,
+        "html": html,
+        "text": text,
+    });
+    let idempotency_key = format!("password-reset/{token_id}");
+    send_resend_payload(config, &payload, &idempotency_key)
+}
+
+pub fn send_ops_alert_email(
+    config: &Config,
+    to_email: &str,
+    subject: &str,
+    title: &str,
+    details: &[(String, String)],
+    idempotency_key: &str,
+) -> Result<String, String> {
+    if config.resend_api_key.is_none() {
+        return Err("RESEND_API_KEY is not configured".to_string());
+    }
+
+    let mut rows_html = String::new();
+    let mut text_lines = String::new();
+    for (k, v) in details {
+        rows_html.push_str(&format!(
+            "<tr><td style=\"padding:6px 10px;border-bottom:1px solid #e4dfd3;font-weight:600;color:#4a463f;\">{}</td><td style=\"padding:6px 10px;border-bottom:1px solid #e4dfd3;font-family:monospace;color:#1c1b18;\">{}</td></tr>",
+            escape_html(k),
+            escape_html(v)
+        ));
+        text_lines.push_str(&format!("{k}: {v}\n"));
+    }
+
+    let html = format!(
+        r#"<!DOCTYPE html>
+<html lang="en">
+<body style="margin:0;padding:24px;background:#f7f4ed;color:#1c1b18;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;line-height:1.6;">
+  <div style="max-width:600px;margin:0 auto;background:#ffffff;border:1px solid #e4dfd3;border-radius:12px;padding:24px;">
+    <p style="margin:0 0 6px;font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:#b93829;font-weight:700;">JapanHandbook Ops Alert</p>
+    <h1 style="margin:0 0 14px;font-size:20px;color:#1c1b18;">{esc_title}</h1>
+    <table style="width:100%;border-collapse:collapse;font-size:13px;margin:0 0 16px;">{rows_html}</table>
+    <p style="margin:0;font-size:12px;color:#6c675e;">Inspect live metrics at https://ops.japanhandbook.jp or GCP Cloud Logging.</p>
+  </div>
+</body>
+</html>"#,
+        esc_title = escape_html(title),
+        rows_html = rows_html,
+    );
+
+    let text = format!("JapanHandbook Ops Alert: {title}\n\n{text_lines}\nInspect live metrics at https://ops.japanhandbook.jp or GCP Cloud Logging.\n");
+
+    let payload = json!({
+        "from": config.email_from,
+        "to": [to_email],
+        "reply_to": config.email_reply_to,
+        "subject": subject,
+        "html": html,
+        "text": text,
+    });
+    send_resend_payload(config, &payload, idempotency_key)
 }
