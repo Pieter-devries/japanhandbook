@@ -71,12 +71,21 @@ Export every published guide as static `.md`, `.json`, `llms.txt`, `llms-full.tx
 ./target/release/japanhandbook --data-dir ./data export-corpus --out ./static_mirror
 ```
 
-### Safe SQLite WAL + Encrypted Blob Backup
-Because `japanhandbook.db` runs in `WAL` mode, use SQLite's online `.backup` command plus a directory copy of `vault_blobs/` (which contains only opaque AES-256-GCM ciphertext):
+### Safe SQLite WAL + Encrypted Blob Backup & Restore Drill
+Because `japanhandbook.db` runs in `WAL` mode and zero-knowledge vault uploads store ciphertext blobs in `${DATA_DIR}/vault_blobs/`, daily backups MUST archive both together via `ops/gcp/backup-sqlite.sh` (which verifies `PRAGMA integrity_check;` == `ok`, checks `gzip -t` and `tar -tzf`, maintains 14-day retention on both `japanhandbook-*.db.gz` and `vault_blobs-*.tar.gz`, and uploads both to GCS when configured):
 
 ```bash
-sqlite3 ./data/japanhandbook.db ".backup './backups/japanhandbook-$(date +%Y%m%d).db'"
-cp -a ./data/vault_blobs "./backups/vault_blobs-$(date +%Y%m%d)"
+# Run on GCP VM (host cron / timer)
+sudo /opt/japanhandbook/backup-sqlite.sh
+
+# Isolated local restore drill (verified 2026-12-18 against temp DATA_DIR):
+mkdir -p /tmp/jh-restore-drill
+gzip -dc /var/lib/japanhandbook/data/backups/japanhandbook-<TS>.db.gz > /tmp/jh-restore-drill/japanhandbook.db
+# If vault_blobs/ existed at backup time, also extract the matching vault_blobs-<TS>.tar.gz archive:
+tar -C /tmp/jh-restore-drill -xzf /var/lib/japanhandbook/data/backups/vault_blobs-<TS>.tar.gz
+sqlite3 /tmp/jh-restore-drill/japanhandbook.db "PRAGMA integrity_check;"   # must print: ok
+ls -la /tmp/jh-restore-drill/vault_blobs
+rm -rf /tmp/jh-restore-drill
 ```
 
 ---

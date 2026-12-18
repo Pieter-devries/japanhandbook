@@ -235,8 +235,19 @@ spec:
                     echo "No SQLite DB found in /data" >&2
                     exit 1
                   fi
-                  sqlite3 "$src_db" ".timeout 5000" ".backup '/data/backups/japanhandbook-${ts}.db'"
-                  find /data/backups -name 'japanhandbook-*.db' -mtime +14 -delete
+                  out_db="/data/backups/japanhandbook-${ts}.db"
+                  sqlite3 "$src_db" ".timeout 5000" ".backup '${out_db}'"
+                  if [ "$(sqlite3 "$out_db" "PRAGMA integrity_check;" | tr -d '\r')" != "ok" ]; then
+                    rm -f "$out_db"
+                    exit 1
+                  fi
+                  gzip -9 "$out_db"
+                  gzip -t "${out_db}.gz"
+                  if [ -d /data/vault_blobs ]; then
+                    tar -C /data -czf "/data/backups/vault_blobs-${ts}.tar.gz" vault_blobs
+                    gzip -t "/data/backups/vault_blobs-${ts}.tar.gz"
+                  fi
+                  find /data/backups \( -name 'japanhandbook-*.db*' -o -name 'vault_blobs-*.tar.gz' \) -mtime +14 -delete
               volumeMounts:
                 - name: data
                   mountPath: /data
