@@ -147,6 +147,16 @@ impl RateLimiter {
             }
         }
     }
+
+    pub fn active_bucket_stats(&self) -> (usize, usize) {
+        let now_ms = SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .unwrap_or_default()
+            .as_millis() as u64;
+        let map = self.buckets.lock().unwrap_or_else(|e| e.into_inner());
+        let active = map.values().filter(|v| v.reset_at_ms > now_ms).count();
+        (active, self.max_entries)
+    }
 }
 
 #[cfg(test)]

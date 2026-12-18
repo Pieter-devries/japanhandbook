@@ -46,7 +46,7 @@ BACKUP_BUCKET="${GCP_BACKUP_BUCKET:-${PROJECT}-japanhandbook-backups}"
 VM_TAG="japanhandbook-vm"
 
 echo "1/6 Enabling required GCP APIs on project '${PROJECT}'..."
-gcloud services enable compute.googleapis.com storage.googleapis.com iap.googleapis.com --project "$PROJECT"
+gcloud services enable compute.googleapis.com storage.googleapis.com iap.googleapis.com logging.googleapis.com --project "$PROJECT"
 
 echo "2/6 Creating least-privilege service account '${SA_EMAIL}'..."
 if ! gcloud iam service-accounts describe "$SA_EMAIL" --project "$PROJECT" >/dev/null 2>&1; then

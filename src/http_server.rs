@@ -3,13 +3,13 @@ use std::collections::HashMap;
 use std::io::{BufRead, BufReader, Read, Write};
 use std::net::{IpAddr, Ipv4Addr, Ipv6Addr, Shutdown, SocketAddr, TcpListener, TcpStream};
 use std::sync::atomic::{AtomicBool, Ordering};
-use std::sync::{mpsc, Arc, Mutex};
+use std::sync::{mpsc, Arc, Condvar, Mutex};
 use std::thread;
 use std::time::{Duration, Instant, SystemTime};
 
 use crate::areas;
 use crate::config::Config;
-use crate::crypto::{constant_time_eq, sha256_hex, uuid_v4};
+use crate::crypto::{constant_time_eq, now_iso8601, sha256_hex, uuid_v4};
 use crate::db::Db;
 use crate::error::{ApiError, ApiResult};
 use crate::logger::Logger;
@@ -21,11 +21,17 @@ use crate::my_number_guard::{
 use crate::packets;
 use crate::rate_limit::RateLimiter;
 use crate::services::{
-    auth, calendar, checklist, form_helper, furusato, guides, mail_decoder, medicine_checker,
-    movein_cost, phrases, proposals, requests, salary_tax, scam_check, search, tools, vault,
+    auth, calendar, checklist, email as email_service, form_helper, furusato, guides,
+    mail_decoder, medicine_checker, movein_cost, phrases, proposals, requests, salary_tax,
+    scam_check, search, tools, vault,
+};
+use crate::telemetry::{
+    current_epoch_secs, render_prometheus, scrape_cloudflared_metrics, RateLimitBucketKind,
+    TelemetryCollector,
 };
 use crate::web_ui::{self, ViewerSession, STRICT_ZERO_JS_CSP};
 use crate::web_ui_extras;
+use crate::web_ui_ops;
 
 const EMBED_TOKENS_CSS: &str = include_str!("../web/tokens.css");
 const EMBED_HANDBOOK_CSS: &str = include_str!("../web/handbook.css");
@@ -65,9 +71,11 @@ pub struct AppState {
     pub public_limiter: RateLimiter,
     pub auth_limiter: RateLimiter,
     pub not_found_limiter: RateLimiter,
+    pub telemetry: Arc<TelemetryCollector>,
     css_cache: Mutex<HashMap<String, CachedCss>>,
     llms_cache: Mutex<Option<CachedLlmsTxt>>,
     email_tx: Mutex<Option<mpsc::SyncSender<auth::PasswordResetDispatch>>>,
+    alert_wake: Arc<(Mutex<bool>, Condvar)>,
 }
 
 impl AppState {
@@ -97,9 +105,19 @@ impl AppState {
             public_limiter,
             auth_limiter,
             not_found_limiter,
+            telemetry: Arc::new(TelemetryCollector::new()),
             css_cache: Mutex::new(HashMap::new()),
             llms_cache: Mutex::new(None),
             email_tx: Mutex::new(None),
+            alert_wake: Arc::new((Mutex::new(false), Condvar::new())),
+        }
+    }
+
+    pub fn notify_alert_monitor(&self) {
+        let (lock, cvar) = &*self.alert_wake;
+        if let Ok(mut pending) = lock.lock() {
+            *pending = true;
+            cvar.notify_all();
         }
     }
 }
@@ -107,11 +125,16 @@ impl AppState {
 pub struct RunningServer {
     pub addr: SocketAddr,
     pub base_url: String,
+    pub ops_addr: Option<SocketAddr>,
+    pub ops_base_url: Option<String>,
     pub state: Arc<AppState>,
     shutdown_flag: Arc<AtomicBool>,
     accept_handle: Option<thread::JoinHandle<()>>,
     worker_handles: Vec<thread::JoinHandle<()>>,
     email_worker: Option<thread::JoinHandle<()>>,
+    ops_accept_handle: Option<thread::JoinHandle<()>>,
+    ops_worker_handles: Vec<thread::JoinHandle<()>>,
+    alert_monitor_handle: Option<thread::JoinHandle<()>>,
 }
 
 impl RunningServer {
@@ -119,6 +142,7 @@ impl RunningServer {
         if self.shutdown_flag.swap(true, Ordering::SeqCst) {
             return;
         }
+        self.state.notify_alert_monitor();
         // Wake up the blocking accept loop with a loopback connection (handles 0.0.0.0 / ::)
         let wake_ip = match self.addr.ip() {
             IpAddr::V4(v4) if v4.is_unspecified() => IpAddr::V4(Ipv4Addr::LOCALHOST),
@@ -127,10 +151,27 @@ impl RunningServer {
         };
         let wake_addr = SocketAddr::new(wake_ip, self.addr.port());
         let _ = TcpStream::connect_timeout(&wake_addr, Duration::from_millis(200));
+        if let Some(ops_addr) = self.ops_addr {
+            let ops_wake_ip = match ops_addr.ip() {
+                IpAddr::V4(v4) if v4.is_unspecified() => IpAddr::V4(Ipv4Addr::LOCALHOST),
+                IpAddr::V6(v6) if v6.is_unspecified() => IpAddr::V6(Ipv6Addr::LOCALHOST),
+                other => other,
+            };
+            let _ = TcpStream::connect_timeout(
+                &SocketAddr::new(ops_wake_ip, ops_addr.port()),
+                Duration::from_millis(200),
+            );
+        }
         if let Some(h) = self.accept_handle.take() {
             let _ = h.join();
         }
+        if let Some(h) = self.ops_accept_handle.take() {
+            let _ = h.join();
+        }
         for h in self.worker_handles.drain(..) {
+            let _ = h.join();
+        }
+        for h in self.ops_worker_handles.drain(..) {
             let _ = h.join();
         }
         // Close background email queue after HTTP workers exit so all accepted jobs drain cleanly.
@@ -138,6 +179,9 @@ impl RunningServer {
             slot.take();
         }
         if let Some(h) = self.email_worker.take() {
+            let _ = h.join();
+        }
+        if let Some(h) = self.alert_monitor_handle.take() {
             let _ = h.join();
         }
         self.state.logger.log_server_stopped();
@@ -151,7 +195,16 @@ impl Drop for RunningServer {
 }
 
 pub fn start_server(state: Arc<AppState>) -> Result<RunningServer, String> {
-    let bind_addr = format!("{}:{}", state.config.host, state.config.port);
+    if let Some(ops_port) = state.config.ops_port {
+        if ops_port != 0 && state.config.port != 0 && ops_port == state.config.port {
+            return Err(format!(
+                "OPS_PORT ({ops_port}) must differ from public PORT ({})",
+                state.config.port
+            ));
+        }
+    }
+
+    let bind_addr = crate::config::format_bind_addr(&state.config.host, state.config.port);
     let listener =
         TcpListener::bind(&bind_addr).map_err(|e| format!("Failed to bind {bind_addr}: {e}"))?;
     let addr = listener
@@ -164,6 +217,30 @@ pub fn start_server(state: Arc<AppState>) -> Result<RunningServer, String> {
         addr.ip().to_string()
     };
     let base_url = format!("http://{host_for_url}:{}", addr.port());
+
+    let ops_bound = if let Some(ops_port) = state.config.ops_port {
+        let ops_bind_addr = crate::config::format_bind_addr(&state.config.ops_bind_host, ops_port);
+        let ops_listener = TcpListener::bind(&ops_bind_addr)
+            .map_err(|e| format!("Failed to bind ops listener {ops_bind_addr}: {e}"))?;
+        let ops_addr = ops_listener
+            .local_addr()
+            .map_err(|e| format!("Failed to inspect ops local_addr: {e}"))?;
+        if ops_addr.port() == addr.port() {
+            return Err(format!(
+                "OPS_PORT resolved to same port ({}) as public listener",
+                addr.port()
+            ));
+        }
+        let ops_host_url = if ops_addr.is_ipv6() {
+            format!("[{}]", ops_addr.ip())
+        } else {
+            ops_addr.ip().to_string()
+        };
+        let ops_url = format!("http://{ops_host_url}:{}", ops_addr.port());
+        Some((ops_listener, ops_addr, ops_url))
+    } else {
+        None
+    };
 
     let shutdown_flag = Arc::new(AtomicBool::new(false));
     let num_workers = state.config.worker_threads.max(2);
@@ -209,6 +286,7 @@ pub fn start_server(state: Arc<AppState>) -> Result<RunningServer, String> {
     });
 
     let accept_shutdown = Arc::clone(&shutdown_flag);
+    let accept_state = Arc::clone(&state);
     let tx_clone = tx.clone();
     let accept_handle = thread::spawn(move || {
         for incoming in listener.incoming() {
@@ -219,6 +297,8 @@ pub fn start_server(state: Arc<AppState>) -> Result<RunningServer, String> {
                 match tx_clone.try_send(Some(stream)) {
                     Ok(()) => {}
                     Err(mpsc::TrySendError::Full(Some(mut rejected))) => {
+                        accept_state.telemetry.record_server_busy_503();
+                        accept_state.notify_alert_monitor();
                         let _ = rejected.set_write_timeout(Some(Duration::from_millis(50)));
                         let _ = rejected.write_all(
                             b"HTTP/1.1 503 Service Unavailable\r\nContent-Type: application/json; charset=utf-8\r\nContent-Length: 49\r\nConnection: close\r\n\r\n{\"error\":{\"code\":\"SERVER_BUSY\",\"message\":\"Busy\"}}",
@@ -234,6 +314,94 @@ pub fn start_server(state: Arc<AppState>) -> Result<RunningServer, String> {
         }
     });
 
+    let (ops_addr, ops_base_url, ops_accept_handle, ops_worker_handles) = match ops_bound {
+        Some((ops_listener, o_addr, o_url)) => {
+            state
+                .logger
+                .log_ops_server_started(&o_addr.ip().to_string(), o_addr.port());
+            const OPS_WORKERS: usize = 2;
+            let (ops_tx, ops_rx) = mpsc::sync_channel::<Option<TcpStream>>(8);
+            let ops_rx = Arc::new(Mutex::new(ops_rx));
+            let mut o_workers = Vec::with_capacity(OPS_WORKERS);
+            for _ in 0..OPS_WORKERS {
+                let rx_clone = Arc::clone(&ops_rx);
+                let state_clone = Arc::clone(&state);
+                o_workers.push(thread::spawn(move || loop {
+                    let msg = {
+                        let guard = rx_clone.lock().unwrap_or_else(|e| e.into_inner());
+                        guard.recv()
+                    };
+                    match msg {
+                        Ok(Some(stream)) => handle_ops_connection(stream, &state_clone),
+                        Ok(None) | Err(_) => break,
+                    }
+                }));
+            }
+            let ops_shutdown = Arc::clone(&shutdown_flag);
+            let ops_tx_clone = ops_tx.clone();
+            let handle = thread::spawn(move || {
+                for incoming in ops_listener.incoming() {
+                    if ops_shutdown.load(Ordering::SeqCst) {
+                        break;
+                    }
+                    if let Ok(stream) = incoming {
+                        match ops_tx_clone.try_send(Some(stream)) {
+                            Ok(()) => {}
+                            Err(mpsc::TrySendError::Full(Some(mut rejected))) => {
+                                let _ = rejected.set_write_timeout(Some(Duration::from_millis(50)));
+                                let _ = rejected.write_all(
+                                    b"HTTP/1.1 503 Service Unavailable\r\nContent-Type: application/json; charset=utf-8\r\nCache-Control: no-store\r\nX-Robots-Tag: noindex, nofollow\r\nContent-Length: 49\r\nConnection: close\r\n\r\n{\"error\":{\"code\":\"SERVER_BUSY\",\"message\":\"Busy\"}}",
+                                );
+                            }
+                            Err(mpsc::TrySendError::Full(None)) => {}
+                            Err(mpsc::TrySendError::Disconnected(_)) => break,
+                        }
+                    }
+                }
+                for _ in 0..OPS_WORKERS {
+                    let _ = ops_tx_clone.send(None);
+                }
+            });
+            (Some(o_addr), Some(o_url), Some(handle), o_workers)
+        }
+        None => (None, None, None, Vec::new()),
+    };
+
+    let alert_monitor_handle = if state.config.alert_email_to.is_some() && state.config.email_enabled() {
+        let alert_shutdown = Arc::clone(&shutdown_flag);
+        let alert_state = Arc::clone(&state);
+        Some(thread::spawn(move || {
+            let mut last_tunnel_scrape: Option<Instant> = None;
+            loop {
+                if alert_shutdown.load(Ordering::SeqCst) {
+                    break;
+                }
+                let do_tunnel =
+                    last_tunnel_scrape.is_none_or(|t| t.elapsed() >= Duration::from_secs(30));
+                if do_tunnel {
+                    last_tunnel_scrape = Some(Instant::now());
+                }
+                evaluate_origin_alerts(&alert_state, do_tunnel);
+                if alert_shutdown.load(Ordering::SeqCst) {
+                    break;
+                }
+                let (lock, cvar) = &*alert_state.alert_wake;
+                if let Ok(mut pending) = lock.lock() {
+                    if !*pending {
+                        let res = cvar.wait_timeout(pending, Duration::from_secs(30));
+                        if let Ok((mut p, _)) = res {
+                            *p = false;
+                        }
+                    } else {
+                        *pending = false;
+                    }
+                }
+            }
+        }))
+    } else {
+        None
+    };
+
     state
         .logger
         .log_server_started(&addr.ip().to_string(), addr.port());
@@ -241,12 +409,496 @@ pub fn start_server(state: Arc<AppState>) -> Result<RunningServer, String> {
     Ok(RunningServer {
         addr,
         base_url,
+        ops_addr,
+        ops_base_url,
         state,
         shutdown_flag,
         accept_handle: Some(accept_handle),
         worker_handles,
         email_worker: Some(email_worker),
+        ops_accept_handle,
+        ops_worker_handles,
+        alert_monitor_handle,
     })
+}
+
+fn try_send_origin_alert(
+    state: &AppState,
+    kind: &str,
+    subject: &str,
+    title: &str,
+    details: &[(String, String)],
+) {
+    let Some(ref to_email) = state.config.alert_email_to else {
+        return;
+    };
+    let now_s = current_epoch_secs();
+    let cooldown = state.config.alert_cooldown_secs.max(60);
+    if !state.telemetry.should_fire_alert(kind, now_s, cooldown) {
+        return;
+    }
+    let idemp = format!("ops-alert/{kind}/{}", now_s / cooldown);
+    match email_service::send_ops_alert_email(
+        &state.config,
+        to_email,
+        subject,
+        title,
+        details,
+        &idemp,
+    ) {
+        Ok(email_id) => {
+            state.telemetry.record_alert_result(
+                kind,
+                now_s,
+                cooldown,
+                now_iso8601(),
+                true,
+                subject.to_string(),
+            );
+            state.logger.log_ops_alert_sent(kind, &email_id);
+        }
+        Err(err) => {
+            state.telemetry.record_alert_result(
+                kind,
+                now_s,
+                cooldown,
+                now_iso8601(),
+                false,
+                err.clone(),
+            );
+            state.logger.log_ops_alert_failed(kind, &err);
+        }
+    }
+}
+
+fn evaluate_origin_alerts(state: &AppState, scrape_tunnel: bool) {
+    let w5 = state.telemetry.window_5m_totals();
+    if w5.s5xx >= state.config.alert_5xx_threshold {
+        let subject = format!(
+            "[JapanHandbook Alert] {} server 5xx errors in 5m",
+            w5.s5xx
+        );
+        let details = vec![
+            ("alert_kind".into(), "origin_5xx_spike".into()),
+            ("window_5m_5xx".into(), w5.s5xx.to_string()),
+            ("threshold_5xx_5m".into(), state.config.alert_5xx_threshold.to_string()),
+            ("window_5m_requests".into(), w5.requests.to_string()),
+        ];
+        try_send_origin_alert(
+            state,
+            "origin_5xx_spike",
+            &subject,
+            "Origin 5xx Error Threshold Exceeded",
+            &details,
+        );
+    }
+
+    if w5.s429 >= state.config.alert_429_threshold {
+        let subject = format!(
+            "[JapanHandbook Alert] {} rate-limit 429 responses in 5m",
+            w5.s429
+        );
+        let details = vec![
+            ("alert_kind".into(), "rate_limit_429_burst".into()),
+            ("window_5m_429".into(), w5.s429.to_string()),
+            ("rl_public_429_5m".into(), w5.rl_public_429.to_string()),
+            ("rl_auth_429_5m".into(), w5.rl_auth_429.to_string()),
+            ("rl_not_found_429_5m".into(), w5.rl_not_found_429.to_string()),
+            ("threshold_429_5m".into(), state.config.alert_429_threshold.to_string()),
+        ];
+        try_send_origin_alert(
+            state,
+            "rate_limit_429_burst",
+            &subject,
+            "Rate-Limit 429 Burst Detected",
+            &details,
+        );
+    }
+
+    if scrape_tunnel {
+        if let Some(ref metrics_url) = state.config.cloudflared_metrics_url {
+            let cf = scrape_cloudflared_metrics(metrics_url);
+            let ha_conn = cf.metrics.as_ref().and_then(|m| m.ha_connections);
+            let healthy = cf.reachable && ha_conn.is_some_and(|n| n > 0);
+            let consecutive = state.telemetry.update_tunnel_health(healthy);
+            if !healthy && consecutive >= 2 {
+                let details = vec![
+                    ("alert_kind".into(), "cloudflared_tunnel_unhealthy".into()),
+                    ("consecutive_failures".into(), consecutive.to_string()),
+                    ("reachable".into(), cf.reachable.to_string()),
+                    (
+                        "ha_connections".into(),
+                        ha_conn.map(|v| v.to_string()).unwrap_or_else(|| "none".into()),
+                    ),
+                    (
+                        "error".into(),
+                        cf.error.unwrap_or_else(|| "zero HA connections".into()),
+                    ),
+                ];
+                try_send_origin_alert(
+                    state,
+                    "cloudflared_tunnel_unhealthy",
+                    "[JapanHandbook Alert] cloudflared tunnel health degraded",
+                    "Cloudflare Tunnel Metrics Degraded",
+                    &details,
+                );
+            }
+        }
+    }
+}
+
+fn serve_static_css_asset(
+    state: &AppState,
+    filename: &str,
+    query: &[(String, String)],
+    headers: &HashMap<String, String>,
+) -> ApiResult<HttpResponse> {
+    let fallback = match filename {
+        "tokens.css" => EMBED_TOKENS_CSS,
+        "handbook.css" => EMBED_HANDBOOK_CSS,
+        _ => return Err(ApiError::not_found("Asset not found")),
+    };
+    let disk_path = state.config.web_dir.join(filename);
+    let disk_mtime = std::fs::metadata(&disk_path)
+        .ok()
+        .and_then(|m| m.modified().ok());
+    let (bytes, gzip_bytes, tag, short_hash) = {
+        let mut cache = state.css_cache.lock().unwrap_or_else(|e| e.into_inner());
+        let hit = cache.get(filename).filter(|entry| entry.mtime == disk_mtime);
+        if let Some(entry) = hit {
+            (
+                Arc::clone(&entry.bytes),
+                Arc::clone(&entry.gzip_bytes),
+                entry.etag.clone(),
+                entry.short_hash.clone(),
+            )
+        } else {
+            let raw =
+                std::fs::read_to_string(&disk_path).unwrap_or_else(|_| fallback.to_string());
+            let minified = crate::wire_opt::minify_css(&raw);
+            let gz = crate::wire_opt::gzip_compress(&minified);
+            let digest = sha256_hex(&minified);
+            let short_hash = digest[..10].to_string();
+            let tag = format!("W/\"{}\"", &digest[..24]);
+            let arc_bytes = Arc::new(minified);
+            let arc_gz = Arc::new(gz);
+            cache.insert(
+                filename.to_string(),
+                CachedCss {
+                    mtime: disk_mtime,
+                    bytes: Arc::clone(&arc_bytes),
+                    gzip_bytes: Arc::clone(&arc_gz),
+                    etag: tag.clone(),
+                    short_hash: short_hash.clone(),
+                },
+            );
+            (arc_bytes, arc_gz, tag, short_hash)
+        }
+    };
+    let immutable = query_get(query, "v") == Some(short_hash.as_str());
+    let cc = if immutable {
+        "public, max-age=31536000, immutable"
+    } else {
+        "public, max-age=300, stale-while-revalidate=3600"
+    };
+    if let Some(inm_val) = headers.get("if-none-match").map(String::as_str) {
+        let strong_tag = tag.strip_prefix("W/").unwrap_or(&tag);
+        let matches = inm_val
+            .split(',')
+            .map(str::trim)
+            .any(|cand| cand == tag || cand == strong_tag || cand == "*");
+        if matches {
+            return Ok(HttpResponse::not_modified(
+                &tag,
+                cc,
+                vec![
+                    ("Vary".to_string(), "Accept-Encoding".to_string()),
+                    (
+                        "Cross-Origin-Resource-Policy".to_string(),
+                        "cross-origin".to_string(),
+                    ),
+                ],
+            ));
+        }
+    }
+    let use_gz = client_accepts_gzip(headers) && gzip_bytes.len() + 24 < bytes.len();
+    let mut resp = HttpResponse {
+        status: 200,
+        content_type: Some("text/css; charset=utf-8".to_string()),
+        body: if use_gz {
+            gzip_bytes.as_ref().clone()
+        } else {
+            bytes.as_ref().clone()
+        },
+        headers: Vec::new(),
+    };
+    resp.headers.push(("ETag".to_string(), tag));
+    resp.headers.push(("Cache-Control".to_string(), cc.to_string()));
+    resp.headers
+        .push(("Vary".to_string(), "Accept-Encoding".to_string()));
+    resp.headers.push((
+        "Cross-Origin-Resource-Policy".to_string(),
+        "cross-origin".to_string(),
+    ));
+    if use_gz {
+        resp.headers
+            .push(("Content-Encoding".to_string(), "gzip".to_string()));
+    }
+    Ok(resp)
+}
+
+fn write_ops_error(stream: &mut TcpStream, err: &ApiError, request_id: &str, is_head: bool) {
+    let mut hdrs = vec![
+        ("Cache-Control".to_string(), "no-store".to_string()),
+        ("X-Robots-Tag".to_string(), "noindex, nofollow".to_string()),
+        (
+            "Content-Security-Policy".to_string(),
+            STRICT_ZERO_JS_CSP.to_string(),
+        ),
+    ];
+    if err.status == 405 {
+        hdrs.push(("Allow".to_string(), "GET, HEAD".to_string()));
+    }
+    let _ = write_error(stream, err, request_id, &hdrs, is_head);
+}
+
+fn handle_ops_connection(mut stream: TcpStream, state: &AppState) {
+    const OPS_MAX_HEADER_BYTES: usize = 8 * 1024;
+    let _ = stream.set_nodelay(true);
+    let _ = stream.set_read_timeout(Some(Duration::from_secs(3)));
+    let _ = stream.set_write_timeout(Some(Duration::from_secs(3)));
+
+    let mut reader = BufReader::new(match stream.try_clone() {
+        Ok(s) => s,
+        Err(_) => return,
+    });
+    let deadline = Instant::now() + Duration::from_secs(3);
+    let request_id = uuid_v4();
+
+    let request_line = match read_bounded_line(&mut reader, &stream, deadline, MAX_LINE_BYTES) {
+        Ok(Some(line)) => line,
+        _ => return,
+    };
+
+    let req_parts: Vec<&str> = request_line
+        .trim_end_matches(['\r', '\n'])
+        .split_whitespace()
+        .collect();
+    if req_parts.len() != 3 || !req_parts[2].starts_with("HTTP/1.") {
+        let err = ApiError::bad_request("Malformed HTTP request line");
+        write_ops_error(&mut stream, &err, &request_id, false);
+        return;
+    }
+    let method = req_parts[0].to_ascii_uppercase();
+    let raw_target = req_parts[1];
+    let is_head = method == "HEAD";
+
+    let mut headers: HashMap<String, String> = HashMap::new();
+    let mut header_bytes = request_line.len();
+    for header_idx in 0..=64usize {
+        if header_idx == 64 {
+            let err = ApiError::bad_request("Too many HTTP headers");
+            write_ops_error(&mut stream, &err, &request_id, is_head);
+            return;
+        }
+        let line = match read_bounded_line(&mut reader, &stream, deadline, MAX_LINE_BYTES) {
+            Ok(Some(l)) => l,
+            _ => return,
+        };
+        header_bytes += line.len();
+        if header_bytes > OPS_MAX_HEADER_BYTES {
+            let err = ApiError::bad_request("Ops headers exceed 8 KiB limit");
+            write_ops_error(&mut stream, &err, &request_id, is_head);
+            return;
+        }
+        let trimmed = line.trim_end_matches(['\r', '\n']);
+        if trimmed.is_empty() {
+            break;
+        }
+        if trimmed.starts_with([' ', '\t']) {
+            let err = ApiError::bad_request("Obsolete header line folding is not permitted");
+            write_ops_error(&mut stream, &err, &request_id, is_head);
+            return;
+        }
+        let Some((raw_name, raw_val)) = trimmed.split_once(':') else {
+            let err = ApiError::bad_request("Malformed HTTP header");
+            write_ops_error(&mut stream, &err, &request_id, is_head);
+            return;
+        };
+        if raw_name.is_empty()
+            || raw_name
+                .bytes()
+                .any(|b| b.is_ascii_whitespace() || b.is_ascii_control())
+        {
+            let err = ApiError::bad_request("Invalid HTTP header name");
+            write_ops_error(&mut stream, &err, &request_id, is_head);
+            return;
+        }
+        let name = raw_name.to_ascii_lowercase();
+        let val = raw_val.trim();
+        if name == "transfer-encoding" {
+            let err = ApiError::bad_request("Transfer-Encoding is not permitted on ops listener");
+            write_ops_error(&mut stream, &err, &request_id, is_head);
+            return;
+        }
+        if let Some(prev) = headers.get_mut(&name) {
+            if matches!(
+                name.as_str(),
+                "content-length" | "host" | "authorization" | "content-type" | "content-encoding"
+            ) {
+                let err =
+                    ApiError::bad_request(format!("Duplicate {name} header is not permitted"));
+                write_ops_error(&mut stream, &err, &request_id, is_head);
+                return;
+            }
+            if !prev.is_empty() && !val.is_empty() {
+                prev.push_str(", ");
+            }
+            prev.push_str(val);
+        } else {
+            headers.insert(name, val.to_string());
+        }
+    }
+
+    if let Some(cl_raw) = headers.get("content-length") {
+        match cl_raw.trim().parse::<usize>() {
+            Ok(0) => {}
+            _ => {
+                let err = ApiError::bad_request("Ops endpoints do not accept request bodies");
+                write_ops_error(&mut stream, &err, &request_id, is_head);
+                return;
+            }
+        }
+    }
+
+    let result: ApiResult<HttpResponse> = (|| {
+        if !matches!(method.as_str(), "GET" | "HEAD") {
+            return Err(ApiError::new(
+                405,
+                "METHOD_NOT_ALLOWED",
+                "Ops endpoint supports GET and HEAD only",
+            ));
+        }
+        let (pathname, query_pairs) = parse_target(raw_target)?;
+        match pathname.as_str() {
+            "/" | "/ops" => {
+                let refresh_secs = query_get(&query_pairs, "refresh").and_then(|v| {
+                    match v.trim() {
+                        "15" => Some(15),
+                        "30" => Some(30),
+                        "60" => Some(60),
+                        _ => None,
+                    }
+                });
+                let snap = state.telemetry.snapshot(
+                    &state.config,
+                    &state.db,
+                    &state.public_limiter,
+                    &state.auth_limiter,
+                    &state.not_found_limiter,
+                    true,
+                );
+                let html = web_ui_ops::render_ops_dashboard(&snap, refresh_secs);
+                let mut resp = HttpResponse::text(200, "text/html; charset=utf-8", html);
+                resp.headers.push((
+                    "Content-Security-Policy".to_string(),
+                    STRICT_ZERO_JS_CSP.to_string(),
+                ));
+                resp.headers.push((
+                    "Cross-Origin-Opener-Policy".to_string(),
+                    "same-origin".to_string(),
+                ));
+                resp.headers
+                    .push(("Cache-Control".to_string(), "no-store".to_string()));
+                resp.headers.push((
+                    "X-Robots-Tag".to_string(),
+                    "noindex, nofollow".to_string(),
+                ));
+                Ok(resp)
+            }
+            "/api/telemetry" => {
+                let scrape = query_get(&query_pairs, "scrape") != Some("0");
+                let snap = state.telemetry.snapshot(
+                    &state.config,
+                    &state.db,
+                    &state.public_limiter,
+                    &state.auth_limiter,
+                    &state.not_found_limiter,
+                    scrape,
+                );
+                let val = serde_json::to_value(&snap)
+                    .map_err(|_| ApiError::internal("Failed to serialize telemetry snapshot"))?;
+                let mut resp = HttpResponse::json(200, &val);
+                resp.headers
+                    .push(("Cache-Control".to_string(), "no-store".to_string()));
+                resp.headers.push((
+                    "X-Robots-Tag".to_string(),
+                    "noindex, nofollow".to_string(),
+                ));
+                Ok(resp)
+            }
+            "/metrics" => {
+                let scrape = query_get(&query_pairs, "scrape") != Some("0");
+                let snap = state.telemetry.snapshot(
+                    &state.config,
+                    &state.db,
+                    &state.public_limiter,
+                    &state.auth_limiter,
+                    &state.not_found_limiter,
+                    scrape,
+                );
+                let body = render_prometheus(&snap);
+                let mut resp = HttpResponse::text(
+                    200,
+                    "text/plain; version=0.0.4; charset=utf-8",
+                    body,
+                );
+                resp.headers
+                    .push(("Cache-Control".to_string(), "no-store".to_string()));
+                resp.headers.push((
+                    "X-Robots-Tag".to_string(),
+                    "noindex, nofollow".to_string(),
+                ));
+                Ok(resp)
+            }
+            "/health" => {
+                let mut resp = HttpResponse::json(
+                    200,
+                    &json!({ "status": "ok", "scope": "ops" }),
+                );
+                resp.headers
+                    .push(("Cache-Control".to_string(), "no-store".to_string()));
+                resp.headers.push((
+                    "X-Robots-Tag".to_string(),
+                    "noindex, nofollow".to_string(),
+                ));
+                Ok(resp)
+            }
+            "/static/tokens.css" | "/tokens.css" => {
+                serve_static_css_asset(state, "tokens.css", &query_pairs, &headers)
+            }
+            "/static/handbook.css" | "/handbook.css" => {
+                serve_static_css_asset(state, "handbook.css", &query_pairs, &headers)
+            }
+            _ => Err(ApiError::not_found("Ops route not found")),
+        }
+    })();
+
+    match result {
+        Ok(mut resp) => {
+            if !resp
+                .headers
+                .iter()
+                .any(|(k, _)| k.eq_ignore_ascii_case("content-encoding"))
+            {
+                apply_gzip_if_accepted(&mut resp, &headers, is_head);
+            }
+            let _ = write_response(&mut stream, resp, &request_id, &[], is_head, false);
+        }
+        Err(err) => {
+            write_ops_error(&mut stream, &err, &request_id, is_head);
+        }
+    }
 }
 
 fn enqueue_password_reset(
@@ -2816,6 +3468,7 @@ fn handle_connection(mut stream: TcpStream, state: &AppState) {
         let mut logged_path = "/".to_string();
         let mut not_found_or_unmatched = false;
         let mut charged_public_ip: Option<String> = None;
+        let mut triggered_rl_bucket: Option<RateLimitBucketKind> = None;
 
         let result: ApiResult<HttpResponse> = (|| {
             let (pathname, query_pairs) = parse_target(raw_target)?;
@@ -2830,7 +3483,12 @@ fn handle_connection(mut stream: TcpStream, state: &AppState) {
                         &remote_ip,
                         &headers,
                         &mut rl_headers,
-                    )?;
+                    )
+                    .inspect_err(|e| {
+                        if e.status == 429 {
+                            triggered_rl_bucket = Some(RateLimitBucketKind::NotFound);
+                        }
+                    })?;
                     return Err(ApiError::not_found("Route not found"));
                 }
             };
@@ -2845,24 +3503,43 @@ fn handle_connection(mut stream: TcpStream, state: &AppState) {
                         || query_get(&query_pairs, "category")
                             .is_some_and(|s| !s.trim().is_empty()))
                     {
-                        charged_public_ip = Some(check_rate_limit(
+                        charged_public_ip = Some(
+                            check_rate_limit(
+                                &state.public_limiter,
+                                &remote_ip,
+                                &headers,
+                                &mut rl_headers,
+                            )
+                            .inspect_err(|e| {
+                                if e.status == 429 {
+                                    triggered_rl_bucket = Some(RateLimitBucketKind::Public);
+                                }
+                            })?,
+                        );
+                    }
+                }
+                RateBucket::Public => {
+                    charged_public_ip = Some(
+                        check_rate_limit(
                             &state.public_limiter,
                             &remote_ip,
                             &headers,
                             &mut rl_headers,
-                        )?);
-                    }
-                }
-                RateBucket::Public => {
-                    charged_public_ip = Some(check_rate_limit(
-                        &state.public_limiter,
-                        &remote_ip,
-                        &headers,
-                        &mut rl_headers,
-                    )?);
+                        )
+                        .inspect_err(|e| {
+                            if e.status == 429 {
+                                triggered_rl_bucket = Some(RateLimitBucketKind::Public);
+                            }
+                        })?,
+                    );
                 }
                 RateBucket::Auth => {
-                    check_rate_limit(&state.auth_limiter, &remote_ip, &headers, &mut rl_headers)?;
+                    check_rate_limit(&state.auth_limiter, &remote_ip, &headers, &mut rl_headers)
+                        .inspect_err(|e| {
+                            if e.status == 429 {
+                                triggered_rl_bucket = Some(RateLimitBucketKind::Auth);
+                            }
+                        })?;
                 }
             }
 
@@ -3088,7 +3765,12 @@ fn handle_connection(mut stream: TcpStream, state: &AppState) {
                             &remote_ip,
                             &headers,
                             &mut rl_headers,
-                        )?;
+                        )
+                        .inspect_err(|e| {
+                            if e.status == 429 {
+                                triggered_rl_bucket = Some(RateLimitBucketKind::NotFound);
+                            }
+                        })?;
                     }
                     return Err(err);
                 }
@@ -3140,14 +3822,28 @@ fn handle_connection(mut stream: TcpStream, state: &AppState) {
                     && client_wants_keep_alive(http_version, &headers);
                 let write_res =
                     write_response(&mut stream, resp, &request_id, &rl_headers, is_head, keep_alive);
+                let safe_logged_path =
+                    crate::telemetry::normalize_safe_path(&logged_path, status, None, false);
                 state.logger.log_request(
                     &request_id,
                     &method,
-                    &logged_path,
+                    &safe_logged_path,
                     status,
                     duration_ms,
                     None,
                 );
+                state.telemetry.record_request(
+                    &method,
+                    &safe_logged_path,
+                    status,
+                    duration_ms,
+                    None,
+                    false,
+                    None,
+                );
+                if status >= 500 || status == 429 {
+                    state.notify_alert_monitor();
+                }
                 if write_res.is_err() || !keep_alive {
                     return;
                 }
@@ -3155,13 +3851,12 @@ fn handle_connection(mut stream: TcpStream, state: &AppState) {
             Err(err) => {
                 let status = err.status;
                 let code = err.code.clone();
-                let safe_logged_path = if code == "MY_NUMBER_PROHIBITED" {
-                    "[REDACTED_MY_NUMBER_POLICY]"
-                } else if status == 404 || not_found_or_unmatched {
-                    "/<not-found>"
-                } else {
-                    &logged_path
-                };
+                let safe_logged_path = crate::telemetry::normalize_safe_path(
+                    &logged_path,
+                    status,
+                    Some(&code),
+                    not_found_or_unmatched,
+                );
                 let html_err_resp = if prefers_html_error(&logged_path, &headers) {
                     let err_lang = resolve_request_lang(&[], &headers);
                     let err_city = resolve_request_city(&[], &headers);
@@ -3198,11 +3893,23 @@ fn handle_connection(mut stream: TcpStream, state: &AppState) {
                 state.logger.log_request(
                     &request_id,
                     &method,
-                    safe_logged_path,
+                    &safe_logged_path,
                     status,
                     duration_ms,
                     Some(&code),
                 );
+                state.telemetry.record_request(
+                    &method,
+                    &safe_logged_path,
+                    status,
+                    duration_ms,
+                    Some(&code),
+                    not_found_or_unmatched,
+                    triggered_rl_bucket,
+                );
+                if status >= 500 || status == 429 {
+                    state.notify_alert_monitor();
+                }
                 return;
             }
         }
@@ -3290,100 +3997,7 @@ fn dispatch(
     let viewer_ref = viewer.as_ref();
 
     match kind {
-        RouteKind::StaticCss(filename) => {
-            let fallback = match filename {
-                "tokens.css" => EMBED_TOKENS_CSS,
-                "handbook.css" => EMBED_HANDBOOK_CSS,
-                _ => return Err(ApiError::not_found("Asset not found")),
-            };
-            let disk_path = state.config.web_dir.join(filename);
-            let disk_mtime = std::fs::metadata(&disk_path)
-                .ok()
-                .and_then(|m| m.modified().ok());
-            let (bytes, gzip_bytes, tag, short_hash) = {
-                let mut cache = state.css_cache.lock().unwrap_or_else(|e| e.into_inner());
-                let hit = cache.get(filename).filter(|entry| entry.mtime == disk_mtime);
-                if let Some(entry) = hit {
-                    (
-                        Arc::clone(&entry.bytes),
-                        Arc::clone(&entry.gzip_bytes),
-                        entry.etag.clone(),
-                        entry.short_hash.clone(),
-                    )
-                } else {
-                    let raw = std::fs::read_to_string(&disk_path)
-                        .unwrap_or_else(|_| fallback.to_string());
-                    let minified = crate::wire_opt::minify_css(&raw);
-                    let gz = crate::wire_opt::gzip_compress(&minified);
-                    let digest = sha256_hex(&minified);
-                    let short_hash = digest[..10].to_string();
-                    let tag = format!("W/\"{}\"", &digest[..24]);
-                    let arc_bytes = Arc::new(minified);
-                    let arc_gz = Arc::new(gz);
-                    cache.insert(
-                        filename.to_string(),
-                        CachedCss {
-                            mtime: disk_mtime,
-                            bytes: Arc::clone(&arc_bytes),
-                            gzip_bytes: Arc::clone(&arc_gz),
-                            etag: tag.clone(),
-                            short_hash: short_hash.clone(),
-                        },
-                    );
-                    (arc_bytes, arc_gz, tag, short_hash)
-                }
-            };
-            let immutable = query_get(query, "v") == Some(short_hash.as_str());
-            let cc = if immutable {
-                "public, max-age=31536000, immutable"
-            } else {
-                "public, max-age=300, stale-while-revalidate=3600"
-            };
-            if let Some(inm_val) = inm {
-                let strong_tag = tag.strip_prefix("W/").unwrap_or(&tag);
-                let matches = inm_val
-                    .split(',')
-                    .map(str::trim)
-                    .any(|cand| cand == tag || cand == strong_tag || cand == "*");
-                if matches {
-                    return Ok(HttpResponse::not_modified(
-                        &tag,
-                        cc,
-                        vec![
-                            ("Vary".to_string(), "Accept-Encoding".to_string()),
-                            (
-                                "Cross-Origin-Resource-Policy".to_string(),
-                                "cross-origin".to_string(),
-                            ),
-                        ],
-                    ));
-                }
-            }
-            let use_gz = client_accepts_gzip(headers) && gzip_bytes.len() + 24 < bytes.len();
-            let mut resp = HttpResponse {
-                status: 200,
-                content_type: Some("text/css; charset=utf-8".to_string()),
-                body: if use_gz {
-                    gzip_bytes.as_ref().clone()
-                } else {
-                    bytes.as_ref().clone()
-                },
-                headers: Vec::new(),
-            };
-            resp.headers.push(("ETag".to_string(), tag));
-            resp.headers.push(("Cache-Control".to_string(), cc.to_string()));
-            resp.headers
-                .push(("Vary".to_string(), "Accept-Encoding".to_string()));
-            resp.headers.push((
-                "Cross-Origin-Resource-Policy".to_string(),
-                "cross-origin".to_string(),
-            ));
-            if use_gz {
-                resp.headers
-                    .push(("Content-Encoding".to_string(), "gzip".to_string()));
-            }
-            Ok(resp)
-        }
+        RouteKind::StaticCss(filename) => serve_static_css_asset(state, filename, query, headers),
         RouteKind::StaticAsset(filename) => {
             let (content_type, fallback): (&str, &[u8]) = match filename {
                 "favicon.svg" => ("image/svg+xml", EMBED_FAVICON_SVG),
@@ -4983,6 +5597,7 @@ fn status_reason(code: u16) -> &'static str {
         401 => "Unauthorized",
         403 => "Forbidden",
         404 => "Not Found",
+        405 => "Method Not Allowed",
         408 => "Request Timeout",
         409 => "Conflict",
         413 => "Payload Too Large",

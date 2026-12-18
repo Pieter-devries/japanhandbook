@@ -17,8 +17,10 @@ pub mod rate_limit;
 pub mod rules;
 pub mod seeds;
 pub mod services;
+pub mod telemetry;
 pub mod web_ui;
 pub mod web_ui_extras;
+pub mod web_ui_ops;
 pub mod wire_opt;
 
 use std::sync::Arc;

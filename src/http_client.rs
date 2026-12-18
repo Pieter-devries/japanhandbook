@@ -2,7 +2,7 @@ use serde_json::Value;
 use std::collections::HashMap;
 use std::io::{self, BufRead, BufReader, Read, Write};
 use std::net::{TcpStream, ToSocketAddrs};
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
 use crate::crypto::TlsStream;
 
@@ -140,9 +140,26 @@ fn read_bounded_line<R: BufRead>(reader: &mut R, limit: usize) -> Result<String,
     Ok(String::from_utf8_lossy(&raw).into_owned())
 }
 
-fn read_chunked_body<R: BufRead>(reader: &mut R, limit: usize) -> Result<Vec<u8>, String> {
+fn read_bounded_line_with_deadline<R: BufRead>(
+    reader: &mut R,
+    limit: usize,
+    tcp: &TcpStream,
+    deadline: Instant,
+) -> Result<String, String> {
+    refresh_read_deadline(tcp, deadline)?;
+    read_bounded_line(reader, limit)
+}
+
+fn read_chunked_body_inner<R: BufRead>(
+    reader: &mut R,
+    limit: usize,
+    deadline_ctl: Option<(&TcpStream, Instant)>,
+) -> Result<Vec<u8>, String> {
     let mut out = Vec::new();
     loop {
+        if let Some((tcp, deadline)) = deadline_ctl {
+            refresh_read_deadline(tcp, deadline)?;
+        }
         let size_line = read_bounded_line(reader, MAX_CLIENT_LINE_BYTES)?;
         if size_line.is_empty() {
             return Err("Unexpected EOF reading HTTP chunk size".to_string());
@@ -163,6 +180,9 @@ fn read_chunked_body<R: BufRead>(reader: &mut R, limit: usize) -> Result<Vec<u8>
                 if trailer_idx == MAX_CLIENT_HEADERS {
                     return Err("Too many HTTP chunked trailers".to_string());
                 }
+                if let Some((tcp, deadline)) = deadline_ctl {
+                    refresh_read_deadline(tcp, deadline)?;
+                }
                 let trailer = read_bounded_line(reader, MAX_CLIENT_LINE_BYTES)?;
                 if trailer.is_empty() || trailer == "\r\n" || trailer == "\n" {
                     break;
@@ -177,10 +197,16 @@ fn read_chunked_body<R: BufRead>(reader: &mut R, limit: usize) -> Result<Vec<u8>
             .ok_or_else(|| "HTTP chunked response exceeds 32 MiB limit".to_string())?;
         let start = out.len();
         out.resize(new_total, 0);
+        if let Some((tcp, deadline)) = deadline_ctl {
+            refresh_read_deadline(tcp, deadline)?;
+        }
         reader
             .read_exact(&mut out[start..])
             .map_err(|e| format!("Failed to read HTTP chunk data: {e}"))?;
         let mut crlf = [0u8; 2];
+        if let Some((tcp, deadline)) = deadline_ctl {
+            refresh_read_deadline(tcp, deadline)?;
+        }
         reader
             .read_exact(&mut crlf)
             .map_err(|e| format!("Failed to read HTTP chunk terminator: {e}"))?;
@@ -191,6 +217,29 @@ fn read_chunked_body<R: BufRead>(reader: &mut R, limit: usize) -> Result<Vec<u8>
     Ok(out)
 }
 
+fn read_chunked_body_with_deadline<R: BufRead>(
+    reader: &mut R,
+    limit: usize,
+    tcp: &TcpStream,
+    deadline: Instant,
+) -> Result<Vec<u8>, String> {
+    read_chunked_body_inner(reader, limit, Some((tcp, deadline)))
+}
+
+#[cfg(test)]
+fn read_chunked_body<R: BufRead>(reader: &mut R, limit: usize) -> Result<Vec<u8>, String> {
+    read_chunked_body_inner(reader, limit, None)
+}
+
+fn refresh_read_deadline(tcp: &TcpStream, deadline: Instant) -> Result<(), String> {
+    let now = Instant::now();
+    if now >= deadline {
+        return Err("HTTP request timed out".to_string());
+    }
+    let _ = tcp.set_read_timeout(Some(deadline.duration_since(now)));
+    Ok(())
+}
+
 pub fn http_request(
     base_url: &str,
     method: &str,
@@ -198,6 +247,70 @@ pub fn http_request(
     headers: &[(&str, &str)],
     body: Option<&[u8]>,
 ) -> Result<ClientResponse, String> {
+    http_request_with_limits(
+        base_url,
+        method,
+        path,
+        headers,
+        body,
+        Duration::from_secs(10),
+        MAX_CLIENT_RESPONSE_BYTES,
+    )
+}
+
+pub fn http_get_with_timeout(
+    url: &str,
+    timeout: Duration,
+    max_bytes: usize,
+) -> Result<ClientResponse, String> {
+    let trimmed = url.trim();
+    let (scheme, after_scheme) = if let Some(rest) = trimmed.strip_prefix("https://") {
+        ("https://", rest)
+    } else if let Some(rest) = trimmed.strip_prefix("http://") {
+        ("http://", rest)
+    } else {
+        return Err(format!(
+            "Only http:// and https:// URLs are supported: {url}"
+        ));
+    };
+
+    let split_idx = after_scheme.find(['/', '?', '#']);
+    let (authority, path) = match split_idx {
+        Some(idx) => {
+            let auth = &after_scheme[..idx];
+            let tail = &after_scheme[idx..];
+            let no_frag = tail.split('#').next().unwrap_or("");
+            let path = if no_frag.is_empty() {
+                "/".to_string()
+            } else if no_frag.starts_with('?') {
+                format!("/{no_frag}")
+            } else {
+                no_frag.to_string()
+            };
+            (auth, path)
+        }
+        None => (after_scheme, "/".to_string()),
+    };
+
+    if authority.is_empty() {
+        return Err(format!("Missing host in URL: {url}"));
+    }
+    let base_url = format!("{scheme}{authority}");
+    http_request_with_limits(&base_url, "GET", &path, &[], None, timeout, max_bytes)
+}
+
+fn http_request_with_limits(
+    base_url: &str,
+    method: &str,
+    path: &str,
+    headers: &[(&str, &str)],
+    body: Option<&[u8]>,
+    timeout: Duration,
+    max_bytes: usize,
+) -> Result<ClientResponse, String> {
+    let bounded_timeout = timeout.max(Duration::from_millis(50));
+    let deadline = Instant::now() + bounded_timeout;
+    let cap_bytes = max_bytes.min(MAX_CLIENT_RESPONSE_BYTES);
     if method.is_empty()
         || method.bytes().any(|b| b <= 0x20 || b == 0x7f || b == b':')
     {
@@ -234,7 +347,12 @@ pub fn http_request(
     let mut last_err = None;
     let mut tcp_opt = None;
     for sock in addrs {
-        match TcpStream::connect_timeout(&sock, Duration::from_secs(10)) {
+        let now = Instant::now();
+        if now >= deadline {
+            return Err(format!("Timed out connecting to {addr}"));
+        }
+        let rem = deadline.duration_since(now);
+        match TcpStream::connect_timeout(&sock, rem) {
             Ok(s) => {
                 tcp_opt = Some(s);
                 break;
@@ -250,8 +368,14 @@ pub fn http_request(
                 .unwrap_or_else(|| "no resolved addresses".to_string())
         )
     })?;
-    let _ = tcp.set_read_timeout(Some(Duration::from_secs(10)));
-    let _ = tcp.set_write_timeout(Some(Duration::from_secs(10)));
+    let timeout_sock = tcp
+        .try_clone()
+        .map_err(|e| format!("Failed to clone socket handle: {e}"))?;
+    let init_rem = deadline
+        .saturating_duration_since(Instant::now())
+        .max(Duration::from_millis(1));
+    let _ = timeout_sock.set_read_timeout(Some(init_rem));
+    let _ = timeout_sock.set_write_timeout(Some(init_rem));
 
     let mut stream = if use_tls {
         ClientStream::Tls(TlsStream::connect(&bare_host, tcp)?)
@@ -310,7 +434,8 @@ pub fn http_request(
     }
 
     let mut reader = BufReader::new(stream);
-    let status_line = read_bounded_line(&mut reader, MAX_CLIENT_LINE_BYTES)?;
+    let status_line =
+        read_bounded_line_with_deadline(&mut reader, MAX_CLIENT_LINE_BYTES, &timeout_sock, deadline)?;
     let status: u16 = status_line
         .split_whitespace()
         .nth(1)
@@ -322,7 +447,12 @@ pub fn http_request(
         if header_idx == MAX_CLIENT_HEADERS {
             return Err("Too many HTTP response headers".to_string());
         }
-        let line = read_bounded_line(&mut reader, MAX_CLIENT_LINE_BYTES)?;
+        let line = read_bounded_line_with_deadline(
+            &mut reader,
+            MAX_CLIENT_LINE_BYTES,
+            &timeout_sock,
+            deadline,
+        )?;
         if line.is_empty() {
             break;
         }
@@ -346,34 +476,57 @@ pub fn http_request(
     let mut resp_body = Vec::new();
     if status != 204 && status != 304 && !method.eq_ignore_ascii_case("HEAD") {
         if is_chunked {
-            resp_body = read_chunked_body(&mut reader, MAX_CLIENT_RESPONSE_BYTES)?;
+            resp_body =
+                read_chunked_body_with_deadline(&mut reader, cap_bytes, &timeout_sock, deadline)?;
         } else if let Some(cl_str) = resp_headers.get("content-length") {
             if let Ok(cl) = cl_str.parse::<usize>() {
-                if cl > MAX_CLIENT_RESPONSE_BYTES {
+                if cl > cap_bytes {
                     return Err(format!(
-                        "HTTP response Content-Length ({cl} bytes) exceeds 32 MiB limit"
+                        "HTTP response Content-Length ({cl} bytes) exceeds {cap_bytes}-byte limit"
                     ));
                 }
-                resp_body.resize(cl, 0);
-                reader
-                    .read_exact(&mut resp_body)
-                    .map_err(|e| format!("Failed to read response body: {e}"))?;
+                while resp_body.len() < cl {
+                    refresh_read_deadline(&timeout_sock, deadline)?;
+                    let mut buf = [0u8; 8192];
+                    let to_read = (cl - resp_body.len()).min(buf.len());
+                    let n = reader
+                        .read(&mut buf[..to_read])
+                        .map_err(|e| format!("Failed to read response body: {e}"))?;
+                    if n == 0 {
+                        return Err("Unexpected EOF reading HTTP response body".to_string());
+                    }
+                    resp_body.extend_from_slice(&buf[..n]);
+                }
             } else {
-                (&mut reader)
-                    .take((MAX_CLIENT_RESPONSE_BYTES + 1) as u64)
-                    .read_to_end(&mut resp_body)
-                    .map_err(|e| format!("Failed to read response body: {e}"))?;
-                if resp_body.len() > MAX_CLIENT_RESPONSE_BYTES {
-                    return Err("HTTP response body exceeded 32 MiB limit".to_string());
+                let mut buf = [0u8; 8192];
+                loop {
+                    refresh_read_deadline(&timeout_sock, deadline)?;
+                    let n = reader
+                        .read(&mut buf)
+                        .map_err(|e| format!("Failed to read response body: {e}"))?;
+                    if n == 0 {
+                        break;
+                    }
+                    if resp_body.len() + n > cap_bytes {
+                        return Err(format!("HTTP response body exceeded {cap_bytes}-byte limit"));
+                    }
+                    resp_body.extend_from_slice(&buf[..n]);
                 }
             }
         } else {
-            (&mut reader)
-                .take((MAX_CLIENT_RESPONSE_BYTES + 1) as u64)
-                .read_to_end(&mut resp_body)
-                .map_err(|e| format!("Failed to read response body: {e}"))?;
-            if resp_body.len() > MAX_CLIENT_RESPONSE_BYTES {
-                return Err("HTTP response body exceeded 32 MiB limit".to_string());
+            let mut buf = [0u8; 8192];
+            loop {
+                refresh_read_deadline(&timeout_sock, deadline)?;
+                let n = reader
+                    .read(&mut buf)
+                    .map_err(|e| format!("Failed to read response body: {e}"))?;
+                if n == 0 {
+                    break;
+                }
+                if resp_body.len() + n > cap_bytes {
+                    return Err(format!("HTTP response body exceeded {cap_bytes}-byte limit"));
+                }
+                resp_body.extend_from_slice(&buf[..n]);
             }
         }
     }
@@ -407,7 +560,7 @@ pub fn http_json(
 
 #[cfg(test)]
 mod tests {
-    use super::{parse_base_url, read_chunked_body};
+    use super::{http_get_with_timeout, parse_base_url, read_chunked_body};
     use std::io::BufReader;
 
     #[test]
@@ -446,5 +599,39 @@ mod tests {
         let bad_hex = b"ZZ\r\nab\r\n0\r\n\r\n";
         let mut reader_bad = BufReader::new(&bad_hex[..]);
         assert!(read_chunked_body(&mut reader_bad, 1024).is_err());
+    }
+
+    #[test]
+    fn http_get_with_timeout_reads_bounded_response_and_rejects_oversized() {
+        use std::io::{Read, Write};
+        use std::net::TcpListener;
+        use std::time::Duration;
+
+        let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+        let port = listener.local_addr().unwrap().port();
+        let handle = std::thread::spawn(move || {
+            for _ in 0..2 {
+                if let Ok((mut s, _)) = listener.accept() {
+                    let mut buf = [0u8; 512];
+                    let _ = s.read(&mut buf);
+                    let body = b"metric_one 42\nmetric_two 99\n";
+                    let hdr = format!(
+                        "HTTP/1.1 200 OK\r\nContent-Type: text/plain\r\nContent-Length: {}\r\nConnection: close\r\n\r\n",
+                        body.len()
+                    );
+                    let _ = s.write_all(hdr.as_bytes());
+                    let _ = s.write_all(body);
+                }
+            }
+        });
+
+        let url = format!("http://127.0.0.1:{port}/metrics?format=prom");
+        let ok = http_get_with_timeout(&url, Duration::from_secs(2), 1024).unwrap();
+        assert_eq!(ok.status, 200);
+        assert!(ok.text().contains("metric_one 42"));
+
+        let over = http_get_with_timeout(&url, Duration::from_secs(2), 8);
+        assert!(over.is_err());
+        let _ = handle.join();
     }
 }

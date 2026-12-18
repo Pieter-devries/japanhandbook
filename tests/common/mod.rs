@@ -15,6 +15,7 @@ use std::sync::{Arc, Mutex};
 pub struct TestServer {
     pub server: RunningServer,
     pub base_url: String,
+    pub ops_base_url: Option<String>,
     pub data_dir: PathBuf,
     pub logs: Arc<Mutex<Vec<String>>>,
 }
@@ -43,10 +44,12 @@ impl TestServer {
         let (logger, logs) = Logger::with_capture("debug");
         let server = boot_server(config, logger).expect("boot test server");
         let base_url = server.base_url.clone();
+        let ops_base_url = server.ops_base_url.clone();
 
         Self {
             server,
             base_url,
+            ops_base_url,
             data_dir,
             logs,
         }

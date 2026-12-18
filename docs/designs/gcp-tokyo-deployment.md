@@ -65,9 +65,12 @@ gcloud compute ssh japanhandbook-prod --zone=asia-northeast1-a --project=YOUR_GC
   --command "sudo docker exec -it japanhandbook japanhandbook --data-dir /data bootstrap-maintainer --email you@example.com --password 'CHANGE_ME_STRONG_PASS'"
 ```
 
-## Day-2 Operations
+## Day-2 Operations & Observability
+- **Cloud Logging (full searchable request & tunnel history):** Containers ship non-blocking structured JSON logs directly to **GCP Cloud Logging** via Docker's `gcplogs` driver (50 GiB/mo free tier). Filter in Logs Explorer with `resource.type="gce_instance" AND jsonPayload.container.name="japanhandbook"`.
+- **Private Ops Dashboard (`ops.japanhandbook.jp`):** `OPS_PORT=3001` binds exclusively inside the internal Docker network (never host-exposed) and serves `/` (Zero-JS telemetry UI), `/api/telemetry`, and `/metrics` (Prometheus) over `cloudflared` behind **Cloudflare Access**.
+- **Automated Resend Alerts:** When `RESEND_API_KEY` is configured, origin `5xx`/`429` spikes and consecutive `cloudflared` metrics failures email `ALERT_EMAIL_TO` (`support@japanhandbook.jp`, 900s cooldown).
 - **Redeploy after code/guide updates:** `GCP_PROJECT=YOUR_GCP_PROJECT_ID ./scripts/dev.sh deploy-gcp`
-- **View container logs:** `gcloud compute ssh japanhandbook-prod --zone=asia-northeast1-a --tunnel-through-iap --command "sudo docker logs -f japanhandbook"`
+- **View container logs locally:** `gcloud compute ssh japanhandbook-prod --zone=asia-northeast1-a --tunnel-through-iap --command "sudo docker logs -f japanhandbook"`
 - **Trigger manual SQLite backup:** `gcloud compute ssh japanhandbook-prod --zone=asia-northeast1-a --tunnel-through-iap --command "sudo /opt/japanhandbook/backup-sqlite.sh"`
 - **Check live public endpoint:** `JAPANHANDBOOK_URL=https://your-domain.example ./scripts/dev.sh smoke`
 

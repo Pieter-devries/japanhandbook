@@ -59,6 +59,13 @@ cargo test --release --offline
 | `SESSION_TTL_HOURS` | `168` | Session token lifetime (7 days) |
 | `WORKER_THREADS` | `8` | Bounded HTTP worker thread pool size |
 | `LOG_LEVEL` | `info` | `debug \| info \| warn \| error \| silent` |
+| `OPS_PORT` | unset | Optional private listener port (`3001` in Docker Compose) serving `/`, `/api/telemetry`, `/metrics`, `/health` (never exposed on public `PORT`) |
+| `OPS_BIND_HOST` | `127.0.0.1` | Bind host for the optional ops telemetry listener |
+| `CLOUDFLARED_METRICS_URL` | unset | Optional Prometheus metrics URL (e.g. `http://cloudflared:20241/metrics`) scraped with a 2s timeout |
+| `ALERT_EMAIL_TO` | unset | Optional recipient email (`support@japanhandbook.jp` in Docker Compose) for automated Resend origin/tunnel alerts |
+| `ALERT_5XX_THRESHOLD` | `5` | Rolling 5m server `5xx` count triggering an alert email |
+| `ALERT_429_THRESHOLD` | `50` | Rolling 5m rate-limit `429` count triggering an alert email |
+| `ALERT_COOLDOWN_SECS` | `900` | Per-alert-kind email cooldown (seconds, min `60`) |
 
 ---
 
