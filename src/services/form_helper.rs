@@ -52,23 +52,27 @@ pub struct FormHelperDataset {
     pub forms: Vec<PaperFormSheet>,
 }
 
-pub fn form_helper_dataset() -> &'static FormHelperDataset {
-    static DATASET: OnceLock<FormHelperDataset> = OnceLock::new();
-    DATASET.get_or_init(|| {
+pub fn try_form_helper_dataset() -> ApiResult<&'static FormHelperDataset> {
+    static DATASET: OnceLock<Result<FormHelperDataset, String>> = OnceLock::new();
+    let res = DATASET.get_or_init(|| {
         let raw = crate::content::read_content_file("data_sources/form_helper.json")
-            .unwrap_or_else(|e| panic!("Failed to load data_sources/form_helper.json: {e}"));
+            .map_err(|e| format!("Failed to load data_sources/form_helper.json: {e}"))?;
         let ds: FormHelperDataset = serde_json::from_str(&raw)
-            .unwrap_or_else(|e| panic!("Invalid data_sources/form_helper.json: {e}"));
+            .map_err(|e| format!("Invalid data_sources/form_helper.json: {e}"))?;
         for form in &ds.forms {
             validate_citations_slice(&form.citations)
-                .unwrap_or_else(|e| panic!("Invalid citations in form_helper {}: {e}", form.id));
+                .map_err(|e| format!("Invalid citations in form_helper {}: {e}", form.id))?;
         }
-        ds
-    })
+        Ok(ds)
+    });
+    res.as_ref().map_err(|e| ApiError::internal(e.clone()))
 }
 
 pub fn all_paper_forms() -> &'static [PaperFormSheet] {
-    &form_helper_dataset().forms
+    match try_form_helper_dataset() {
+        Ok(ds) => &ds.forms,
+        Err(_) => &[],
+    }
 }
 
 pub fn find_paper_form(id: &str) -> Option<&'static PaperFormSheet> {
@@ -564,7 +568,7 @@ fn quick_reference_rows() -> Vec<Value> {
 pub fn query_form_helper(body: &Value) -> ApiResult<Value> {
     assert_no_my_number("/api/v1/tools/form-helper", &[], None, Some(body))?;
 
-    let ds = form_helper_dataset();
+    let ds = try_form_helper_dataset()?;
     let mode = parse_opt_str(body, "mode").map(str::to_ascii_lowercase);
     if let Some(ref m) = mode {
         if !matches!(m.as_str(), "western_to_wareki" | "wareki_to_western") {
@@ -689,7 +693,7 @@ mod tests {
 
     #[test]
     fn form_helper_dataset_has_5_valid_cited_forms_and_zero_pii() {
-        let ds = form_helper_dataset();
+        let ds = try_form_helper_dataset().unwrap();
         assert_eq!(ds.forms.len(), 5);
         assert_eq!(ds.eras.len(), 5);
 

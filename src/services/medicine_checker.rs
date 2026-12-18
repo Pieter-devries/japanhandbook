@@ -63,29 +63,33 @@ pub struct MedicineImportDataset {
     pub entries: Vec<MedicineEntry>,
 }
 
-pub fn medicine_dataset() -> &'static MedicineImportDataset {
-    static DATASET: OnceLock<MedicineImportDataset> = OnceLock::new();
-    DATASET.get_or_init(|| {
+pub fn try_medicine_dataset() -> ApiResult<&'static MedicineImportDataset> {
+    static DATASET: OnceLock<Result<MedicineImportDataset, String>> = OnceLock::new();
+    let res = DATASET.get_or_init(|| {
         let raw = crate::content::read_content_file("data_sources/medicine_import_rules.json")
-            .unwrap_or_else(|e| {
-                panic!("Failed to load data_sources/medicine_import_rules.json: {e}")
-            });
+            .map_err(|e| {
+                format!("Failed to load data_sources/medicine_import_rules.json: {e}")
+            })?;
         let ds: MedicineImportDataset = serde_json::from_str(&raw)
-            .unwrap_or_else(|e| panic!("Invalid data_sources/medicine_import_rules.json: {e}"));
+            .map_err(|e| format!("Invalid data_sources/medicine_import_rules.json: {e}"))?;
         for entry in &ds.entries {
-            validate_citations_slice(&entry.citations).unwrap_or_else(|e| {
-                panic!(
+            validate_citations_slice(&entry.citations).map_err(|e| {
+                format!(
                     "Invalid citations in medicine_import_rules entry {}: {e}",
                     entry.id
                 )
-            });
+            })?;
         }
-        ds
-    })
+        Ok(ds)
+    });
+    res.as_ref().map_err(|e| ApiError::internal(e.clone()))
 }
 
 pub fn all_medicines() -> &'static [MedicineEntry] {
-    &medicine_dataset().entries
+    match try_medicine_dataset() {
+        Ok(ds) => &ds.entries,
+        Err(_) => &[],
+    }
 }
 
 pub fn find_medicine(id: &str) -> Option<&'static MedicineEntry> {
@@ -287,7 +291,7 @@ fn opt_body_str<'a>(body: &'a Value, key: &str) -> Option<&'a str> {
 pub fn check_medicine_query(body: &Value) -> ApiResult<Value> {
     assert_no_my_number("/api/v1/tools/medicine-checker", &[], None, Some(body))?;
 
-    let ds = medicine_dataset();
+    let ds = try_medicine_dataset()?;
     let q = opt_body_str(body, "q");
     let category = opt_body_str(body, "category");
     let verdict = opt_body_str(body, "verdict");
@@ -432,7 +436,7 @@ mod tests {
 
     #[test]
     fn medicine_dataset_is_rich_valid_cited_and_guard_safe() {
-        let ds = medicine_dataset();
+        let ds = try_medicine_dataset().unwrap();
         assert!(
             ds.entries.len() >= 40,
             "Expected >= 40 medicine entries, got {}",

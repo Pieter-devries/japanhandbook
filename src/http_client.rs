@@ -65,7 +65,35 @@ fn has_ctl_or_crlf(s: &str) -> bool {
     s.bytes().any(|b| b < 0x20 || b == 0x7f)
 }
 
+fn is_loopback_host(bare_host: &str) -> bool {
+    if bare_host.eq_ignore_ascii_case("localhost") {
+        return true;
+    }
+    if let Ok(ip) = bare_host.parse::<std::net::IpAddr>() {
+        let norm = match ip {
+            std::net::IpAddr::V6(v6) => {
+                if let Some(v4) = v6.to_ipv4_mapped() {
+                    std::net::IpAddr::V4(v4)
+                } else {
+                    std::net::IpAddr::V6(v6)
+                }
+            }
+            other => other,
+        };
+        return norm.is_loopback();
+    }
+    false
+}
+
+#[cfg(test)]
 fn parse_base_url(base_url: &str) -> Result<(bool, String, String, String), String> {
+    parse_base_url_inner(base_url, false)
+}
+
+fn parse_base_url_inner(
+    base_url: &str,
+    allow_plain_http_non_loopback: bool,
+) -> Result<(bool, String, String, String), String> {
     let trimmed = base_url.trim().trim_end_matches('/');
     let (use_tls, after_scheme, default_port) = if let Some(rest) = trimmed.strip_prefix("https://") {
         (true, rest, 443u16)
@@ -107,6 +135,12 @@ fn parse_base_url(base_url: &str) -> Result<(bool, String, String, String), Stri
 
     if bare_host.is_empty() {
         return Err(format!("Invalid target host in base_url: {base_url}"));
+    }
+
+    if !use_tls && !allow_plain_http_non_loopback && !is_loopback_host(&bare_host) {
+        return Err(format!(
+            "Refusing plaintext http:// connection to non-loopback host '{bare_host}'; use https://"
+        ));
     }
 
     Ok((use_tls, host_port.to_string(), bare_host, addr))
@@ -247,7 +281,7 @@ pub fn http_request(
     headers: &[(&str, &str)],
     body: Option<&[u8]>,
 ) -> Result<ClientResponse, String> {
-    http_request_with_limits(
+    http_request_with_limits_inner(
         base_url,
         method,
         path,
@@ -255,6 +289,7 @@ pub fn http_request(
         body,
         Duration::from_secs(10),
         MAX_CLIENT_RESPONSE_BYTES,
+        false,
     )
 }
 
@@ -262,6 +297,23 @@ pub fn http_get_with_timeout(
     url: &str,
     timeout: Duration,
     max_bytes: usize,
+) -> Result<ClientResponse, String> {
+    http_get_with_timeout_inner(url, timeout, max_bytes, false)
+}
+
+pub fn http_get_with_timeout_allow_plain_http(
+    url: &str,
+    timeout: Duration,
+    max_bytes: usize,
+) -> Result<ClientResponse, String> {
+    http_get_with_timeout_inner(url, timeout, max_bytes, true)
+}
+
+fn http_get_with_timeout_inner(
+    url: &str,
+    timeout: Duration,
+    max_bytes: usize,
+    allow_plain_http_non_loopback: bool,
 ) -> Result<ClientResponse, String> {
     let trimmed = url.trim();
     let (scheme, after_scheme) = if let Some(rest) = trimmed.strip_prefix("https://") {
@@ -296,10 +348,20 @@ pub fn http_get_with_timeout(
         return Err(format!("Missing host in URL: {url}"));
     }
     let base_url = format!("{scheme}{authority}");
-    http_request_with_limits(&base_url, "GET", &path, &[], None, timeout, max_bytes)
+    http_request_with_limits_inner(
+        &base_url,
+        "GET",
+        &path,
+        &[],
+        None,
+        timeout,
+        max_bytes,
+        allow_plain_http_non_loopback,
+    )
 }
 
-fn http_request_with_limits(
+#[allow(clippy::too_many_arguments)]
+fn http_request_with_limits_inner(
     base_url: &str,
     method: &str,
     path: &str,
@@ -307,6 +369,7 @@ fn http_request_with_limits(
     body: Option<&[u8]>,
     timeout: Duration,
     max_bytes: usize,
+    allow_plain_http_non_loopback: bool,
 ) -> Result<ClientResponse, String> {
     let bounded_timeout = timeout.max(Duration::from_millis(50));
     let deadline = Instant::now() + bounded_timeout;
@@ -317,7 +380,8 @@ fn http_request_with_limits(
         return Err(format!("Invalid HTTP method: {method:?}"));
     }
 
-    let (use_tls, host_port, bare_host, addr) = parse_base_url(base_url)?;
+    let (use_tls, host_port, bare_host, addr) =
+        parse_base_url_inner(base_url, allow_plain_http_non_loopback)?;
 
     let target = if path.starts_with('/') {
         path.to_string()
@@ -560,7 +624,10 @@ pub fn http_json(
 
 #[cfg(test)]
 mod tests {
-    use super::{http_get_with_timeout, parse_base_url, read_chunked_body};
+    use super::{
+        http_get_with_timeout, http_request, parse_base_url, parse_base_url_inner,
+        read_chunked_body,
+    };
     use std::io::BufReader;
 
     #[test]
@@ -577,6 +644,10 @@ mod tests {
         assert_eq!(host2, "127.0.0.1");
         assert_eq!(addr2, "127.0.0.1:8080");
 
+        assert!(parse_base_url("http://localhost:3000").is_ok());
+        assert!(parse_base_url("http://[::1]:3000").is_ok());
+        assert!(parse_base_url("http://[::ffff:127.0.0.1]:3000").is_ok());
+
         let (tls3, hp3, host3, addr3) = parse_base_url("https://[::1]:8443").unwrap();
         assert!(tls3);
         assert_eq!(hp3, "[::1]:8443");
@@ -584,6 +655,19 @@ mod tests {
         assert_eq!(addr3, "[::1]:8443");
 
         assert!(parse_base_url("ftp://example.com").is_err());
+
+        // S18: Plaintext http:// is rejected for non-loopback hosts by default.
+        let err = parse_base_url("http://japanhandbook.jp").unwrap_err();
+        assert!(err.contains("https://"));
+        assert!(parse_base_url("http://cloudflared:20241").is_err());
+        assert!(http_request("http://example.com", "GET", "/", &[], None)
+            .unwrap_err()
+            .contains("https://"));
+
+        // Internal metrics scraper opt-in still supports Docker bridge http://cloudflared:20241.
+        let (tls_cf, _, host_cf, _) = parse_base_url_inner("http://cloudflared:20241", true).unwrap();
+        assert!(!tls_cf);
+        assert_eq!(host_cf, "cloudflared");
     }
 
     #[test]

@@ -1536,28 +1536,30 @@ struct QueryGlossEntry {
     gloss: BTreeMap<String, String>,
 }
 
-static LOCAL_QUERY_GLOSSES: OnceLock<HashMap<String, BTreeMap<String, String>>> = OnceLock::new();
+type QueryGlossMap = HashMap<String, BTreeMap<String, String>>;
+static LOCAL_QUERY_GLOSSES: OnceLock<Result<QueryGlossMap, String>> = OnceLock::new();
 
-fn gloss_registry() -> &'static HashMap<String, BTreeMap<String, String>> {
-    LOCAL_QUERY_GLOSSES.get_or_init(|| {
-        let raw = crate::content::read_content_file("data_sources/local_query_glosses.json")
-            .unwrap_or_else(|e| {
-                panic!("Failed to load data_sources/local_query_glosses.json: {e}")
-            });
-        let parsed: QueryGlossFile =
-            serde_json::from_str(&raw).expect("valid data_sources/local_query_glosses.json");
-        parsed
-            .entries
-            .into_iter()
-            .map(|e| (e.query, e.gloss))
-            .collect()
-    })
+fn gloss_registry() -> Option<&'static HashMap<String, BTreeMap<String, String>>> {
+    LOCAL_QUERY_GLOSSES
+        .get_or_init(|| {
+            let raw = crate::content::read_content_file("data_sources/local_query_glosses.json")
+                .map_err(|e| format!("Failed to load data_sources/local_query_glosses.json: {e}"))?;
+            let parsed: QueryGlossFile = serde_json::from_str(&raw)
+                .map_err(|e| format!("Invalid data_sources/local_query_glosses.json: {e}"))?;
+            Ok(parsed
+                .entries
+                .into_iter()
+                .map(|e| (e.query, e.gloss))
+                .collect())
+        })
+        .as_ref()
+        .ok()
 }
 
 /// Returns the reader-language subtitle for a Japanese municipal search query, if known.
 pub fn local_query_gloss(query: &str, lang: ReaderLang) -> Option<&'static str> {
     let trimmed = query.trim();
-    let map = gloss_registry().get(trimmed)?;
+    let map = gloss_registry()?.get(trimmed)?;
     let resolved = resolve_localized(map, lang, "");
     (!resolved.is_empty()).then_some(resolved)
 }
@@ -1784,8 +1786,8 @@ mod tests {
             "Local Japanese search queries missing Simplified Chinese subtitles in data_sources/local_query_glosses.json: {missing_zh:?}"
         );
 
-        // Also verify all 83 entries in local_query_glosses.json have valid ja and zh-Hans translations
-        for (q, map) in gloss_registry() {
+        // Also verify all entries in local_query_glosses.json have valid ja and zh-Hans translations
+        for (q, map) in gloss_registry().expect("local_query_glosses.json should load") {
             let ja = map.get("ja").map(String::as_str).unwrap_or("");
             assert!(
                 !ja.trim().is_empty() && has_ja_script(ja),

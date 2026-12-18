@@ -828,14 +828,13 @@ fn commit2_reserved_guest_bootstrap_revocation_csrf_and_headers() {
             .status,
         403
     );
-    assert_eq!(
-        send_raw_http(
-            &srv.base_url,
-            b"HEAD /set-city?city=setagaya-ku HTTP/1.1\r\nHost: localhost\r\n\r\n",
-        )
-        .0,
-        404
+    let (st_head, head_raw) = send_raw_http(
+        &srv.base_url,
+        b"HEAD /set-city?city=setagaya-ku HTTP/1.1\r\nHost: localhost\r\n\r\n",
     );
+    assert_eq!(st_head, 405);
+    assert!(head_raw.to_ascii_lowercase().contains("allow:"));
+    assert!(!head_raw.to_ascii_lowercase().contains("set-cookie:"));
     assert_eq!(
         send_raw_http(
             &srv.base_url,
@@ -845,15 +844,26 @@ fn commit2_reserved_guest_bootstrap_revocation_csrf_and_headers() {
         403
     );
 
-    // Rightmost X-Forwarded-Proto governs HSTS and ; Secure cookie attribute
-    let downgrade_attempt = srv.get_with_headers(
+    // With trust_proxy=false by default, spoofed X-Forwarded-Proto: https is ignored
+    let untrusted_proto = srv.get_with_headers(
+        "/set-city?city=setagaya-ku",
+        &[("X-Forwarded-Proto", "https")],
+    );
+    assert!(!untrusted_proto.header("set-cookie").unwrap().contains("; Secure"));
+    assert!(untrusted_proto.header("strict-transport-security").is_none());
+
+    // With trust_proxy=true, rightmost X-Forwarded-Proto governs HSTS and ; Secure cookie attribute
+    let trusted_srv = TestServer::start_with(|cfg| {
+        cfg.trust_proxy = true;
+    });
+    let downgrade_attempt = trusted_srv.get_with_headers(
         "/set-city?city=setagaya-ku",
         &[("X-Forwarded-Proto", "https, http")],
     );
     assert!(!downgrade_attempt.header("set-cookie").unwrap().contains("; Secure"));
     assert!(downgrade_attempt.header("strict-transport-security").is_none());
 
-    let real_https = srv.get_with_headers(
+    let real_https = trusted_srv.get_with_headers(
         "/set-city?city=setagaya-ku",
         &[("X-Forwarded-Proto", "http, https")],
     );
@@ -1561,3 +1571,114 @@ fn commit8_review_remediation_false_positives_docs_and_review_actions() {
     assert_eq!(rev.status, 200);
     assert!(rev.text().contains(r#"value="request_changes""#));
 }
+
+#[test]
+fn s06_combined_header_deadline_and_busy_keep_alive_shedding() {
+    // Part A: Combined request-line + header duration exceeding 5s returns 408
+    let srv_timeout = TestServer::start();
+    let addr = srv_timeout.base_url.strip_prefix("http://").unwrap();
+    let mut slow = TcpStream::connect(addr).expect("connect slowloris");
+    slow.set_read_timeout(Some(Duration::from_secs(7))).unwrap();
+    slow.write_all(b"GET /health HTTP/1.1\r\n").unwrap();
+    slow.flush().unwrap();
+    std::thread::sleep(Duration::from_millis(2800));
+    slow.write_all(b"Host: localhost\r\n").unwrap();
+    slow.flush().unwrap();
+    std::thread::sleep(Duration::from_millis(2800));
+    let _ = slow.write_all(b"\r\n");
+    let _ = slow.flush();
+    let mut timeout_resp = String::new();
+    let _ = slow.read_to_string(&mut timeout_resp);
+    assert!(
+        timeout_resp.starts_with("HTTP/1.1 408 "),
+        "Expected 408 after >5s combined line+headers, got: {timeout_resp}"
+    );
+    drop(slow);
+
+    // Part B: Busy worker pressure sheds keep-alive with Connection: close
+    let srv_busy = TestServer::start_with(|cfg| {
+        cfg.worker_threads = 2;
+    });
+    let busy_addr = srv_busy.base_url.strip_prefix("http://").unwrap();
+    let mut holder = TcpStream::connect(busy_addr).expect("connect busy holder");
+    holder.write_all(b"GET /health HTTP/1.1\r\n").unwrap();
+    holder.flush().unwrap();
+    std::thread::sleep(Duration::from_millis(100));
+
+    let mut req2 = TcpStream::connect(busy_addr).expect("connect req2");
+    req2.set_read_timeout(Some(Duration::from_secs(3))).unwrap();
+    req2.write_all(b"GET /health HTTP/1.1\r\nHost: localhost\r\nConnection: keep-alive\r\n\r\n")
+        .unwrap();
+    req2.flush().unwrap();
+    let mut resp2 = String::new();
+    req2.read_to_string(&mut resp2).unwrap();
+    drop(holder);
+    let head2 = resp2.split("\r\n\r\n").next().unwrap_or("").to_ascii_lowercase();
+    assert!(head2.starts_with("http/1.1 200 ok"), "expected 200 OK, got: {head2}");
+    assert!(
+        head2.contains("connection: close"),
+        "expected keep-alive shedding under busy workers, got: {head2}"
+    );
+}
+
+#[test]
+fn o06_options_returns_204_without_consuming_404_budget_and_405_sets_allow() {
+    let srv = TestServer::start_with(|cfg| {
+        cfg.rate_limit_max = 100;
+        cfg.not_found_rate_limit_max = 5;
+    });
+
+    for path in ["/", "/api/v1/guides"] {
+        for _ in 0..10 {
+            let (st, raw) = send_raw_http(
+                &srv.base_url,
+                format!("OPTIONS {path} HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n")
+                    .as_bytes(),
+            );
+            assert_eq!(st, 204, "expected 204 on OPTIONS {path}, got: {raw}");
+            let lower = raw.to_ascii_lowercase();
+            assert!(lower.contains("allow:"), "missing Allow header on OPTIONS {path}: {raw}");
+            assert!(
+                lower.contains("cache-control: private, no-store"),
+                "missing no-store on OPTIONS {path}: {raw}"
+            );
+        }
+    }
+
+    // 20 OPTIONS calls did not touch the 5-request 404 limiter
+    let not_found = srv.get("/definitely-missing-after-options");
+    assert_eq!(not_found.status, 404);
+
+    // Unsupported method on matched route -> 405 Method Not Allowed with Allow header
+    let (st_del, raw_del) = send_raw_http(
+        &srv.base_url,
+        b"DELETE /api/v1/guides HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n",
+    );
+    assert_eq!(st_del, 405);
+    assert!(raw_del.to_ascii_lowercase().contains("allow:"));
+
+    // GET-only route /set-city advertises GET, OPTIONS without HEAD
+    let (st_opt_city, raw_opt_city) = send_raw_http(
+        &srv.base_url,
+        b"OPTIONS /set-city?city=setagaya-ku HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n",
+    );
+    assert_eq!(st_opt_city, 204);
+    let allow_line = raw_opt_city
+        .lines()
+        .find(|l| l.to_ascii_lowercase().starts_with("allow:"))
+        .unwrap_or("");
+    assert!(allow_line.contains("GET") && allow_line.contains("OPTIONS"));
+    assert!(!allow_line.contains("HEAD"), "GET-only route must not advertise HEAD: {allow_line}");
+
+    // OPTIONS with non-zero Content-Length must reject 400 and close connection (no keep-alive desync)
+    let (st_opt_body, raw_opt_body) = send_raw_http(
+        &srv.base_url,
+        b"OPTIONS / HTTP/1.1\r\nHost: localhost\r\nContent-Length: 43\r\n\r\nGET /health HTTP/1.1\r\nHost: localhost\r\n\r\n",
+    );
+    assert_eq!(st_opt_body, 400, "OPTIONS with body must reject 400: {raw_opt_body}");
+    assert!(
+        !raw_opt_body[raw_opt_body.find('\n').unwrap_or(0)..].contains("HTTP/1.1 200"),
+        "OPTIONS body must not desync keep-alive into a second HTTP response: {raw_opt_body}"
+    );
+}
+

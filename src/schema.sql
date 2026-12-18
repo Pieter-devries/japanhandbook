@@ -77,7 +77,8 @@ CREATE TABLE IF NOT EXISTS change_proposals (
   resulting_revision INTEGER,
   created_at TEXT NOT NULL,
   updated_at TEXT NOT NULL,
-  reviewed_at TEXT
+  reviewed_at TEXT,
+  request_id TEXT REFERENCES info_requests(id)
 );
 CREATE INDEX IF NOT EXISTS idx_proposals_status ON change_proposals(status);
 CREATE INDEX IF NOT EXISTS idx_proposals_slug ON change_proposals(target_slug);

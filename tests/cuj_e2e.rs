@@ -22,7 +22,11 @@ fn cuj1_sangenjaya_family_daycare_babysitter_zero_knowledge_journey() {
 
     // 1. Resident registers and issues a Personal API Key for their local AI assistant
     let (_, session_tok) = srv.register_user("sangenjaya-parent@example.jp", "Sangenjaya Parent");
-    let (_, agent_key) = srv.create_api_key(&session_tok, "family-assistant-agent", None);
+    let (_, agent_key) = srv.create_api_key(
+        &session_tok,
+        "family-assistant-agent",
+        Some(&["public:read", "proposals:write", "vault:read", "vault:write"]),
+    );
     let agent_hdr = format!("Bearer {agent_key}");
 
     // 2. Local agent encrypts sensitive family profile PII & babysitter contract client-side
@@ -180,7 +184,11 @@ fn cuj2_homeowner_solar_battery_renovation_subsidies_journey() {
 fn cuj3_year6_resident_taxes_remittances_and_my_number_guardrail_journey() {
     let srv = TestServer::start();
     let (_, tok) = srv.register_user("year6-resident@example.jp", "Year Six Resident");
-    let (_, pat) = srv.create_api_key(&tok, "tax-helper-agent", None);
+    let (_, pat) = srv.create_api_key(
+        &tok,
+        "tax-helper-agent",
+        Some(&["public:read", "proposals:write", "vault:read", "vault:write"]),
+    );
     let pat_hdr = format!("Bearer {pat}");
 
     // 1. Query all finance guides
@@ -333,7 +341,7 @@ fn cuj4_end_to_end_living_document_request_upvote_pr_review_merge_journey() {
     assert_eq!(srv.get("/api/v1/guides/pet-dog-registration-rabies-kanto").status, 404);
     assert_eq!(
         srv.get(&format!("/api/v1/requests/{req_id}")).json().unwrap()["request"]["status"],
-        "proposal_linked"
+        "open"
     );
 
     // 4. Maintainer approves & merges -> immediately live in /llms.txt & /llms-full.txt AND request auto-fulfilled!
@@ -361,7 +369,11 @@ fn cuj5_rust_cli_agent_workflow_export_corpus_and_rate_limit_defense() {
         cfg.rate_limit_max = 30;
     });
     let (_, tok) = srv.register_user("cli-user@example.jp", "CLI User");
-    let (_, pat) = srv.create_api_key(&tok, "cli-agent-key", None);
+    let (_, pat) = srv.create_api_key(
+        &tok,
+        "cli-agent-key",
+        Some(&["public:read", "proposals:write", "vault:read", "vault:write"]),
+    );
     let cli_bin = env!("CARGO_BIN_EXE_japanhandbook");
 
     // 1. CLI public guide fetch (Markdown)
@@ -761,3 +773,89 @@ fn cuj9_google_style_typo_intent_search_and_zero_js_counter_mode() {
     assert!(counter_page.text().contains("建設業許可番号"));
     assert!(!counter_page.text().to_lowercase().contains("<script"));
 }
+
+#[test]
+fn s18_cli_stdin_secrets_roundtrip_and_non_loopback_https_enforcement() {
+    use std::io::Write;
+    use std::process::Stdio;
+
+    let srv = TestServer::start();
+    let (_, tok) = srv.register_user("s18-cli@example.jp", "S18 CLI User");
+    let (_, pat) = srv.create_api_key(
+        &tok,
+        "s18-stdin-key",
+        Some(&["public:read", "proposals:write", "vault:read", "vault:write"]),
+    );
+    let cli_bin = env!("CARGO_BIN_EXE_japanhandbook");
+    let pass = "s18-stdin-passphrase";
+
+    let mut put_child = Command::new(cli_bin)
+        .args([
+            "--url",
+            &srv.base_url,
+            "--api-key-stdin",
+            "vault",
+            "put-item",
+            "--kind",
+            "checklist",
+            "--json",
+            r#"{"task":"Verify stdin secret handling"}"#,
+            "--passphrase-stdin",
+        ])
+        .stdin(Stdio::piped())
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped())
+        .spawn()
+        .expect("spawn vault put-item with stdin");
+    {
+        let mut stdin = put_child.stdin.take().unwrap();
+        writeln!(stdin, "{pat}").unwrap();
+        writeln!(stdin, "{pass}").unwrap();
+    }
+    let put_out = put_child.wait_with_output().unwrap();
+    assert!(
+        put_out.status.success(),
+        "put-item failed: {}",
+        String::from_utf8_lossy(&put_out.stderr)
+    );
+    let created: serde_json::Value = serde_json::from_slice(&put_out.stdout).unwrap();
+    let item_id = created["item"]["id"].as_str().unwrap().to_string();
+
+    let mut get_child = Command::new(cli_bin)
+        .args([
+            "--url",
+            &srv.base_url,
+            "--api-key-stdin",
+            "vault",
+            "get-item",
+            &item_id,
+            "--passphrase-stdin",
+        ])
+        .stdin(Stdio::piped())
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped())
+        .spawn()
+        .expect("spawn vault get-item with stdin");
+    {
+        let mut stdin = get_child.stdin.take().unwrap();
+        writeln!(stdin, "{pat}").unwrap();
+        writeln!(stdin, "{pass}").unwrap();
+    }
+    let get_out = get_child.wait_with_output().unwrap();
+    assert!(
+        get_out.status.success(),
+        "get-item failed: {}",
+        String::from_utf8_lossy(&get_out.stderr)
+    );
+    let decrypted: serde_json::Value = serde_json::from_slice(&get_out.stdout).unwrap();
+    assert_eq!(decrypted["task"], "Verify stdin secret handling");
+
+    let plain_http = Command::new(cli_bin)
+        .args(["--url", "http://example.com", "taxonomy"])
+        .output()
+        .expect("run non-loopback http cli");
+    assert!(!plain_http.status.success());
+    let err_msg = String::from_utf8_lossy(&plain_http.stderr).to_ascii_lowercase();
+    assert!(err_msg.contains("https"), "expected https error, got: {err_msg}");
+}
+

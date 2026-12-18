@@ -1,3 +1,5 @@
+# Example Kubernetes deployment manifest (GCP Tokyo production runs via ops/gcp/docker-compose.yml behind cloudflared).
+# Do not expose without HTTPS termination and network policy enforcement.
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
@@ -64,9 +66,11 @@ spec:
             - name: TMPDIR
               value: "/tmp"
             - name: TRUST_PROXY
-              value: "true"
+              value: "false"
             - name: TRUST_CF_CONNECTING_IP
               value: "false"
+            - name: SECURE_COOKIES
+              value: "true"
             - name: RATE_LIMIT_MAX_REQUESTS
               value: "240"
             - name: AUTH_RATE_LIMIT_MAX
@@ -133,25 +137,24 @@ spec:
       nodePort: 30880
 ---
 apiVersion: networking.k8s.io/v1
-kind: Ingress
+kind: NetworkPolicy
 metadata:
-  name: japanhandbook
+  name: japanhandbook-ingress
   namespace: default
-  annotations:
-    traefik.ingress.kubernetes.io/router.entrypoints: web
 spec:
-  ingressClassName: traefik
-  rules:
-    - host: japanhandbook.jp
-      http:
-        paths:
-          - path: /
-            pathType: Prefix
-            backend:
-              service:
-                name: japanhandbook
-                port:
-                  number: 80
+  podSelector:
+    matchLabels:
+      app: japanhandbook
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+      ports:
+        - protocol: TCP
+          port: 3000
 ---
 apiVersion: networking.k8s.io/v1
 kind: Ingress

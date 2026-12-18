@@ -7355,7 +7355,7 @@ pub fn render_vault_page(db: &Db, viewer: Option<&ViewerSession>) -> ApiResult<S
         <li class="feature-item">
           <div>
             <strong>Locked before it leaves your device</strong>
-            <p class="meta">Files and notes are encrypted on your computer before they are stored.</p>
+            <p class="meta">Files, filenames, and notes are encrypted on your computer before they are stored (the server sees only ciphertext envelopes, kind labels, sizes, and timestamps).</p>
           </div>
         </li>
         <li class="feature-item">
@@ -7379,17 +7379,19 @@ pub fn render_vault_page(db: &Db, viewer: Option<&ViewerSession>) -> ApiResult<S
       <details class="disclosure">
         <summary>Set-up instructions (technical)</summary>
         <div>
-          <pre class="playbook-pre"># 1. Store an encrypted household note locally
-japanhandbook --api-key YOUR_API_KEY vault put-item \
+          <pre class="playbook-pre"># 1. Store an encrypted household note locally (pass API key via env/stdin; interactive passphrase prompt)
+export JAPANHANDBOOK_API_KEY="YOUR_API_KEY"
+japanhandbook --url https://japanhandbook.jp vault put-item \
   --kind profile_note \
   --json '{"municipality":"setagaya-ku","child_ages":[2],"homeowner":true}' \
-  --passphrase "your-local-passphrase"
+  --passphrase-stdin
 
-# 2. Encrypt and upload a contract or tax PDF
-japanhandbook --api-key YOUR_API_KEY vault put-doc \
+# 2. Encrypt and upload a contract or tax PDF (without secrets on argv)
+printf '%s\n' "YOUR_API_KEY" "your-local-passphrase" | \
+  japanhandbook --url https://japanhandbook.jp --api-key-stdin vault put-doc \
   --kind contract --file ./quote.pdf --mime application/pdf \
   --notes "Contractor quote review" \
-  --passphrase "your-local-passphrase"
+  --passphrase-stdin
 
 # 3. Match Kanto guides locally without sending personal details
 japanhandbook match --profile-json '{"prefecture":"kanagawa","homeowner":true,"planning_solar_or_renovation":true}'</pre>
@@ -8618,11 +8620,12 @@ japanhandbook tools medicine-checker --q "Concerta"
 japanhandbook tools form-helper --western-year 2019 --month 5 --day 1 --form tennyu-todoke
 japanhandbook scam-check --payload-json '{"category":"door_to_door_inspection","sales_channel":"door_to_door","signals":["unsolicited_free_inspection"]}'
 
-# Zero-knowledge personal vault &amp; local matching
-japanhandbook --api-key YOUR_API_KEY vault put-item \
+# Zero-knowledge personal vault &amp; local matching (secrets via stdin / env / prompt)
+printf '%s\n' "YOUR_API_KEY" "your-local-passphrase" | \
+  japanhandbook --url https://japanhandbook.jp --api-key-stdin vault put-item \
   --kind profile_note \
   --json '{"municipality":"setagaya-ku","homeowner":true}' \
-  --passphrase "your-local-passphrase"
+  --passphrase-stdin
 japanhandbook match --profile-json '{"prefecture":"tokyo","child_ages":[2]}'</pre>
       </div>
     </section>"#;

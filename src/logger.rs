@@ -201,6 +201,17 @@ impl Logger {
             }),
         );
     }
+
+    pub fn log_worker_panic(&self, worker_name: &str) {
+        self.emit(
+            Level::Error,
+            "error",
+            json!({
+                "event": "worker_panic",
+                "worker": sanitize_log_field(worker_name),
+            }),
+        );
+    }
 }
 
 fn sanitize_log_field(raw: &str) -> String {

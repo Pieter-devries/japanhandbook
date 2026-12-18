@@ -1144,9 +1144,21 @@ fn my_city_cookie_set_clear_open_redirect_guards_and_sitewide_personalization() 
     assert!(set_cookie.starts_with("jp_city=kamakura-shi; SameSite=Lax; Path=/; Max-Age=15552000"));
     assert!(!set_cookie.contains("; Secure"));
 
-    // Forwarded HTTPS appends ; Secure
-    let https_resp = http_request(
+    // Forwarded HTTPS appends ; Secure only when trust_proxy = true
+    let untrusted_https = http_request(
         &srv.base_url,
+        "GET",
+        "/set-city?city=kamakura-shi&next=/areas/kamakura-shi",
+        &[("X-Forwarded-Proto", "https")],
+        None,
+    )
+    .expect("untrusted HTTPS forwarded /set-city");
+    assert_eq!(untrusted_https.status, 302);
+    assert!(!untrusted_https.header("set-cookie").unwrap().contains("; Secure"));
+
+    let trusted_srv = TestServer::start_with(|cfg| cfg.trust_proxy = true);
+    let https_resp = http_request(
+        &trusted_srv.base_url,
         "GET",
         "/set-city?city=kamakura-shi&next=/areas/kamakura-shi",
         &[("X-Forwarded-Proto", "https")],
@@ -1605,9 +1617,21 @@ fn zh_hans_reader_language_set_lang_cookie_accept_language_and_overlays() {
     assert!(set_cookie.contains("Max-Age=15552000"));
     assert!(!set_cookie.contains("Secure"));
 
-    // Conditional Secure attribute when forwarded via HTTPS proxy
-    let set_zh_https = http_request(
+    // Conditional Secure attribute when forwarded via trusted HTTPS proxy
+    let untrusted_zh_https = http_request(
         &srv.base_url,
+        "GET",
+        "/set-lang?lang=zh-CN&next=/tools",
+        &[("X-Forwarded-Proto", "https")],
+        None,
+    )
+    .expect("untrusted https set-lang");
+    assert_eq!(untrusted_zh_https.status, 302);
+    assert!(!untrusted_zh_https.header("set-cookie").unwrap().contains("; Secure"));
+
+    let trusted_lang_srv = TestServer::start_with(|cfg| cfg.trust_proxy = true);
+    let set_zh_https = http_request(
+        &trusted_lang_srv.base_url,
         "GET",
         "/set-lang?lang=zh-CN&next=/tools",
         &[("X-Forwarded-Proto", "https")],
@@ -2308,10 +2332,12 @@ fn seo_sitemap_robots_markdown_negotiation_and_cheap_agent_fact_api() {
         .unwrap_or("")
         .contains("text/markdown"));
 
-    // Private page gets noindex and uses japanhandbook CLI branding
+    // Private page gets noindex and uses japanhandbook CLI branding without exposing --api-key on argv
     let vault_html = srv.get("/vault").text();
     assert!(vault_html.contains(r#"content="noindex, nofollow""#));
-    assert!(vault_html.contains("japanhandbook --api-key YOUR_API_KEY vault put-item"));
+    assert!(vault_html.contains("JAPANHANDBOOK_API_KEY="));
+    assert!(vault_html.contains("japanhandbook --url https://japanhandbook.jp vault put-item"));
+    assert!(!vault_html.contains("--api-key YOUR_API_KEY"));
     assert!(!vault_html.to_ascii_lowercase().contains("japanpass"));
 
     let devs_html = srv.get("/developers").text();
@@ -2399,7 +2425,7 @@ fn seo_sitemap_robots_markdown_negotiation_and_cheap_agent_fact_api() {
 
     // 5. Security & CDN Cache-Key Guards:
     //    - Reject CRLF/control characters in percent-encoded paths (zero Link header injection)
-    //    - Verify Vary: Accept on negotiated HTML & JSON routes + Vary: Host, X-Forwarded-Proto on robots/sitemap
+    //    - Verify Vary: Accept on negotiated HTML & JSON routes and canonical Vary: Accept-Encoding on robots/sitemap
     //    - Verify EVERY <loc> path in /sitemap.xml resolves to 200 OK (zero 404s!)
     assert_eq!(srv.get("/areas/%0D%0Aosaka-shi").status, 400);
     assert_eq!(
@@ -2412,11 +2438,11 @@ fn seo_sitemap_robots_markdown_negotiation_and_cheap_agent_fact_api() {
     );
     assert_eq!(
         robots.header("vary"),
-        Some("Host, X-Forwarded-Proto, Accept-Encoding")
+        Some("Accept-Encoding")
     );
     assert_eq!(
         sitemap.header("vary"),
-        Some("Host, X-Forwarded-Proto, Accept-Encoding")
+        Some("Accept-Encoding")
     );
     let f_osa_resp = srv.get("/api/v1/agent/fact?q=Osaka");
     assert_eq!(f_osa_resp.header("vary"), Some("Accept, Accept-Encoding"));

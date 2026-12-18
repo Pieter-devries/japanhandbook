@@ -1372,14 +1372,15 @@ struct VerifiedLender {
     key_traps: Vec<String>,
 }
 
-fn loans_dataset() -> &'static VerifiedLoansDataset {
-    static DATA: OnceLock<VerifiedLoansDataset> = OnceLock::new();
-    DATA.get_or_init(|| {
+fn try_loans_dataset() -> ApiResult<&'static VerifiedLoansDataset> {
+    static DATA: OnceLock<Result<VerifiedLoansDataset, String>> = OnceLock::new();
+    let res = DATA.get_or_init(|| {
         let raw = crate::content::read_content_file("data_sources/loans_verified.json")
-            .unwrap_or_else(|e| panic!("Failed to load data_sources/loans_verified.json: {e}"));
+            .map_err(|e| format!("Failed to load data_sources/loans_verified.json: {e}"))?;
         serde_json::from_str(&raw)
-            .unwrap_or_else(|e| panic!("Invalid data_sources/loans_verified.json: {e}"))
-    })
+            .map_err(|e| format!("Invalid data_sources/loans_verified.json: {e}"))
+    });
+    res.as_ref().map_err(|e| ApiError::internal(e.clone()))
 }
 
 /// Level-payment amortization returning `(monthly_payment_jpy, total_interest_jpy)`.
@@ -1479,7 +1480,7 @@ pub fn find_loans(body: &Value) -> ApiResult<Value> {
     let quoted_apr_pct = parse_f64(body, "quoted_apr_pct").map(|a| a.min(50.0));
     let down_payment_pct = parse_f64(body, "down_payment_pct").map(|d| d.min(100.0));
 
-    let ds = loans_dataset();
+    let ds = try_loans_dataset()?;
     let cat = ds
         .loan_categories
         .iter()

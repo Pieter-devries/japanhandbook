@@ -72,28 +72,34 @@ pub struct MailDecoderDataset {
     pub items: Vec<MailItem>,
 }
 
-pub fn mail_decoder_dataset() -> &'static MailDecoderDataset {
-    static DATASET: OnceLock<MailDecoderDataset> = OnceLock::new();
-    DATASET.get_or_init(|| {
+pub fn try_mail_decoder_dataset() -> ApiResult<&'static MailDecoderDataset> {
+    static DATASET: OnceLock<Result<MailDecoderDataset, String>> = OnceLock::new();
+    let res = DATASET.get_or_init(|| {
         let raw = crate::content::read_content_file("data_sources/mail_decoder.json")
-            .unwrap_or_else(|e| panic!("Failed to load data_sources/mail_decoder.json: {e}"));
+            .map_err(|e| format!("Failed to load data_sources/mail_decoder.json: {e}"))?;
         let ds: MailDecoderDataset = serde_json::from_str(&raw)
-            .unwrap_or_else(|e| panic!("Invalid data_sources/mail_decoder.json: {e}"));
+            .map_err(|e| format!("Invalid data_sources/mail_decoder.json: {e}"))?;
         for item in &ds.items {
-            validate_citations_slice(&item.citations).unwrap_or_else(|e| {
-                panic!("Invalid citations in mail_decoder item {}: {e}", item.id)
-            });
+            validate_citations_slice(&item.citations)
+                .map_err(|e| format!("Invalid citations in mail_decoder item {}: {e}", item.id))?;
         }
-        ds
-    })
+        Ok(ds)
+    });
+    res.as_ref().map_err(|e| ApiError::internal(e.clone()))
 }
 
 pub fn mail_categories() -> &'static [MailCategoryMeta] {
-    &mail_decoder_dataset().categories
+    match try_mail_decoder_dataset() {
+        Ok(ds) => &ds.categories,
+        Err(_) => &[],
+    }
 }
 
 pub fn all_mail_items() -> &'static [MailItem] {
-    &mail_decoder_dataset().items
+    match try_mail_decoder_dataset() {
+        Ok(ds) => &ds.items,
+        Err(_) => &[],
+    }
 }
 
 pub fn find_mail_item(id: &str) -> Option<&'static MailItem> {
@@ -324,7 +330,7 @@ fn opt_body_str<'a>(body: &'a Value, key: &str) -> Option<&'a str> {
 pub fn decode_mail_query(body: &Value) -> ApiResult<Value> {
     assert_no_my_number("/api/v1/mail-decoder", &[], None, Some(body))?;
 
-    let ds = mail_decoder_dataset();
+    let ds = try_mail_decoder_dataset()?;
     let doc_id = opt_body_str(body, "doc").or_else(|| opt_body_str(body, "id"));
     let category = opt_body_str(body, "category");
     let urgency = opt_body_str(body, "urgency");
@@ -405,7 +411,7 @@ mod tests {
 
     #[test]
     fn mail_decoder_dataset_is_rich_valid_and_guard_safe() {
-        let ds = mail_decoder_dataset();
+        let ds = try_mail_decoder_dataset().unwrap();
         assert!(ds.items.len() >= 24);
         assert_eq!(ds.categories.len(), 5);
 

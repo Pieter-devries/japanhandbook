@@ -504,15 +504,24 @@ pub fn create_proposal(db: &Db, author_user_id: &str, payload: &Value) -> ApiRes
 
     assert_target_slug_compat(&tx, proposal_type, &target_slug, base_revision)?;
 
+    let author_role: String = tx
+        .query_row(
+            "SELECT role FROM users WHERE id = ?1",
+            params![author_user_id],
+            |r| r.get(0),
+        )
+        .unwrap_or_else(|_| "member".to_string());
+
+    let mut can_link_now = false;
     if let Some(req_id) = &request_id {
-        let req_row: Option<(String, Option<String>)> = tx
+        let req_row: Option<(String, Option<String>, String)> = tx
             .query_row(
-                "SELECT status, linked_proposal_id FROM info_requests WHERE id = ?1",
+                "SELECT status, linked_proposal_id, author_user_id FROM info_requests WHERE id = ?1",
                 params![req_id],
-                |r| Ok((r.get(0)?, r.get(1)?)),
+                |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)),
             )
             .optional()?;
-        let Some((status, linked_pid)) = req_row else {
+        let Some((status, linked_pid, req_author_id)) = req_row else {
             return Err(ApiError::not_found("Referenced info request not found"));
         };
         if !matches!(status.as_str(), "open" | "researching") || linked_pid.is_some() {
@@ -520,14 +529,16 @@ pub fn create_proposal(db: &Db, author_user_id: &str, payload: &Value) -> ApiRes
                 "Cannot link proposal to an info request with status {status}"
             )));
         }
+        can_link_now = author_user_id == req_author_id || author_role == "maintainer";
     }
 
     tx.execute(
         "INSERT INTO change_proposals (
             id, proposal_type, target_slug, base_revision, title, rationale,
             proposed_payload_json, citations_json, status, author_user_id,
-            reviewer_user_id, review_note, resulting_revision, created_at, updated_at, reviewed_at
-         ) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, 'pending_review', ?9, NULL, NULL, NULL, ?10, ?11, NULL)",
+            reviewer_user_id, review_note, resulting_revision, created_at, updated_at, reviewed_at,
+            request_id
+         ) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, 'pending_review', ?9, NULL, NULL, NULL, ?10, ?11, NULL, ?12)",
         params![
             id,
             proposal_type,
@@ -539,17 +550,20 @@ pub fn create_proposal(db: &Db, author_user_id: &str, payload: &Value) -> ApiRes
             citations_json,
             author_user_id,
             now,
-            now
+            now,
+            request_id
         ],
     )?;
 
-    if let Some(req_id) = &request_id {
-        tx.execute(
-            "UPDATE info_requests
-             SET status = 'proposal_linked', linked_proposal_id = ?1, updated_at = ?2
-             WHERE id = ?3",
-            params![id, now, req_id],
-        )?;
+    if can_link_now {
+        if let Some(req_id) = &request_id {
+            tx.execute(
+                "UPDATE info_requests
+                 SET status = 'proposal_linked', linked_proposal_id = ?1, updated_at = ?2
+                 WHERE id = ?3",
+                params![id, now, req_id],
+            )?;
+        }
     }
 
     let created = tx.query_row(
@@ -965,11 +979,27 @@ pub fn review_proposal(
         params![new_revision, reviewer_user_id, review_note, now, now, id],
     )?;
 
+    let proposal_request_id: Option<String> = tx
+        .query_row(
+            "SELECT request_id FROM change_proposals WHERE id = ?1",
+            params![id],
+            |r| r.get(0),
+        )
+        .optional()?
+        .flatten();
+
     tx.execute(
         "UPDATE info_requests
-         SET status = 'fulfilled', fulfilled_at = ?1, updated_at = ?2
-         WHERE linked_proposal_id = ?3 AND status NOT IN ('fulfilled', 'declined')",
-        params![now, now, id],
+         SET status = 'fulfilled',
+             linked_proposal_id = COALESCE(linked_proposal_id, ?3),
+             fulfilled_at = ?1,
+             updated_at = ?2
+         WHERE (
+             linked_proposal_id = ?3
+             OR (?4 IS NOT NULL AND id = ?4 AND (linked_proposal_id IS NULL OR linked_proposal_id = ?3))
+         )
+           AND status NOT IN ('fulfilled', 'declined')",
+        params![now, now, id, proposal_request_id],
     )?;
 
     let updated_proposal = tx.query_row(

@@ -4,6 +4,7 @@
 
     reverse_proxy japanhandbook:3000 {
         header_up X-Forwarded-Proto https
+        header_up -CF-Connecting-IP
     }
 
     log {

@@ -41,9 +41,18 @@ fn main() {
         }
     };
 
+    let mut accept_failed = false;
     while !STOP_REQUESTED.load(Ordering::SeqCst) {
+        if running.is_accept_finished() {
+            eprintln!("Fatal: HTTP accept loop terminated unexpectedly");
+            accept_failed = true;
+            break;
+        }
         thread::sleep(Duration::from_millis(50));
     }
 
     running.shutdown();
+    if accept_failed {
+        std::process::exit(1);
+    }
 }

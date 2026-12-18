@@ -286,3 +286,83 @@ fn ac2_non_wiki_pr_workflow_and_info_request_queue_auto_fulfillment() {
     );
     assert_eq!(m2.status, 409);
 }
+
+#[test]
+fn non_maintainer_proposal_cannot_lock_third_party_open_request() {
+    let srv = TestServer::start();
+    let (_, req_tok) = srv.register_user("requester_s12@example.jp", "Requester");
+    let (_, other_tok) = srv.register_user("second_s12@example.jp", "Second Member");
+    let (_, third_tok) = srv.register_user("third_s12@example.jp", "Third Member");
+    let (_, maint_tok) = srv.create_maintainer("maint_s12@example.jp", "Maintainer S12");
+
+    let req_hdr = format!("Bearer {req_tok}");
+    let other_hdr = format!("Bearer {other_tok}");
+    let third_hdr = format!("Bearer {third_tok}");
+    let maint_hdr = format!("Bearer {maint_tok}");
+
+    let req_resp = srv.json(
+        "POST",
+        "/api/v1/requests",
+        &[("Authorization", &req_hdr)],
+        Some(&json!({
+            "title": "S12 bicycle registration follow-up",
+            "question": "How do I update bicycle registration after moving inside Tokyo?",
+            "region": "kanto",
+            "prefecture": "tokyo",
+            "municipality": "setagaya-ku",
+            "topic": "bicycle"
+        })),
+    );
+    assert_eq!(req_resp.status, 201);
+    let req_id = req_resp.json().unwrap()["request"]["id"].as_str().unwrap().to_string();
+
+    // A different non-maintainer member links a proposal -> request remains "open"
+    let p_other = srv.json(
+        "POST",
+        "/api/v1/proposals",
+        &[("Authorization", &other_hdr)],
+        Some(&json!({
+            "proposal_type": "create_guide",
+            "target_slug": "s12-bike-first-kanto",
+            "request_id": req_id,
+            "title": "First member attempt",
+            "rationale": "First attempt linking third-party open request.",
+            "guide": valid_guide_payload()
+        })),
+    );
+    assert_eq!(p_other.status, 201, "{}", p_other.text());
+    let p_other_id = p_other.json().unwrap()["proposal"]["id"]
+        .as_str()
+        .unwrap()
+        .to_string();
+    let req_after_other = srv.get(&format!("/api/v1/requests/{req_id}")).json().unwrap();
+    assert_eq!(req_after_other["request"]["status"], "open");
+
+    // A third contributor can still link a competing proposal because request wasn't locked
+    let p_third = srv.json(
+        "POST",
+        "/api/v1/proposals",
+        &[("Authorization", &third_hdr)],
+        Some(&json!({
+            "proposal_type": "create_guide",
+            "target_slug": "s12-bike-second-kanto",
+            "request_id": req_id,
+            "title": "Competing member attempt",
+            "rationale": "Should succeed while request remains open.",
+            "guide": valid_guide_payload()
+        })),
+    );
+    assert_eq!(p_third.status, 201, "{}", p_third.text());
+
+    // Merging p_other_id by maintainer transitions the request to fulfilled
+    let merge = srv.json(
+        "POST",
+        &format!("/api/v1/proposals/{p_other_id}/review"),
+        &[("Authorization", &maint_hdr)],
+        Some(&json!({ "action": "approve_and_merge" })),
+    );
+    assert_eq!(merge.status, 200, "{}", merge.text());
+    let req_fulfilled = srv.get(&format!("/api/v1/requests/{req_id}")).json().unwrap();
+    assert_eq!(req_fulfilled["request"]["status"], "fulfilled");
+}
+

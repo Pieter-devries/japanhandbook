@@ -9,7 +9,7 @@ use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 use crate::config::Config;
 use crate::crypto::now_iso8601;
 use crate::db::Db;
-use crate::http_client::http_get_with_timeout;
+use crate::http_client::http_get_with_timeout_allow_plain_http;
 use crate::rate_limit::RateLimiter;
 
 const MINUTE_SLOTS: usize = 60;
@@ -883,7 +883,11 @@ pub fn read_db_stats(db: &Db, db_path: &Path) -> DbStats {
 }
 
 pub fn scrape_cloudflared_metrics(url: &str) -> CloudflaredSnapshot {
-    match http_get_with_timeout(url, CLOUDFLARED_SCRAPE_TIMEOUT, CLOUDFLARED_MAX_METRICS_BYTES) {
+    match http_get_with_timeout_allow_plain_http(
+        url,
+        CLOUDFLARED_SCRAPE_TIMEOUT,
+        CLOUDFLARED_MAX_METRICS_BYTES,
+    ) {
         Ok(resp) if (200..300).contains(&resp.status) => {
             let text = String::from_utf8_lossy(&resp.body);
             let metrics = parse_cloudflared_prometheus(&text);
