@@ -1645,3 +1645,139 @@ fn pr3_tool_i18n_and_about_page() {
     assert!(mi_zh_flag_post.contains("需重点处理") || mi_zh_flag_post.contains("建议确认"));
 }
 
+#[test]
+fn mobile_search_forms_omit_datalist_while_preserving_desktop_autocomplete() {
+    let srv = TestServer::start();
+
+    let handbook_css = include_str!("../web/handbook.css");
+    assert!(
+        handbook_css.contains(".header-search.search-desktop-only,")
+            && handbook_css.contains(".search-input-wrap.search-desktop-only,")
+            && handbook_css.contains(".guides-search-form.search-desktop-only"),
+        "web/handbook.css must hide all datalist-backed search forms on touch/mobile viewports"
+    );
+
+    let media_768 = handbook_css
+        .split("@media (hover: hover) and (pointer: fine) and (min-width: 768px)")
+        .nth(1)
+        .and_then(|s| s.split("@media").next())
+        .expect("fine-pointer 768px media block");
+    assert!(
+        media_768.contains(".search-input-wrap.search-touch-only")
+            && media_768.contains(".guides-search-form.search-touch-only")
+            && media_768.contains("display: none;")
+            && media_768.contains(".search-input-wrap.search-desktop-only")
+            && media_768.contains(".guides-search-form.search-desktop-only")
+            && media_768.contains("display: flex;"),
+        "768px fine-pointer media block must hide touch-only and display desktop-only search forms"
+    );
+
+    let media_1160 = handbook_css
+        .split("@media (hover: hover) and (pointer: fine) and (min-width: 1160px)")
+        .nth(1)
+        .and_then(|s| s.split('}').take(3).collect::<Vec<_>>().join("}").into())
+        .expect("fine-pointer 1160px media block");
+    assert!(
+        media_1160.contains(".header-search.search-touch-only")
+            && media_1160.contains("display: none;")
+            && media_1160.contains(".header-search.search-desktop-only")
+            && media_1160.contains("display: block;"),
+        "1160px fine-pointer media block must swap .header-search touch/desktop forms"
+    );
+
+    for (path, expected_list) in [
+        ("/", r#"list="jp-quick-suggest""#),
+        ("/guides", r#"list="jp-quick-suggest""#),
+        ("/tools/mail-decoder", r#"list="mail-suggest""#),
+        ("/tools/medicine-checker", r#"list="med-suggest""#),
+    ] {
+        let resp = srv.get(path);
+        assert_eq!(resp.status, 200, "{path} should return 200");
+        assert!(
+            resp.header("content-security-policy")
+                .unwrap_or("")
+                .contains("script-src 'none'"),
+            "{path} must preserve strict zero-JS CSP"
+        );
+        let html = resp.text();
+        assert!(!html.contains("<script"), "{path} must not contain <script");
+        assert!(
+            !html.contains("style=\""),
+            "{path} must not contain inline style=\""
+        );
+
+        // Compact topbar search form (< 1160px) must never attach a native datalist
+        let quick_search = html
+            .split(r#"class="quick-prefs-search""#)
+            .nth(1)
+            .and_then(|s| s.split("</form>").next())
+            .expect("quick-prefs-search form");
+        assert!(
+            !quick_search.contains("list="),
+            "{path}: .quick-prefs-search must omit list= datalist attribute"
+        );
+
+        // Check every paired .search-touch-only and .search-desktop-only form on the page
+        let touch_forms: Vec<&str> = html
+            .split("search-touch-only")
+            .skip(1)
+            .filter_map(|s| s.split("</form>").next())
+            .collect();
+        let desktop_forms: Vec<&str> = html
+            .split("search-desktop-only")
+            .skip(1)
+            .filter_map(|s| s.split("</form>").next())
+            .collect();
+        let expected_pairs = if path == "/" { 1 } else { 2 };
+        assert_eq!(
+            touch_forms.len(),
+            expected_pairs,
+            "{path}: expected {expected_pairs} .search-touch-only form(s)"
+        );
+        assert_eq!(
+            desktop_forms.len(),
+            expected_pairs,
+            "{path}: expected {expected_pairs} .search-desktop-only form(s)"
+        );
+        for tf in &touch_forms {
+            assert!(
+                !tf.contains("list="),
+                "{path}: .search-touch-only form must omit list="
+            );
+        }
+        assert!(
+            desktop_forms.iter().any(|df| df.contains(expected_list)),
+            "{path}: .search-desktop-only forms must preserve {expected_list}"
+        );
+        if path != "/" {
+            assert!(
+                desktop_forms
+                    .iter()
+                    .any(|df| df.contains(r#"list="jp-quick-suggest""#)),
+                "{path}: .header-search.search-desktop-only must preserve jp-quick-suggest"
+            );
+        }
+    }
+
+    // Verify query-state parity across paired /guides forms (hidden view, value, role=search, clear link)
+    let guides_cards = srv.get("/guides?view=cards&q=visa").text();
+    let touch_guides = guides_cards
+        .split(r#"class="guides-search-form search-touch-only""#)
+        .nth(1)
+        .and_then(|s| s.split("</form>").next())
+        .expect("touch guides search form");
+    let desk_guides = guides_cards
+        .split(r#"class="guides-search-form search-desktop-only""#)
+        .nth(1)
+        .and_then(|s| s.split("</form>").next())
+        .expect("desktop guides search form");
+    for form in [touch_guides, desk_guides] {
+        assert!(form.contains(r#"role="search""#));
+        assert!(form.contains(r#"name="view" value="cards""#));
+        assert!(form.contains(r#"value="visa""#));
+        assert!(form.contains(r#"href="/guides?view=cards""#));
+    }
+    assert!(!touch_guides.contains("list="));
+    assert!(desk_guides.contains(r#"list="jp-quick-suggest""#));
+}
+

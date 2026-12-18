@@ -2025,7 +2025,7 @@ fn render_quick_prefs_menu(
           <div class="quick-prefs-group">
             <span class="quick-prefs-label">{search_lbl}</span>
             <form class="quick-prefs-search" method="GET" action="/">
-              <input name="q" type="search" list="jp-quick-suggest" placeholder="{ph}" autocomplete="off" aria-label="{search_aria}" />
+              <input name="q" type="search" placeholder="{ph}" autocomplete="off" aria-label="{search_aria}" />
               <button type="submit" class="btn btn-primary btn-sm">{go_btn}</button>
             </form>
           </div>
@@ -2683,7 +2683,11 @@ pub(crate) fn layout_with_desc(
         String::new()
     } else {
         format!(
-            r#"<form class="header-search" method="GET" action="/">
+            r#"<form class="header-search search-touch-only" method="GET" action="/">
+        <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+        <input name="q" type="search" value="{header_q}" placeholder="{ph}" autocomplete="off" aria-label="{aria}" />
+      </form>
+      <form class="header-search search-desktop-only" method="GET" action="/">
         <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
         <input name="q" type="search" list="jp-quick-suggest" value="{header_q}" placeholder="{ph}" autocomplete="off" aria-label="{aria}" />
       </form>"#,
@@ -4053,7 +4057,12 @@ pub fn render_home_page(
         <p class="hero-lead">{hero_lead}</p>
 
         <div class="search-shell">
-          <form method="GET" action="/" class="search-input-wrap">
+          <form method="GET" action="/" class="search-input-wrap search-touch-only">
+            <svg class="search-icon-lg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+            <input name="q" class="search-input" type="search" value="{q_val}" placeholder="{search_ph}" autocomplete="off" aria-label="{search_aria}" />
+            <button type="submit" class="btn btn-primary">{search_btn}</button>
+          </form>
+          <form method="GET" action="/" class="search-input-wrap search-desktop-only">
             <svg class="search-icon-lg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
             <input name="q" class="search-input" type="search" list="jp-quick-suggest" value="{q_val}" placeholder="{search_ph}" autocomplete="off" aria-label="{search_aria}" />
             <button type="submit" class="btn btn-primary">{search_btn}</button>
@@ -4288,7 +4297,14 @@ pub fn render_guides_index_page(
 
     let toolbar = format!(
         r#"<div class="guides-toolbar">
-        <form method="GET" action="/guides" class="guides-search-form" role="search">
+        <form method="GET" action="/guides" class="guides-search-form search-touch-only" role="search">
+          {hidden_view}
+          <svg class="search-icon-lg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+          <input name="q" class="guides-search-input" type="search" value="{q_val}" placeholder="{ph}" autocomplete="off" aria-label="{aria}" />
+          <button type="submit" class="btn btn-primary btn-sm">{search_btn}</button>
+          {clear_btn}
+        </form>
+        <form method="GET" action="/guides" class="guides-search-form search-desktop-only" role="search">
           {hidden_view}
           <svg class="search-icon-lg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
           <input name="q" class="guides-search-input" type="search" list="jp-quick-suggest" value="{q_val}" placeholder="{ph}" autocomplete="off" aria-label="{aria}" />
