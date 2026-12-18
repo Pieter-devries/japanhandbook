@@ -3202,7 +3202,14 @@ pub fn render_mail_decoder_page(
       <div class="notice notice-amber"><div><strong>{privacy_lbl}</strong> {safety}</div></div>
       {err_html}
 
-      <form method="GET" action="/tools/mail-decoder" class="search-input-wrap">
+      <form method="GET" action="/tools/mail-decoder" class="search-input-wrap search-touch-only">
+        {cat_hidden}
+        {urg_hidden}
+        <input name="q" class="search-input" type="search" value="{q_val}" placeholder="{search_ph}" autocomplete="off" aria-label="{aria_mail_search}" />
+        <button type="submit" class="btn btn-primary">{decode_btn}</button>
+        {clear_q_link}
+      </form>
+      <form method="GET" action="/tools/mail-decoder" class="search-input-wrap search-desktop-only">
         {cat_hidden}
         {urg_hidden}
         <input name="q" class="search-input" type="search" list="mail-suggest" value="{q_val}" placeholder="{search_ph}" autocomplete="off" aria-label="{aria_mail_search}" />
@@ -6188,7 +6195,14 @@ pub fn render_medicine_checker_page(
       <div class="notice notice-amber"><div><strong>{pack_lbl}</strong> {disclaimer}</div></div>
       {err_html}
 
-      <form method="GET" action="/tools/medicine-checker" class="search-input-wrap">
+      <form method="GET" action="/tools/medicine-checker" class="search-input-wrap search-touch-only">
+        {cat_hidden}
+        {verdict_hidden}
+        <input name="q" class="search-input" type="search" value="{q_val}" placeholder="{med_ph}" autocomplete="off" aria-label="{aria_med_search}" />
+        <button type="submit" class="btn btn-primary">{check_btn}</button>
+        {clear_q_link}
+      </form>
+      <form method="GET" action="/tools/medicine-checker" class="search-input-wrap search-desktop-only">
         {cat_hidden}
         {verdict_hidden}
         <input name="q" class="search-input" type="search" list="med-suggest" value="{q_val}" placeholder="{med_ph}" autocomplete="off" aria-label="{aria_med_search}" />

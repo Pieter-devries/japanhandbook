@@ -8843,6 +8843,36 @@ body:has(.hero .search-shell) .quick-prefs[data-menu="search"] {
   }
 }
 
+/* Native <datalist> popups cover soft keyboards on Android/iOS touch devices.
+   Serve datalist-backed forms only on fine-pointer desktop viewports. */
+.header-search.search-desktop-only,
+.search-input-wrap.search-desktop-only,
+.guides-search-form.search-desktop-only {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) and (min-width: 768px) {
+  .search-input-wrap.search-touch-only,
+  .guides-search-form.search-touch-only {
+    display: none;
+  }
+
+  .search-input-wrap.search-desktop-only,
+  .guides-search-form.search-desktop-only {
+    display: flex;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (min-width: 1160px) {
+  .header-search.search-touch-only {
+    display: none;
+  }
+
+  .header-search.search-desktop-only {
+    display: block;
+  }
+}
+
 .instant-answer {
   background: var(--bg-surface);
   border: 1px solid var(--accent-indigo-line);
