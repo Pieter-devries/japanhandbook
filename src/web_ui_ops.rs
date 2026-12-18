@@ -234,20 +234,69 @@ pub fn render_ops_dashboard(snap: &TelemetrySnapshot, refresh_secs: Option<u32>)
         ("<span class=\"ops-pill ops-pill-muted\">Email alerts OFF</span>").to_string()
     };
 
-    let refresh_control = if refresh_secs.is_some() {
-        "<a class=\"ops-btn\" href=\"/\">Pause auto-refresh</a>".to_string()
-    } else {
-        "<a class=\"ops-btn\" href=\"/?refresh=30\">Auto-refresh 30s</a>".to_string()
-    };
-
     let gcp_filter_snippet = "resource.type=\"gce_instance\" AND jsonPayload.container.name=\"japanhandbook\"";
+    let active_theme = crate::web_ui::current_reader_theme();
+    let theme_qs = match active_theme {
+        crate::web_ui::ReaderTheme::Auto => None,
+        t => Some(t.code()),
+    };
+    let refresh_href = match (refresh_secs, theme_qs) {
+        (Some(s), Some(t)) => format!("/?refresh={s}&amp;theme={t}"),
+        (Some(s), None) => format!("/?refresh={s}"),
+        (None, Some(t)) => format!("/?theme={t}"),
+        (None, None) => "/".to_string(),
+    };
+    let refresh_control = if refresh_secs.is_some() {
+        let pause_href = match theme_qs {
+            Some(t) => format!("/?theme={t}"),
+            None => "/".to_string(),
+        };
+        format!("<a class=\"ops-btn\" href=\"{pause_href}\">Pause auto-refresh</a>")
+    } else {
+        let auto_href = match theme_qs {
+            Some(t) => format!("/?refresh=30&amp;theme={t}"),
+            None => "/?refresh=30".to_string(),
+        };
+        format!("<a class=\"ops-btn\" href=\"{auto_href}\">Auto-refresh 30s</a>")
+    };
+    let theme_next_enc = match refresh_secs {
+        Some(s) => format!("%2F%3Frefresh%3D{s}"),
+        None => "%2F".to_string(),
+    };
+    let mut ops_theme_links = String::new();
+    for (opt, lbl) in [
+        (crate::web_ui::ReaderTheme::Auto, "Auto"),
+        (crate::web_ui::ReaderTheme::Light, "Light"),
+        (crate::web_ui::ReaderTheme::Dark, "Dark"),
+    ] {
+        let cls = if opt == active_theme {
+            "ops-btn ops-btn-active"
+        } else {
+            "ops-btn"
+        };
+        let cur = if opt == active_theme {
+            r#" aria-current="true""#
+        } else {
+            ""
+        };
+        let _ = write!(
+            ops_theme_links,
+            r#"<a class="{cls}" href="/set-theme?theme={code}&amp;next={next}" rel="nofollow"{cur}>{lbl}</a>"#,
+            code = opt.code(),
+            next = theme_next_enc,
+        );
+    }
+    let ops_theme_html = format!(
+        r#"<div class="ops-theme-group" role="group" aria-label="Appearance">{ops_theme_links}</div>"#
+    );
 
     format!(
         r#"<!DOCTYPE html>
-<html lang="en">
+<html lang="en"{theme_attr}>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+{theme_meta}
   <meta name="robots" content="noindex, nofollow" />
   {meta_refresh}
   <title>JapanHandbook Ops Telemetry</title>
@@ -265,8 +314,9 @@ pub fn render_ops_dashboard(snap: &TelemetrySnapshot, refresh_secs: Option<u32>)
       <div class="ops-actions">
         <span class="ops-meta">Uptime: <strong>{uptime}</strong></span>
         <span class="ops-meta">Checked: <code class="ops-mono">{checked_at}</code></span>
-        <a class="ops-btn" href="/">Refresh</a>
+        <a class="ops-btn" href="{refresh_href}">Refresh</a>
         {refresh_control}
+        {ops_theme_html}
         <a class="ops-btn" href="/api/telemetry">JSON</a>
         <a class="ops-btn" href="/metrics">Prometheus</a>
       </div>
@@ -447,5 +497,9 @@ pub fn render_ops_dashboard(snap: &TelemetrySnapshot, refresh_secs: Option<u32>)
         minute_rows = minute_rows,
         recent_err_rows = recent_err_rows,
         gcp_filter = esc(gcp_filter_snippet),
+        theme_attr = active_theme.html_attr(),
+        theme_meta = active_theme.head_color_meta_html(),
+        refresh_href = refresh_href,
+        ops_theme_html = ops_theme_html,
     )
 }

@@ -6,6 +6,28 @@ use crate::config::Config;
 use crate::http_client::http_json;
 use crate::i18n::ReaderLang;
 
+const EMAIL_DARK_HEAD: &str = r##"<head>
+  <meta charset="utf-8" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="supported-color-schemes" content="light dark" />
+  <style>
+    :root { color-scheme: light dark; supported-color-schemes: light dark; }
+    @media (prefers-color-scheme: dark) {
+      body, .em-body { background: #131417 !important; color: #ece9e2 !important; }
+      .em-card { background: #1c1e24 !important; border-color: #2c303a !important; }
+      .em-title { color: #ece9e2 !important; }
+      .em-text { color: #c5c1b8 !important; }
+      .em-muted { color: #9c978d !important; }
+      .em-cta { background: #8ab8f0 !important; color: #0f1116 !important; }
+      .em-link, .em-link a { color: #8ab8f0 !important; }
+      .em-alert { color: #f28574 !important; }
+      .em-hr { border-top-color: #2c303a !important; }
+      .em-cell-k { border-bottom-color: #2c303a !important; color: #c5c1b8 !important; }
+      .em-cell-v { border-bottom-color: #2c303a !important; color: #ece9e2 !important; }
+    }
+  </style>
+</head>"##;
+
 fn escape_html(raw: &str) -> String {
     let mut out = String::with_capacity(raw.len());
     for ch in raw.chars() {
@@ -71,24 +93,26 @@ pub fn build_password_reset_message(
     let html = format!(
         r#"<!DOCTYPE html>
 <html lang="{html_lang}">
-<body style="margin:0;padding:24px;background:#f7f4ed;color:#1c1b18;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;line-height:1.6;">
-  <div style="max-width:540px;margin:0 auto;background:#ffffff;border:1px solid #e4dfd3;border-radius:12px;padding:28px;">
-    <p style="margin:0 0 8px;font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:#6c675e;">JapanHandbook</p>
-    <h1 style="margin:0 0 12px;font-size:22px;color:#1c1b18;">{heading}</h1>
-    <p style="margin:0 0 18px;color:#4a463f;">{intro}</p>
+{dark_head}
+<body class="em-body" style="margin:0;padding:24px;background:#f7f4ed;color:#1c1b18;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;line-height:1.6;">
+  <div class="em-card" style="max-width:540px;margin:0 auto;background:#ffffff;border:1px solid #e4dfd3;border-radius:12px;padding:28px;">
+    <p class="em-muted" style="margin:0 0 8px;font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:#6c675e;">JapanHandbook</p>
+    <h1 class="em-title" style="margin:0 0 12px;font-size:22px;color:#1c1b18;">{heading}</h1>
+    <p class="em-text" style="margin:0 0 18px;color:#4a463f;">{intro}</p>
     <p style="margin:0 0 20px;">
-      <a href="{esc_url}" style="display:inline-block;background:#1f3a5f;color:#ffffff;text-decoration:none;font-weight:600;padding:12px 20px;border-radius:8px;">{btn_label}</a>
+      <a class="em-cta" href="{esc_url}" style="display:inline-block;background:#1f3a5f;color:#ffffff;text-decoration:none;font-weight:600;padding:12px 20px;border-radius:8px;">{btn_label}</a>
     </p>
-    <p style="margin:0 0 10px;font-size:14px;color:#4a463f;">{expiry_line}</p>
-    <p style="margin:0 0 16px;font-size:14px;color:#4a463f;">{ignore_line}</p>
-    <p style="margin:0 0 6px;font-size:13px;color:#6c675e;">{fallback_label}</p>
-    <p style="margin:0 0 18px;font-size:13px;word-break:break-all;color:#1f3a5f;">{esc_url}</p>
-    <hr style="border:none;border-top:1px solid #e4dfd3;margin:18px 0;" />
-    <p style="margin:0;font-size:12px;color:#6c675e;">{esc_support}</p>
+    <p class="em-text" style="margin:0 0 10px;font-size:14px;color:#4a463f;">{expiry_line}</p>
+    <p class="em-text" style="margin:0 0 16px;font-size:14px;color:#4a463f;">{ignore_line}</p>
+    <p class="em-muted" style="margin:0 0 6px;font-size:13px;color:#6c675e;">{fallback_label}</p>
+    <p class="em-link" style="margin:0 0 18px;font-size:13px;word-break:break-all;color:#1f3a5f;">{esc_url}</p>
+    <hr class="em-hr" style="border:none;border-top:1px solid #e4dfd3;margin:18px 0;" />
+    <p class="em-muted" style="margin:0;font-size:12px;color:#6c675e;">{esc_support}</p>
   </div>
 </body>
 </html>"#,
         html_lang = escape_html(html_lang),
+        dark_head = EMAIL_DARK_HEAD,
         heading = escape_html(&heading),
         intro = escape_html(&intro),
         esc_url = esc_url,
@@ -206,6 +230,43 @@ pub fn send_password_reset_email(
     send_resend_payload(config, &payload, &idempotency_key)
 }
 
+pub fn build_ops_alert_message(
+    title: &str,
+    details: &[(String, String)],
+) -> (String, String) {
+    let mut rows_html = String::new();
+    let mut text_lines = String::new();
+    for (k, v) in details {
+        rows_html.push_str(&format!(
+            "<tr><td class=\"em-cell-k\" style=\"padding:6px 10px;border-bottom:1px solid #e4dfd3;font-weight:600;color:#4a463f;\">{}</td><td class=\"em-cell-v\" style=\"padding:6px 10px;border-bottom:1px solid #e4dfd3;font-family:monospace;color:#1c1b18;\">{}</td></tr>",
+            escape_html(k),
+            escape_html(v)
+        ));
+        text_lines.push_str(&format!("{k}: {v}\n"));
+    }
+
+    let html = format!(
+        r#"<!DOCTYPE html>
+<html lang="en">
+{dark_head}
+<body class="em-body" style="margin:0;padding:24px;background:#f7f4ed;color:#1c1b18;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;line-height:1.6;">
+  <div class="em-card" style="max-width:600px;margin:0 auto;background:#ffffff;border:1px solid #e4dfd3;border-radius:12px;padding:24px;">
+    <p class="em-alert" style="margin:0 0 6px;font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:#b93829;font-weight:700;">JapanHandbook Ops Alert</p>
+    <h1 class="em-title" style="margin:0 0 14px;font-size:20px;color:#1c1b18;">{esc_title}</h1>
+    <table style="width:100%;border-collapse:collapse;font-size:13px;margin:0 0 16px;">{rows_html}</table>
+    <p class="em-muted" style="margin:0;font-size:12px;color:#6c675e;">Inspect live metrics at https://ops.japanhandbook.jp or GCP Cloud Logging.</p>
+  </div>
+</body>
+</html>"#,
+        dark_head = EMAIL_DARK_HEAD,
+        esc_title = escape_html(title),
+        rows_html = rows_html,
+    );
+
+    let text = format!("JapanHandbook Ops Alert: {title}\n\n{text_lines}\nInspect live metrics at https://ops.japanhandbook.jp or GCP Cloud Logging.\n");
+    (html, text)
+}
+
 pub fn send_ops_alert_email(
     config: &Config,
     to_email: &str,
@@ -218,34 +279,7 @@ pub fn send_ops_alert_email(
         return Err("RESEND_API_KEY is not configured".to_string());
     }
 
-    let mut rows_html = String::new();
-    let mut text_lines = String::new();
-    for (k, v) in details {
-        rows_html.push_str(&format!(
-            "<tr><td style=\"padding:6px 10px;border-bottom:1px solid #e4dfd3;font-weight:600;color:#4a463f;\">{}</td><td style=\"padding:6px 10px;border-bottom:1px solid #e4dfd3;font-family:monospace;color:#1c1b18;\">{}</td></tr>",
-            escape_html(k),
-            escape_html(v)
-        ));
-        text_lines.push_str(&format!("{k}: {v}\n"));
-    }
-
-    let html = format!(
-        r#"<!DOCTYPE html>
-<html lang="en">
-<body style="margin:0;padding:24px;background:#f7f4ed;color:#1c1b18;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;line-height:1.6;">
-  <div style="max-width:600px;margin:0 auto;background:#ffffff;border:1px solid #e4dfd3;border-radius:12px;padding:24px;">
-    <p style="margin:0 0 6px;font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:#b93829;font-weight:700;">JapanHandbook Ops Alert</p>
-    <h1 style="margin:0 0 14px;font-size:20px;color:#1c1b18;">{esc_title}</h1>
-    <table style="width:100%;border-collapse:collapse;font-size:13px;margin:0 0 16px;">{rows_html}</table>
-    <p style="margin:0;font-size:12px;color:#6c675e;">Inspect live metrics at https://ops.japanhandbook.jp or GCP Cloud Logging.</p>
-  </div>
-</body>
-</html>"#,
-        esc_title = escape_html(title),
-        rows_html = rows_html,
-    );
-
-    let text = format!("JapanHandbook Ops Alert: {title}\n\n{text_lines}\nInspect live metrics at https://ops.japanhandbook.jp or GCP Cloud Logging.\n");
+    let (html, text) = build_ops_alert_message(title, details);
 
     let payload = json!({
         "from": config.email_from,

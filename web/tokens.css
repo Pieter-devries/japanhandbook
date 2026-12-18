@@ -6,7 +6,7 @@
    ========================================================================== */
 
 :root {
-  color-scheme: light;
+  color-scheme: light dark;
 
   /* ---- Paper & surfaces ------------------------------------------------- */
   --bg-paper: #f7f4ed;          /* washi cream page */
@@ -34,6 +34,7 @@
   --accent-indigo-line: rgba(31, 58, 95, 0.22);
   --focus-ring: 0 0 0 3px rgba(31, 58, 95, 0.22);
   --focus-outline: #1f3a5f;
+  --selection-bg: #eaf0f7;
 
   /* ---- Semantic: traps & critical (restrained vermilion) ---------------- */
   --accent-vermilion: #b03425;  /* >=4.5:1 AA even on --bg-paper-deep */
@@ -114,10 +115,15 @@
   --hero-glow-indigo: rgba(31, 58, 95, 0.055);
   --hero-glow-warm: rgba(185, 56, 41, 0.032);
   --hero-glow-ivory: rgba(255, 255, 255, 0.68);
+  --hero-glow-fade: rgba(247, 244, 237, 0);
   --hanko-bg: rgba(185, 56, 41, 0.05);
   --hanko-border: rgba(185, 56, 41, 0.52);
   --hanko-indigo-bg: rgba(31, 58, 95, 0.05);
   --hanko-indigo-border: rgba(31, 58, 95, 0.44);
+  --brand-seal-inset: rgba(255, 255, 255, 0.14);
+  --btn-primary-shadow: 0 1px 0 rgba(0, 0, 0, 0.12);
+  --motif-opacity-hero: 0.055;
+  --motif-opacity-footer: 0.035;
 
   /* ---- Motion ----------------------------------------------------------- */
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -138,4 +144,209 @@
   --header-height: 60px;
   --mobile-nav-height: 62px;
   --tap-min: 44px;              /* minimum touch target */
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+/* ==========================================================================
+   Night Mode — Sumi Night (炭夜)
+   Automatic via OS prefers-color-scheme: dark (unless user selected Light),
+   or forced via explicit user preference (<html data-theme="dark">).
+   All foreground/background pairs verified >= 4.5:1 WCAG AA (most >= 7:1 AAA).
+   ========================================================================== */
+
+@media screen and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    /* ---- Paper & surfaces ----------------------------------------------- */
+    --bg-paper: #131417;          /* deep warm sumi charcoal */
+    --bg-paper-subtle: #1a1c21;   /* recessed wells, hover on paper */
+    --bg-paper-deep: #23262e;     /* pressed / selected / code wells */
+    --bg-surface: #1c1e24;        /* cards, panels, inputs */
+    --bg-surface-hover: #252831;
+    --bg-overlay: rgba(19, 20, 23, 0.90); /* sticky header glass */
+
+    /* ---- Lines ---------------------------------------------------------- */
+    --border-stone: #2c303a;      /* hairlines, card borders */
+    --border-strong: #434957;     /* inputs, buttons */
+    --border-ink: #ece9e2;        /* emphatic rules */
+
+    /* ---- Ink ------------------------------------------------------------ */
+    --ink-primary: #ece9e2;       /* warm washi ivory ink */
+    --ink-secondary: #c5c1b8;
+    --ink-muted: #9c978d;         /* >=5.2:1 AA even on --bg-paper-deep */
+    --ink-inverse: #0f1116;       /* deep sumi ink on luminous solid accents */
+
+    /* ---- Brand: Moonlit Japanese indigo (ai-iro) ------------------------ */
+    --accent-indigo: #8ab8f0;
+    --accent-indigo-hover: #a8cbf6;
+    --accent-indigo-soft: #1b283b;
+    --accent-indigo-line: rgba(138, 184, 240, 0.32);
+    --focus-ring: 0 0 0 3px rgba(138, 184, 240, 0.30);
+    --focus-outline: #8ab8f0;
+    --selection-bg: rgba(138, 184, 240, 0.28);
+
+    /* ---- Semantic: traps & critical (warm coral vermilion) -------------- */
+    --accent-vermilion: #f28574;
+    --accent-vermilion-hover: #f7a194;
+    --accent-vermilion-soft: #301a19;
+    --accent-vermilion-line: rgba(242, 133, 116, 0.34);
+
+    /* ---- Semantic: safe / verified (moss sage) -------------------------- */
+    --accent-sage: #72ca9a;
+    --accent-sage-soft: #172b21;
+    --accent-sage-line: rgba(114, 202, 154, 0.32);
+
+    /* ---- Semantic: caution (warm lantern amber) ------------------------- */
+    --accent-amber: #ebb25c;
+    --accent-amber-soft: #2d2213;
+    --accent-amber-line: rgba(235, 178, 92, 0.34);
+
+    /* ---- Elevation & craft atmosphere ----------------------------------- */
+    --shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.32);
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.36), 0 4px 12px rgba(0, 0, 0, 0.28);
+    --shadow-raised: 0 6px 18px rgba(0, 0, 0, 0.48), 0 2px 6px rgba(0, 0, 0, 0.32);
+    --shadow-popover: 0 16px 40px rgba(0, 0, 0, 0.60), 0 4px 12px rgba(0, 0, 0, 0.40);
+    --shadow-nav: 0 -1px 0 rgba(255, 255, 255, 0.06), 0 -8px 22px rgba(0, 0, 0, 0.45);
+    --shadow-topbar-scrolled: 0 6px 20px rgba(0, 0, 0, 0.45), 0 1px 2px rgba(0, 0, 0, 0.32);
+    --focus-halo: 0 0 0 4px rgba(138, 184, 240, 0.22), 0 8px 24px rgba(0, 0, 0, 0.40);
+    --hero-glow-indigo: rgba(138, 184, 240, 0.11);
+    --hero-glow-warm: rgba(242, 133, 116, 0.07);
+    --hero-glow-ivory: rgba(255, 255, 255, 0.035);
+    --hero-glow-fade: rgba(19, 20, 23, 0);
+    --hanko-bg: rgba(242, 133, 116, 0.12);
+    --hanko-border: rgba(242, 133, 116, 0.56);
+    --hanko-indigo-bg: rgba(138, 184, 240, 0.12);
+    --hanko-indigo-border: rgba(138, 184, 240, 0.52);
+    --brand-seal-inset: rgba(15, 17, 22, 0.22);
+    --btn-primary-shadow: 0 1px 0 rgba(0, 0, 0, 0.28);
+    --motif-opacity-hero: 0.07;
+    --motif-opacity-footer: 0.045;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* ---- Paper & surfaces ------------------------------------------------- */
+  --bg-paper: #131417;          /* deep warm sumi charcoal */
+  --bg-paper-subtle: #1a1c21;   /* recessed wells, hover on paper */
+  --bg-paper-deep: #23262e;     /* pressed / selected / code wells */
+  --bg-surface: #1c1e24;        /* cards, panels, inputs */
+  --bg-surface-hover: #252831;
+  --bg-overlay: rgba(19, 20, 23, 0.90); /* sticky header glass */
+
+  /* ---- Lines ------------------------------------------------------------ */
+  --border-stone: #2c303a;      /* hairlines, card borders */
+  --border-strong: #434957;     /* inputs, buttons */
+  --border-ink: #ece9e2;        /* emphatic rules */
+
+  /* ---- Ink -------------------------------------------------------------- */
+  --ink-primary: #ece9e2;       /* warm washi ivory ink */
+  --ink-secondary: #c5c1b8;
+  --ink-muted: #9c978d;         /* >=5.2:1 AA even on --bg-paper-deep */
+  --ink-inverse: #0f1116;       /* deep sumi ink on luminous solid accents */
+
+  /* ---- Brand: Moonlit Japanese indigo (ai-iro) -------------------------- */
+  --accent-indigo: #8ab8f0;
+  --accent-indigo-hover: #a8cbf6;
+  --accent-indigo-soft: #1b283b;
+  --accent-indigo-line: rgba(138, 184, 240, 0.32);
+  --focus-ring: 0 0 0 3px rgba(138, 184, 240, 0.30);
+  --focus-outline: #8ab8f0;
+  --selection-bg: rgba(138, 184, 240, 0.28);
+
+  /* ---- Semantic: traps & critical (warm coral vermilion) ---------------- */
+  --accent-vermilion: #f28574;
+  --accent-vermilion-hover: #f7a194;
+  --accent-vermilion-soft: #301a19;
+  --accent-vermilion-line: rgba(242, 133, 116, 0.34);
+
+  /* ---- Semantic: safe / verified (moss sage) ---------------------------- */
+  --accent-sage: #72ca9a;
+  --accent-sage-soft: #172b21;
+  --accent-sage-line: rgba(114, 202, 154, 0.32);
+
+  /* ---- Semantic: caution (warm lantern amber) --------------------------- */
+  --accent-amber: #ebb25c;
+  --accent-amber-soft: #2d2213;
+  --accent-amber-line: rgba(235, 178, 92, 0.34);
+
+  /* ---- Elevation & craft atmosphere ------------------------------------- */
+  --shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.32);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.36), 0 4px 12px rgba(0, 0, 0, 0.28);
+  --shadow-raised: 0 6px 18px rgba(0, 0, 0, 0.48), 0 2px 6px rgba(0, 0, 0, 0.32);
+  --shadow-popover: 0 16px 40px rgba(0, 0, 0, 0.60), 0 4px 12px rgba(0, 0, 0, 0.40);
+  --shadow-nav: 0 -1px 0 rgba(255, 255, 255, 0.06), 0 -8px 22px rgba(0, 0, 0, 0.45);
+  --shadow-topbar-scrolled: 0 6px 20px rgba(0, 0, 0, 0.45), 0 1px 2px rgba(0, 0, 0, 0.32);
+  --focus-halo: 0 0 0 4px rgba(138, 184, 240, 0.22), 0 8px 24px rgba(0, 0, 0, 0.40);
+  --hero-glow-indigo: rgba(138, 184, 240, 0.11);
+  --hero-glow-warm: rgba(242, 133, 116, 0.07);
+  --hero-glow-ivory: rgba(255, 255, 255, 0.035);
+  --hero-glow-fade: rgba(19, 20, 23, 0);
+  --hanko-bg: rgba(242, 133, 116, 0.12);
+  --hanko-border: rgba(242, 133, 116, 0.56);
+  --hanko-indigo-bg: rgba(138, 184, 240, 0.12);
+  --hanko-indigo-border: rgba(138, 184, 240, 0.52);
+  --brand-seal-inset: rgba(15, 17, 22, 0.22);
+  --btn-primary-shadow: 0 1px 0 rgba(0, 0, 0, 0.28);
+  --motif-opacity-hero: 0.07;
+  --motif-opacity-footer: 0.045;
+}
+
+/* Always print black-on-white paper regardless of active night mode */
+@media print {
+  :root,
+  :root:not([data-theme="light"]),
+  :root[data-theme="dark"],
+  :root[data-theme="light"] {
+    color-scheme: light;
+    --bg-paper: #ffffff;
+    --bg-paper-subtle: #f5f5f5;
+    --bg-paper-deep: #ececec;
+    --bg-surface: #ffffff;
+    --bg-surface-hover: #ffffff;
+    --bg-overlay: #ffffff;
+    --border-stone: #cccccc;
+    --border-strong: #999999;
+    --border-ink: #000000;
+    --ink-primary: #000000;
+    --ink-secondary: #2b2b2b;
+    --ink-muted: #525252;
+    --ink-inverse: #ffffff;
+    --accent-indigo: #1f3a5f;
+    --accent-indigo-hover: #172c48;
+    --accent-indigo-soft: #f0f4f8;
+    --accent-indigo-line: #b8c6d8;
+    --accent-vermilion: #b03425;
+    --accent-vermilion-hover: #962b1f;
+    --accent-vermilion-soft: #fdf2f0;
+    --accent-vermilion-line: #e0b3ad;
+    --accent-sage: #22543d;
+    --accent-sage-soft: #eef5f0;
+    --accent-sage-line: #b2cfbe;
+    --accent-amber: #8a5210;
+    --accent-amber-soft: #fdf7ec;
+    --accent-amber-line: #dfc59c;
+    --shadow-subtle: none;
+    --shadow-card: none;
+    --shadow-raised: none;
+    --shadow-popover: none;
+    --shadow-nav: none;
+    --shadow-topbar-scrolled: none;
+    --focus-halo: none;
+    --hero-glow-indigo: transparent;
+    --hero-glow-warm: transparent;
+    --hero-glow-ivory: transparent;
+    --hero-glow-fade: transparent;
+    --hanko-bg: transparent;
+    --hanko-border: #b03425;
+    --hanko-indigo-bg: transparent;
+    --hanko-indigo-border: #1f3a5f;
+    --brand-seal-inset: transparent;
+    --btn-primary-shadow: none;
+  }
 }

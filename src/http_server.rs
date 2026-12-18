@@ -702,7 +702,12 @@ fn write_ops_error(stream: &mut TcpStream, err: &ApiError, request_id: &str, is_
             STRICT_ZERO_JS_CSP.to_string(),
         ),
     ];
-    if err.status == 405 {
+    if err.status == 405
+        && !err
+            .headers
+            .iter()
+            .any(|(k, _)| k.eq_ignore_ascii_case("allow"))
+    {
         hdrs.push(("Allow".to_string(), "GET, HEAD".to_string()));
     }
     let _ = write_error(stream, err, request_id, &hdrs, is_head);
@@ -818,6 +823,54 @@ fn handle_ops_connection(mut stream: TcpStream, state: &AppState) {
     }
 
     let result: ApiResult<HttpResponse> = (|| {
+        let (pathname, query_pairs) = parse_target(raw_target)?;
+        assert_no_my_number(
+            &pathname,
+            &query_pairs,
+            headers.get("x-filename").map(String::as_str),
+            None,
+        )?;
+        assert_request_headers_no_my_number(&headers)?;
+        if pathname == "/set-theme" {
+            if method == "OPTIONS" {
+                let mut resp = HttpResponse::no_content();
+                resp.headers
+                    .push(("Allow".to_string(), "GET, OPTIONS".to_string()));
+                resp.headers
+                    .push(("Cache-Control".to_string(), "private, no-store".to_string()));
+                resp.headers.push((
+                    "X-Robots-Tag".to_string(),
+                    "noindex, nofollow".to_string(),
+                ));
+                return Ok(resp);
+            }
+            if method != "GET" {
+                return Err(ApiError::new(
+                    405,
+                    "METHOD_NOT_ALLOWED",
+                    "Ops /set-theme supports GET only",
+                )
+                .with_header("Allow", "GET, OPTIONS"));
+            }
+            verify_same_origin_browser_request(&headers)?;
+            let next = sanitize_pref_redirect_next(query_get(&query_pairs, "next"));
+            let theme_opt = query_get(&query_pairs, "theme")
+                .map(str::trim)
+                .filter(|t| !t.is_empty() && !t.eq_ignore_ascii_case("clear"))
+                .and_then(web_ui::ReaderTheme::from_code);
+            let mut resp = HttpResponse::redirect_found(&next);
+            resp.headers.push((
+                "Set-Cookie".to_string(),
+                build_theme_cookie(theme_opt, &headers, &state.config),
+            ));
+            resp.headers
+                .push(("Cache-Control".to_string(), "private, no-store".to_string()));
+            resp.headers.push((
+                "X-Robots-Tag".to_string(),
+                "noindex, nofollow".to_string(),
+            ));
+            return Ok(resp);
+        }
         if !matches!(method.as_str(), "GET" | "HEAD") {
             return Err(ApiError::new(
                 405,
@@ -825,7 +878,6 @@ fn handle_ops_connection(mut stream: TcpStream, state: &AppState) {
                 "Ops endpoint supports GET and HEAD only",
             ));
         }
-        let (pathname, query_pairs) = parse_target(raw_target)?;
         match pathname.as_str() {
             "/" | "/ops" => {
                 let refresh_secs = query_get(&query_pairs, "refresh").and_then(|v| {
@@ -844,7 +896,10 @@ fn handle_ops_connection(mut stream: TcpStream, state: &AppState) {
                     &state.not_found_limiter,
                     true,
                 );
-                let html = web_ui_ops::render_ops_dashboard(&snap, refresh_secs);
+                let ops_theme = resolve_request_theme(&query_pairs, &headers);
+                let html = web_ui::with_reader_theme(ops_theme, || {
+                    web_ui_ops::render_ops_dashboard(&snap, refresh_secs)
+                });
                 let mut resp = HttpResponse::text(200, "text/html; charset=utf-8", html);
                 resp.headers.push((
                     "Content-Security-Policy".to_string(),
@@ -856,6 +911,8 @@ fn handle_ops_connection(mut stream: TcpStream, state: &AppState) {
                 ));
                 resp.headers
                     .push(("Cache-Control".to_string(), "no-store".to_string()));
+                resp.headers
+                    .push(("Vary".to_string(), "Cookie".to_string()));
                 resp.headers.push((
                     "X-Robots-Tag".to_string(),
                     "noindex, nofollow".to_string(),
@@ -1144,6 +1201,7 @@ enum RouteKind {
     UiAreaDetail(String),
     UiSetCity,
     UiSetLang,
+    UiSetTheme,
     UiPacketsIndex,
     UiPacketDetail(String),
     UiToolsIndex,
@@ -1368,6 +1426,15 @@ fn match_route(method: &str, pathname: &str, cfg: &Config) -> Option<MatchedRout
         }),
         ("GET", ["set-lang"]) if method == "GET" => Some(MatchedRoute {
             kind: RouteKind::UiSetLang,
+            bucket: RateBucket::Public,
+            auth: AuthPolicy::None,
+            roles: &[],
+            scopes: &[],
+            max_body_bytes: 0,
+            allow_empty_body: true,
+        }),
+        ("GET", ["set-theme"]) if method == "GET" => Some(MatchedRoute {
+            kind: RouteKind::UiSetTheme,
             bucket: RateBucket::Public,
             auth: AuthPolicy::None,
             roles: &[],
@@ -3047,6 +3114,15 @@ fn resolve_request_city(
     extract_cookie(headers, "jp_city").and_then(|c| areas::find_area(&c))
 }
 
+fn resolve_request_theme(
+    query_pairs: &[(String, String)],
+    headers: &HashMap<String, String>,
+) -> web_ui::ReaderTheme {
+    let query_theme = query_get(query_pairs, "theme");
+    let cookie_theme = extract_cookie(headers, "jp_theme");
+    web_ui::ReaderTheme::resolve(query_theme, cookie_theme.as_deref())
+}
+
 fn safe_relative_next(raw: Option<&str>) -> String {
     let Some(candidate) = raw else {
         return "/".to_string();
@@ -3077,7 +3153,7 @@ fn sanitize_pref_redirect_next(raw: Option<&str>) -> String {
         let key_decoded = percent_decode(raw_key, true)
             .map(|k| k.to_ascii_lowercase())
             .unwrap_or_else(|_| raw_key.to_ascii_lowercase());
-        if matches!(key_decoded.as_str(), "lang" | "city") {
+        if matches!(key_decoded.as_str(), "lang" | "city" | "theme") {
             continue;
         }
         out.push(if first { '?' } else { '&' });
@@ -3165,6 +3241,20 @@ fn is_static_asset_route(kind: &RouteKind) -> bool {
     )
 }
 
+fn is_non_calc_query_param(key: &str) -> bool {
+    matches!(
+        key,
+        "lang"
+            | "city"
+            | "theme"
+            | "utm_source"
+            | "utm_medium"
+            | "utm_campaign"
+            | "gclid"
+            | "fbclid"
+    )
+}
+
 fn is_parameterized_calculator_get(kind: &RouteKind, query: &[(String, String)]) -> bool {
     let is_calc_get = matches!(
         kind,
@@ -3183,7 +3273,7 @@ fn is_parameterized_calculator_get(kind: &RouteKind, query: &[(String, String)])
     is_calc_get
         && query
             .iter()
-            .any(|(k, _)| !matches!(k.as_str(), "lang" | "city"))
+            .any(|(k, _)| !matches!(k.as_str(), "lang" | "city" | "theme"))
 }
 
 fn verify_same_origin_browser_request(headers: &HashMap<String, String>) -> ApiResult<()> {
@@ -3225,6 +3315,7 @@ fn is_no_store_route(kind: &RouteKind) -> bool {
         kind,
         RouteKind::UiSetCity
             | RouteKind::UiSetLang
+            | RouteKind::UiSetTheme
             | RouteKind::UiContributeGet
             | RouteKind::UiContributePost
             | RouteKind::UiAccountGet
@@ -3315,6 +3406,27 @@ fn build_lang_cookie(
             )
         }
         None => format!("jp_lang=; SameSite=Lax; Path=/; Max-Age=0{secure}"),
+    }
+}
+
+fn build_theme_cookie(
+    theme: Option<web_ui::ReaderTheme>,
+    headers: &HashMap<String, String>,
+    cfg: &Config,
+) -> String {
+    let secure = if is_forwarded_https(headers, cfg) {
+        "; Secure"
+    } else {
+        ""
+    };
+    match theme {
+        Some(web_ui::ReaderTheme::Light | web_ui::ReaderTheme::Dark) => {
+            let code = theme.map_or("", web_ui::ReaderTheme::code);
+            format!("jp_theme={code}; SameSite=Lax; Path=/; Max-Age=15552000{secure}")
+        }
+        Some(web_ui::ReaderTheme::Auto) | None => {
+            format!("jp_theme=; SameSite=Lax; Path=/; Max-Age=0{secure}")
+        }
     }
 }
 
@@ -4124,9 +4236,10 @@ fn handle_connection(mut stream: TcpStream, state: &AppState) {
                 )?;
             }
 
-            // Step 5b: Execute Handler under resolved ReaderLang, ReaderCity & RequestPath
+            // Step 5b: Execute Handler under resolved ReaderLang, ReaderCity, ReaderTheme & RequestPath
             let reader_lang = resolve_request_lang(&query_pairs, &headers);
             let reader_city = resolve_request_city(&query_pairs, &headers);
+            let reader_theme = resolve_request_theme(&query_pairs, &headers);
             let norm_path = {
                 let segs: Vec<&str> = pathname.split('/').filter(|s| !s.is_empty()).collect();
                 if segs.is_empty() {
@@ -4152,7 +4265,7 @@ fn handle_connection(mut stream: TcpStream, state: &AppState) {
                 let mut full = norm_path.clone();
                 let mut first_q = true;
                 for (k, v) in &query_pairs {
-                    if matches!(k.as_str(), "lang" | "city") {
+                    if matches!(k.as_str(), "lang" | "city" | "theme") {
                         continue;
                     }
                     let sep = if first_q { '?' } else { '&' };
@@ -4173,15 +4286,17 @@ fn handle_connection(mut stream: TcpStream, state: &AppState) {
             };
             let dispatch_res = crate::i18n::with_reader_lang(reader_lang, || {
                 crate::areas::with_reader_city(reader_city, || {
-                    web_ui::with_request_path(&safe_path, || {
-                        dispatch(
-                            state,
-                            route.kind.clone(),
-                            &query_pairs,
-                            &headers,
-                            body_val.as_ref(),
-                            auth_ctx.as_ref(),
-                        )
+                    web_ui::with_reader_theme(reader_theme, || {
+                        web_ui::with_request_path(&safe_path, || {
+                            dispatch(
+                                state,
+                                route.kind.clone(),
+                                &query_pairs,
+                                &headers,
+                                body_val.as_ref(),
+                                auth_ctx.as_ref(),
+                            )
+                        })
                     })
                 })
             });
@@ -4263,7 +4378,8 @@ fn handle_connection(mut stream: TcpStream, state: &AppState) {
                         .any(|(k, _)| k.eq_ignore_ascii_case("etag"))
                 {
                     let has_pref_cookie = extract_cookie(&headers, "jp_lang").is_some()
-                        || extract_cookie(&headers, "jp_city").is_some();
+                        || extract_cookie(&headers, "jp_city").is_some()
+                        || extract_cookie(&headers, "jp_theme").is_some();
                     let accept_lang_non_en = query_get(&query_pairs, "lang").is_none()
                         && headers.get("accept-language").is_some_and(|al| {
                             !al.trim().is_empty()
@@ -4360,9 +4476,12 @@ fn handle_connection(mut stream: TcpStream, state: &AppState) {
                 let html_err_resp = if prefers_html_error(&logged_path, &headers) {
                     let err_lang = resolve_request_lang(&[], &headers);
                     let err_city = resolve_request_city(&[], &headers);
+                    let err_theme = resolve_request_theme(&[], &headers);
                     let html = crate::i18n::with_reader_lang(err_lang, || {
                         crate::areas::with_reader_city(err_city, || {
-                            web_ui::render_error_page(err.status, &err.code, &err.message)
+                            web_ui::with_reader_theme(err_theme, || {
+                                web_ui::render_error_page(err.status, &err.code, &err.message)
+                            })
                         })
                     });
                     let mut resp = HttpResponse::text(err.status, "text/html; charset=utf-8", html);
@@ -4548,6 +4667,8 @@ fn dispatch(
                                 { "not": { "href_matches": "/set-lang/*" } },
                                 { "not": { "href_matches": "/set-city" } },
                                 { "not": { "href_matches": "/set-city/*" } },
+                                { "not": { "href_matches": "/set-theme" } },
+                                { "not": { "href_matches": "/set-theme/*" } },
                                 { "not": { "href_matches": "/account" } },
                                 { "not": { "href_matches": "/account/*" } },
                                 { "not": { "href_matches": "/vault" } },
@@ -4737,6 +4858,24 @@ fn dispatch(
             ));
             Ok(resp)
         }
+        RouteKind::UiSetTheme => {
+            verify_same_origin_browser_request(headers)?;
+            let next = sanitize_pref_redirect_next(query_get(query, "next"));
+            let theme_opt = query_get(query, "theme")
+                .map(str::trim)
+                .filter(|t| !t.is_empty() && !t.eq_ignore_ascii_case("clear"))
+                .and_then(web_ui::ReaderTheme::from_code);
+            let mut resp = HttpResponse::redirect_found(&next);
+            resp.headers.push((
+                "Set-Cookie".to_string(),
+                build_theme_cookie(theme_opt, headers, &state.config),
+            ));
+            resp.headers.push((
+                "X-Robots-Tag".to_string(),
+                "noindex, nofollow".to_string(),
+            ));
+            Ok(resp)
+        }
         RouteKind::UiPacketsIndex => Ok(html_ok(web_ui::render_packets_index_page(viewer_ref)?)),
         RouteKind::UiPacketDetail(slug) => {
             let packet = packets::find_packet(&slug)
@@ -4787,18 +4926,7 @@ fn dispatch(
             })
         }
         RouteKind::UiToolTakeHomeGet => {
-            let has_calc_params = query.iter().any(|(k, _)| {
-                !matches!(
-                    k.as_str(),
-                    "lang"
-                        | "city"
-                        | "utm_source"
-                        | "utm_medium"
-                        | "utm_campaign"
-                        | "gclid"
-                        | "fbclid"
-                )
-            });
+            let has_calc_params = query.iter().any(|(k, _)| !is_non_calc_query_param(k));
             if has_calc_params {
                 let prefill = web_ui::parse_calculator_form_to_json(query);
                 run_ssr_calculator(Some(&prefill), salary_tax::calculate_take_home, |p, r, e| {
@@ -4831,10 +4959,7 @@ fn dispatch(
                                 | "exact"
                         )
                 } else {
-                    !matches!(
-                        k.as_str(),
-                        "lang" | "city" | "utm_source" | "utm_medium" | "utm_campaign" | "gclid" | "fbclid"
-                    )
+                    !is_non_calc_query_param(k)
                 }
             });
             if has_calc_params {
@@ -4865,18 +4990,7 @@ fn dispatch(
             )
         }
         RouteKind::UiToolMoveinCostGet => {
-            let has_calc_params = query.iter().any(|(k, _)| {
-                !matches!(
-                    k.as_str(),
-                    "lang"
-                        | "city"
-                        | "utm_source"
-                        | "utm_medium"
-                        | "utm_campaign"
-                        | "gclid"
-                        | "fbclid"
-                )
-            });
+            let has_calc_params = query.iter().any(|(k, _)| !is_non_calc_query_param(k));
             if has_calc_params {
                 let prefill = web_ui::parse_calculator_form_to_json(query);
                 run_ssr_calculator(Some(&prefill), movein_cost::estimate_movein_cost, |p, r, e| {

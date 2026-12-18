@@ -1010,6 +1010,7 @@ pub fn render_robots_txt(origin: &str) -> String {
          Disallow: /review\n\
          Disallow: /set-city\n\
          Disallow: /set-lang\n\
+         Disallow: /set-theme\n\
          Disallow: /api/v1/auth/\n\
          Disallow: /api/v1/vault/\n\
          \n\
