@@ -1096,6 +1096,7 @@ body:has(.hero .search-shell) .header-search {
 .notice-amber {
   background: var(--accent-amber-soft);
   border-color: var(--accent-amber-line);
+  border-style: dashed;
 }
 
 .notice-vermilion {
@@ -1641,19 +1642,23 @@ body:has(.hero .search-shell) .header-search {
   margin-top: var(--space-8) !important;
 }
 
+.cta-card + .cta-card {
+  margin-top: var(--space-3) !important;
+}
+
 .section-header .cluster {
   gap: var(--space-2) var(--space-4);
 }
 
-/* Scam-check entry card on home */
+/* Scam-check entry card on home & actionable tool handoffs */
 .cta-card {
   display: flex;
   align-items: center;
-  gap: var(--space-4);
+  gap: var(--space-3);
   margin: var(--space-6) 0 0;
-  padding: var(--space-5);
+  padding: var(--space-4) var(--space-5);
   background: var(--bg-surface);
-  border: 1px solid var(--border-stone);
+  border: 1px solid var(--accent-indigo-line);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-card);
   color: var(--ink-primary);
@@ -1663,7 +1668,7 @@ body:has(.hero .search-shell) .header-search {
 
 .cta-card:hover {
   color: var(--ink-primary);
-  border-color: var(--accent-indigo-line);
+  border-color: var(--accent-indigo);
   box-shadow: var(--shadow-raised);
 }
 
@@ -1693,9 +1698,27 @@ section.cta-card {
 }
 
 .cta-card-icon {
-  font-size: 1.5rem;
-  line-height: 1;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-md);
+  background: var(--accent-indigo-soft);
+  border: 1px solid var(--accent-indigo-line);
+  color: var(--accent-indigo);
+  display: grid;
+  place-items: center;
   flex-shrink: 0;
+}
+
+.cta-card-guide {
+  position: relative;
+  border-color: var(--border-strong);
+  padding-right: var(--space-10);
+}
+
+.cta-card-guide .cta-card-icon {
+  background: var(--accent-vermilion-soft);
+  border-color: var(--accent-vermilion-line);
+  color: var(--accent-vermilion);
 }
 
 .cta-card-text {
@@ -2622,19 +2645,55 @@ section.cta-card {
 }
 
 .related-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: var(--space-1);
   min-width: 0;
-  padding: var(--space-4) var(--space-5);
+  padding: var(--space-4) var(--space-10) var(--space-4) var(--space-5);
   background: var(--bg-surface);
-  border: 1px solid var(--border-stone);
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-subtle);
   color: var(--ink-primary);
   text-decoration: none;
   transition: border-color var(--dur-fast) var(--ease), box-shadow var(--dur-base) var(--ease),
     transform var(--dur-base) var(--ease);
+}
+
+/* Shiori (栞) — cute notched vermilion bookmark ribbon on guide links */
+.related-card::before,
+.cta-card-guide::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  right: 16px;
+  width: 14px;
+  height: 24px;
+  background: var(--accent-vermilion);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 74%, 0 100%);
+  pointer-events: none;
+  transition: height var(--dur-fast) var(--ease);
+}
+
+.related-card:hover::before,
+.cta-card-guide:hover::before {
+  height: 28px;
+}
+
+.related-card::after {
+  content: "\2192";
+  position: absolute;
+  right: var(--space-4);
+  bottom: var(--space-3);
+  font-size: 1rem;
+  line-height: 1;
+  color: var(--accent-indigo);
+  transition: transform var(--dur-fast) var(--ease);
+}
+
+.related-card:hover::after {
+  transform: translateX(3px);
 }
 
 .related-card:hover {
@@ -2650,11 +2709,20 @@ section.cta-card {
 }
 
 .related-card-topic {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   font-size: var(--text-2xs);
   font-weight: var(--weight-bold);
   text-transform: uppercase;
   letter-spacing: var(--tracking-eyebrow);
-  color: var(--ink-muted);
+  color: var(--accent-vermilion);
+}
+
+.related-card-icon {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
 }
 
 .related-card-title {
@@ -8213,6 +8281,9 @@ section:has(> .packet-sheet) > .no-print,
   .local-city-prompt,
   .area-city-action,
   .guides-toolbar,
+  .related-card::before,
+  .related-card::after,
+  .cta-card-guide::before,
   .guides-toc-rail,
   .guides-jump-strip {
     display: none !important;
@@ -9289,11 +9360,16 @@ details:not(.quick-prefs)::details-content {
 .area-card:hover,
 .packet-card:hover,
 .domain-card:hover,
-.related-card:hover,
 .utility-card:hover {
   transform: translateY(-2px);
   box-shadow: var(--shadow-raised);
   border-color: var(--border-strong);
+}
+
+.related-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-raised);
+  border-color: var(--accent-indigo-line);
 }
 
 .journey-count::after {

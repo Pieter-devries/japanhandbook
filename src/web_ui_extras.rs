@@ -217,9 +217,10 @@ fn render_related_guides(guides: Option<&Vec<Value>>) -> String {
         } else {
             str_at(g, "title")
         };
+        let book_icon = crate::web_ui::GUIDE_BOOK_ICON_SM;
         cards.push_str(&format!(
             r#"<a class="related-card" href="/guides/{}">
-              <span class="related-card-topic">{topic_lbl}</span>
+              <span class="related-card-topic">{book_icon}{topic_lbl}</span>
               <strong class="related-card-title">{}</strong>
             </a>"#,
             url_enc(slug),
@@ -732,8 +733,10 @@ fn render_take_home_result(res: &Value) -> String {
         "takehome.handoff_body",
         "Check apartment move-in cash, Art. 46 0.5-month brokerage limits, and rent affordability.",
     );
+    let calc_icon = crate::web_ui::CTA_ICON_CALC;
     let handoff_cta = format!(
         r#"<a class="cta-card" href="/tools/movein-cost?monthly_net_income_yen={mo_net}">
+        <span class="cta-card-icon" aria-hidden="true">{calc_icon}</span>
         <span class="cta-card-text">
           <span class="cta-card-title">{handoff_title}</span>
           <span class="cta-card-body">{handoff_body}</span>
@@ -1929,14 +1932,18 @@ fn render_furusato_result(res: &Value) -> String {
     } else {
         format!("/tools/take-home?lang={}", url_enc(lang.code()))
     };
+    let form_icon = crate::web_ui::CTA_ICON_FORM;
+    let calc_icon = crate::web_ui::CTA_ICON_CALC;
     let handoffs = format!(
         r#"<a class="cta-card" href="{form_helper_href}">
+        <span class="cta-card-icon" aria-hidden="true">{form_icon}</span>
         <span class="cta-card-text">
           <span class="cta-card-title">{cta_form_title}</span>
           <span class="cta-card-body">{cta_form_body}</span>
         </span>
       </a>
       <a class="cta-card" href="{take_home_href}">
+        <span class="cta-card-icon" aria-hidden="true">{calc_icon}</span>
         <span class="cta-card-text">
           <span class="cta-card-title">{cta_th_title}</span>
           <span class="cta-card-body">{cta_th_body}</span>

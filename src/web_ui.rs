@@ -29,6 +29,13 @@ pub const CANONICAL_ORIGIN: &str = "https://japanhandbook.jp";
 pub const THEME_COLOR_LIGHT: &str = "#f7f4ed";
 pub const THEME_COLOR_DARK: &str = "#131417";
 
+pub(crate) const GUIDE_BOOK_ICON_SM: &str = r#"<svg class="related-card-icon" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H12v18H4.5A2.5 2.5 0 0 1 2 18.5z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H12v18h7.5a2.5 2.5 0 0 0 2.5-2.5z"/></svg>"#;
+pub(crate) const CTA_ICON_BOOK: &str = r#"<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H12v18H4.5A2.5 2.5 0 0 1 2 18.5z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H12v18h7.5a2.5 2.5 0 0 0 2.5-2.5z"/></svg>"#;
+pub(crate) const CTA_ICON_SHIELD: &str = r#"<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>"#;
+pub(crate) const CTA_ICON_PACKETS: &str = r#"<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6M9 13h6M9 17h4"/></svg>"#;
+pub(crate) const CTA_ICON_FORM: &str = r#"<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>"#;
+pub(crate) const CTA_ICON_CALC: &str = r#"<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h2M14 11h2M8 15h2M14 15h2M8 19h8"/></svg>"#;
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum ReaderTheme {
     #[default]
@@ -4077,6 +4084,7 @@ pub fn render_home_page(
       {utility_strip_html}
 
       <a class="cta-card" href="/scam-check">
+        <span class="cta-card-icon" aria-hidden="true">{CTA_ICON_SHIELD}</span>
         <span class="cta-card-text">
           <span class="cta-card-title">{scam_title}</span>
           <span class="cta-card-body">{scam_body}</span>
@@ -4538,6 +4546,7 @@ pub fn render_topic_hub_page(
     let scam_cta = if matches!(category, "housing" | "legal-exit" | "finance" | "work") {
         format!(
             r#"<a class="cta-card" href="/scam-check">
+        <span class="cta-card-icon" aria-hidden="true">{CTA_ICON_SHIELD}</span>
         <span class="cta-card-text">
           <span class="cta-card-title">{}</span>
           <span class="cta-card-body">{}</span>
@@ -5065,7 +5074,7 @@ pub fn render_guide_page(
         let (r_title, r_summary) = localized_guide_copy(rg, lang);
         related_cards.push_str(&format!(
             r#"<a class="related-card" href="/guides/{}">
-              <span class="related-card-topic">{}</span>
+              <span class="related-card-topic">{GUIDE_BOOK_ICON_SM}{}</span>
               <strong class="related-card-title">{}</strong>
               <span class="related-card-summary">{}</span>
             </a>"#,
@@ -10018,6 +10027,7 @@ pub fn render_area_detail_page(slug: &str, viewer: Option<&ViewerSession>) -> Ap
       </div>
 
       <a class="cta-card" href="/packets">
+        <span class="cta-card-icon" aria-hidden="true">{CTA_ICON_PACKETS}</span>
         <span class="cta-card-text">
           <span class="cta-card-title">{cta_title}</span>
           <span class="cta-card-body">{cta_body}</span>
@@ -10312,7 +10322,8 @@ pub fn render_packet_detail_page(slug: &str, viewer: Option<&ViewerSession>) -> 
       </article>
 
       <div class="no-print stack">
-        <a class="cta-card" href="/guides/{guide_slug}">
+        <a class="cta-card cta-card-guide" href="/guides/{guide_slug}">
+          <span class="cta-card-icon" aria-hidden="true">{CTA_ICON_BOOK}</span>
           <span class="cta-card-text">
             <span class="cta-card-title">{read_full_lbl}</span>
             <span class="cta-card-body">{read_full_sub}</span>
@@ -10679,7 +10690,7 @@ fn render_calc_result_blocks(res: &Value) -> String {
                     .map(|(t, _)| t)
                     .unwrap_or(title);
                 related_html.push_str(&format!(
-                    r#"<a class="related-card" href="/guides/{}"><span class="related-card-topic">{}</span><strong class="related-card-title">{}</strong></a>"#,
+                    r#"<a class="related-card" href="/guides/{}"><span class="related-card-topic">{GUIDE_BOOK_ICON_SM}{}</span><strong class="related-card-title">{}</strong></a>"#,
                     url_enc(slug),
                     guide_topic,
                     esc(localized_title)
@@ -11646,7 +11657,7 @@ pub fn render_loan_finder_page(
                             .map(|(t, _)| t)
                             .unwrap_or(title);
                         related_html.push_str(&format!(
-                            r#"<a class="related-card" href="/guides/{}"><span class="related-card-topic">{}</span><strong class="related-card-title">{}</strong></a>"#,
+                            r#"<a class="related-card" href="/guides/{}"><span class="related-card-topic">{GUIDE_BOOK_ICON_SM}{}</span><strong class="related-card-title">{}</strong></a>"#,
                             url_enc(slug),
                             guide_topic,
                             esc(localized_title)
