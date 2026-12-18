@@ -245,14 +245,36 @@ fn origin_alert_monitor_fires_resend_once_with_cooldown() {
                 }
                 let mut buf = Vec::new();
                 let mut chunk = [0u8; 4096];
-                let _ = s.set_read_timeout(Some(Duration::from_millis(300)));
+                let _ = s.set_read_timeout(Some(Duration::from_secs(1)));
+                let mut header_end: Option<usize> = None;
+                let mut expected_total: Option<usize> = None;
                 loop {
                     match s.read(&mut chunk) {
                         Ok(0) | Err(_) => break,
                         Ok(n) => {
                             buf.extend_from_slice(&chunk[..n]);
-                            if buf.windows(4).any(|w| w == b"\r\n\r\n") && buf.len() > 200 {
-                                break;
+                            if header_end.is_none() {
+                                if let Some(pos) = buf.windows(4).position(|w| w == b"\r\n\r\n") {
+                                    let end = pos + 4;
+                                    header_end = Some(end);
+                                    let hdr_text = String::from_utf8_lossy(&buf[..pos]);
+                                    let cl = hdr_text
+                                        .lines()
+                                        .find_map(|line| {
+                                            let (k, v) = line.split_once(':')?;
+                                            k.trim()
+                                                .eq_ignore_ascii_case("content-length")
+                                                .then(|| v.trim().parse::<usize>().ok())
+                                                .flatten()
+                                        })
+                                        .unwrap_or(0);
+                                    expected_total = Some(end + cl);
+                                }
+                            }
+                            if let Some(total) = expected_total {
+                                if buf.len() >= total {
+                                    break;
+                                }
                             }
                         }
                     }
