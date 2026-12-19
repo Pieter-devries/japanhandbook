@@ -3920,13 +3920,22 @@ pub fn render_home_page(
                 .filter(|s| all_guides.iter().any(|g| g.slug == s.slug))
                 .count();
             let count_str = format_guide_count(count, lang);
+            let (j_svg, j_hanko) = crate::web_ui_visuals::journey_visual(j.slug);
             cards.push_str(&format!(
                 r#"<a class="journey-card" href="/journeys/{}">
-                  <span class="journey-title">{}</span>
-                  <span class="journey-desc">{}</span>
-                  <span class="journey-count">{}</span>
+                  <div class="stationery-head">
+                    {}
+                    <span class="stationery-hanko" lang="ja" aria-hidden="true">{}</span>
+                  </div>
+                  <div class="stationery-body">
+                    <span class="journey-title">{}</span>
+                    <span class="journey-desc">{}</span>
+                    <span class="journey-count">{}</span>
+                  </div>
                 </a>"#,
                 url_enc(j.slug),
+                j_svg,
+                esc(j_hanko),
                 esc(j.title_for(lang)),
                 esc(j.desc_for(lang)),
                 esc(&count_str),
@@ -3968,18 +3977,27 @@ pub fn render_home_page(
                 let (g_title, _) = localized_guide_copy(g, lang);
                 preview.push_str(&format!(r#"<li>{}</li>"#, esc(g_title)));
             }
+            let (d_icon, d_hanko) = crate::web_ui_visuals::domain_icon_and_hanko(cat);
             domain_cards.push_str(&format!(
                 r#"<a class="domain-card" href="/topics/{}">
                   <div class="domain-card-top">
-                    <span class="domain-title">{}</span>
-                    <span class="domain-count">{}</span>
+                    <div class="domain-head">
+                      <span class="stationery-icon" aria-hidden="true">{}</span>
+                      <span class="domain-title">{}</span>
+                    </div>
+                    <div class="domain-card-end">
+                      <span class="domain-count">{}</span>
+                      <span class="stationery-hanko" lang="ja" aria-hidden="true">{}</span>
+                    </div>
                   </div>
                   <div class="domain-jp" lang="ja">{}</div>
                   <ul class="domain-list">{}</ul>
                 </a>"#,
                 url_enc(cat),
+                d_icon,
                 esc(title),
                 esc(&count_label),
+                esc(d_hanko),
                 esc(jp),
                 preview
             ));
@@ -4002,17 +4020,27 @@ pub fn render_home_page(
     };
 
     let utility_strip_html = if trimmed.is_empty() {
+        let uc_icon = crate::web_ui_visuals::utility_icon_svg("checklist");
+        let ut_icon = crate::web_ui_visuals::utility_icon_svg("tools");
+        let up_icon = crate::web_ui_visuals::utility_icon_svg("packets");
+        let ua_icon = crate::web_ui_visuals::utility_icon_svg("areas");
         format!(
             r#"<div class="utility-strip">
         <div class="utility-card">
-          <a class="utility-title" href="/checklist">{uc_title}</a>
+          <div class="utility-head">
+            <span class="stationery-icon" aria-hidden="true">{uc_icon}</span>
+            <a class="utility-title" href="/checklist">{uc_title}</a>
+          </div>
           <span class="utility-desc">{uc_desc}</span>
           <div class="utility-sublinks">
             <a href="/checklist?interests=moving,banking">{uc_link} &rarr;</a>
           </div>
         </div>
         <div class="utility-card">
-          <a class="utility-title" href="/tools">{ut_title}</a>
+          <div class="utility-head">
+            <span class="stationery-icon" aria-hidden="true">{ut_icon}</span>
+            <a class="utility-title" href="/tools">{ut_title}</a>
+          </div>
           <span class="utility-desc">{ut_desc}</span>
           <div class="utility-sublinks">
             <a href="/tools/take-home">{ut_link1}</a>
@@ -4020,14 +4048,20 @@ pub fn render_home_page(
           </div>
         </div>
         <div class="utility-card">
-          <a class="utility-title" href="/packets">{up_title}</a>
+          <div class="utility-head">
+            <span class="stationery-icon" aria-hidden="true">{up_icon}</span>
+            <a class="utility-title" href="/packets">{up_title}</a>
+          </div>
           <span class="utility-desc">{up_desc}</span>
           <div class="utility-sublinks">
             <a href="/phrases">{up_link} &rarr;</a>
           </div>
         </div>
         <div class="utility-card">
-          <a class="utility-title" href="/areas">{ua_title}</a>
+          <div class="utility-head">
+            <span class="stationery-icon" aria-hidden="true">{ua_icon}</span>
+            <a class="utility-title" href="/areas">{ua_title}</a>
+          </div>
           <span class="utility-desc">{ua_desc}</span>
           <div class="utility-sublinks">
             <a href="/areas/compare">{ua_link1}</a>
@@ -4035,6 +4069,10 @@ pub fn render_home_page(
           </div>
         </div>
       </div>"#,
+            uc_icon = uc_icon,
+            ut_icon = ut_icon,
+            up_icon = up_icon,
+            ua_icon = ua_icon,
             uc_title = esc(ui.home_util_checklist_title),
             uc_desc = esc(ui.home_util_checklist_desc),
             uc_link = esc(ui.home_util_checklist_link),
@@ -4195,13 +4233,21 @@ fn render_guide_card(g: &Guide) -> String {
     } else {
         format!("{} counter phrases", g.japanese_terms.len())
     };
+    let (domain_label, _) = localized_domain_meta(&g.category, lang);
+    let (d_icon, _) = crate::web_ui_visuals::domain_icon_and_hanko(&g.category);
     format!(
         r#"<a class="guide-card" href="/guides/{}">
+          <div class="guide-card-head">
+            <span class="stationery-icon" aria-hidden="true">{}</span>
+            <span class="guide-card-topic">{}</span>
+          </div>
           <span class="guide-card-title">{}</span>
           <p class="guide-card-summary">{}</p>
           <span class="guide-card-meta">{} &middot; {}</span>
         </a>"#,
         url_enc(&g.slug),
+        d_icon,
+        esc(domain_label),
         esc(title),
         esc(summary),
         esc(&src_label),
@@ -4449,17 +4495,22 @@ pub fn render_guides_index_page(
                     }
                     format!(r#"<div class="guide-ledger">{rows}</div>"#)
                 };
+                let (d_icon, _) = crate::web_ui_visuals::domain_icon_and_hanko(cat);
                 bands.push_str(&format!(
                     r#"<section class="topic-band" id="{anchor_id}">
                       <div class="topic-band-header">
-                        <div>
-                          <h2>{title} <span class="topic-band-count">{count}</span></h2>
-                          <div class="domain-jp" lang="ja">{jp}</div>
+                        <div class="topic-band-heading">
+                          <span class="stationery-icon" aria-hidden="true">{d_icon}</span>
+                          <div>
+                            <h2>{title} <span class="topic-band-count">{count}</span></h2>
+                            <div class="domain-jp" lang="ja">{jp}</div>
+                          </div>
                         </div>
                         <a href="/topics/{cat_enc}">{view_topic} &rarr;</a>
                       </div>
                       {items_html}
                     </section>"#,
+                    d_icon = d_icon,
                     anchor_id = esc(&anchor_id),
                     title = esc(title),
                     count = items.len(),
@@ -4558,10 +4609,15 @@ pub fn render_topic_hub_page(
         String::new()
     };
 
+    let (topic_icon, topic_hanko) = crate::web_ui_visuals::domain_icon_and_hanko(category);
     let body = format!(
         r#"<section class="stack">
       <a class="back-link" href="/guides">&larr; {back_guides}</a>
       <div class="page-header">
+        <div class="topic-header-mark">
+          <span class="stationery-icon" aria-hidden="true">{topic_icon}</span>
+          <span class="stationery-hanko" lang="ja" aria-hidden="true">{topic_hanko}</span>
+        </div>
         <h1>{title}</h1>
         <div class="domain-jp" lang="ja">{jp}</div>
         <p class="lead">{desc} <span class="muted">&middot; {count_str}</span></p>
@@ -4571,6 +4627,8 @@ pub fn render_topic_hub_page(
       {scam_cta}
     </section>"#,
         back_guides = esc(ui.back_all_guides),
+        topic_icon = topic_icon,
+        topic_hanko = esc(topic_hanko),
         title = esc(title),
         jp = esc(jp),
         desc = esc(desc),
@@ -9802,23 +9860,27 @@ pub fn render_areas_index_page(
                 esc(ui.areas_set_city),
             )
         };
+        let area_svg = crate::web_ui_visuals::area_skyline_svg(&a.slug, &a.prefecture);
         cards.push_str(&format!(
             r#"<article class="area-card">
               <a class="area-card-link" href="/areas/{slug_enc}">
-                <div class="area-card-top">
-                  <span class="area-name">{}</span>
+                <div class="stationery-head">
+                  {area_svg}
                   <span class="pill">{}</span>
                 </div>
-                {jp_sub_html}
-                <p class="area-summary">{}</p>
+                <div class="stationery-body">
+                  <span class="area-name">{}</span>
+                  {jp_sub_html}
+                  <p class="area-summary">{}</p>
+                </div>
               </a>
               <div class="area-card-footer">
                 <span class="area-card-meta">{card_meta}</span>
                 {city_action_html}
               </div>
             </article>"#,
-            esc(area_name),
             esc(area_pref),
+            esc(area_name),
             esc(area_summary),
         ));
     }
@@ -10098,17 +10160,14 @@ pub fn render_packets_index_page(viewer: Option<&ViewerSession>) -> ApiResult<St
             .map(|t| t.typical_fee.as_str())
             .filter(|s| !s.trim().is_empty())
             .unwrap_or(&p.typical_fee);
-        cards.push_str(&format!(
-            r#"<a class="packet-card" href="/packets/{}">
-              <span class="packet-title">{}</span>
-              <span class="packet-jp" lang="ja">{}</span>
-              <span class="packet-facts">{} &middot; {}</span>
-            </a>"#,
-            url_enc(&p.slug),
-            esc(title),
-            esc(&p.japanese_title),
-            esc(deadline),
-            esc(fee),
+        let href = format!("/packets/{}", url_enc(&p.slug));
+        cards.push_str(&crate::web_ui_visuals::render_packet_card(
+            &href,
+            &p.slug,
+            title,
+            &p.japanese_title,
+            deadline,
+            fee,
         ));
     }
 
@@ -10386,18 +10445,10 @@ pub fn render_tools_index_page(viewer: Option<&ViewerSession>) -> ApiResult<Stri
         } else {
             (en_title, en_desc)
         };
-        format!(
-            r#"<a class="tool-card" href="{href}">
-            <span class="tool-title">{title}</span>
-            <span class="tool-desc">{desc}</span>
-          </a>"#,
-            href = href,
-            title = esc(title),
-            desc = esc(desc),
-        )
+        crate::web_ui_visuals::render_tool_card(href, slug, title, desc)
     };
 
-    let money_cards = [
+    let money_list = [
         tool_card(
             "/tools/furusato",
             "furusato",
@@ -10434,10 +10485,11 @@ pub fn render_tools_index_page(viewer: Option<&ViewerSession>) -> ApiResult<Stri
             "5-year tax residency & overseas assets checker",
             "Check Non-Permanent vs Permanent tax resident status, the ¥50M overseas asset report, and Exit Tax thresholds.",
         ),
-    ]
-    .concat();
+    ];
+    let money_count = money_list.len();
+    let money_cards = money_list.concat();
 
-    let health_cards = [
+    let health_list = [
         tool_card(
             "/tools/medicine-checker",
             "medicine-checker",
@@ -10468,10 +10520,11 @@ pub fn render_tools_index_page(viewer: Option<&ViewerSession>) -> ApiResult<Stri
             "Am I being scammed? Contract & quote checker",
             "Check renovation quotes, solar loans, brokers, movers, NHK visits, job offers, and suspicious messages.",
         ),
-    ]
-    .concat();
+    ];
+    let health_count = health_list.len();
+    let health_cards = health_list.concat();
 
-    let plan_cards = [
+    let plan_list = [
         tool_card(
             "/checklist",
             "checklist",
@@ -10496,17 +10549,23 @@ pub fn render_tools_index_page(viewer: Option<&ViewerSession>) -> ApiResult<Stri
             "Take this to City Hall",
             "Open printable visit sheets with what to bring, deadlines, step-by-step flow, and Japanese counter phrases.",
         ),
-    ]
-    .concat();
+    ];
+    let plan_count = plan_list.len();
+    let plan_cards = plan_list.concat();
 
     let body = format!(
-        r#"<section class="stack">
+        r##"<section class="stack">
       <div class="page-header">
         <h1>{page_title}</h1>
         <p class="lead">{page_lead}</p>
+        <nav class="page-jump-links" aria-label="{page_title}">
+          <a class="page-jump-link" href="#tools-money">{sec_money} ({money_count})</a>
+          <a class="page-jump-link" href="#tools-health">{sec_health} ({health_count})</a>
+          <a class="page-jump-link" href="#tools-plan">{sec_plan} ({plan_count})</a>
+        </nav>
       </div>
 
-      <section class="tool-section">
+      <section class="tool-section" id="tools-money">
         <div class="tool-section-head">
           <h2>{sec_money}</h2>
           <p>{sec_money_sub}</p>
@@ -10514,7 +10573,7 @@ pub fn render_tools_index_page(viewer: Option<&ViewerSession>) -> ApiResult<Stri
         <div class="tool-grid">{money_cards}</div>
       </section>
 
-      <section class="tool-section">
+      <section class="tool-section" id="tools-health">
         <div class="tool-section-head">
           <h2>{sec_health}</h2>
           <p>{sec_health_sub}</p>
@@ -10522,14 +10581,14 @@ pub fn render_tools_index_page(viewer: Option<&ViewerSession>) -> ApiResult<Stri
         <div class="tool-grid">{health_cards}</div>
       </section>
 
-      <section class="tool-section">
+      <section class="tool-section" id="tools-plan">
         <div class="tool-section-head">
           <h2>{sec_plan}</h2>
           <p>{sec_plan_sub}</p>
         </div>
         <div class="tool-grid">{plan_cards}</div>
       </section>
-    </section>"#,
+    </section>"##,
         page_title = esc(ui.tools_page_title),
         page_lead = esc(ui.tools_page_lead),
         sec_money = esc(ui.tools_sec_money_title),

@@ -4603,17 +4603,13 @@ fn render_checklist_results(payload: &Value) -> String {
             );
             let where_to_go = pick_str(p_tr.map(|t| t.where_to_go.as_str()), str_at(p, "where_to_go"));
             let deadline = pick_str(p_tr.map(|t| t.deadline.as_str()), str_at(p, "deadline"));
-            pkt_cards.push_str(&format!(
-                r#"<a class="packet-card" href="{}">
-                  <span class="packet-title">{}</span>
-                  <span class="packet-jp" lang="ja">{}</span>
-                  <span class="packet-facts">{} &middot; {}</span>
-                </a>"#,
-                esc(str_at(p, "url")),
-                esc(title),
-                esc(str_at(p, "japanese_title")),
-                esc(where_to_go),
-                esc(deadline),
+            pkt_cards.push_str(&crate::web_ui_visuals::render_packet_card(
+                str_at(p, "url"),
+                p_slug,
+                title,
+                str_at(p, "japanese_title"),
+                where_to_go,
+                deadline,
             ));
         }
     }
@@ -4634,21 +4630,17 @@ fn render_checklist_results(payload: &Value) -> String {
     if let Some(tools) = payload.get("recommended_tools").and_then(Value::as_array) {
         for t in tools {
             let path = str_at(t, "path");
-            let slug = path.strip_prefix("/tools/").unwrap_or("");
+            let slug = path
+                .strip_prefix("/tools/")
+                .unwrap_or_else(|| path.trim_start_matches('/'));
             let (title, desc) = if lang != ReaderLang::En && !slug.is_empty() {
                 i18n::localized_tool_title_summary(slug, lang)
                     .unwrap_or((str_at(t, "title"), str_at(t, "reason")))
             } else {
                 (str_at(t, "title"), str_at(t, "reason"))
             };
-            tool_cards.push_str(&format!(
-                r#"<a class="tool-card" href="{}">
-                  <span class="tool-title">{}</span>
-                  <span class="tool-desc">{}</span>
-                </a>"#,
-                esc(path),
-                esc(title),
-                esc(desc),
+            tool_cards.push_str(&crate::web_ui_visuals::render_tool_card(
+                path, slug, title, desc,
             ));
         }
     }

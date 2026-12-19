@@ -1945,3 +1945,138 @@ fn region_agnostic_ui_omits_hardcoded_kanto_copy() {
         }
     }
 }
+
+#[test]
+fn hub_pages_render_seamless_stationery_hanko_and_strict_zero_js_hygiene() {
+    let srv = TestServer::start();
+    let css = include_str!("../web/handbook.css");
+    let mut defined = std::collections::HashSet::new();
+    let bytes = css.as_bytes();
+    let mut i = 0;
+    while i < bytes.len() {
+        if bytes[i] == b'.' && i + 1 < bytes.len() && bytes[i + 1].is_ascii_alphabetic() {
+            let start = i + 1;
+            let mut end = start;
+            while end < bytes.len()
+                && (bytes[end].is_ascii_alphanumeric()
+                    || bytes[end] == b'-'
+                    || bytes[end] == b'_')
+            {
+                end += 1;
+            }
+            defined.insert(css[start..end].to_string());
+            i = end;
+            continue;
+        }
+        i += 1;
+    }
+
+    let check_hygiene = |path: &str, html: &str| {
+        assert!(
+            !html.contains("<script"),
+            "{path} must never emit <script> tags"
+        );
+        assert!(
+            !html.contains(r#"style=""#),
+            "{path} must never emit inline style attributes"
+        );
+        let mut rest = html;
+        while let Some(pos) = rest.find(r#"class=""#) {
+            let after = &rest[pos + 7..];
+            let Some(end) = after.find('"') else { break };
+            for cls in after[..end].split_whitespace() {
+                assert!(
+                    defined.contains(cls),
+                    "{path}: CSS class `{cls}` is missing from web/handbook.css"
+                );
+            }
+            rest = &after[end + 1..];
+        }
+    };
+
+    for lang_qs in ["", "?lang=ja", "?lang=zh-Hans"] {
+        for theme_qs in ["", "theme=dark"] {
+            let sep = if lang_qs.is_empty() { "?" } else { "&" };
+            let qs = if theme_qs.is_empty() {
+                lang_qs.to_string()
+            } else {
+                format!("{lang_qs}{sep}{theme_qs}")
+            };
+
+            let tools_path = format!("/tools{qs}");
+            let tools_resp = srv.get(&tools_path);
+            assert_eq!(tools_resp.status, 200, "{tools_path} must return 200");
+            assert!(tools_resp
+                .header("content-security-policy")
+                .unwrap_or("")
+                .contains("script-src 'none'"));
+            let tools_html = tools_resp.text();
+            check_hygiene(&tools_path, &tools_html);
+            if theme_qs == "theme=dark" {
+                assert!(
+                    tools_html.contains(r#"data-theme="dark""#),
+                    "{tools_path} must activate dark theme attribute"
+                );
+            }
+            assert!(tools_html.contains(r#"class="page-jump-links""#));
+            assert!(tools_html.contains(r##"href="#tools-money""##));
+            assert!(tools_html.contains(r##"href="#tools-health""##));
+            assert!(tools_html.contains(r##"href="#tools-plan""##));
+            assert!(tools_html.contains(r#"class="stationery-head""#));
+            assert!(tools_html.contains(r#"class="ink-glyph""#));
+            assert!(tools_html.contains(r#"class="stationery-hanko""#));
+            assert_eq!(
+                tools_html.matches(r#"class="tool-card""#).count(),
+                15,
+                "{tools_path} must render all 15 tool cards"
+            );
+
+            let home_path = format!("/{qs}");
+            let home_html = srv.get(&home_path).text();
+            check_hygiene(&home_path, &home_html);
+            assert!(home_html.contains(r#"class="stationery-head""#));
+            assert!(home_html.contains(r#"class="stationery-icon""#));
+            assert!(home_html.contains(r#"class="stationery-hanko""#));
+
+            let guides_cards_path = if qs.is_empty() {
+                "/guides?view=cards".to_string()
+            } else {
+                format!("/guides?view=cards&{}", &qs[1..])
+            };
+            let guides_cards_html = srv.get(&guides_cards_path).text();
+            check_hygiene(&guides_cards_path, &guides_cards_html);
+            assert!(guides_cards_html.contains(r#"class="guide-card""#));
+            assert!(guides_cards_html.contains(r#"class="guide-card-head""#));
+            assert!(guides_cards_html.contains(r#"class="stationery-icon""#));
+
+            let topic_path = format!("/topics/finance{qs}");
+            let topic_html = srv.get(&topic_path).text();
+            check_hygiene(&topic_path, &topic_html);
+            assert!(topic_html.contains(r#"class="topic-header-mark""#));
+            assert!(topic_html.contains(r#"class="stationery-hanko""#));
+
+            let areas_path = format!("/areas{qs}");
+            let areas_html = srv.get(&areas_path).text();
+            check_hygiene(&areas_path, &areas_html);
+            assert!(areas_html.contains(r#"class="stationery-head""#));
+            assert!(areas_html.contains(r#"class="ink-glyph""#));
+
+            let packets_path = format!("/packets{qs}");
+            let packets_html = srv.get(&packets_path).text();
+            check_hygiene(&packets_path, &packets_html);
+            assert!(packets_html.contains(r#"class="stationery-head""#));
+            assert!(packets_html.contains(r#"class="stationery-hanko stationery-hanko-wide""#));
+        }
+    }
+
+    // Verify default /guides ledger view renders .topic-band-heading icons cleanly
+    let guides_ledger_html = srv.get("/guides").text();
+    check_hygiene("/guides", &guides_ledger_html);
+    assert!(guides_ledger_html.contains(r#"class="topic-band-heading""#));
+
+    // Verify /checklist reuses the shared 3A stationery tool and packet cards
+    let chk_html = srv.get("/checklist?interests=moving,banking").text();
+    check_hygiene("/checklist", &chk_html);
+    assert!(chk_html.contains(r#"class="stationery-hanko stationery-hanko-wide""#));
+    assert!(chk_html.contains(r#"class="ink-glyph""#));
+}

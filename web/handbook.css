@@ -10272,3 +10272,311 @@ table th {
 }
 
 
+
+/* Seamless Stationery, Sumi-Ink Glyphs & Mincho Hanko */
+
+/* Sumi-ink SVG micro-illustration primitives (theme-reactive, zero hardcoded hex) */
+.ink-glyph {
+  display: block;
+  flex-shrink: 0;
+  overflow: visible;
+}
+
+.ink-s {
+  fill: none;
+  stroke: var(--ink-secondary);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ink-l {
+  fill: none;
+  stroke: var(--border-strong);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ink-m {
+  fill: none;
+  stroke: var(--ink-glyph-muted);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ink-i-fill {
+  fill: var(--accent-indigo);
+  fill-opacity: 0.72;
+}
+
+.ink-i-stroke {
+  fill: none;
+  stroke: var(--accent-indigo);
+  stroke-opacity: 0.72;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ink-v-fill {
+  fill: var(--accent-vermilion);
+  fill-opacity: 0.70;
+}
+
+.ink-v-stroke {
+  fill: none;
+  stroke: var(--accent-vermilion);
+  stroke-opacity: 0.56;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ink-g-fill {
+  fill: var(--accent-sage);
+  fill-opacity: 0.72;
+}
+
+.ink-paper-fill {
+  fill: var(--bg-stationery);
+  transition: fill var(--dur-base) var(--ease);
+}
+
+.ink-dashed {
+  stroke-dasharray: 2 2;
+}
+
+/* Seamless stationery card surface */
+.tool-card,
+.journey-card,
+.utility-card,
+.domain-card,
+.area-card,
+.packet-card,
+.guide-card {
+  background: var(--bg-stationery);
+  border-color: var(--border-stationery);
+  box-shadow: none;
+  gap: var(--space-3);
+  transition: background-color var(--dur-base) var(--ease),
+    border-color var(--dur-base) var(--ease),
+    box-shadow var(--dur-base) var(--ease);
+}
+
+.tool-card:hover,
+.journey-card:hover,
+.utility-card:hover,
+.domain-card:hover,
+.area-card:hover,
+.packet-card:hover,
+.guide-card:hover {
+  background: var(--bg-surface);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-subtle);
+  transform: none;
+}
+
+.tool-card:hover .ink-paper-fill,
+.tool-card:focus-visible .ink-paper-fill,
+.journey-card:hover .ink-paper-fill,
+.journey-card:focus-visible .ink-paper-fill,
+.domain-card:hover .ink-paper-fill,
+.area-card:hover .ink-paper-fill,
+.packet-card:hover .ink-paper-fill {
+  fill: var(--bg-surface);
+}
+
+/* Shared 3A stationery header, body, open icon & Mincho hanko seal */
+.stationery-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.stationery-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.stationery-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink-secondary);
+  flex-shrink: 0;
+}
+
+.stationery-hanko {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--hanko-subtle-border);
+  background: var(--hanko-subtle-bg);
+  color: var(--hanko-subtle-ink);
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: var(--weight-medium);
+  line-height: 1;
+  transform: rotate(-3deg);
+  flex-shrink: 0;
+  transition: border-color var(--dur-base) var(--ease), color var(--dur-base) var(--ease);
+}
+
+.stationery-hanko-wide {
+  width: auto;
+  min-width: 36px;
+  height: 24px;
+  padding: 0 6px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.tool-card:hover .stationery-hanko,
+.tool-card:focus-visible .stationery-hanko,
+.journey-card:hover .stationery-hanko,
+.journey-card:focus-visible .stationery-hanko,
+.domain-card:hover .stationery-hanko,
+.domain-card:focus-visible .stationery-hanko,
+.packet-card:hover .stationery-hanko,
+.packet-card:focus-visible .stationery-hanko {
+  border-color: var(--hanko-subtle-border-hover);
+  color: var(--hanko-subtle-ink-hover);
+}
+
+/* Quiet hover arrow on .tool-title (no circular bubble background) */
+.tool-section {
+  scroll-margin-top: calc(var(--header-height) + var(--space-4));
+}
+
+.tool-title {
+  align-items: baseline;
+  font-size: var(--text-base);
+}
+
+.tool-title::after {
+  width: auto;
+  height: auto;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: var(--text-sm);
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease),
+    color var(--dur-fast) var(--ease);
+}
+
+.tool-card:hover .tool-title::after,
+.tool-card:focus-visible .tool-title::after {
+  background: transparent;
+  color: var(--accent-indigo);
+  opacity: 1;
+  transform: translateX(2px);
+}
+
+/* Quiet editorial section jump links on /tools (plain text, hairline underline) */
+.page-jump-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  margin-top: var(--space-3);
+}
+
+.page-jump-link {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  color: var(--ink-secondary);
+  text-decoration: none;
+  border-bottom: 1px solid var(--border-strong);
+  padding-bottom: 1px;
+  transition: color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
+}
+
+.page-jump-link:hover {
+  color: var(--accent-indigo);
+  border-color: var(--accent-indigo);
+  text-decoration: none;
+}
+
+/* Minimal layout helpers for utility, domain, guide, and topic headers */
+.utility-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.utility-head .utility-title {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.domain-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.domain-card-end {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-shrink: 0;
+}
+
+.guide-card-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.guide-card-topic {
+  font-size: var(--text-2xs);
+  font-weight: var(--weight-semibold);
+  color: var(--ink-muted);
+  line-height: 1.2;
+}
+
+.topic-band-heading {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.topic-header-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+
+@media (hover: none) {
+  .tool-title::after {
+    opacity: 0.65;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ink-paper-fill,
+  .stationery-hanko,
+  .tool-title::after,
+  .page-jump-link {
+    transition: none;
+  }
+
+  .tool-card:hover .tool-title::after {
+    transform: none;
+  }
+}
+
+@media print {
+  .page-jump-links {
+    display: none;
+  }
+
+  .stationery-hanko {
+    transform: none;
+  }
+}
