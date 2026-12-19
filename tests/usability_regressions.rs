@@ -1781,3 +1781,110 @@ fn mobile_search_forms_omit_datalist_while_preserving_desktop_autocomplete() {
     assert!(desk_guides.contains(r#"list="jp-quick-suggest""#));
 }
 
+#[test]
+fn shiori_guide_and_tool_cards_differentiate_from_static_notices() {
+    let srv = TestServer::start();
+    let css = include_str!("../web/handbook.css");
+
+    // 1. Pure-CSS Shiori (栞) bookmark ribbon, icon tiles, dashed amber notices, hover border, and print suppression
+    let ribbon_block = css
+        .split(".related-card::before,")
+        .nth(1)
+        .and_then(|s| s.split('}').next())
+        .expect("Shiori ribbon CSS rule");
+    assert!(
+        ribbon_block.contains(".cta-card-guide::before")
+            && ribbon_block.contains("clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 74%, 0 100%);")
+            && ribbon_block.contains("background: var(--accent-vermilion);"),
+        "Shiori ribbon rule must style both .related-card::before and .cta-card-guide::before"
+    );
+    let related_arrow = css
+        .split(".related-card::after {")
+        .nth(1)
+        .and_then(|s| s.split('}').next())
+        .expect(".related-card::after rule");
+    assert!(related_arrow.contains(r#"content: "\2192";"#));
+    let cta_icon_block = css
+        .split(".cta-card-icon {")
+        .nth(1)
+        .and_then(|s| s.split('}').next())
+        .expect(".cta-card-icon rule");
+    assert!(
+        cta_icon_block.contains("background: var(--accent-indigo-soft);")
+            && cta_icon_block.contains("color: var(--accent-indigo);")
+    );
+    let related_icon_block = css
+        .split(".related-card-icon {")
+        .nth(1)
+        .and_then(|s| s.split('}').next())
+        .expect(".related-card-icon rule");
+    assert!(related_icon_block.contains("width: 13px;"));
+    assert!(
+        css.split(".notice-amber {")
+            .nth(1)
+            .and_then(|s| s.split('}').next())
+            .is_some_and(|b| b.contains("border-style: dashed;")),
+        ".notice-amber must use a dashed border to recede from interactive cards"
+    );
+    // Bounded @media print hide-rule check (first rule inside @media print sets display: none !important)
+    let print_hide_rule = css
+        .split("@media print {")
+        .nth(1)
+        .and_then(|s| s.split('}').next())
+        .expect("@media print hide rule");
+    assert!(
+        print_hide_rule.contains(".related-card::before")
+            && print_hide_rule.contains(".related-card::after")
+            && print_hide_rule.contains(".cta-card-guide::before")
+            && print_hide_rule.contains("display: none !important;"),
+        "@media print must hide Shiori bookmark ribbons and arrows with display: none !important"
+    );
+
+    // 2. Verify live SSR pages render icon tiles on tool CTAs & book icons on guide cards under strict CSP
+    for path in [
+        "/tools/furusato?annual_gross_yen=6000000&marital_status=single",
+        "/tools/take-home?annual_gross_yen=6000000",
+        "/guides/ward-office-juminhyo-inkan-moving-kanto",
+    ] {
+        let resp = srv.get(path);
+        assert_eq!(resp.status, 200, "{path} should return 200");
+        assert!(
+            resp.header("content-security-policy")
+                .unwrap_or("")
+                .contains("script-src 'none'"),
+            "{path} must keep strict zero-JS CSP"
+        );
+        let html = resp.text();
+        assert!(
+            html.contains(r#"class="related-card-icon""#),
+            "{path} must render open-book icon inside .related-card-topic"
+        );
+        if path.starts_with("/tools/") {
+            assert!(
+                html.contains(r#"class="cta-card-icon""#),
+                "{path} must render .cta-card-icon tile on tool handoff cards"
+            );
+        }
+    }
+
+    // 3. Packet detail full-guide CTA receives the vermilion Shiori .cta-card-guide class & book icon
+    let packet_resp = srv.get("/packets/moving-in-ward-office");
+    assert_eq!(
+        packet_resp.status, 200,
+        "/packets/moving-in-ward-office should return 200"
+    );
+    assert!(
+        packet_resp
+            .header("content-security-policy")
+            .unwrap_or("")
+            .contains("script-src 'none'"),
+        "packet detail must keep strict zero-JS CSP"
+    );
+    let packet_html = packet_resp.text();
+    assert!(
+        packet_html.contains(r#"class="cta-card cta-card-guide""#)
+            && packet_html.contains(r#"class="cta-card-icon""#),
+        "packet detail guide CTA must render .cta-card-guide with .cta-card-icon"
+    );
+}
+
