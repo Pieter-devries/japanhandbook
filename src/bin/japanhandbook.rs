@@ -179,7 +179,7 @@ enum Commands {
         #[arg(long)]
         display_name: Option<String>,
     },
-    /// Idempotently sync embedded Kanto seed guides into the SQLite database
+    /// Idempotently sync embedded seed guides into the SQLite database
     SyncGuides,
     /// Audit all guides for valid primary citations, uniqueness, and freshness
     AuditCitations {
@@ -232,7 +232,7 @@ enum Commands {
     },
     /// Fetch copyable Japanese consumer objection and cooling-off notice templates
     ScamTemplates,
-    /// Kanto Ward/City Hub lookup commands
+    /// Ward/City Hub lookup commands
     Areas {
         #[command(subcommand)]
         action: AreasCmd,
@@ -280,14 +280,14 @@ enum Commands {
 
 #[derive(Subcommand)]
 enum AreasCmd {
-    /// List Kanto Ward/City Hubs (optionally filtered by prefecture)
+    /// List Ward/City Hubs (optionally filtered by prefecture)
     List {
         #[arg(long)]
         prefecture: Option<String>,
     },
-    /// Get a single Kanto Ward/City Hub by slug
+    /// Get a single Ward/City Hub by slug
     Get { slug: String },
-    /// Compare 2-4 (or all) Kanto Ward/City Hubs side-by-side
+    /// Compare 2-4 (or all) Ward/City Hubs side-by-side
     Compare {
         #[arg(long, value_delimiter = ',')]
         slugs: Vec<String>,

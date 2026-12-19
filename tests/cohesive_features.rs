@@ -1699,7 +1699,7 @@ fn zh_hans_reader_language_set_lang_cookie_accept_language_and_overlays() {
         assert!(html.contains(r#"<html lang="zh-Hans" data-reader-lang="zh-Hans">"#));
         assert!(html.contains("日本全国规则说明"));
         assert!(html.contains("查询所在市区规则"));
-        assert!(html.contains("关东地区实务案例"));
+        assert!(html.contains("地方实务案例"));
         assert!(html.contains("注意事项与常见坑"));
         assert!(html.contains("实用日语词汇"));
         assert!(html.contains("分步办理流程"));
@@ -1738,7 +1738,7 @@ fn zh_hans_reader_language_set_lang_cookie_accept_language_and_overlays() {
             vec![
                 "日本生活指南，清晰明了。",
                 "新生儿 30 天签证",
-                "刚搬到关东",
+                "刚搬到日本",
                 "迎接新生儿",
                 "针对人生重要节点的分步指南清单",
                 "生成我的清单",
@@ -1758,11 +1758,11 @@ fn zh_hans_reader_language_set_lang_cookie_accept_language_and_overlays() {
         (
             "/journeys/just-moved",
             vec![
-                "刚搬到关东",
+                "刚搬到日本",
                 "分步指南",
                 "返回首页",
                 "把本次搬家生成专属待办清单",
-                "关东搬家迁入、住民票与实印登记指南",
+                "搬家迁入、住民票与实印登记指南",
             ],
         ),
         (
@@ -1770,7 +1770,7 @@ fn zh_hans_reader_language_set_lang_cookie_accept_language_and_overlays() {
             vec![
                 "全部指南",
                 "租房、购房与建房",
-                "关东搬家迁入、住民票与实印登记指南",
+                "搬家迁入、住民票与实印登记指南",
             ],
         ),
         (
@@ -1814,7 +1814,7 @@ fn zh_hans_reader_language_set_lang_cookie_accept_language_and_overlays() {
         }
         if path == "/" {
             for leaked_en in [
-                "Just moved to Kanto",
+                "Just moved to Japan",
                 "Having a baby",
                 "Newborn 30-day visa",
                 "Step-by-step guide lists for major life events",
@@ -1878,7 +1878,7 @@ fn japanese_reader_language_set_lang_cookie_overlay_and_city_personalization() {
             .contains("Accept-Language, Cookie"));
         let html = resp.text();
         assert!(html.contains(r#"<html lang="ja" data-reader-lang="ja">"#));
-        assert!(html.contains("関東の注文住宅・外構工事の契約注意点と500万円建設業許可"));
+        assert!(html.contains("注文住宅・外構工事の契約注意点と500万円建設業許可"));
         assert!(!html.contains("日本語UIモード"));
         assert!(html.contains("お住まいの市区町村ルールを調べる"));
         assert!(html.contains("建設業法"));
@@ -1910,7 +1910,7 @@ fn japanese_reader_language_set_lang_cookie_overlay_and_city_personalization() {
             vec![
                 "日本の暮らし手続きを、わかりやすく。",
                 "新生児の30日ビザ",
-                "関東へ引っ越したばかり",
+                "日本へ引っ越したばかり",
                 "妊娠・出産・子育て",
                 "マイチェックリスト作成",
                 "見積もり・賃貸・引越し・求人・不審メッセージに不安がありますか？",
@@ -1927,11 +1927,11 @@ fn japanese_reader_language_set_lang_cookie_overlay_and_city_personalization() {
         (
             "/journeys/just-moved",
             vec![
-                "関東へ引っ越したばかり",
+                "日本へ引っ越したばかり",
                 "ステップ別ガイド",
                 "ホームへ戻る",
                 "この引越しからマイチェックリストを作成",
-                "関東での転出・転入届、住民票、印鑑登録ガイド",
+                "転出・転入届、住民票、印鑑登録ガイド",
             ],
         ),
         (
@@ -1939,7 +1939,7 @@ fn japanese_reader_language_set_lang_cookie_overlay_and_city_personalization() {
             vec![
                 "すべてのガイド",
                 "賃貸・マイホーム・注文住宅",
-                "関東での転出・転入届、住民票、印鑑登録ガイド",
+                "転出・転入届、住民票、印鑑登録ガイド",
             ],
         ),
         (
@@ -1996,7 +1996,7 @@ fn japanese_reader_language_set_lang_cookie_overlay_and_city_personalization() {
         }
         if path == "/" {
             for leaked_en in [
-                "Just moved to Kanto",
+                "Just moved to Japan",
                 "Having a baby",
                 "Newborn 30-day visa",
                 "Step-by-step guide lists for major life events",
@@ -2055,7 +2055,7 @@ fn japanese_full_content_renders_natively_across_guides_areas_packets_and_tools(
             ],
             &[
                 "Tip: Use your browser&rsquo;s Print",
-                "See complete rules, Kanto worked examples",
+                "See complete rules, local worked examples",
             ],
         ),
         (

@@ -779,9 +779,9 @@ pub fn calculate_pr_points(body: &Value) -> ApiResult<Value> {
         "warnings": warnings,
         "next_steps": next_steps,
         "related_guides": [
-            { "slug": "visas-permanent-residency-hsp-kanto", "title": "Visas, Permanent Residency (PR) & HSP Points in Kanto" },
-            { "slug": "visa-renewal-change-status-switching-jobs-kanto", "title": "Renewing a Visa, Changing Status & Switching Jobs in Kanto" },
-            { "slug": "naturalization-kika-vs-permanent-residency-kanto", "title": "Naturalization (Kika) vs. Permanent Residency in Kanto" }
+            { "slug": "visas-permanent-residency-hsp-kanto", "title": "Visas, Permanent Residency (PR) & HSP Points" },
+            { "slug": "visa-renewal-change-status-switching-jobs-kanto", "title": "Renewing a Visa, Changing Status & Switching Jobs" },
+            { "slug": "naturalization-kika-vs-permanent-residency-kanto", "title": "Naturalization (Kika) vs. Permanent Residency" }
         ],
         "related_packets": [
             { "slug": "permanent-residency-application", "title": "Submitting a Permanent Residency Application" },
@@ -1139,7 +1139,7 @@ pub fn check_tax_residency(body: &Value) -> ApiResult<Value> {
         "warnings": warnings,
         "next_steps": next_steps,
         "related_guides": [
-            { "slug": "taxes-kakutei-shinkoku-banking-kanto", "title": "Income Tax (Kakutei Shinkoku), Resident Tax, Asset Reporting & Banking in Kanto" },
+            { "slug": "taxes-kakutei-shinkoku-banking-kanto", "title": "Income Tax (Kakutei Shinkoku), Resident Tax, Asset Reporting & Banking" },
             { "slug": "consumer-rights-cooling-off-leaving-japan-kanto", "title": "Consumer Rights (Cooling-Off / 188), Legal Aid & Leaving Japan Permanently" }
         ],
         "related_packets": [
@@ -1483,8 +1483,8 @@ pub fn estimate_moveout_cost(body: &Value) -> ApiResult<Value> {
         "japanese_notice_template": japanese_notice_template,
         "next_steps": next_steps,
         "related_guides": [
-            { "slug": "rental-contracts-tenant-rights-disputes-kanto", "title": "Rental Contracts, Tenant Rights & Move-Out Disputes in Kanto" },
-            { "slug": "scam-detection-contractor-contract-traps-kanto", "title": "Am I Being Scammed? Contractor Traps, Subsidy Clawbacks, Cooling-Off & Red Flags in Kanto" }
+            { "slug": "rental-contracts-tenant-rights-disputes-kanto", "title": "Rental Contracts, Tenant Rights & Move-Out Disputes" },
+            { "slug": "scam-detection-contractor-contract-traps-kanto", "title": "Am I Being Scammed? Contractor Traps, Subsidy Clawbacks, Cooling-Off & Red Flags" }
         ],
         "official_sources": crate::rules::CalculatorRules::sources_to_json(&mo.official_sources)
     }))
@@ -1940,26 +1940,26 @@ pub fn find_loans(body: &Value) -> ApiResult<Value> {
     })];
     match purpose.as_str() {
         "house_buy" => {
-            related_guides.push(json!({ "slug": "mortgages-home-loans-buying-property-kanto", "title": "Mortgages, Home Loans & Buying Property in Kanto" }));
-            related_guides.push(json!({ "slug": "co-buying-pair-loans-joint-ownership-kanto", "title": "Co-Buying a Home, Pair Loans & Joint Ownership in Kanto" }));
+            related_guides.push(json!({ "slug": "mortgages-home-loans-buying-property-kanto", "title": "Mortgages, Home Loans & Buying Property" }));
+            related_guides.push(json!({ "slug": "co-buying-pair-loans-joint-ownership-kanto", "title": "Co-Buying a Home, Pair Loans & Joint Ownership" }));
         }
         "house_build_exterior" => {
-            related_guides.push(json!({ "slug": "building-a-house-exterior-gaiko-kanto", "title": "Building a Custom House (Chumon Jutaku) & Exterior (Gaiko) Contracts in Kanto" }));
-            related_guides.push(json!({ "slug": "mortgages-home-loans-buying-property-kanto", "title": "Mortgages, Home Loans & Buying Property in Kanto" }));
+            related_guides.push(json!({ "slug": "building-a-house-exterior-gaiko-kanto", "title": "Building a Custom House (Chumon Jutaku) & Exterior (Gaiko) Contracts" }));
+            related_guides.push(json!({ "slug": "mortgages-home-loans-buying-property-kanto", "title": "Mortgages, Home Loans & Buying Property" }));
         }
         "solar_reform" => {
-            related_guides.push(json!({ "slug": "solar-panels-subsidies-kanto", "title": "Solar Panels, Home Batteries & Subsidy Stacking in Kanto" }));
-            related_guides.push(json!({ "slug": "home-renovations-eco-subsidies-kanto", "title": "Home Renovations, Insulation & Eco Subsidies in Kanto" }));
+            related_guides.push(json!({ "slug": "solar-panels-subsidies-kanto", "title": "Solar Panels, Home Batteries & Subsidy Stacking" }));
+            related_guides.push(json!({ "slug": "home-renovations-eco-subsidies-kanto", "title": "Home Renovations, Insulation & Eco Subsidies" }));
         }
         "car" => {
-            related_guides.push(json!({ "slug": "buying-used-car-shaken-taxes-parking-kanto", "title": "Buying a Used Car, Shaken, Taxes & Parking Certificates in Kanto" }));
+            related_guides.push(json!({ "slug": "buying-used-car-shaken-taxes-parking-kanto", "title": "Buying a Used Car, Shaken, Taxes & Parking Certificates" }));
         }
         "business_startup" => {
-            related_guides.push(json!({ "slug": "freelancing-sole-proprietor-kk-gk-kanto", "title": "Freelancing, Sole Proprietorship & Incorporating (KK/GK) in Kanto" }));
-            related_guides.push(json!({ "slug": "business-manager-startup-visa-tokyo-kanto", "title": "Business Manager & Tokyo Startup Visa in Kanto" }));
+            related_guides.push(json!({ "slug": "freelancing-sole-proprietor-kk-gk-kanto", "title": "Freelancing, Sole Proprietorship & Incorporating (KK/GK)" }));
+            related_guides.push(json!({ "slug": "business-manager-startup-visa-tokyo-kanto", "title": "Business Manager & Tokyo Startup Visa" }));
         }
         _ => {
-            related_guides.push(json!({ "slug": "credit-card-rejections-building-credit-history-kanto", "title": "Credit Card Rejections & Building Credit History (CIC/JICC) in Kanto" }));
+            related_guides.push(json!({ "slug": "credit-card-rejections-building-credit-history-kanto", "title": "Credit Card Rejections & Building Credit History (CIC/JICC)" }));
         }
     }
 

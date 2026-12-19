@@ -1,7 +1,7 @@
 {
   "slug": "health-insurance-high-cost-medical-kanto",
-  "title": "Health Insurance, Monthly Medical Bill Caps & Finding English Doctors in Kanto",
-  "summary": "How Employer Health Insurance and National Health Insurance work in Japan, how to cap big hospital bills automatically each month, how to claim paid sick leave, and how to find English-speaking clinics across Kanto.",
+  "title": "Health Insurance, Monthly Medical Bill Caps & Finding English Doctors",
+  "summary": "How Employer Health Insurance and National Health Insurance work in Japan, how to cap big hospital bills automatically each month, how to claim paid sick leave, and how to find English-speaking clinics across Japan.",
   "category": "healthcare",
   "region": "kanto",
   "scope": {
@@ -71,7 +71,7 @@
       "Missing the 20-day Voluntary Continuation deadline: If you quit a company job and wait past 20 days to apply for Voluntary Continuation, you lose that option and must join municipal National Health Insurance.",
       "Assuming National Health Insurance pays sick leave: Wage replacement during extended illness (Shobyo Teatekin) is only available through Employer Health Insurance, not municipal National Health Insurance."
     ],
-    "body_markdown": "### Healthcare Action Checklist for Kanto Residents\n1. **Find a local clinic first**: Search the national Medical Information Net (*Iryo Joho Net*) by English support and specialty, or call Tokyo Himawari (`03-5285-8181`, 9:00–20:00) for help.\n2. **Get a referral before major hospitals**: Ask your local clinic for a referral letter (*Shokaijo*) before going to a university or 200-bed hospital to skip the ¥7,000+ walk-in fee.\n3. **Cap planned hospital bills upfront**: Bring your Myna Health Insurance Card to hospital reception, or request a Ceiling-Amount Certificate (*Gendogaku Tekiyo Ninteisho*) from your insurer, and keep planned admissions within one calendar month when medically safe.\n4. **Claim sick-leave pay if on Employer Insurance**: If a non-work illness or injury keeps you off work for four or more days, ask HR or your insurer for the *Shobyo Teatekin* form and have your doctor complete the medical section.\n5. **Compare insurance within 14 to 20 days of leaving a job**: Ask city hall for a National Health Insurance estimate and compare it with your former insurer's Voluntary Continuation rate before the 20-day cutoff."
+    "body_markdown": "### Healthcare Action Checklist for Residents\n1. **Find a local clinic first**: Search the national Medical Information Net (*Iryo Joho Net*) by English support and specialty, or call Tokyo Himawari (`03-5285-8181`, 9:00–20:00) for help.\n2. **Get a referral before major hospitals**: Ask your local clinic for a referral letter (*Shokaijo*) before going to a university or 200-bed hospital to skip the ¥7,000+ walk-in fee.\n3. **Cap planned hospital bills upfront**: Bring your Myna Health Insurance Card to hospital reception, or request a Ceiling-Amount Certificate (*Gendogaku Tekiyo Ninteisho*) from your insurer, and keep planned admissions within one calendar month when medically safe.\n4. **Claim sick-leave pay if on Employer Insurance**: If a non-work illness or injury keeps you off work for four or more days, ask HR or your insurer for the *Shobyo Teatekin* form and have your doctor complete the medical section.\n5. **Compare insurance within 14 to 20 days of leaving a job**: Ask city hall for a National Health Insurance estimate and compare it with your former insurer's Voluntary Continuation rate before the 20-day cutoff."
   },
   "citations": [
     {

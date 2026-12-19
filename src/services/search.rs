@@ -1908,7 +1908,7 @@ fn append_checklist_and_compare_entities(
                 "kind_label": "Compare wards",
                 "slug": "areas-compare",
                 "title": "Compare Wards & Cities Side-by-Side",
-                "summary": "Compare ward office hours, Saturday/evening counters, English desks, daycare, subsidies, and hazard profiles across 13 Kanto & Kansai hubs.",
+                "summary": "Compare ward office hours, Saturday/evening counters, English desks, daycare, subsidies, and hazard profiles across municipal hubs.",
                 "url": url,
                 "score": cmp_score,
             }),

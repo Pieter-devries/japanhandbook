@@ -3450,13 +3450,13 @@ pub fn render_phrases_page(payload: &Value, viewer: Option<&ViewerSession>) -> A
 
     let lead_text = match lang {
         ReaderLang::ZhHans => format!(
-            "当前显示 {filtered} / {total} 条关东指南核实过的日本役所与生活实用词汇。可打印为两栏速查表，或点击任意词条打开全屏窗口出示卡。"
+            "当前显示 {filtered} / {total} 条已核实的日本役所与生活实用词汇。可打印为两栏速查表，或点击任意词条打开全屏窗口出示卡。"
         ),
         ReaderLang::Ja => format!(
-            "関東ガイド全体から抽出した公式窓口フレーズ（全 {total} 語中 {filtered} 語を表示中）。2段組みで印刷でき、カードをタップすると窓口で見せられる全画面表示になります。"
+            "ガイド全体から抽出した公式窓口フレーズ（全 {total} 語中 {filtered} 語を表示中）。2段組みで印刷でき、カードをタップすると窓口で見せられる全画面表示になります。"
         ),
         ReaderLang::En => format!(
-            "Showing {filtered} of {total} verified Japanese bureaucracy terms across all Kanto guides. Print this page as a compact 2-column reference sheet or tap any card for a full-screen counter sign."
+            "Showing {filtered} of {total} verified Japanese bureaucracy terms across all guides. Print this page as a compact 2-column reference sheet or tap any card for a full-screen counter sign."
         ),
     };
 
@@ -4042,7 +4042,7 @@ fn render_checklist_form(profile: &Value, has_profile: bool) -> String {
 
     let pref_choices = match lang {
         ReaderLang::Ja => [
-            ("", "関東・関西全域"),
+            ("", "全国・全エリア"),
             ("tokyo", "東京都"),
             ("kanagawa", "神奈川県"),
             ("saitama", "埼玉県"),
@@ -4052,7 +4052,7 @@ fn render_checklist_form(profile: &Value, has_profile: bool) -> String {
             ("hyogo", "兵庫県"),
         ],
         ReaderLang::ZhHans => [
-            ("", "关东・关西全域"),
+            ("", "全国 / 全部区域"),
             ("tokyo", "东京都"),
             ("kanagawa", "神奈川县"),
             ("saitama", "埼玉县"),
@@ -4482,15 +4482,15 @@ fn render_checklist_guides_and_deadlines(payload: &Value) -> String {
     let (h_urgent, h_guides) = match lang {
         ReaderLang::Ja => (
             "優先度の高い窓口手続き・法定締切",
-            "世帯条件に合う関東ガイド＆自治体検索キーワード",
+            "世帯条件に合うガイド＆自治体検索キーワード",
         ),
         ReaderLang::ZhHans => (
             "优先办理窗口与法定时限",
-            "定制关东指南与役所日语搜索词",
+            "定制生活指南与役所日语搜索词",
         ),
         ReaderLang::En => (
             "Urgent windows &amp; statutory deadlines",
-            "Tailored Kanto guides &amp; city-hall search terms",
+            "Tailored guides &amp; city-hall search terms",
         ),
     };
     if !urgent_html.is_empty() {
@@ -4861,21 +4861,21 @@ fn render_compare_picker(options: &[Value], active: &[String]) -> String {
             "市区町村 B",
             "3つ目の自治体（任意）",
             "比較する",
-            "関東・関西13自治体をすべて比較",
+            "登録自治体をすべて比較",
         ),
         ReaderLang::ZhHans => (
             "市区 A",
             "市区 B",
             "第三个市区（选填）",
             "开始对比",
-            "查看全部 13 个关东・关西市区",
+            "对比全部已收录市区",
         ),
         ReaderLang::En => (
             "Ward / city A",
             "Ward / city B",
             "Third ward (optional)",
             "Compare areas",
-            "View all 13 hubs",
+            "View all hubs",
         ),
     };
 
@@ -5679,10 +5679,10 @@ pub fn render_areas_compare_page(
     };
     let lead_text = match lang {
         ReaderLang::ZhHans => {
-            "横向对比关东・关西各市区役所办公时间、周末/夜间窗口、外语咨询、保育园政策、光伏补贴、垃圾分类与防灾信息。"
+            "横向对比各市区役所办公时间、周末/夜间窗口、外语咨询、保育园政策、光伏补贴、垃圾分类与防灾信息。"
         }
         ReaderLang::Ja => {
-            "関東各自治体の役所開庁時間、休日・夜間窓口、多言語相談、協会けんぽ料率、保育園、太陽光補助金、ごみ分別、ハザード傾向を横並びで比較できます。"
+            "各自治体の役所開庁時間、休日・夜間窓口、多言語相談、協会けんぽ料率、保育園、太陽光補助金、ごみ分別、ハザード傾向を横並びで比較できます。"
         }
         ReaderLang::En => {
             "Compare city hall hours, weekend/evening counters, English desks, daycare, solar subsidies, trash rules, and hazard profiles side by side."

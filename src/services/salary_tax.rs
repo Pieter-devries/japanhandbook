@@ -463,15 +463,15 @@ fn compute_freelancer_social(
     let nhi_yen = (medical_support + care).min(nhi.total_nhi_cap_yen);
 
     let nhi_note = if input.age_40_to_64 {
-        "Kanto benchmark NHI estimate (~10.5% + ¥65k base, +2.4% / ¥17k nursing care age 40–64, ¥1,090,000 cap); verify exact municipal NHI/tax rates with your city office"
+        "Benchmark municipal NHI estimate (~10.5% + ¥65k base, +2.4% / ¥17k nursing care age 40–64, ¥1,090,000 cap); verify exact municipal NHI/tax rates with your city office"
     } else {
-        "Kanto benchmark NHI estimate (~10.5% of net income over ¥430k + ¥65k base, ¥920,000 cap); verify exact municipal NHI/tax rates with your city office"
+        "Benchmark municipal NHI estimate (~10.5% of net income over ¥430k + ¥65k base, ¥920,000 cap); verify exact municipal NHI/tax rates with your city office"
     };
 
     let rows = vec![
         breakdown_row(
             "National Health Insurance (Benchmark Est.)",
-            "国民健康保険料（関東目安）",
+            "国民健康保険料（標準目安）",
             nhi_yen,
             nhi_note.to_string(),
         ),
@@ -822,9 +822,9 @@ fn build_verdict(
     let detail = if input.first_year_in_japan {
         "Includes Year-2 annualized Resident Tax in steady-state net pay so June billing won't blindside you (Year-1 paycheck Resident Tax is ¥0)."
     } else if input.employment_mode == EmploymentMode::Freelancer {
-        "Freelancer estimate uses Kanto benchmark NHI and statutory National Pension; verify exact municipal NHI/tax rates with your city office."
+        "Freelancer estimate uses benchmark municipal NHI and statutory National Pension; verify exact municipal NHI/tax rates with your city office."
     } else {
-        "Calculated with 2026/2025 Income Tax brackets, Resident Tax, and Kanto Kyokai Kenpo / Kosei Nenkin caps."
+        "Calculated with 2026/2025 Income Tax brackets, Resident Tax, and prefectural Kyokai Kenpo / Kosei Nenkin caps."
     };
     json!({
         "tone": tone,
@@ -908,7 +908,7 @@ fn build_related_guides(mode: EmploymentMode) -> Vec<Value> {
     let mut guides = vec![
         json!({
             "slug": "taxes-kakutei-shinkoku-banking-kanto",
-            "title": "Income Tax (Kakutei Shinkoku), Resident Tax, Asset Reporting & Banking Basics in Kanto"
+            "title": "Income Tax (Kakutei Shinkoku), Resident Tax, Asset Reporting & Banking Basics"
         }),
         json!({
             "slug": "furusato-nozei-medical-deductions-gift-tax-kanto",
@@ -922,7 +922,7 @@ fn build_related_guides(mode: EmploymentMode) -> Vec<Value> {
     if mode == EmploymentMode::Freelancer {
         guides.push(json!({
             "slug": "freelancing-sole-proprietor-kk-gk-kanto",
-            "title": "Freelancing (Sole Proprietor), Blue Tax Return, Invoice System & Starting a Company in Kanto"
+            "title": "Freelancing (Sole Proprietor), Blue Tax Return, Invoice System & Starting a Company"
         }));
     }
     guides

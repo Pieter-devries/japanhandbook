@@ -1,7 +1,7 @@
 {
   "slug": "commuter-passes-ic-cards-etc-highway-tolls-kanto",
-  "title": "Commuter Passes, IC Cards, Shinkansen Booking, Child Fares & ETC Highway Tolls in Kanto",
-  "summary": "How Suica and PASMO commuter passes (Teikiken), nationwide IC card interoperability, Shinkansen ticketless apps (SmartEX and Eki-net), child train fares, and ETC expressway cards with weekend and late-night discounts work across Kanto.",
+  "title": "Commuter Passes, IC Cards, Shinkansen Booking, Child Fares & ETC Highway Tolls",
+  "summary": "How Suica and PASMO commuter passes (Teikiken), nationwide IC card interoperability, Shinkansen ticketless apps (SmartEX and Eki-net), child train fares, and ETC expressway cards with weekend and late-night discounts work across Japan.",
   "category": "mobility",
   "region": "kanto",
   "scope": {
@@ -114,7 +114,7 @@
       "Letting an elementary school child tap an adult IC card: Regular adult Suica/PASMO cards charge full adult fare. Register a Child IC Card at a station counter with ID so your 6-to-11-year-old automatically pays half fare (it converts automatically to adult fare on April 1 after 6th grade).",
       "Forgetting to transfer your ETC onboard unit registration when buying a used car: Even if a used car already has an ETC reader installed, you must pay a shop (about ¥2,500–¥3,500) to re-run ETC Setup (Saito-settoappu) whenever the license plate number changes."
     ],
-    "body_markdown": "### Kanto Transit & Highway Savings Checklist\n- **Match your transit pass to your commute days**: Buy a **3- or 6-month Commuter Pass (Teikiken)** if commuting 3+ days/week (and check JR East's cheaper Off-Peak Pass if you travel outside peak rush hour); pay per ride with Mobile Suica/PASMO if working mostly remotely.\n- **Set up Child IC Cards at age 6**: Visit a staffed JR, Tokyo Metro, or Yokohama Subway counter with your child's ID to issue a **Child Suica/PASMO** for automatic 50% elementary-school fares.\n- **Book Shinkansen ticketless**: Use **SmartEX** (Tokaido/Sanyo/Kyushu) or **Eki-net** (JR East Tohoku/Hokuriku/Joetsu) for early-booking discounts and tap through Shinkansen gates with your linked Suica/PASMO.\n- **Always install ETC before driving Kanto highways**: Get an ETC card through your Japanese credit card (or an ETC Personal Card via deposit) and make sure your car's ETC unit is set up for your current license plate to receive Shutoko distance pricing, Aqua-Line discounts, and regional weekend/late-night 30% discounts."
+    "body_markdown": "### Transit & Highway Savings Checklist\n- **Match your transit pass to your commute days**: Buy a **3- or 6-month Commuter Pass (Teikiken)** if commuting 3+ days/week (and check JR East's cheaper Off-Peak Pass if you travel outside peak rush hour); pay per ride with Mobile Suica/PASMO if working mostly remotely.\n- **Set up Child IC Cards at age 6**: Visit a staffed JR, Tokyo Metro, or Yokohama Subway counter with your child's ID to issue a **Child Suica/PASMO** for automatic 50% elementary-school fares.\n- **Book Shinkansen ticketless**: Use **SmartEX** (Tokaido/Sanyo/Kyushu) or **Eki-net** (JR East Tohoku/Hokuriku/Joetsu) for early-booking discounts and tap through Shinkansen gates with your linked Suica/PASMO.\n- **Always install ETC before driving Kanto highways**: Get an ETC card through your Japanese credit card (or an ETC Personal Card via deposit) and make sure your car's ETC unit is set up for your current license plate to receive Shutoko distance pricing, Aqua-Line discounts, and regional weekend/late-night 30% discounts."
   },
   "citations": [
     {

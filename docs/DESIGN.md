@@ -65,7 +65,7 @@ All 10 tools (`tools::list_tools()`) and `/scam-check` share Pure-Rust `src/serv
 
 ### 3.4 Search & Findability
 - Unified typo-tolerant, intent-expanded search (`src/services/search.rs`) returning ranked Guides alongside cross-entity matches (`area`, `area_compare`, `packet`, `tool`, `mail_item`, `deadline`, `phrase`, `checklist`) with answer-first `<mark>` highlights and clean plain-text snippets.
-- Verified by an expanded **80-query resident search benchmark** (`search_benchmark_80_messy_foreigner_queries_top3_relevance`) + cross-entity/tool assertions (`tests/search_benchmark.rs`, `>= 95%` Top-3 accuracy across typos, plain English, kanji, romaji, and Kanto ward names) and **206 Rust tests (3,322 assertions)** across `src/` and `tests/`.
+- Verified by an expanded **80-query resident search benchmark** (`search_benchmark_80_messy_foreigner_queries_top3_relevance`) + cross-entity/tool assertions (`tests/search_benchmark.rs`, `>= 95%` Top-3 accuracy across typos, plain English, kanji, romaji, and Kanto ward names) and **207 Rust tests (3,324 assertions)** across `src/` and `tests/`.
 
 ### 3.5 Auth, Living-Document Loop & Automated GitHub Draft-PR Pipeline
 - **Zero-JS Cookie Auth + Per-Session CSRF:** `/login`, `/register`, `/logout`, `/account` (mint/revoke `jh_pat_...` Personal API Keys), `/requests` (anonymous ask + authenticated upvoting), `/contribute`, `/review`.
@@ -298,3 +298,12 @@ Provides full request/tunnel observability and automated alerting at zero additi
 ### Design Decisions
 - **Scope**: Removed prose em-dashes (`—`, `&mdash;`, Chinese `——`), ASCII comment banners (`// ===`, `// ---`, `/* ===`, `/* ---`), mid-sentence ALL-CAPS shouting, unnecessary ASCII/CJK `!`/`！` in content JSONs, cliché phrasing, and JA/zh-Hans calques across Rust sources, CSS comments, tests, guides, area hubs, counter packets, datasets, translations, docs, scripts, ops configs, and skills (plus fixing `"琦玉"` -> `"埼玉"` across 11 `zh-Hans` files).
 - **Preserved Invariants**: Kept all citation URLs, schema keys, routes, CLI flags, API codes (`REFERRAL_PORTAL_HONEYPOT`, `ILLEGAL INTEREST RATE ALERT:`), non-comment CSS (`web/tokens.css`, `web/handbook.css` byte-equivalent to `main`), empty-cell table dashes (`| — |`, `"—"`, `&mdash;`), official agency/statute names (e.g., `Comprehensive Labor Consultation Corners`, `地域包括支援センター`, `なっとく！再生可能エネルギー`), the `'—'` parser delimiter in `src/web_ui.rs`, ARIA `role="navigation"`, and all existing Rust tests & assertions (syncing exact UI-copy assertions in `tests/`).
+
+---
+
+## Issue #38: Region-Agnostic UI, Guide Title & Metadata Copy
+
+### Design Decisions
+- **Scope**: Removed hardcoded `Kanto` / `関東` / `关东` regional framing from EN/JA/zh-Hans UI chrome (`src/i18n.rs`, `src/web_ui.rs`, `src/web_ui_extras.rs`, including the Japanese homepage hero lead), life journeys, tool descriptions, `/phrases`, `/checklist`, `/areas`, `/areas/compare`, `/developers`, `/llms.txt`, `/openapi.json`, `/api/v1/agent/fact`, service related-guide display titles (`src/services/{salary_tax,scam_check,tools,movein_cost,furusato}.rs`), generic guide titles/summaries/`###` headings (`guides/`, `translations/{ja,zh-Hans}/{overlay.json,guides/}`), and generic phrases in `data_sources/` and `packets/` (+ JA/zh-Hans counterparts).
+- **Preserved Invariants**: Kept all guide slugs, URLs, prefecture selector region groupings (e.g., `Tokyo (Kanto, FY2026: ...)`), local worked examples, city-specific programs (`Cool Net Tokyo`, `Tokyo 018 Support`, `Tokyo Startup Visa`, `Bank of Yokohama`), and regional comparison guides (`moving-living-kansai-osaka-kyoto-kobe`, `foreign-license-conversion-gaiten-osaka-kansai`).
+- **Regression Coverage**: Updated exact-copy assertions in `tests/cohesive_features.rs` and added `region_agnostic_ui_omits_hardcoded_kanto_copy` in `tests/usability_regressions.rs` (`207` Rust tests, `3,324` assertions).

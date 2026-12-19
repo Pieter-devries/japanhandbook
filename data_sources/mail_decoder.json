@@ -384,7 +384,7 @@
           "japanese": "予約番号 / 交付場所",
           "reading": "よやくばんごう / こうふばしょ",
           "english": "Counter booking requirement / pickup location",
-          "what_to_check": "Many Kanto wards require an online counter reservation before visiting."
+          "what_to_check": "Many municipal offices require an online counter reservation before visiting."
         }
       ],
       "action_steps": [
@@ -1341,7 +1341,7 @@
         "For solar/eco renovations, never sign any contract before obtaining Cool Net Tokyo / municipal subsidy pre-approval (交付決定前着工)."
       ],
       "watch_out": [
-        "Never fall for 'Sign today to get half off because scaffolding is next door'; that is the #1 Tenken Shoho scam script in Kanto."
+        "Never fall for 'Sign today to get half off because scaffolding is next door'; that is the #1 Tenken Shoho scam script in Japan."
       ],
       "counter_phrase_ja": "訪問販売の契約について特定商取引法に基づきクーリング・オフ（無条件解約）を通知します。",
       "counter_phrase_reading": "ほうもんはんばいのけいやくについてとくていしょうとりひきほうにもとづきくーりんぐ・おふをつうちします。",
@@ -1638,7 +1638,7 @@
       "urgency_label": "Important money-saver: carry card to every clinic visit",
       "typical_deadline": "Renewed annually (Oct 1 cycle in most Tokyo wards); apply promptly after moving or birth",
       "summary": "Municipal Child Medical Expense Subsidy Card granting ¥0 (or nominal ¥200–¥500) outpatient/hospital visits for children up to high school age (Tokyo 23 wards cover through age 18 without income caps), plus Tokyo's 018 Support / tuition grants.",
-      "verification_rule": "Always present both your child's Health Insurance / Maina Card and this municipal medical card (医療証) at Kanto clinics and pharmacies.",
+      "verification_rule": "Always present both your child's Health Insurance / Maina Card and this municipal medical card (医療証) at clinics and pharmacies.",
       "paper_anatomy": [
         {
           "japanese": "有効期間",
@@ -1893,7 +1893,7 @@
         "Install multilingual Tokyo Bousai / Safety Tips alerts on your phone."
       ],
       "watch_out": [
-        "Underground rooms, riverbanks, and basement garages flood fatally quickly during Kanto typhoons; never go check cars in underground garages during Level 4 alerts."
+        "Underground rooms, riverbanks, and basement garages flood fatally quickly during severe typhoons; never go check cars in underground garages during Level 4 alerts."
       ],
       "counter_phrase_ja": "自宅周辺の指定避難所と水害・地震のハザードマップを確認したいです。",
       "counter_phrase_reading": "じたくしゅうへんのしていひなんじょとすいがい・じしんのはざーどまっぷをかくにんしたいです。",
@@ -1932,7 +1932,7 @@
       "urgency_label": "Annual statutory duty (Apr–Jun window)",
       "typical_deadline": "Annual vaccination window April 1 – June 30",
       "summary": "Reminder for registered dog owners to get their dog's annual rabies vaccine at a vet or municipal group clinic and display the current year's metal/plastic tag (注射済票).",
-      "verification_rule": "Under Japan's Rabies Prevention Act, all dogs over 91 days old must be registered once and vaccinated annually; participating Kanto vets often process the municipal tag directly, otherwise bring the vet certificate to City Hall.",
+      "verification_rule": "Under Japan's Rabies Prevention Act, all dogs over 91 days old must be registered once and vaccinated annually; participating vets often process the municipal tag directly, otherwise bring the vet certificate to City Hall.",
       "paper_anatomy": [
         {
           "japanese": "登録番号（鑑札番号）",
