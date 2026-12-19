@@ -246,7 +246,7 @@ fn localized_guide_copy(g: &Guide, lang: ReaderLang) -> (&str, &str) {
 
 fn domain_description(cat: &str, lang: ReaderLang) -> &'static str {
     match (cat, lang) {
-        ("housing", ReaderLang::Ja) => "関東での賃貸、マイホーム購入、注文住宅、リフォーム、ライフライン、ペット手続き。",
+        ("housing", ReaderLang::Ja) => "日本での賃貸、マイホーム購入、注文住宅、リフォーム、ライフライン、ペット手続き。",
         ("legal-exit", ReaderLang::Ja) => "消費者保護、契約トラブル診断、警察・防犯、遺言、本帰国手続き。",
         ("finance", ReaderLang::Ja) => "確定申告、銀行口座、海外送金、新NISA・iDeCo、保険控除、税関ルール。",
         ("family", ReaderLang::Ja) => "妊娠・出産、新生児ビザ、保育園、ベビーシッター、学校、小児医療。",
@@ -255,7 +255,7 @@ fn domain_description(cat: &str, lang: ReaderLang) -> &'static str {
         ("work", ReaderLang::Ja) => "労働法、失業保険、ハラスメント相談、育休・介護休業、開業・フリーランス。",
         ("mobility", ReaderLang::Ja) => "外免切替、運転免許更新、マイカー・車検、自転車の青切符と賠償保険。",
         (_, ReaderLang::Ja) => "日本政府・自治体の公式情報源に基づき確認した生活ガイド。",
-        ("housing", ReaderLang::ZhHans) => "关东租房、购房、自建住宅、翻新补贴、水电宽带与养宠指南。",
+        ("housing", ReaderLang::ZhHans) => "日本租房、购房、自建住宅、翻新补贴、水电宽带与养宠指南。",
         ("legal-exit", ReaderLang::ZhHans) => "消费者维权、合同防骗核查、报警安全、遗嘱与离日回国全流程。",
         ("finance", ReaderLang::ZhHans) => "报税、银行开户、跨境汇款、NISA 与养老金、保险抵税与海关规则。",
         ("family", ReaderLang::ZhHans) => "怀孕生育、新生儿 30 天签证、保育园、保姆补贴、公立/国际学校与儿科。",
@@ -263,8 +263,8 @@ fn domain_description(cat: &str, lang: ReaderLang) -> &'static str {
         ("healthcare", ReaderLang::ZhHans) => "健康保险、外语就医、处方药携药入境、心理健康补助、介护保险与急救。",
         ("work", ReaderLang::ZhHans) => "日本劳动法、离职失业保险、职场骚扰维权、产育假、自由职业与创业。",
         ("mobility", ReaderLang::ZhHans) => "外国驾照换证、买车车检、交通 IC 卡，以及自行车防盗登录与罚款新规。",
-        (_, ReaderLang::ZhHans) => "面向关东与关西地区外籍居民的实用生活指南，均对照日本政府官方来源核实。",
-        ("housing", ReaderLang::En) => "Renting, buying, building, renovations, utilities, internet and pets in Kanto.",
+        (_, ReaderLang::ZhHans) => "面向在日外籍居民的实用生活指南，均对照日本政府官方来源核实。",
+        ("housing", ReaderLang::En) => "Renting, buying, building, renovations, utilities, internet and pets in Japan.",
         ("legal-exit", ReaderLang::En) => "Consumer protection, contract checks, police safety, wills and leaving Japan.",
         ("finance", ReaderLang::En) => "Tax filing, banking, cross-border transfers, investments, insurance and customs.",
         ("family", ReaderLang::En) => "Pregnancy, registering a newborn, daycare, babysitters, schools and pediatrics.",
@@ -339,9 +339,9 @@ fn format_guide_count(count: usize, lang: ReaderLang) -> String {
 const JOURNEYS: &[JourneyMeta] = &[
     JourneyMeta {
         slug: "just-moved",
-        title: "Just moved to Kanto",
-        title_ja: "関東へ引っ越したばかり",
-        title_zh: "刚搬到关东",
+        title: "Just moved to Japan",
+        title_ja: "日本へ引っ越したばかり",
+        title_zh: "刚搬到日本",
         desc: "Ward office, bank account, SIM, utilities, and your first 14 days.",
         desc_ja: "役所での転入届、銀行口座、携帯SIM、ライフラインなど最初の14日間。",
         desc_zh: "市区役所登记、银行开户、手机卡、水电煤气与头 14 天必办事项。",
@@ -378,9 +378,9 @@ const JOURNEYS: &[JourneyMeta] = &[
             },
             JourneyStep {
                 slug: "bicycles-registration-insurance-traffic-fines-kanto",
-                why: "Register your bicycle, get mandatory Kanto liability insurance, and avoid new traffic fines.",
-                why_ja: "自転車の防犯登録、関東で義務の賠償責任保険、2026年の青切符ルールを確認します。",
-                why_zh: "完成自行车防盗登录、投保关东强制赔偿责任险并了解交通违章蓝单新规。",
+                why: "Register your bicycle, check local liability insurance rules, and avoid new traffic fines.",
+                why_ja: "自転車の防犯登録、賠償責任保険、2026年の青切符ルールを確認します。",
+                why_zh: "完成自行车防盗登录、投保赔偿责任险并了解交通违章蓝单新规。",
             },
         ],
     },
@@ -409,7 +409,7 @@ const JOURNEYS: &[JourneyMeta] = &[
                 slug: "daycare-hoikuen-kanto",
                 why: "Learn how municipal daycare points work and when to apply.",
                 why_ja: "市区町村ごとの保育園指数（ポイント）と4月入園の応募スケジュールを確認します。",
-                why_zh: "了解关东各市区保育园积分规则及集中入园申请时间线。",
+                why_zh: "了解各市区保育园积分规则及集中入园申请时间线。",
             },
             JourneyStep {
                 slug: "babysitters-childcare-support-kanto",
@@ -460,9 +460,9 @@ const JOURNEYS: &[JourneyMeta] = &[
             },
             JourneyStep {
                 slug: "solar-panels-subsidies-kanto",
-                why: "Stack Kanto solar and battery subsidies and check payback and moving clawback rules.",
-                why_ja: "関東の太陽光・蓄電池補助金を併用し、交付決定前着工NGや返還要件を確認します。",
-                why_zh: "叠加关东光伏与蓄电池补贴，核对审批顺序与搬迁补贴追回红线。",
+                why: "Stack solar and battery subsidies and check payback and moving clawback rules.",
+                why_ja: "太陽光・蓄電池補助金を併用し、交付決定前着工NGや返還要件を確認します。",
+                why_zh: "叠加光伏与蓄电池补贴，核对审批顺序与搬迁补贴追回红线。",
             },
             JourneyStep {
                 slug: "home-renovations-eco-subsidies-kanto",
@@ -2822,21 +2822,21 @@ pub(crate) fn layout_with_desc(
         None => match lang {
             ReaderLang::Ja => truncate_text(
                 &format!(
-                    "{}｜日本（関東・関西）在住の外国人向け公式出典つき生活ガイド・手取り計算・役所手続き・防犯診断。",
+                    "{}｜日本在住の外国人向け公式出典つき生活ガイド・手取り計算・役所手続き・防犯診断。",
                     title
                 ),
                 160,
             ),
             ReaderLang::ZhHans => truncate_text(
                 &format!(
-                    "{}｜面向日本（关东・关西）长期外籍居民的官方来源生活指南、税后薪资计算、役所手续与防骗核查。",
+                    "{}｜面向在日长期外籍居民的官方来源生活指南、税后薪资计算、役所手续与防骗核查。",
                     title
                 ),
                 160,
             ),
             ReaderLang::En => truncate_text(
                 &format!(
-                    "{}: Primary-source-backed living guide, calculators, and Kanto & Kansai city-hall handbook for foreign residents in Japan.",
+                    "{}: Primary-source-backed living guide, calculators, and city-hall handbook for foreign residents in Japan.",
                     title
                 ),
                 160,
@@ -2914,7 +2914,7 @@ pub(crate) fn layout_with_desc(
     };
     let og_image_url = format!("{CANONICAL_ORIGIN}/og-card.png");
     let brand_sub_html = match lang {
-        ReaderLang::En => r#"<span lang="ja">日本生活ハンドブック</span> &middot; Kanto &amp; Kansai"#.to_string(),
+        ReaderLang::En => r#"<span lang="ja">日本生活ハンドブック</span>"#.to_string(),
         _ => esc(ui.brand_sub),
     };
 
@@ -3394,12 +3394,12 @@ fn localize_search_entity_card(ent: &Value, lang: ReaderLang) -> (String, String
                 .map(|(t, s)| (t.to_string(), truncate_text(s, 150)))
                 .unwrap_or_else(|| match lang {
                     ReaderLang::ZhHans => (
-                        "关东与关西市区役所横向对比".to_string(),
-                        "对比 13 个市区役所的周末窗口、外语支持、医保费率、保育园、补贴与防灾信息。".to_string(),
+                        "各市区役所横向对比".to_string(),
+                        "对比各市区役所的周末窗口、外语支持、医保费率、保育园、补贴与防灾信息。".to_string(),
                     ),
                     ReaderLang::Ja => (
-                        "関東・関西の市区町村比較".to_string(),
-                        "13 自治体の休日開庁・多言語窓口・保険料率・保育・補助金・ハザード情報を並べて比較できます。".to_string(),
+                        "市区町村の横並び比較".to_string(),
+                        "各自治体の休日開庁・多言語窓口・保険料率・保育・補助金・ハザード情報を並べて比較できます。".to_string(),
                     ),
                     ReaderLang::En => (raw_title.to_string(), raw_summary.to_string()),
                 });
@@ -8185,7 +8185,7 @@ printf '%s\n' "YOUR_API_KEY" "your-local-passphrase" | \
   --notes "Contractor quote review" \
   --passphrase-stdin
 
-# 3. Match Kanto guides locally without sending personal details
+# 3. Match guides locally without sending personal details
 japanhandbook match --profile-json '{"prefecture":"kanagawa","homeowner":true,"planning_solar_or_renovation":true}'</pre>
         </div>
       </details>
@@ -9314,7 +9314,7 @@ pub fn render_developers_page(viewer: Option<&ViewerSession>) -> ApiResult<Strin
         </div>
         <div class="source-item">
           <a class="source-link" href="/llms.txt">GET /llms.txt</a>
-          <div class="source-meta">Compact Markdown index of all endpoints and published Kanto &amp; Kansai guides (also returned when sending Accept: text/markdown to /)</div>
+          <div class="source-meta">Compact Markdown index of all endpoints and published Japan guides (also returned when sending Accept: text/markdown to /)</div>
         </div>
         <div class="source-item">
           <a class="source-link" href="/llms-full.txt">GET /llms-full.txt</a>
@@ -9326,7 +9326,7 @@ pub fn render_developers_page(viewer: Option<&ViewerSession>) -> ApiResult<Strin
         </div>
         <div class="source-item">
           <a class="source-link" href="/robots.txt">GET /robots.txt</a> &middot; <a class="source-link" href="/sitemap.xml">GET /sitemap.xml</a>
-          <div class="source-meta">SEO crawler policy and XML Sitemap 0.9 covering all guides, Kanto &amp; Kansai hubs, packets, and tools</div>
+          <div class="source-meta">SEO crawler policy and XML Sitemap 0.9 covering all guides, municipal hubs, packets, and tools</div>
         </div>
         <div class="source-item">
           <a class="source-link" href="/api/v1/guides">GET /api/v1/guides</a>
@@ -9338,11 +9338,11 @@ pub fn render_developers_page(viewer: Option<&ViewerSession>) -> ApiResult<Strin
         </div>
         <div class="source-item">
           <a class="source-link" href="/api/v1/areas">GET /api/v1/areas &amp; /api/v1/areas/:slug</a>
-          <div class="source-meta">13 Kanto &amp; Kansai Ward &amp; City Hubs with city hall desks, English consultation lines, and local guide links</div>
+          <div class="source-meta">Ward &amp; City Hubs with city hall desks, English consultation lines, and local guide links</div>
         </div>
         <div class="source-item">
           <a class="source-link" href="/api/v1/areas/compare?slugs=setagaya-ku,minato-ku">GET /api/v1/areas/compare</a>
-          <div class="source-meta">Side-by-side comparison of 2–4 (or all) Kanto Ward &amp; City Hubs (?slugs=... or ?a=&amp;b=&amp;c=&amp;d=)</div>
+          <div class="source-meta">Side-by-side comparison of 2–4 (or all) Ward &amp; City Hubs (?slugs=... or ?a=&amp;b=&amp;c=&amp;d=)</div>
         </div>
         <div class="source-item">
           <a class="source-link" href="/api/v1/packets">GET /api/v1/packets &amp; /api/v1/packets/:slug</a>
@@ -10259,9 +10259,9 @@ pub fn render_packet_detail_page(slug: &str, viewer: Option<&ViewerSession>) -> 
         ReaderLang::En => "Tip: Use your browser\u{2019}s Print or Save as PDF to bring this sheet to the counter, or tick items off on your phone.",
     };
     let read_full_sub = match lang {
-        ReaderLang::Ja => "全国ルール・関東自治体の実例・公式リンクの完全版を見る。",
-        ReaderLang::ZhHans => "查看完整全国规则、关东实务案例与官方链接。",
-        ReaderLang::En => "See complete rules, Kanto worked examples, and official links.",
+        ReaderLang::Ja => "全国ルール・自治体の実例・公式リンクの完全版を見る。",
+        ReaderLang::ZhHans => "查看完整全国规则、地方实务案例与官方链接。",
+        ReaderLang::En => "See complete rules, local worked examples, and official links.",
     };
 
     let body = format!(
@@ -10408,7 +10408,7 @@ pub fn render_tools_index_page(viewer: Option<&ViewerSession>) -> ApiResult<Stri
             "/tools/take-home",
             "take-home",
             "Take-home pay & Furusato Nozei calculator",
-            "Estimate monthly & annual net pay, Year-2 Resident Tax drop, Kanto Kyokai Kenpo, iDeCo, and safe Furusato Nozei limits.",
+            "Estimate monthly & annual net pay, Year-2 Resident Tax drop, prefectural Kyokai Kenpo, iDeCo, and safe Furusato Nozei limits.",
         ),
         tool_card(
             "/tools/movein-cost",

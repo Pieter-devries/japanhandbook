@@ -23,7 +23,7 @@ Run from the repository root:
 # Build server (`japanhandbook-server`) and CLI (`japanhandbook`) offline
 cargo build --release --offline
 
-# Run the entire test suite (206 Rust tests: integration, security hardening, My Number guard, smart search, scam check, and 9 E2E CUJs)
+# Run the entire test suite (207 Rust tests: integration, security hardening, My Number guard, smart search, scam check, and 9 E2E CUJs)
 cargo test --release --offline
 
 # Start the server + zero-JS Warm Cream Handbook UI (default http://127.0.0.1:3000)

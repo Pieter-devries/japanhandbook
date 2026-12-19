@@ -750,7 +750,7 @@ pub fn calculate_furusato_limit(body: &Value) -> ApiResult<Value> {
             },
             {
                 "slug": "taxes-kakutei-shinkoku-banking-kanto",
-                "title": "Income Tax (Kakutei Shinkoku), Resident Tax, Asset Reporting & Banking Basics in Kanto"
+                "title": "Income Tax (Kakutei Shinkoku), Resident Tax, Asset Reporting & Banking Basics"
             },
             {
                 "slug": "nisa-ideco-pensions-retirement-kanto",

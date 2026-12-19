@@ -743,19 +743,19 @@ fn build_related_guides() -> Vec<Value> {
     vec![
         json!({
             "slug": "real-estate-broker-fees-key-money-negotiation-kanto",
-            "title": "Real Estate Broker Fees, Key Money, Guarantors & Cooling-Off in Kanto"
+            "title": "Real Estate Broker Fees, Key Money, Guarantors & Cooling-Off"
         }),
         json!({
             "slug": "short-term-furnished-housing-sharehouses-ur-kanto",
-            "title": "UR Apartments, Monthly Mansions, Sharehouses & Legal Minpaku in Kanto"
+            "title": "UR Apartments, Monthly Mansions, Sharehouses & Legal Minpaku"
         }),
         json!({
             "slug": "rental-contracts-tenant-rights-disputes-kanto",
-            "title": "Rental Leases, Deposit Disputes & Tenant Rights in Kanto"
+            "title": "Rental Leases, Deposit Disputes & Tenant Rights"
         }),
         json!({
             "slug": "moving-companies-estimates-change-of-address-kanto",
-            "title": "Moving Companies, Quotes, Cancellation Caps & Address Changes in Kanto"
+            "title": "Moving Companies, Quotes, Cancellation Caps & Address Changes"
         }),
     ]
 }

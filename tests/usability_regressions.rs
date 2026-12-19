@@ -1888,3 +1888,60 @@ fn shiori_guide_and_tool_cards_differentiate_from_static_notices() {
     );
 }
 
+#[test]
+fn region_agnostic_ui_omits_hardcoded_kanto_copy() {
+    let srv = TestServer::start();
+    let forbidden = [
+        "関東に住む",
+        "関東エリアの実務事例",
+        "関東へ引っ越したばかり",
+        "関東エリア一覧へ戻る",
+        "関東ガイド全体",
+        "関東各自治体の役所",
+        "Just moved to Kanto",
+        "Real examples from Kanto",
+        "All Kanto areas",
+        "关东地区实务案例",
+        "刚搬到关东",
+        "面向关东与关西地区",
+        "（）",
+        "（品川区・）",
+        "市区市",
+    ];
+    for path in [
+        "/",
+        "/?lang=ja",
+        "/?lang=zh-Hans",
+        "/areas",
+        "/areas/compare",
+        "/areas/compare?lang=ja",
+        "/areas/compare?lang=zh-Hans",
+        "/phrases",
+        "/phrases?lang=ja",
+        "/phrases?lang=zh-Hans",
+        "/checklist",
+        "/checklist?lang=ja",
+        "/checklist?lang=zh-Hans",
+        "/tools",
+        "/tools/take-home",
+        "/guides",
+        "/guides?lang=ja",
+        "/guides?lang=zh-Hans",
+        "/developers",
+        "/llms.txt",
+        "/openapi.json",
+        "/guides/medications-prescriptions-adhd-controlled-drugs-kanto?lang=zh-Hans",
+        "/guides/residence-card-renewal-parent-family-proxy-kanto?lang=zh-Hans",
+        "/packets/applying-for-daycare-hoikuen?lang=zh-Hans",
+    ] {
+        let resp = srv.get(path);
+        assert_eq!(resp.status, 200, "{path} should return 200");
+        let html = resp.text();
+        for phrase in forbidden {
+            assert!(
+                !html.contains(phrase),
+                "{path} should not contain hardcoded regional copy {phrase:?}"
+            );
+        }
+    }
+}

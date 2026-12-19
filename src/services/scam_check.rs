@@ -840,23 +840,23 @@ pub fn analyze_scam_risk(body: &Value) -> ApiResult<Value> {
                 let over_threshold = (expected_high as f64 * 1.15) as u64;
                 if total > over_threshold && expected_high > 0 {
                     checks.push(json!({
-                        "check": "Typical Kanto solar & battery installed price",
+                        "check": "Typical Japan solar & battery installed price",
                         "status": "warning",
-                        "detail": format!("Quoted ¥{} compared with a typical Kanto range of about ¥{}–¥{} for {:.2} kW solar and {:.1} kWh battery. Get at least two independent quotes.", format_yen(total), format_yen(expected_low), format_yen(expected_high), pv_kw, bat_kwh)
+                        "detail": format!("Quoted ¥{} compared with a typical Japan range of about ¥{}–¥{} for {:.2} kW solar and {:.1} kWh battery. Get at least two independent quotes.", format_yen(total), format_yen(expected_low), format_yen(expected_high), pv_kw, bat_kwh)
                     }));
                     flags.push(RedFlag {
                         code: "SOLAR_PRICE_ABOVE_BENCHMARK",
                         severity: "high",
                         points: 20,
-                        title: "Quote is well above typical Kanto solar prices".to_string(),
-                        explanation: "This total sits noticeably above typical installed prices in Kanto for the system size. Inflated quotes often hide referral fees or padded 'subsidy' pricing. Get at least two itemized quotes directly from local installers.".to_string(),
+                        title: "Quote is well above typical Japan solar prices".to_string(),
+                        explanation: "This total sits noticeably above typical installed prices in Japan for the system size. Inflated quotes often hide referral fees or padded 'subsidy' pricing. Get at least two itemized quotes directly from local installers.".to_string(),
                         legal_basis: "Ministry of Economy, Trade and Industry residential solar benchmarks",
                     });
                 } else {
                     checks.push(json!({
-                        "check": "Typical Kanto solar & battery installed price",
+                        "check": "Typical Japan solar & battery installed price",
                         "status": "ok",
-                        "detail": format!("Quoted ¥{} sits within the typical Kanto range (about ¥{}–¥{}) for {:.2} kW solar and {:.1} kWh battery. Still check warranty, loan interest and subsidy rules.", format_yen(total), format_yen(expected_low), format_yen(expected_high), pv_kw, bat_kwh)
+                        "detail": format!("Quoted ¥{} sits within the typical Japan range (about ¥{}–¥{}) for {:.2} kW solar and {:.1} kWh battery. Still check warranty, loan interest and subsidy rules.", format_yen(total), format_yen(expected_low), format_yen(expected_high), pv_kw, bat_kwh)
                     }));
                 }
             }
@@ -1490,45 +1490,45 @@ pub fn analyze_scam_risk(body: &Value) -> ApiResult<Value> {
 
     let related_guides: Vec<Value> = match category {
         "exterior_gaiko" | "house_building" => vec![
-            json!({ "slug": "building-a-house-exterior-gaiko-kanto", "title": "Building a Custom House (Chumon Jutaku) & Exterior (Gaiko) Contracts in Kanto" }),
-            json!({ "slug": "scam-detection-contractor-contract-traps-kanto", "title": "Am I Being Scammed? Contractor Traps, Subsidy Clawbacks, Cooling-Off & Red Flags in Kanto" }),
-            json!({ "slug": "mortgages-home-loans-buying-property-kanto", "title": "Mortgages, Home Loans & Buying Property in Kanto" }),
+            json!({ "slug": "building-a-house-exterior-gaiko-kanto", "title": "Building a Custom House (Chumon Jutaku) & Exterior (Gaiko) Contracts" }),
+            json!({ "slug": "scam-detection-contractor-contract-traps-kanto", "title": "Am I Being Scammed? Contractor Traps, Subsidy Clawbacks, Cooling-Off & Red Flags" }),
+            json!({ "slug": "mortgages-home-loans-buying-property-kanto", "title": "Mortgages, Home Loans & Buying Property" }),
         ],
         "solar_battery" => vec![
-            json!({ "slug": "solar-panels-subsidies-kanto", "title": "Solar Panels, Home Batteries & Subsidy Stacking in Kanto" }),
-            json!({ "slug": "scam-detection-contractor-contract-traps-kanto", "title": "Am I Being Scammed? Contractor Traps, Subsidy Clawbacks, Cooling-Off & Red Flags in Kanto" }),
-            json!({ "slug": "building-a-house-exterior-gaiko-kanto", "title": "Building a Custom House (Chumon Jutaku) & Exterior (Gaiko) Contracts in Kanto" }),
+            json!({ "slug": "solar-panels-subsidies-kanto", "title": "Solar Panels, Home Batteries & Subsidy Stacking" }),
+            json!({ "slug": "scam-detection-contractor-contract-traps-kanto", "title": "Am I Being Scammed? Contractor Traps, Subsidy Clawbacks, Cooling-Off & Red Flags" }),
+            json!({ "slug": "building-a-house-exterior-gaiko-kanto", "title": "Building a Custom House (Chumon Jutaku) & Exterior (Gaiko) Contracts" }),
         ],
         "rental_moveout" => vec![
-            json!({ "slug": "rental-contracts-tenant-rights-disputes-kanto", "title": "Rental Contracts, Tenant Rights & Move-Out Disputes in Kanto" }),
-            json!({ "slug": "scam-detection-contractor-contract-traps-kanto", "title": "Am I Being Scammed? Contractor Traps, Subsidy Clawbacks, Cooling-Off & Red Flags in Kanto" }),
+            json!({ "slug": "rental-contracts-tenant-rights-disputes-kanto", "title": "Rental Contracts, Tenant Rights & Move-Out Disputes" }),
+            json!({ "slug": "scam-detection-contractor-contract-traps-kanto", "title": "Am I Being Scammed? Contractor Traps, Subsidy Clawbacks, Cooling-Off & Red Flags" }),
         ],
         "real_estate_fees" => vec![
-            json!({ "slug": "real-estate-broker-fees-key-money-negotiation-kanto", "title": "Real Estate Broker Fees, Key Money & Negotiation in Kanto" }),
-            json!({ "slug": "rental-contracts-tenant-rights-disputes-kanto", "title": "Rental Contracts, Tenant Rights & Move-Out Disputes in Kanto" }),
+            json!({ "slug": "real-estate-broker-fees-key-money-negotiation-kanto", "title": "Real Estate Broker Fees, Key Money & Negotiation" }),
+            json!({ "slug": "rental-contracts-tenant-rights-disputes-kanto", "title": "Rental Contracts, Tenant Rights & Move-Out Disputes" }),
         ],
         "moving_quotes" => vec![
-            json!({ "slug": "moving-companies-estimates-change-of-address-kanto", "title": "Moving Companies, Estimates & Change of Address in Kanto" }),
-            json!({ "slug": "ward-office-juminhyo-inkan-moving-kanto", "title": "Ward Office Registration, Juminhyo, Inkan & Moving in Kanto" }),
+            json!({ "slug": "moving-companies-estimates-change-of-address-kanto", "title": "Moving Companies, Estimates & Change of Address" }),
+            json!({ "slug": "ward-office-juminhyo-inkan-moving-kanto", "title": "Ward Office Registration, Juminhyo, Inkan & Moving" }),
         ],
         "telecom_nhk" => vec![
-            json!({ "slug": "mobile-sim-home-internet-nhk-kanto", "title": "Mobile SIMs, Home Fiber Internet & NHK Rules in Kanto" }),
+            json!({ "slug": "mobile-sim-home-internet-nhk-kanto", "title": "Mobile SIMs, Home Fiber Internet & NHK Rules" }),
             json!({ "slug": "consumer-rights-cooling-off-leaving-japan-kanto", "title": "Consumer Rights (Cooling-Off / 188), Legal Aid & Leaving Japan Permanently" }),
         ],
         "tax_payment_phishing" => vec![
-            json!({ "slug": "taxes-kakutei-shinkoku-banking-kanto", "title": "Income Tax (Kakutei Shinkoku), Resident Tax, Asset Reporting & Banking in Kanto" }),
-            json!({ "slug": "currency-exchange-overseas-remittances-kanto", "title": "Currency Exchange, Overseas Remittances & Cash Rules in Kanto" }),
+            json!({ "slug": "taxes-kakutei-shinkoku-banking-kanto", "title": "Income Tax (Kakutei Shinkoku), Resident Tax, Asset Reporting & Banking" }),
+            json!({ "slug": "currency-exchange-overseas-remittances-kanto", "title": "Currency Exchange, Overseas Remittances & Cash Rules" }),
         ],
         "employment_contract" => vec![
-            json!({ "slug": "labor-law-employment-contracts-disputes-kanto", "title": "Labor Law, Employment Contracts & Workplace Disputes in Kanto" }),
-            json!({ "slug": "job-offers-probation-non-compete-severance-kanto", "title": "Job Offers (Naitei), Probation, Non-Competes & Severance in Kanto" }),
+            json!({ "slug": "labor-law-employment-contracts-disputes-kanto", "title": "Labor Law, Employment Contracts & Workplace Disputes" }),
+            json!({ "slug": "job-offers-probation-non-compete-severance-kanto", "title": "Job Offers (Naitei), Probation, Non-Competes & Severance" }),
         ],
         "job_offer_noncompete" => vec![
-            json!({ "slug": "job-offers-probation-non-compete-severance-kanto", "title": "Job Offers (Naitei), Probation, Non-Competes & Severance in Kanto" }),
-            json!({ "slug": "labor-law-employment-contracts-disputes-kanto", "title": "Labor Law, Employment Contracts & Workplace Disputes in Kanto" }),
+            json!({ "slug": "job-offers-probation-non-compete-severance-kanto", "title": "Job Offers (Naitei), Probation, Non-Competes & Severance" }),
+            json!({ "slug": "labor-law-employment-contracts-disputes-kanto", "title": "Labor Law, Employment Contracts & Workplace Disputes" }),
         ],
         _ => vec![
-            json!({ "slug": "scam-detection-contractor-contract-traps-kanto", "title": "Am I Being Scammed? Contractor Traps, Subsidy Clawbacks, Cooling-Off & Red Flags in Kanto" }),
+            json!({ "slug": "scam-detection-contractor-contract-traps-kanto", "title": "Am I Being Scammed? Contractor Traps, Subsidy Clawbacks, Cooling-Off & Red Flags" }),
             json!({ "slug": "consumer-rights-cooling-off-leaving-japan-kanto", "title": "Consumer Rights (Cooling-Off / 188), Legal Aid & Leaving Japan Permanently" }),
         ],
     };

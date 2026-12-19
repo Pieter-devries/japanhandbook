@@ -1,7 +1,7 @@
 {
   "slug": "ward-office-juminhyo-inkan-moving-kanto",
-  "title": "Moving Cities, Resident Certificates (Juminhyo) & Registered Seals in Kanto",
-  "summary": "How move-out and move-in notifications (tenshutsu and tennyu todoke) work across Kanto wards and cities, registering a personal seal (jitsuin), and printing official certificates at convenience stores.",
+  "title": "Moving Cities, Resident Certificates (Juminhyo) & Registered Seals",
+  "summary": "How move-out and move-in notifications (tenshutsu and tennyu todoke) work across wards and cities, registering a personal seal (jitsuin), and printing official certificates at convenience stores.",
   "category": "immigration",
   "region": "kanto",
   "scope": {
@@ -108,7 +108,7 @@
       "Printing the wrong version of a Resident Certificate: For Immigration or bank applications, check the boxes to display Nationality, Status of Residence, Period of Stay, and Residence Card Number, and never share unnecessary sensitive national ID fields with private third-party websites.",
       "Skipping Japan Post mail forwarding: Ward office address updates do not notify Japan Post, so file a separate free e-Tenkyo mail-forwarding request (valid for 1 year)."
     ],
-    "body_markdown": "### Step-by-Step Moving Checklist Across Kanto\n1. **Up to 14 days before moving**: Submit your Move-Out Notification (*tenshutsu todoke*) at your old office or online via Mynaportal, schedule electricity, gas, water, and internet transfers, and submit Japan Post *e-Tenkyo* mail forwarding.\n2. **Within 14 days after moving in**: Visit your new ward or city office in person with your Residence Card to complete Move-In registration (*tennyu todoke*), transfer National Health Insurance if applicable, re-file Child Allowance if you have children, and re-register your personal seal (*inkan toroku*).\n3. **Right after your move-in visit**: Update your address on your Japanese driver's license at a local police station, and notify your banks, brokerages, and employer human resources."
+    "body_markdown": "### Step-by-Step Moving Checklist\n1. **Up to 14 days before moving**: Submit your Move-Out Notification (*tenshutsu todoke*) at your old office or online via Mynaportal, schedule electricity, gas, water, and internet transfers, and submit Japan Post *e-Tenkyo* mail forwarding.\n2. **Within 14 days after moving in**: Visit your new ward or city office in person with your Residence Card to complete Move-In registration (*tennyu todoke*), transfer National Health Insurance if applicable, re-file Child Allowance if you have children, and re-register your personal seal (*inkan toroku*).\n3. **Right after your move-in visit**: Update your address on your Japanese driver's license at a local police station, and notify your banks, brokerages, and employer human resources."
   },
   "citations": [
     {

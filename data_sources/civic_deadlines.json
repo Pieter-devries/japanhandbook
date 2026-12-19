@@ -51,7 +51,7 @@
       "watch_out": "Departing Japan permanently before January 1 (with completed 転出届 move-out) avoids the next year's Resident Tax assessment on the prior calendar year's income; departing on January 2 leaves the full-year Resident Tax owed via your Tax Agent.",
       "action_steps": [
         "If leaving Japan permanently in late December/early January, file Moving-Out (転出届) before Jan 1 and appoint a Tax Representative (納税管理人) if needed.",
-        "If moving between Kanto wards around New Year, note which city held your address on Jan 1 so you expect the June bill from that ward."
+        "If moving between municipalities around New Year, note which city held your address on Jan 1 so you expect the June bill from that ward."
       ],
       "related_guide_slugs": ["ward-office-juminhyo-inkan-moving-kanto", "consumer-rights-cooling-off-leaving-japan-kanto"],
       "related_packet_slugs": ["moving-out-leaving-japan"],
@@ -187,7 +187,7 @@
       "date_label": "Mar 15 – Apr 15 (Annual Peak)",
       "window_days": null,
       "trigger": "Moving residences during Japan's March–April relocation peak",
-      "summary": "Kanto ward offices experience 2–3 hour waits in late March and early April. Filing Moving-Out online via Mynaportal and reserving ward slots in advance prevents missing your 14-day legal window.",
+      "summary": "Municipal ward offices experience 2–3 hour waits in late March and early April. Filing Moving-Out online via Mynaportal and reserving ward slots in advance prevents missing your 14-day legal window.",
       "watch_out": "Never let moving queues push your move-in registration (転入届) past 14 days: immigration fines and bank/NHI delays can result.",
       "action_steps": [
         "Submit Moving-Out online via Mynaportal up to 14 days before your move date.",
@@ -322,7 +322,7 @@
       "window_days": null,
       "trigger": "Owners of registered dogs aged 91 days or older",
       "summary": "Statutory 3-month window under Japan's Rabies Prevention Act for every dog to receive its annual rabies booster shot and current-year municipal vaccination tag (注射済票).",
-      "watch_out": "Missing the annual vaccination window violates the Rabies Prevention Act and prevents boarding at pet hotels, dog runs, and grooming salons in Kanto.",
+      "watch_out": "Missing the annual vaccination window violates the Rabies Prevention Act and prevents boarding at pet hotels, dog runs, and grooming salons in Japan.",
       "action_steps": [
         "Bring your ward postcard to a participating vet or municipal clinic between April and June.",
         "Display the new year's tag on your dog's collar and update microchip/municipal records if you moved."
@@ -353,7 +353,7 @@
       "date_label": "May 31 (Annual)",
       "window_days": null,
       "trigger": "Vehicle owners receiving May tax envelopes",
-      "summary": "Annual payment deadline across Tokyo and Kanto prefectures/municipalities for Automobile Tax (ordinary/compact cars) and Kei Vehicle Tax (yellow-plate cars & motorcycles).",
+      "summary": "Annual payment deadline across prefectures and municipalities for Automobile Tax (ordinary/compact cars) and Kei Vehicle Tax (yellow-plate cars & motorcycles).",
       "watch_out": "You cannot complete your vehicle's Shaken inspection if Automobile/Kei Tax is unpaid; keep the stamped receipt stub or verify electronic tax confirmation.",
       "action_steps": [
         "Pay the May payment slip via convenience store, eL-QR mobile payment, or credit card before May 31.",
@@ -480,7 +480,7 @@
       "end_day": 1,
       "date_label": "Sep 1 (Annual)",
       "window_days": null,
-      "trigger": "Peak Kanto typhoon season & annual earthquake readiness check",
+      "trigger": "Peak typhoon season & annual earthquake readiness check",
       "summary": "Japan's national Disaster Prevention Day marks peak typhoon season and the annual check of home emergency kits (7-day water/food, battery bank, portable toilet), earthquake furniture anchors, and your ward's designated evacuation shelter.",
       "watch_out": "Verify your home fire insurance includes optional Earthquake Insurance (地震保険; up to 50% of fire coverage) and inspect whether your street sits in a river or inland-water flood zone.",
       "action_steps": [
@@ -519,8 +519,8 @@
       "date_label": "Oct – Nov (Varies by Ward)",
       "window_days": null,
       "trigger": "Parents of infants/toddlers (ages 0–5) seeking licensed daycare starting next April",
-      "summary": "Primary municipal application round (一次募集) across Kanto wards/cities for next April's licensed Hoikuen intake. Exact dates differ by ward (typically late October through late November).",
-      "watch_out": "Missing the autumn primary round leaves almost zero 1-year-old openings for April in popular Kanto wards; tour facilities in summer/early fall and get Employment Certificates (就労証明書) signed by both parents' HR departments early.",
+      "summary": "Primary municipal application round (一次募集) across municipalities for next April's licensed Hoikuen intake. Exact dates differ by ward (typically late October through late November).",
+      "watch_out": "Missing the autumn primary round leaves almost zero 1-year-old openings for April in popular municipalities; tour facilities in summer/early fall and get Employment Certificates (就労証明書) signed by both parents' HR departments early.",
       "action_steps": [
         "Download your ward's April Hoikuen Guidebook (入園案内) in September/October to check exact ward cutoff dates and point rules.",
         "Request signed Employment Certificates (就労証明書) from HR for both parents and prepare your Counter Packet.",
@@ -636,8 +636,8 @@
       "date_label": "Before signing contract",
       "window_days": 14,
       "countdown_direction": "before",
-      "trigger": "Planning rooftop solar panels, home storage batteries, or eco-renovation in Tokyo/Kanto",
-      "summary": "Cool Net Tokyo and most Kanto municipal solar/battery/renovation subsidies enforce strict 交付決定前着工 (No work or binding contract prior to grant decision). Signing a binding installation contract or starting construction early permanently disqualifies the subsidy.",
+      "trigger": "Planning rooftop solar panels, home storage batteries, or eco-renovation in Japan",
+      "summary": "Cool Net Tokyo and most municipal solar/battery/renovation subsidies enforce strict 交付決定前着工 (No work or binding contract prior to grant decision). Signing a binding installation contract or starting construction early permanently disqualifies the subsidy.",
       "watch_out": "Door-to-door sales reps often claim 'sign today and we'll apply for the subsidy later'; verify your exact ward and Cool Net Tokyo pre-application sequence first.",
       "action_steps": [
         "Verify whether your planned subsidy (Tokyo Cool Net Tokyo vs. municipal ward grant) requires pre-approval before contract signing vs. before installation.",

@@ -698,7 +698,7 @@ pub fn render_llms_txt(db: &Db) -> ApiResult<String> {
     let mut lines = vec![
         "# JapanHandbook".to_string(),
         String::new(),
-        "> Primary-source-backed knowledge base for foreign long-term residents in Japan (Kanto & Kansai; nationwide statutory law).".to_string(),
+        "> Primary-source-backed knowledge base for foreign long-term residents in Japan (nationwide statutory law and municipal hubs).".to_string(),
         "> Editorial model: Pull-request review workflow + Information Request Queue. Published guides change only after maintainer approval and atomic merge.".to_string(),
         "> Privacy & My Number Policy: Strictly zero-knowledge client-encrypted personal vault; Japanese My Number (Individual Number / 個人番号 / マイナンバー) is strictly prohibited in all endpoints and payloads.".to_string(),
         "> Low-Token Agent Access Tip: Call `GET /api/v1/agent/fact?q=<question>&format=md` for a single-call, ~200-token verified answer with official `.go.jp`/`.lg.jp` citations, or send `Accept: text/markdown` to any `/guides/:slug`, `/areas/:slug`, or `/packets/:slug` URL, and pass `If-None-Match` for zero-byte `304 Not Modified` checks.".to_string(),
@@ -719,9 +719,9 @@ pub fn render_llms_txt(db: &Db) -> ApiResult<String> {
         "- `GET /api/v1/scam-check/categories`: Supported Japan consumer/contractor scam-check domains & sales channels".to_string(),
         "- `GET /api/v1/scam-check/templates`: Formal Japanese consumer objection & cancellation notice templates".to_string(),
         "- `POST /api/v1/scam-check/analyze`: Evidence-backed red-flag analyzer across 11 consumer, housing, moving, telecom, and employment domains".to_string(),
-        "- `GET /api/v1/areas`: List 13 Kanto & Kansai Ward/City Hubs (`?pref=Tokyo|Kanagawa|Saitama|Chiba|Osaka|Kyoto|Hyogo`)".to_string(),
-        "- `GET /api/v1/areas/compare`: Compare 2–4 (or `all`) Kanto & Kansai Ward/City Hubs side-by-side (`?slugs=setagaya-ku,minato-ku` or `?a=&b=&c=&d=`)".to_string(),
-        "- `GET /api/v1/areas/:slug`: Single Kanto/Kansai Ward/City Hub as JSON (or Markdown via `.md` / `Accept: text/markdown`)".to_string(),
+        "- `GET /api/v1/areas`: List Ward/City Hubs (`?pref=Tokyo|Kanagawa|Saitama|Chiba|Osaka|Kyoto|Hyogo`)".to_string(),
+        "- `GET /api/v1/areas/compare`: Compare 2–4 (or `all`) Ward/City Hubs side-by-side (`?slugs=setagaya-ku,minato-ku` or `?a=&b=&c=&d=`)".to_string(),
+        "- `GET /api/v1/areas/:slug`: Single Ward/City Hub as JSON (or Markdown via `.md` / `Accept: text/markdown`)".to_string(),
         "- `GET /api/v1/areas/:slug.md`: Compact Markdown Ward/City Hub with official `.lg.jp` sources".to_string(),
         "- `GET /api/v1/packets`: List 16 printable City Hall Counter Visit Packets".to_string(),
         "- `GET /api/v1/packets/:slug`: Single Counter Visit Packet as JSON (or Markdown via `.md` / `Accept: text/markdown`)".to_string(),
@@ -776,7 +776,7 @@ pub fn render_llms_txt(db: &Db) -> ApiResult<String> {
         "- `GET/POST/PUT/DELETE /api/v1/vault/items`: Client-side encrypted zero-knowledge PII items (`vault:read`, `vault:write`)".to_string(),
         "- `GET/POST/DELETE /api/v1/vault/documents`: Client-side encrypted zero-knowledge documents (`vault:read`, `vault:write`)".to_string(),
         String::new(),
-        format!("## Published Japan Guides: Kanto & Kansai ({})", guides.len()),
+        format!("## Published Japan Guides ({})", guides.len()),
     ];
 
     for g in guides.iter() {
@@ -834,10 +834,10 @@ pub fn render_openapi_spec() -> Value {
         ("/api/v1/search/suggest", "Typeahead bilingual word and Japanese kanji suggestions"),
         ("/api/v1/scam-check/categories", "List supported Japan scam-check categories and sales channels"),
         ("/api/v1/scam-check/templates", "List copyable Japanese consumer objection and cooling-off notice templates"),
-        ("/api/v1/areas", "List Kanto & Kansai Ward/City Hubs with optional prefecture filter"),
-        ("/api/v1/areas/compare", "Compare 2-4 (or all) Kanto & Kansai Ward/City Hubs side-by-side"),
-        ("/api/v1/areas/{slug}", "Get a single Kanto/Kansai Ward/City Hub (JSON or Markdown)"),
-        ("/api/v1/areas/{slug}.md", "Get a single Kanto/Kansai Ward/City Hub as compact Markdown"),
+        ("/api/v1/areas", "List Ward/City Hubs with optional prefecture filter"),
+        ("/api/v1/areas/compare", "Compare 2-4 (or all) Ward/City Hubs side-by-side"),
+        ("/api/v1/areas/{slug}", "Get a single Ward/City Hub (JSON or Markdown)"),
+        ("/api/v1/areas/{slug}.md", "Get a single Ward/City Hub as compact Markdown"),
         ("/api/v1/packets", "List printable City Hall Counter Visit Packets"),
         ("/api/v1/packets/{slug}", "Get a single Counter Visit Packet (JSON or Markdown)"),
         ("/api/v1/packets/{slug}.md", "Get a single Counter Visit Packet as compact Markdown"),
@@ -975,7 +975,7 @@ pub fn render_openapi_spec() -> Value {
         "info": {
             "title": "JapanHandbook API",
             "version": "1.0.0",
-            "description": "Primary-source-backed knowledge base, low-token AI agent fact API, pull-request editorial workflow, info request queue, scam-check analyzer, and zero-knowledge personal vault for foreign long-term residents in Japan (Kanto & Kansai)."
+            "description": "Primary-source-backed knowledge base, low-token AI agent fact API, pull-request editorial workflow, info request queue, scam-check analyzer, and zero-knowledge personal vault for foreign long-term residents in Japan."
         },
         "components": {
             "securitySchemes": {
@@ -991,7 +991,7 @@ pub fn render_openapi_spec() -> Value {
 pub fn render_robots_txt(origin: &str) -> String {
     let base = origin.trim_end_matches('/');
     format!(
-        "# JapanHandbook: Verified Civic Facts for Living in Japan (Kanto & Kansai)\n\
+        "# JapanHandbook: Verified Civic Facts for Living in Japan\n\
          # AI Agents (Claude, Gemini, etc.): For low-token verified facts:\n\
          #   GET {base}/api/v1/agent/fact?q=<question>&format=md\n\
          #   GET {base}/llms.txt\n\
@@ -1167,7 +1167,7 @@ pub fn answer_agent_fact(
         return Ok(json!({
             "kind": "index",
             "query": "",
-            "summary": "JapanHandbook verified Japan resident facts API (Kanto & Kansai). Pass ?q=<question> (e.g. ?q=Adderall, ?q=2026, ?q=5m+salary&prefecture=osaka, ?q=Osaka+city+hall, ?q=fuzaihyo, ?q=PR+points).",
+            "summary": "JapanHandbook verified Japan resident facts API. Pass ?q=<question> (e.g. ?q=Adderall, ?q=2026, ?q=5m+salary&prefecture=osaka, ?q=Osaka+city+hall, ?q=fuzaihyo, ?q=PR+points).",
             "stats": stats,
             "endpoints": {
                 "llms_txt": "/llms.txt",
