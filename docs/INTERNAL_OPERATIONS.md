@@ -1,4 +1,4 @@
-# Internal Operations Runbook — JapanHandbook
+# Internal Operations Runbook: JapanHandbook
 
 This runbook documents day-to-day internal operations for running, maintaining, and auditing the pure-Rust **JapanHandbook** backend and CLI.
 
@@ -17,7 +17,7 @@ Public registration (`POST /api/v1/auth/register`) always creates `role = 'membe
   --display-name "Kanto Lead Maintainer"
 ```
 
-Maintainer review endpoints (`POST /api/v1/proposals/:id/review` and `POST /api/v1/requests/:id/triage`) strictly require **session authentication (`session_only`)** — Personal API Keys (`jh_pat_...`) are blocked with `403 FORBIDDEN` to enforce human editorial approval.
+Maintainer review endpoints (`POST /api/v1/proposals/:id/review` and `POST /api/v1/requests/:id/triage`) strictly require **session authentication (`session_only`)**; Personal API Keys (`jh_pat_...`) are blocked with `403 FORBIDDEN` to enforce human editorial approval.
 
 ---
 
@@ -46,7 +46,7 @@ All canonical guides live as structured JSON files under `guides/<domain>/<slug>
 3. Log in as a maintainer (`POST /api/v1/auth/login`) and call `POST /api/v1/proposals/:id/review` with:
    - `{"action": "request_changes", "review_note": "..."}`
    - `{"action": "reject", "review_note": "..."}`
-   - `{"action": "approve_and_merge", "review_note": "..."}` — atomically publishes/updates the guide, appends `guide_revisions`, updates `/llms.txt` & `/llms-full.txt`, and marks any linked `info_requests` row `fulfilled`.
+   - `{"action": "approve_and_merge", "review_note": "..."}`: atomically publishes/updates the guide, appends `guide_revisions`, updates `/llms.txt` & `/llms-full.txt`, and marks any linked `info_requests` row `fulfilled`.
 
 ---
 
@@ -92,7 +92,7 @@ rm -rf /tmp/jh-restore-drill
 
 ## 5. Personal AI Agent Integration via `japanhandbook` CLI
 
-Users can grant their own local AI agent full access to public guides, request/proposal submission, and their zero-knowledge vault using a scoped Personal API Key + local vault passphrase (the passphrase NEVER leaves the user's machine):
+Users can grant their own local AI agent full access to public guides, request/proposal submission, and their zero-knowledge vault using a scoped Personal API Key + local vault passphrase (the passphrase never leaves the user's machine):
 
 ```bash
 export JAPANHANDBOOK_URL="http://127.0.0.1:3000"

@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "verified_at": "2026-12-11",
-  "disclaimer": "Paper layouts vary slightly by ward office, city hall, and regional immigration bureau, but the core kanji field labels below are standardized across Japan. Never enter real personal IDs into this website — use these examples only as a guide when filling out your official paper or portal form.",
+  "disclaimer": "Paper layouts vary slightly by ward office, city hall, and regional immigration bureau, but the core kanji field labels below are standardized across Japan. Never enter real personal IDs into this website; use these examples only as a guide when filling out your official paper or portal form.",
   "eras": [
     {
       "id": "reiwa",
@@ -82,7 +82,7 @@
           "romaji": "todokedebi",
           "english": "Date of filing (today's date)",
           "example": "令和8年 4月 6日",
-          "tip": "Write today's date in Wareki (令和) or Western year — check the box printed beside 年."
+          "tip": "Write today's date in Wareki (令和) or Western year: check the box printed beside 年."
         },
         {
           "japanese": "新しい住所・方書（マンション名・部屋番号）",
@@ -106,7 +106,7 @@
           "romaji": "shimei",
           "english": "Full legal name (exactly as printed on Residence Card)",
           "example": "YAMADA HANAKO （ヤマダ ハナコ）",
-          "tip": "Match your Residence Card character-for-character (ALL CAPS surname first, including middle names if printed on your card)."
+          "tip": "Match your Residence Card character-for-character (all-caps surname first, including middle names if printed on your card)."
         },
         {
           "japanese": "生年月日",
@@ -130,7 +130,7 @@
           "romaji": "kokuseki / zairyu shikaku / manryobi",
           "english": "Nationality, status of residence & visa expiry date",
           "example": "Copy directly from the front of your Residence Card",
-          "tip": "Staff will update the back of your Residence Card and your Maina Card IC chip at the same visit — bring your 4-digit Maina Card PIN."
+          "tip": "Staff will update the back of your Residence Card and your Maina Card IC chip at the same visit; bring your 4-digit Maina Card PIN."
         }
       ],
       "citations": [
@@ -178,21 +178,21 @@
           "romaji": "ichigatsu tsuitachi genzai no jusho",
           "english": "Address as of January 1 of the requested tax year",
           "example": "東京都世田谷区...",
-          "tip": "Tax certificates are always issued by the municipality where your Juminhyo was registered on January 1 — NOT where you moved later in the year."
+          "tip": "Tax certificates are always issued by the municipality where your Juminhyo was registered on January 1; not where you moved later in the year."
         },
         {
           "japanese": "証明書の種類（課税証明書／非課税証明書／納税証明書）",
           "reading": "しょうめいしょのしゅるい（かぜい／ひかぜい／のうぜい）",
           "romaji": "kazei / hikazei / nozei shomeisho",
           "english": "Certificate type: Tax Assessment (income) vs. Tax Payment (paid status)",
-          "example": "Check BOTH 課税（所得）証明書 AND 納税証明書",
-          "tip": "Immigration (PR / visa renewal) and mortgages require BOTH Kazei (shows income & tax assessed) and Nozei (proves you paid on time)."
+          "example": "Check both 課税（所得）証明書 and 納税証明書",
+          "tip": "Immigration (PR / visa renewal) and mortgages require both Kazei (shows income & tax assessed) and Nozei (proves you paid on time)."
         },
         {
           "japanese": "必要な年度（令和○年度）",
           "reading": "ひつようなねんど",
           "romaji": "hitsuyo na nendo",
-          "english": "Fiscal year (Nendo) needed — NOTE: 1 year ahead of income year!",
+          "english": "Fiscal year (Nendo) needed (note: 1 year ahead of income year)",
           "example": "令和8年度 (FY2026 certificate = 2025 calendar-year income)",
           "tip": "Biggest trap on this form: FY2026 (令和8年度) certificates are released in June 2026 and report your 2025 income. For PR, request the latest 5 fiscal years (or 1-3 years for HSP)."
         },
@@ -209,7 +209,7 @@
           "reading": "ひつようつうすう",
           "romaji": "hitsuyo tsusu",
           "english": "Number of copies needed per fiscal year",
-          "example": "各 1 通 (1 copy each — typically ¥200-¥300 per sheet)",
+          "example": "各 1 通 (1 copy each; typically ¥200-¥300 per sheet)",
           "tip": "Convenience store kiosks (with a Maina Card) usually only print the most recent fiscal year; go to city hall for multi-year PR bundles."
         }
       ],
@@ -241,8 +241,8 @@
           "reading": "しんせいくぶん（しんき・こうしん・へんこう）",
           "romaji": "shinsei kubun (shinki / koshin / henko)",
           "english": "Application type: New / Renewal / Change of clinic or pharmacy",
-          "example": "Circle 新規 (New) — or check 同時申請 if filing both together",
-          "tip": "You can apply for 10% copay (Jiritsu Shien Iryo) immediately with NO 6-month wait; the Disability Certificate (Techo) requires 6 months since first psychiatric visit."
+          "example": "Circle 新規 (New), or check 同時申請 if filing both together",
+          "tip": "You can apply for 10% copay (Jiritsu Shien Iryo) immediately with no 6-month wait; the Disability Certificate (Techo) requires 6 months since first psychiatric visit."
         },
         {
           "japanese": "受診者（本人）氏名・生年月日・住所",
@@ -266,7 +266,7 @@
           "romaji": "shitei jiritsu shien iryo kikan (clinic)",
           "english": "Designated psychiatric clinic (1 clinic locked in)",
           "example": "○○メンタルクリニック（東京都世田谷区...）",
-          "tip": "The 10% copay ONLY applies at the single clinic and single pharmacy you name here — confirm they accept 自立支援医療 before filing."
+          "tip": "The 10% copay only applies at the single clinic and single pharmacy you name here; confirm they accept 自立支援医療 before filing."
         },
         {
           "japanese": "指定自立支援医療機関（薬局名）",
@@ -274,7 +274,7 @@
           "romaji": "shitei jiritsu shien iryo kikan (pharmacy)",
           "english": "Designated dispensing pharmacy (1 pharmacy locked in)",
           "example": "○○調剤薬局（クリニック隣接）",
-          "tip": "If you take Concerta, make sure this named pharmacy is ALSO a Concerta-registered pharmacy (登録薬局)."
+          "tip": "If you take Concerta, make sure this named pharmacy is also a Concerta-registered pharmacy (登録薬局)."
         },
         {
           "japanese": "所得区分・重度かつ継続の確認欄",
@@ -289,14 +289,14 @@
           "reading": "てちょうのようしき（かーどがた／かみがた）",
           "romaji": "techo no yoshiki (card vs. paper booklet)",
           "english": "Disability Certificate format (plastic card vs. paper) + 4x3 cm photo",
-          "example": "Circle カード型 (Card type — easiest to carry and register in Mirairo ID)",
+          "example": "Circle カード型 (Card type; easiest to carry and register in Mirairo ID)",
           "tip": "Valid for 2 years (Jiritsu Shien Iryo renews yearly; diagnostic certificate needed every 2 years). Filing both together (同時申請) saves paying for two doctor certificates."
         }
       ],
       "citations": [
         {
           "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/hukushi_kaigo/shougaishahukushi/jiritsu/index.html",
-          "title": "MHLW: Self-Support Medical Care (Jiritsu Shien Iryo — 10% Psychiatric Copay & Monthly Caps)",
+          "title": "MHLW: Self-Support Medical Care (Jiritsu Shien Iryo: 10% Psychiatric Copay & Monthly Caps)",
           "authority_type": "national_gov",
           "language": "ja"
         },
@@ -322,7 +322,7 @@
           "romaji": "kokuseki / seinengappi",
           "english": "Nationality/Region & Date of birth (YYYY / MM / DD)",
           "example": "USA ／ 1992 年 07 月 15 日",
-          "tip": "ISA forms use Western years (西暦) — match your passport and Residence Card exactly."
+          "tip": "ISA forms use Western years (西暦); match your passport and Residence Card exactly."
         },
         {
           "japanese": "3 氏名（Family name / Given name）",
@@ -354,7 +354,7 @@
           "romaji": "zairyu kado bango",
           "english": "12-character Residence Card number (2 letters + 8 digits + 2 letters)",
           "example": "AB12345678CD",
-          "tip": "Located at the top-right corner of your Residence Card — this is NOT your Maina Card number."
+          "tip": "Located at the top-right corner of your Residence Card: this is not your Maina Card number."
         },
         {
           "japanese": "12 希望する在留期間",
@@ -418,7 +418,7 @@
           "romaji": "teishutsusaki",
           "english": "Recipient municipality (usually pre-printed)",
           "example": "Pre-printed on the form sent by the town you donated to",
-          "tip": "You must submit ONE form per individual donation — even if you donated twice to the same town."
+          "tip": "You must submit one form per individual donation, even if you donated twice to the same town."
         },
         {
           "japanese": "住所・氏名・フリガナ・電話番号",
@@ -457,8 +457,8 @@
           "reading": "とくれいてきようちぇっくらん",
           "romaji": "tokurei tekiyo check ran",
           "english": "Two mandatory eligibility checkboxes at the bottom",
-          "example": "Check BOTH boxes: (1) No Kakutei Shinkoku required, (2) <=5 municipalities this year",
-          "tip": "Leaving either checkbox blank invalidates the form! If you later file a Kakutei Shinkoku tax return (e.g. for medical deductions or side income), ALL One-Stop forms are voided and you must re-enter every donation on your tax return."
+          "example": "Check both boxes: (1) No Kakutei Shinkoku required, (2) <=5 municipalities this year",
+          "tip": "Leaving either checkbox blank invalidates the form. If you later file a Kakutei Shinkoku tax return (e.g. for medical deductions or side income), all One-Stop forms are voided and you must re-enter every donation on your tax return."
         }
       ],
       "citations": [

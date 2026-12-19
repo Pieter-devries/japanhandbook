@@ -109,7 +109,7 @@ const TEMPLATE_MOVING_CANCEL: NoticeTemplate = NoticeTemplate {
     id: "moving-cancel",
     title: "Moving Contract Cancellation Under MLIT Standard Terms",
     japanese_title: "標準引越運送約款に基づく引越契約の解約通知",
-    when_to_use: "Send in writing as soon as you cancel or reschedule a move — free if sent 3+ days before moving day, or capped at 20% (2 days), 30% (1 day), 50% (same day).",
+    when_to_use: "Send in writing as soon as you cancel or reschedule a move: free if sent 3+ days before moving day, or capped at 20% (2 days), 30% (1 day), 50% (same day).",
     english_summary: "Cancels a moving contract under MLIT Standard Moving Terms, noting the statutory free cancellation window (3+ days before) and fee caps.",
     japanese_body: "件名：引越契約の解約通知（標準引越運送約款）\n\n\
 ［引越会社名］ ご担当者様\n\n\
@@ -191,7 +191,7 @@ pub fn list_categories() -> Value {
                 "id": "exterior_gaiko",
                 "name": "Exterior (Gaiko) & Renovation Contractors",
                 "japanese": "外構工事・リフォーム請負契約",
-                "description": "Checks MLIT ¥5M Construction Business License compliance, illegal sub-¥5M contract splitting, front-loaded deposits, all-'isshiki' lump-sum opacity, abusive reverse-side clauses, builder warranty conflicts, and matching-portal honeypot risks."
+                "description": "Checks MLIT ¥5M Construction Business License compliance, illegal sub-¥5M contract splitting, front-loaded deposits, all-'isshiki' lump-sum opacity, abusive reverse-side clauses, builder warranty conflicts, and commission-driven referral portal risks."
             },
             {
                 "id": "solar_battery",
@@ -536,9 +536,7 @@ pub fn analyze_scam_risk(body: &Value) -> ApiResult<Value> {
         }
     };
 
-    // -------------------------------------------------------------------------
-    // Universal Channel Checks (Referral Portal Honeypot & Door-to-Door/Phone)
-    // -------------------------------------------------------------------------
+    // Universal Channel Checks (Commission-Driven Referral Portals & Door-to-Door/Phone)
     let portal_hit = sales_channel == "referral_portal"
         || signals.contains("referral_portal")
         || has_any(
@@ -599,9 +597,7 @@ pub fn analyze_scam_risk(body: &Value) -> ApiResult<Value> {
         });
     }
 
-    // -------------------------------------------------------------------------
     // Cooling-Off Eligibility Analysis
-    // -------------------------------------------------------------------------
     let is_door_or_phone = matches!(sales_channel, "door_to_door" | "phone")
         || category == "door_to_door_inspection"
         || signals.contains("unsolicited_free_inspection")
@@ -649,7 +645,7 @@ pub fn analyze_scam_risk(body: &Value) -> ApiResult<Value> {
             "eligible": true,
             "window_days": scam_rules.telecom_initial_cancel_days,
             "explanation": format!(
-                "Fiber internet and most mobile SIM contracts carry a statutory {}-day Initial Contract Cancellation right (初期契約解除制度) under the Telecommunications Business Act — you can cancel in writing within {} days of receiving the contract or service start without early-termination penalties (capped actual usage/admin/completed-construction fees may apply).",
+                "Fiber internet and most mobile SIM contracts carry a statutory {}-day Initial Contract Cancellation right (初期契約解除制度) under the Telecommunications Business Act: you can cancel in writing within {} days of receiving the contract or service start without early-termination penalties (capped actual usage/admin/completed-construction fees may apply).",
                 scam_rules.telecom_initial_cancel_days,
                 scam_rules.telecom_initial_cancel_days
             )
@@ -662,9 +658,7 @@ pub fn analyze_scam_risk(body: &Value) -> ApiResult<Value> {
         })
     };
 
-    // -------------------------------------------------------------------------
     // Domain 1: Exterior (Gaiko) & Renovation Contractors
-    // -------------------------------------------------------------------------
     if matches!(category, "exterior_gaiko" | "house_building") {
         if let Some(total) = quoted_total_jpy {
             if total >= scam_rules.construction_license_threshold_yen {
@@ -714,7 +708,7 @@ pub fn analyze_scam_risk(body: &Value) -> ApiResult<Value> {
                 severity: "critical",
                 points: 40,
                 title: "Splitting a job to stay under the ¥5 million license rule".to_string(),
-                explanation: "Offering to split a ¥5 million+ job into two smaller contracts (such as 'Phase 1' and 'Phase 2') to avoid needing a Construction Business License is illegal under Japanese law — split contracts for the same project are counted together. Walk away from any company that suggests this.".to_string(),
+                explanation: "Offering to split a ¥5 million+ job into two smaller contracts (such as 'Phase 1' and 'Phase 2') to avoid needing a Construction Business License is illegal under Japanese law; split contracts for the same project are counted together. Walk away from any company that suggests this.".to_string(),
                 legal_basis: "Construction Business Act Enforcement Order Art. 1-2(3)",
             });
         }
@@ -731,7 +725,7 @@ pub fn analyze_scam_risk(body: &Value) -> ApiResult<Value> {
                     severity: "critical",
                     points: 30,
                     title: format!("Very large upfront deposit ({:.0}% before work starts)", pct),
-                    explanation: "Asking for around half the total price upfront — especially months before work begins — puts your money at serious risk if the contractor delays, does poor work, or goes out of business. Don't transfer half the project cost ahead of construction.".to_string(),
+                    explanation: "Asking for around half the total price upfront, especially months before work begins, puts your money at serious risk if the contractor delays, does poor work, or goes out of business. Don't transfer half the project cost ahead of construction.".to_string(),
                     legal_basis: "Ministry of Land, Infrastructure, Transport and Tourism contracting guidelines",
                 });
             } else if pct >= 35.0 {
@@ -798,7 +792,7 @@ pub fn analyze_scam_risk(body: &Value) -> ApiResult<Value> {
                 severity: "critical",
                 points: 28,
                 title: "Unfair or unexplained small print on the contract".to_string(),
-                explanation: "Hidden clauses on the back of a contract — such as waiving the final walkthrough, excluding large cracks from warranty, or charging flat 20–50% cancellation fees before work starts — are serious warning signs. Under Japan's Consumer Contract Act, cancellation penalties that exceed the company's average actual losses are legally void.".to_string(),
+                explanation: "Hidden clauses on the back of a contract (such as waiving the final walkthrough, excluding large cracks from warranty, or charging flat 20–50% cancellation fees before work starts) are serious warning signs. Under Japan's Consumer Contract Act, cancellation penalties that exceed the company's average actual losses are legally void.".to_string(),
                 legal_basis: "Consumer Contract Act Art. 8 & Art. 9",
             });
         }
@@ -835,9 +829,7 @@ pub fn analyze_scam_risk(body: &Value) -> ApiResult<Value> {
         }
     }
 
-    // -------------------------------------------------------------------------
     // Domain 2: Solar Panels, Home Batteries & Solar Loans
-    // -------------------------------------------------------------------------
     if category == "solar_battery" {
         if let Some(total) = quoted_total_jpy {
             let pv_kw = solar_kw.unwrap_or(0.0);
@@ -897,7 +889,7 @@ pub fn analyze_scam_risk(body: &Value) -> ApiResult<Value> {
                 severity: "critical",
                 points: 40,
                 title: "You may have to repay the subsidy if you move or sell early".to_string(),
-                explanation: "Government and municipal solar subsidies carry strict retention periods (17 years for panels, 6 years for batteries). Selling or moving early can require paying back most of the grant, on top of removal costs and lost manufacturer warranties. Call your city or ward environment office directly — not just the installer — and pause roof work until they confirm the rule in writing.".to_string(),
+                explanation: "Government and municipal solar subsidies carry strict retention periods (17 years for panels, 6 years for batteries). Selling or moving early can require paying back most of the grant, on top of removal costs and lost manufacturer warranties. Call your city or ward environment office directly, rather than relying only on the installer, and pause roof work until they confirm the rule in writing.".to_string(),
                 legal_basis: "Subsidy Budget Execution Act & Consumer Contract Act Art. 4(2)",
             });
             questions.push(VerificationQuestion {
@@ -919,7 +911,7 @@ pub fn analyze_scam_risk(body: &Value) -> ApiResult<Value> {
                     severity: "high",
                     points: 18,
                     title: format!("High-interest solar loan ({:.2}% APR)", apr),
-                    explanation: "Installer-arranged solar loans at 4–5.5% variable interest (often with early-repayment fees) can wipe out much of your electricity savings. Compare with your own bank's renovation loan — and check with your mortgage bank in writing before taking any separate loan during a home build.".to_string(),
+                    explanation: "Installer-arranged solar loans at 4–5.5% variable interest (often with early-repayment fees) can wipe out much of your electricity savings. Compare with your own bank's renovation loan, and check with your mortgage bank in writing before taking any separate loan during a home build.".to_string(),
                     legal_basis: "Installment Sales Act",
                 });
             }
@@ -948,9 +940,7 @@ pub fn analyze_scam_risk(body: &Value) -> ApiResult<Value> {
         }
     }
 
-    // -------------------------------------------------------------------------
     // Domain 3: Door-to-Door / Free Roof Inspection Scams (Tenken Shoho)
-    // -------------------------------------------------------------------------
     if is_door_or_phone && category != "telecom_nhk" {
         flags.push(RedFlag {
             code: "TENKEN_SHOHO_DOOR_TO_DOOR",
@@ -963,9 +953,7 @@ pub fn analyze_scam_risk(body: &Value) -> ApiResult<Value> {
         push_template(&TEMPLATE_COOLING_OFF);
     }
 
-    // -------------------------------------------------------------------------
     // Domain 4: Rental Move-Out Overbilling (Genjo Kaifuku)
-    // -------------------------------------------------------------------------
     if category == "rental_moveout" {
         let unfair_moveout = signals.contains("full_wallpaper_charge_normal_wear")
             || has_any(
@@ -999,9 +987,7 @@ pub fn analyze_scam_risk(body: &Value) -> ApiResult<Value> {
         push_template(&TEMPLATE_GENJO_KAIFUKU);
     }
 
-    // -------------------------------------------------------------------------
-    // Domain 5 (NEW): Real Estate Brokerage Fees & Move-In Add-Ons
-    // -------------------------------------------------------------------------
+    // Domain 5: Real Estate Brokerage Fees & Move-In Add-Ons
     if category == "real_estate_fees" {
         let mut over_half_month = signals.contains("brokerage_over_half_month_no_consent")
             || has_any(
@@ -1038,7 +1024,7 @@ pub fn analyze_scam_risk(body: &Value) -> ApiResult<Value> {
                     severity: "critical",
                     points: 40,
                     title: "Brokerage fee exceeds Japan's strict 1-month legal maximum".to_string(),
-                    explanation: "Under the Building Lots and Buildings Transaction Business Act Art. 46, a broker can never charge a residential tenant more than 1 month's rent + 10% tax (1.1× rent) in total — and even that requires your prior consent before brokerage begins.".to_string(),
+                    explanation: "Under the Building Lots and Buildings Transaction Business Act Art. 46, a broker can never charge a residential tenant more than 1 month's rent + 10% tax (1.1× rent) in total, and even that requires your prior consent before brokerage begins.".to_string(),
                     legal_basis: "Building Lots and Buildings Transaction Business Act Art. 46",
                 });
             } else if fee > default_cap {
@@ -1063,7 +1049,7 @@ pub fn analyze_scam_risk(body: &Value) -> ApiResult<Value> {
                 severity: "high",
                 points: 25,
                 title: "Brokerage fee above the 0.5-month default legal cap".to_string(),
-                explanation: "Under MLIT's Remuneration Notification, residential rental brokerage fees are capped at 0.5 month's rent + tax (0.55× rent) per side BY DEFAULT. An agency can only charge a full 1 month's rent + tax if you gave explicit prior consent when you requested their brokerage service — not tucked into the final move-in invoice.".to_string(),
+                explanation: "Under MLIT's Remuneration Notification, residential rental brokerage fees are capped at 0.5 month's rent + tax (0.55× rent) per side by default. An agency can only charge a full 1 month's rent + tax if you gave explicit prior consent when you requested their brokerage service, rather than adding it to the final move-in invoice.".to_string(),
                 legal_basis: "Building Lots and Buildings Transaction Business Act Art. 46 & MLIT Notification",
             });
             questions.push(VerificationQuestion {
@@ -1097,7 +1083,7 @@ pub fn analyze_scam_risk(body: &Value) -> ApiResult<Value> {
                 severity: "high",
                 points: 20,
                 title: "Padded move-in add-on fees (antibacterial spray, 24h support, document fees)".to_string(),
-                explanation: "Agencies frequently pad initial move-in invoices with ¥15,000–¥50,000 of optional services such as 'antibacterial spray' (抗菌施工), '24-hour support' (安心サポート), or 'document preparation fees' (書類作成費). Many are agency upsells rather than landlord requirements — ask in writing which items are optional and have them removed.".to_string(),
+                explanation: "Agencies frequently pad initial move-in invoices with ¥15,000–¥50,000 of optional services such as 'antibacterial spray' (抗菌施工), '24-hour support' (安心サポート), or 'document preparation fees' (書類作成費). Many are agency upsells rather than landlord requirements; ask in writing which items are optional and have them removed.".to_string(),
                 legal_basis: "Building Lots and Buildings Transaction Business Act Art. 46 & Consumer Contract Act",
             });
         }
@@ -1121,9 +1107,7 @@ pub fn analyze_scam_risk(body: &Value) -> ApiResult<Value> {
         push_template(&TEMPLATE_BROKERAGE_CAP);
     }
 
-    // -------------------------------------------------------------------------
-    // Domain 6 (NEW): Moving Quotes & Cancellation Fee Traps
-    // -------------------------------------------------------------------------
+    // Domain 6: Moving Quotes & Cancellation Fee Traps
     if category == "moving_quotes" {
         let mut illegal_cancel = signals.contains("illegal_cancel_fee_3days")
             || has_any(
@@ -1173,7 +1157,7 @@ pub fn analyze_scam_risk(body: &Value) -> ApiResult<Value> {
                 severity: "critical",
                 points: 35,
                 title: "Moving cancellation fee exceeds MLIT Standard Moving Terms".to_string(),
-                explanation: "Under MLIT's Standard Moving Terms (標準引越運送約款), canceling or rescheduling 3 or more days before moving day is FREE (¥0). Later caps are strictly 20% (2 days before), 30% (1 day before), and 50% (day of move) — and if the mover failed to contact you 3 days prior to confirm, they cannot charge a cancellation fee at all.".to_string(),
+                explanation: "Under MLIT's Standard Moving Terms (標準引越運送約款), canceling or rescheduling 3 or more days before moving day is free (¥0). Later caps are 20% (2 days before), 30% (1 day before), and 50% (day of move); if the mover failed to contact you 3 days prior to confirm, they cannot charge a cancellation fee at all.".to_string(),
                 legal_basis: "MLIT Standard Moving Terms Art. 21 (標準引越運送約款)",
             });
             questions.push(VerificationQuestion {
@@ -1212,9 +1196,7 @@ pub fn analyze_scam_risk(body: &Value) -> ApiResult<Value> {
         push_template(&TEMPLATE_MOVING_CANCEL);
     }
 
-    // -------------------------------------------------------------------------
-    // Domain 7 (NEW): Telecom, Fiber Internet & NHK Contracts
-    // -------------------------------------------------------------------------
+    // Domain 7: Telecom, Fiber Internet & NHK Contracts
     if category == "telecom_nhk" {
         let fiber_scam = signals.contains("fiber_reseller_pitch")
             || matches!(sales_channel, "door_to_door" | "phone")
@@ -1244,7 +1226,7 @@ pub fn analyze_scam_risk(body: &Value) -> ApiResult<Value> {
                 legal_basis: "Telecommunications Business Act Art. 26-3 & Art. 27-2",
             });
             questions.push(VerificationQuestion {
-                english: "Please state your exact company name (not just 'NTT'), monthly cost after any promo ends, and confirm my 8-day Initial Contract Cancellation address in writing.",
+                english: "Please state your exact company name (rather than simply 'NTT'), monthly cost after any promo ends, and confirm my 8-day Initial Contract Cancellation address in writing.",
                 japanese: "御社の正式な法人名、割引終了後の月額料金、および電気通信事業法に基づく初期契約解除の送付先を書面でご提示ください。",
             });
             push_template(&TEMPLATE_TELECOM_CANCEL);
@@ -1258,7 +1240,7 @@ pub fn analyze_scam_risk(body: &Value) -> ApiResult<Value> {
                 severity: "high",
                 points: 20,
                 title: "Bundled paid add-on options hidden in a mobile or fiber signup".to_string(),
-                explanation: "Retail shops and resellers often add paid support packs, antivirus, or unrelated subscriptions as a 'condition' of cashback or signup. Check your contract summary immediately and cancel unwanted options before the free trial ends — or use the 8-day Initial Contract Cancellation right.".to_string(),
+                explanation: "Retail shops and resellers often add paid support packs, antivirus, or unrelated subscriptions as a 'condition' of cashback or signup. Check your contract summary immediately and cancel unwanted options before the free trial ends, or use the 8-day Initial Contract Cancellation right.".to_string(),
                 legal_basis: "Telecommunications Business Act Art. 26 (Explanation Obligation)",
             });
             push_template(&TEMPLATE_TELECOM_CANCEL);
@@ -1272,7 +1254,7 @@ pub fn analyze_scam_risk(body: &Value) -> ApiResult<Value> {
                 severity: "high",
                 points: 25,
                 title: "NHK Broadcast Act Art. 64 only applies if you own TV reception equipment".to_string(),
-                explanation: "Under Broadcast Act Art. 64, you only have a legal duty to sign an NHK reception contract if you have equipment capable of receiving NHK broadcasts (a television, a 1-seg TV-tuner phone, or a car navigation unit with a TV tuner). Standard iPhones/modern smartphones without TV tuners and PC monitors do NOT require an NHK contract. Never sign or hand over your bank card under doorstep pressure.".to_string(),
+                explanation: "Under Broadcast Act Art. 64, you only have a legal duty to sign an NHK reception contract if you have equipment capable of receiving NHK broadcasts (a television, a 1-seg TV-tuner phone, or a car navigation unit with a TV tuner). Standard iPhones/modern smartphones without TV tuners and PC monitors do not require an NHK contract. Never sign or hand over your bank card under doorstep pressure.".to_string(),
                 legal_basis: "Broadcast Act Art. 64 (放送法第64条)",
             });
             questions.push(VerificationQuestion {
@@ -1286,9 +1268,7 @@ pub fn analyze_scam_risk(body: &Value) -> ApiResult<Value> {
         }
     }
 
-    // -------------------------------------------------------------------------
     // Domain 8: Tax / Banking / FX / Official Link Verification
-    // -------------------------------------------------------------------------
     if category == "tax_payment_phishing" {
         let phishing_hit = sales_channel == "email_sms"
             || signals.contains("urgent_sms_non_gov_link")
@@ -1312,7 +1292,7 @@ pub fn analyze_scam_risk(body: &Value) -> ApiResult<Value> {
                 severity: "critical",
                 points: 40,
                 title: "Likely fake tax, bank or delivery message".to_string(),
-                explanation: "Japan's National Tax Agency (国税庁), Immigration and banks never demand urgent payment through text message links or gift cards. Never click a link inside an unexpected message — instead, type the official website address yourself or call the number on the back of your card.".to_string(),
+                explanation: "Japan's National Tax Agency (国税庁), Immigration and banks never demand urgent payment through text message links or gift cards. Never click a link inside an unexpected message; instead, type the official website address yourself or call the number on the back of your card.".to_string(),
                 legal_basis: "National Tax Agency anti-phishing guidance",
             });
         }
@@ -1322,15 +1302,13 @@ pub fn analyze_scam_risk(body: &Value) -> ApiResult<Value> {
                 severity: "medium",
                 points: 15,
                 title: "Hidden 3–4% currency conversion markup".to_string(),
-                explanation: "Paying overseas bills using default JPY conversion on payment wallets or multi-currency cards often adds a quiet 3–4% markup. Choose to pay in the local currency and let your card issuer handle the exchange rate, and compare flat debit fees against percentage card fees.".to_string(),
+                explanation: "Paying overseas bills using default JPY conversion on payment wallets or multi-currency cards often adds a hidden 3–4% markup. Choose to pay in the local currency and let your card issuer handle the exchange rate, and compare flat debit fees against percentage card fees.".to_string(),
                 legal_basis: "Cross-border payment consumer guidance",
             });
         }
     }
 
-    // -------------------------------------------------------------------------
     // Domain 9: Employment / Forced Resignation
-    // -------------------------------------------------------------------------
     if category == "employment_contract"
         && (has_any(
             &notes,
@@ -1342,15 +1320,13 @@ pub fn analyze_scam_risk(body: &Value) -> ApiResult<Value> {
             severity: "critical",
             points: 35,
             title: "Pressure to sign a 'voluntary' resignation".to_string(),
-            explanation: "In Japan, firing an employee is legally difficult, so employers sometimes pressure staff to sign a voluntary resignation letter (退職届). Signing voluntarily can weaken your severance negotiation and delay Hello Work unemployment benefits by 1 to 2 months. Don't sign on the spot — talk to the Labour Standards Inspection Office or an employment lawyer first.".to_string(),
+            explanation: "In Japan, firing an employee is legally difficult, so employers sometimes pressure staff to sign a voluntary resignation letter (退職届). Signing voluntarily can weaken your severance negotiation and delay Hello Work unemployment benefits by 1 to 2 months. Don't sign on the spot; talk to the Labour Standards Inspection Office or an employment lawyer first.".to_string(),
             legal_basis: "Labor Contract Act Art. 16",
         });
         push_template(&TEMPLATE_EMPLOYMENT_WRITTEN);
     }
 
-    // -------------------------------------------------------------------------
-    // Domain 10 (NEW): Job Offers (Naitei), Probation & Non-Compete Traps
-    // -------------------------------------------------------------------------
+    // Domain 10: Job Offers (Naitei), Probation & Non-Compete Traps
     if category == "job_offer_noncompete" {
         let naitei_hit = signals.contains("naitei_rescinded")
             || has_any(&notes, &["naitei", "内定", "rescind", "offer withdrawn", "offer revoked", "内定取消"]);
@@ -1360,7 +1336,7 @@ pub fn analyze_scam_risk(body: &Value) -> ApiResult<Value> {
                 severity: "critical",
                 points: 38,
                 title: "Formal job offers (naitei) are legally binding in Japan".to_string(),
-                explanation: "Once you accept a formal written job offer (内定), Japanese courts treat it as a formed labor contract. An employer cannot casually withdraw it due to 'changing headcount' or 'fit' — rescinding a naitei requires objectively reasonable, socially acceptable grounds similar to firing a regular employee. Do not sign a mutual-withdrawal waiver before getting legal advice.".to_string(),
+                explanation: "Once you accept a formal written job offer (内定), Japanese courts treat it as a formed labor contract. An employer cannot casually withdraw it due to 'changing headcount' or 'fit'; rescinding a naitei requires objectively reasonable, socially acceptable grounds similar to firing a regular employee. Do not sign a mutual-withdrawal waiver before getting legal advice.".to_string(),
                 legal_basis: "Labor Contract Act Art. 16 & Supreme Court Precedent (Dai Nippon Printing)",
             });
         }
@@ -1372,7 +1348,7 @@ pub fn analyze_scam_risk(body: &Value) -> ApiResult<Value> {
                 code: "PROBATION_DISMISSAL_MISCONCEPTION",
                 severity: "high",
                 points: 28,
-                title: "Probation is NOT 'at-will firing' in Japan".to_string(),
+                title: "Probation is not 'at-will firing' in Japan".to_string(),
                 explanation: format!(
                     "Japanese employers often claim they can terminate freely during a 3–6 month probation period (試用期間). In reality, after {} days of employment, standard {}-day dismissal notice (or pay in lieu) and strict Labor Contract Act Art. 16 justification rules still apply. Ask for the exact grounds in writing (解雇理由証明書).",
                     scam_rules.probation_notice_exempt_days,
@@ -1390,7 +1366,7 @@ pub fn analyze_scam_risk(body: &Value) -> ApiResult<Value> {
                 severity: "high",
                 points: 22,
                 title: "Overly broad or uncompensated non-compete clause".to_string(),
-                explanation: "Under Article 22 of Japan's Constitution (freedom to choose one's occupation), post-employment non-compete clauses (競業避止義務) are frequently ruled invalid when they cover an entire industry, last more than 6–12 months, apply to non-executive staff, or provide NO financial compensation (代償措置) during the restricted period.".to_string(),
+                explanation: "Under Article 22 of Japan's Constitution (freedom to choose one's occupation), post-employment non-compete clauses (競業避止義務) are frequently ruled invalid when they cover an entire industry, last more than 6–12 months, apply to non-executive staff, or provide no financial compensation (代償措置) during the restricted period.".to_string(),
                 legal_basis: "Constitution of Japan Art. 22 & Civil Code Art. 90",
             });
         }
@@ -1466,11 +1442,11 @@ pub fn analyze_scam_risk(body: &Value) -> ApiResult<Value> {
     };
 
     let verdict_headline = match risk_level {
-        "insufficient_data" => "NOT ENOUGH DETAILS TO ASSESS — Add what happened, quoted amounts, or warning signs so we can check for known traps.",
-        "critical" => "CRITICAL RISK — Hold off on any bank transfer, don't sign or let work start, and check with official sources first.",
-        "high" => "HIGH RISK — Pause before signing or paying, and check the company's license, itemized pricing and contract terms independently.",
-        "elevated" => "ELEVATED CAUTION — Clarify the points below in writing and get at least one independent comparison quote before deciding.",
-        _ => "NO MAJOR STATUTORY RED FLAGS DETECTED — Still check credentials, read the small print, and compare 2–3 quotes before signing.",
+        "insufficient_data" => "Not enough details to assess: Add what happened, quoted amounts, or warning signs so we can check for known traps.",
+        "critical" => "Critical risk: Hold off on any bank transfer, don't sign or let work start, and check with official sources first.",
+        "high" => "High risk: Pause before signing or paying, and check the company's license, itemized pricing and contract terms independently.",
+        "elevated" => "Elevated caution: Clarify the points below in writing and get at least one independent comparison quote before deciding.",
+        _ => "No major statutory red flags detected: Still check credentials, read the small print, and compare 2–3 quotes before signing.",
     };
 
     // Build concrete action plan
@@ -1487,7 +1463,7 @@ pub fn analyze_scam_risk(body: &Value) -> ApiResult<Value> {
         actions.push("Look up the exact company name in the government Construction Business License registry (linked in Official sources below) before paying any deposit on a job of ¥5 million or more.".to_string());
     }
     if category == "solar_battery" {
-        actions.push("Call your city or ward environment office directly — not just the installer — to confirm subsidy repayment rules in writing.".to_string());
+        actions.push("Call your city or ward environment office directly, rather than relying only on the installer, to confirm subsidy repayment rules in writing.".to_string());
     }
     if category == "real_estate_fees" {
         actions.push("Reply by email asking to adjust brokerage to the 0.5-month default cap and to strike optional move-in add-ons before paying initial fees.".to_string());
@@ -1496,7 +1472,7 @@ pub fn analyze_scam_risk(body: &Value) -> ApiResult<Value> {
         actions.push("Keep your itemized written moving quote and send any cancellation notice in writing at least 3 days before moving day for ¥0 fee.".to_string());
     }
     if matches!(category, "employment_contract" | "job_offer_noncompete") {
-        actions.push("Contact the Labour Standards Inspection Office (労働基準監督署) or the General Labor Consultation Corner (総合労働相談コーナー — free, multilingual support available) before signing anything.".to_string());
+        actions.push("Contact the Labour Standards Inspection Office (労働基準監督署) or the General Labor Consultation Corner (総合労働相談コーナー, free, multilingual support available) before signing anything.".to_string());
     } else {
         actions.push(format!(
             "Call Japan's free Consumer Hotline on {} to speak with your local consumer affairs office before negotiating alone.",

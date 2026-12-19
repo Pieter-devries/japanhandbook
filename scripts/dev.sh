@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Well-lit developer & operations entrypoint for JapanHandbook.
+# Standard developer & operations entrypoint for JapanHandbook.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -9,7 +9,7 @@ OFFLINE_FLAG="${JAPANHANDBOOK_CARGO_OFFLINE-${JAPANPASS_CARGO_OFFLINE---offline}
 
 usage() {
   cat <<'EOF'
-JapanHandbook Well-Lit Dev/Ops CLI (./scripts/dev.sh)
+JapanHandbook Standard Dev/Ops CLI (./scripts/dev.sh)
 
 Usage:
   ./scripts/dev.sh fast-check [files...]  Check touched (jj diff) or listed Rust/CSS/JSON/Py files
@@ -88,7 +88,7 @@ cmd_stack_gate() {
   done < <(cd "$ROOT" && jj --no-pager log --no-graph --reversed -r 'main..heads(@::) & ~empty()' -T 'change_id.short() ++ "\n"')
 
   if [ "${#commits[@]}" -eq 0 ]; then
-    echo "No commits above main — running gate on current working copy."
+    echo "No commits above main; running gate on current working copy."
     "$ROOT/scripts/lint_gate.sh"
     return 0
   fi

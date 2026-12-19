@@ -2,7 +2,7 @@
 """Zero-dependency Japanese (ja) translation quality & parity gate for JapanHandbook.
 
 Enforces before commit / upload:
-1. 100% file & array-length parity across guides, areas, packets, datasets, and overlay.
+1. Full file & array-length parity across guides, areas, packets, datasets, and overlay.
 2. Zero awkward calques or corrupted Japanese grammar (e.g. stacked `する[名詞]をする`,
    `ことを見落とすこと`, duplicated particles/endings).
 3. Zero English-reader romaji italic parentheticals (`（*Shogai Fukushi-ka*）`) in Japanese text.
@@ -167,7 +167,7 @@ def main() -> int:
             else:
                 check_text(rel, k, val, errors)
 
-        # Preserve verbatim municipal queries from English playbook
+        # Preserve verbatim municipal queries from English local_lookup_playbook
         src_queries = [
             q for q in QUOTED_QUERY_RE.findall(src["sections"].get("local_lookup_playbook", ""))
             if JA_SCRIPT_RE.search(q)

@@ -4,8 +4,8 @@
 Polls open resident questions from JapanHandbook (`GET /api/v1/requests?status=open`),
 triages & drafts evidence-backed guide updates/additions via the local authenticated
 Antigravity CLI (`agy` with `gemini-4-neon-medium`), validates citations live (HTTP 200)
-plus `cargo clippy` + `cargo test`, and opens a GitHub **Draft PR** with ZERO @mentions
-and ZERO reviewer requests so nothing hits your personal inbox.
+plus `cargo clippy` + `cargo test`, and opens a GitHub **Draft PR** with zero @mentions
+and zero reviewer requests so nothing hits your personal inbox.
 """
 
 from __future__ import annotations
@@ -383,7 +383,7 @@ def http_json(
 
 
 def call_agy(prompt: str, agy_bin: str, model: str, timeout_secs: int) -> str:
-    # Keep all flags BEFORE --print, attach prompt with `=`.
+    # Keep all flags before --print, attach prompt with `=`.
     cmd = [
         agy_bin,
         "--model",
@@ -819,7 +819,7 @@ def update_design_and_changelog(
     design_md = worktree / "docs" / "DESIGN.md"
     if design_md.is_file():
         src = design_md.read_text(encoding="utf-8")
-        row = f"| {today} | {issue_ref} | `{action}` `{rel_path}` — {safe_title} |\n"
+        row = f"| {today} | {issue_ref} | `{action}` `{rel_path}`: {safe_title} |\n"
         if not src.endswith("\n"):
             src += "\n"
         design_md.write_text(src + row, encoding="utf-8")
@@ -903,7 +903,7 @@ def translate_guide_for_locale(
     agy_bin: str,
     model: str,
 ) -> list[str]:
-    """Generate/update translations/<lang>/guides/<slug>.json and overlay.json for 100% parity."""
+    """Generate/update translations/<lang>/guides/<slug>.json and overlay.json for full parity."""
     sample_path = wt_dir / "translations" / lang / "guides" / "moving-living-kansai-osaka-kyoto-kobe.json"
     sample_json = sample_path.read_text(encoding="utf-8") if sample_path.is_file() else "{}"
     sections = draft_obj.get("sections", {})
@@ -914,23 +914,23 @@ def translate_guide_for_locale(
 
     if lang == "ja":
         lang_rules = (
-            "Natural, polite Japanese (です・ます調). NEVER use awkward calques like 'する提案をする' "
+            "Natural, polite Japanese (です・ます調). Never use awkward calques like 'する提案をする' "
             "or romaji italic parentheticals like '（*Shogai*）' or long English prose sentences. "
-            "Preserve EVERY verbatim double-quoted Japanese search query from `local_lookup_playbook` exactly."
+            "Preserve every verbatim double-quoted Japanese search query from `local_lookup_playbook` exactly."
         )
     else:
         lang_rules = (
             "Idiomatic Mainland Simplified Chinese (简体中文, strictly GB2312 simplified characters; "
-            "NO Traditional Chinese characters and NO bare Japanese kana outside verbatim quoted terms "
-            "like 「...」 or double quotes). Preserve EVERY verbatim double-quoted Japanese search query "
+            "No Traditional Chinese characters and no bare Japanese kana outside verbatim quoted terms "
+            "like 「...」 or double quotes). Preserve every verbatim double-quoted Japanese search query "
             "from `local_lookup_playbook` exactly."
         )
 
-    prompt = f"""Translate this JapanHandbook guide into {lang} and return ONLY a single valid JSON object matching the exact schema below.
+    prompt = f"""Translate this JapanHandbook guide into {lang} and return only a single valid JSON object matching the exact schema below.
 
 STRICT RULES:
 1. {lang_rules}
-2. Exact array lengths MUST match the English source:
+2. Exact array lengths must match the English source:
    - `worked_examples`: exactly {worked_n} objects with keys `municipality`, `details`
    - `common_traps`: exactly {traps_n} strings
    - `term_meanings`: exactly {terms_n} strings (corresponding 1-to-1 with `japanese_terms`)
@@ -1071,7 +1071,7 @@ def ensure_local_query_glosses(
 
     prompt = (
         "Provide concise reader-language subtitles (glosses) for these Japanese municipal/agency search queries.\n"
-        "Return ONLY a JSON object mapping each exact Japanese query string to "
+        "Return only a JSON object mapping each exact Japanese query string to "
         '{"en": "...", "ja": "...", "zh-Hans": "..."}.\n'
         "Rules: en in concise plain English (e.g. 'Agency · Topic'), ja in natural Japanese containing Japanese script "
         "(must differ from en), zh-Hans in Mainland Simplified Chinese containing Han characters (must differ from en; "
@@ -1162,7 +1162,7 @@ Municipality: {safe_req_place}
 Existing JapanHandbook guides:
 {guide_index}
 
-Decide one action and respond with ONLY a single JSON object (no markdown prose):
+Decide one action and respond with only a single JSON object (no markdown prose):
 {{
   "action": "skip_spam" | "skip_pii" | "already_covered" | "update_guide" | "new_guide",
   "reason": "1 concise sentence explaining why",
@@ -1241,7 +1241,7 @@ STRICT REQUIREMENTS (zero hallucination):
 1. Return ONLY a single valid JSON object matching the exact schema of the example guide below.
 2. `region` MUST be strictly `"kanto"` or `"kansai"` (matching `"{region}"`: use `"kansai"` only for Osaka/Kyoto/Kobe-specific guides, `"kanto"` otherwise), and `scope.regions` MUST contain `"{region}"`.
 3. Every citation and inline/prose URL MUST be a real, currently live primary HTTPS URL strictly on `.go.jp`, `.lg.jp`, or an allowlisted host in `src/citations.rs` below (do NOT cite unallowlisted `.or.jp`/`.com` domains like `jaf.or.jp`). NEVER invent or guess deep paths; if unsure of a deep URL, use the real official agency/municipal top-level topic page you are certain exists.
-4. Plain-English prose, zero single-asterisk `*italics*`, zero PII, zero My Number numbers, zero indoor baseball.
+4. Plain-English prose, zero single-asterisk `*italics*`, zero PII, zero My Number numbers, zero internal developer jargon.
 5. `common_traps` items MUST follow `"Short Title: plain-English explanation"`.
 6. Every `japanese_terms` entry MUST include non-empty `"english"` (2-8 word English meaning) and `"counter_phrase_english"` (plain-English translation of `counter_phrase`).
 7. Set `last_verified_at` and every citation's `verified_at` to `"{today}"`.
@@ -1336,7 +1336,7 @@ Allowlist excerpt (`src/citations.rs`):
         out_file.parent.mkdir(parents=True, exist_ok=True)
         out_file.write_text(json.dumps(draft_obj, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
-        # Keep 100% JA & zh-Hans full-body translation parity + local query glosses so CI lint_gate passes.
+        # Keep full JA & zh-Hans full-body translation parity + local query glosses so CI lint_gate passes.
         changed_paths = [rel_path, "docs/DESIGN.md", "CHANGELOG.md"]
         changed_paths.extend(ensure_local_query_glosses(wt_dir, draft_obj, agy_bin, model))
         for loc in ("ja", "zh-Hans"):
@@ -1464,7 +1464,7 @@ Allowlist excerpt (`src/citations.rs`):
             f"- **Action:** `{action}` -> `{rel_path}`\n"
             f"- **Triage note:** {safe_reason}\n\n"
             f"### Automated Local Verification\n"
-            f"- [x] `check_ja_quality.py` & `check_zh_quality.py` (100% translation & gloss parity)\n"
+            f"- [x] `check_ja_quality.py` & `check_zh_quality.py` (full translation & gloss parity)\n"
             f"- [x] `cargo clippy --all-targets -- -D warnings` (0 warnings)\n"
             f"- [x] `cargo test --release` (`i18n::tests`, `knowledge_base`, `search_benchmark`)\n"
             f"- [x] `japanhandbook audit-citations --min-verified-date 2026-01-01` & live HTTP citation probe (0 HTTP 404/410 dead links)\n"
@@ -1529,7 +1529,7 @@ def main() -> int:
     )
     lock_handle = acquire_worker_lock(state_path.parent / "worker.lock")
     if lock_handle is None:
-        print("[japanhandbook-worker] Another worker instance holds worker.lock; exiting cleanly.")
+        print("[japanhandbook-worker] Another worker instance holds worker.lock; exiting.")
         return 0
 
     try:

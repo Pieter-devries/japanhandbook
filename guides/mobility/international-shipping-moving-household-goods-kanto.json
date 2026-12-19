@@ -1,7 +1,7 @@
 {
   "slug": "international-shipping-moving-household-goods-kanto",
   "title": "International Moving & Shipping Household Goods to/from Kanto: Customs Form C-5360",
-  "summary": "How Japan Customs' Unaccompanied Baggage (Bekko-hin) rules let you ship household goods duty-free when moving to Kanto, why you MUST stamp two copies of Form C-5360 at Narita or Haneda on arrival, the 6-month import window, and strictly prohibited items.",
+  "summary": "How Japan Customs' Unaccompanied Baggage (Bekko-hin) rules let you ship household goods duty-free when moving to Kanto, why you must stamp two copies of Form C-5360 at Narita or Haneda on arrival, the 6-month import window, and strictly prohibited items.",
   "category": "mobility",
   "region": "kanto",
   "scope": {
@@ -91,8 +91,8 @@
     }
   ],
   "sections": {
-    "national_framework": "Under Japan Customs regulations (Customs Answer No. 7301 and No. 7102), individuals moving to Japan for 1 year or longer (or returning Japanese/foreign residents who lived abroad for over 1 year) can import their used personal effects and household goods—furniture, clothing, books, kitchenware, and personal tools—free of customs duty and consumption tax as Unaccompanied Baggage (Bekko-hin), provided two strict rules are obeyed. First, you MUST declare your unaccompanied baggage at the exact moment you pass through airport customs on arrival in Japan (at Narita or Haneda) by submitting two copies of Japan Customs Form C-5360 (Declaration of Accompanied Articles and Unaccompanied Articles) at the staffed customs counter (marking 'Yes' for Unaccompanied Articles and stating the exact number of boxes/shipments). The officer stamps and hands back one copy—you cannot apply retroactively after leaving the airport customs hall, and Japan Customs cannot reissue a lost stamped form. Second, all unaccompanied shipments must arrive and clear customs within 6 months of your entry date into Japan, and every box and shipping label must clearly read 'Unaccompanied Baggage' (別送品) addressed to you personally. Brand-new commercial-quantity goods, alcohol/tobacco beyond standard traveler limits, and vehicles (cars/motorcycles generally must have been owned and used abroad, and meet Japanese emissions/safety rules) face stricter rules, while narcotics, cannabis/CBD with any THC, firearms/swords, counterfeit goods, and almost all meat products (jerky, sausages, canned meat, bouillon) and fresh plants/fruits are strictly prohibited.",
-    "local_lookup_playbook": "Before packing boxes overseas, review Japan Customs' English Prohibited/Restricted Goods list (customs.go.jp/english/summary/prohibit.htm) and Relocation FAQ 7301 (customs.go.jp/english/c-answer-e/ryooko7/7301_e.htm). If you use Visit Japan Web before flying into Narita or Haneda, be extra careful: automated e-Gates do NOT hand you a physical stamped C-5360 copy—go to a staffed Red Channel customs officer with two filled paper copies of Form C-5360 so you walk out of the airport holding your officially stamped return copy. When moving OUT of Japan later, export clearance for household goods is far simpler (no C-5360 needed on exit), but confirm destination-country quarantine rules, battery/aerosol bans for air/sea freight, and lithium-ion restrictions with your mover or Japan Post.",
+    "national_framework": "Under Japan Customs regulations (Customs Answer No. 7301 and No. 7102), individuals moving to Japan for 1 year or longer (or returning Japanese/foreign residents who lived abroad for over 1 year) can import their used personal effects and household goods (furniture, clothing, books, kitchenware, and personal tools) free of customs duty and consumption tax as Unaccompanied Baggage (Bekko-hin), provided two strict rules are obeyed. First, you must declare your unaccompanied baggage at the exact moment you pass through airport customs on arrival in Japan (at Narita or Haneda) by submitting two copies of Japan Customs Form C-5360 (Declaration of Accompanied Articles and Unaccompanied Articles) at the staffed customs counter (marking 'Yes' for Unaccompanied Articles and stating the exact number of boxes/shipments). The officer stamps and hands back one copy; you cannot apply retroactively after leaving the airport customs hall, and Japan Customs cannot reissue a lost stamped form. Second, all unaccompanied shipments must arrive and clear customs within 6 months of your entry date into Japan, and every box and shipping label must clearly read 'Unaccompanied Baggage' (別送品) addressed to you personally. Brand-new commercial-quantity goods, alcohol/tobacco beyond standard traveler limits, and vehicles (cars/motorcycles generally must have been owned and used abroad, and meet Japanese emissions/safety rules) face stricter rules, while narcotics, cannabis/CBD with any THC, firearms/swords, counterfeit goods, and almost all meat products (jerky, sausages, canned meat, bouillon) and fresh plants/fruits are strictly prohibited.",
+    "local_lookup_playbook": "Before packing boxes overseas, review Japan Customs' English Prohibited/Restricted Goods list (customs.go.jp/english/summary/prohibit.htm) and Relocation FAQ 7301 (customs.go.jp/english/c-answer-e/ryooko7/7301_e.htm). If you use Visit Japan Web before flying into Narita or Haneda, be extra careful: automated e-Gates do not hand you a physical stamped C-5360 copy; go to a staffed Red Channel customs officer with two filled paper copies of Form C-5360 so you walk out of the airport holding your officially stamped return copy. When moving out of Japan later, export clearance for household goods is far simpler (no C-5360 needed on exit), but confirm destination-country quarantine rules, battery/aerosol bans for air/sea freight, and lithium-ion restrictions with your mover or Japan Post.",
     "worked_examples": [
       {
         "municipality": "Narita & Haneda Arrivals (Air Cargo, Sea Freight & International Postal Boxes)",
@@ -100,11 +100,11 @@
       },
       {
         "municipality": "Leaving Kanto (Shipping Household Goods Overseas)",
-        "details": "When departing Japan, book international movers 6 to 8 weeks before your move-out date—especially during March–April or June–August corporate transfer peaks. Note that Japanese 100V appliances (rice cookers, hair dryers, microwaves) often fail or pose fire risks on 220V–240V grids abroad, and international shippers strictly forbid flammable liquids, spray cans, loose lithium batteries, and perishable food in sea or air boxes."
+        "details": "When departing Japan, book international movers 6 to 8 weeks before your move-out date, especially during March–April or June–August corporate transfer peaks. Note that Japanese 100V appliances (rice cookers, hair dryers, microwaves) often fail or pose fire risks on 220V–240V grids abroad, and international shippers strictly forbid flammable liquids, spray cans, loose lithium batteries, and perishable food in sea or air boxes."
       }
     ],
     "common_traps": [
-      "Walking through the automated e-Gate without getting a stamped C-5360 form: If you exit Narita or Haneda customs without submitting two C-5360 forms and receiving your stamped copy, Japan Customs will NOT let you file retroactively—forcing your boxes into expensive commercial import clearance with full duty and 10% consumption tax.",
+      "Walking through the automated e-Gate without getting a stamped C-5360 form: If you exit Narita or Haneda customs without submitting two C-5360 forms and receiving your stamped copy, Japan Customs will not let you file retroactively, forcing your boxes into expensive commercial import clearance with full duty and 10% consumption tax.",
       "Forgetting to write 'Unaccompanied Baggage' on postal boxes and customs labels: If you mail boxes via national post or courier without clearly marking 'Unaccompanied Baggage / 別送品' on both the outer box and shipping invoice, customs treats them as regular taxable overseas mail.",
       "Shipping boxes outside the arrival-to-6-month window: Shipments arriving before you clear immigration cannot use your arrival-stamped C-5360 and incur storage fees; shipments arriving after the 6-month window lose duty-free relocation eligibility.",
       "Packing meat snacks, bouillon cubes, spices with seeds, or restricted prescription meds: Japan's Animal and Plant Quarantine inspections open moving boxes and impose severe penalties for meat products (including jerky, sausage, and instant ramen with meat flakes) or controlled medications (such as Adderall, codeine, or pseudoephedrine) without prior government import certificates.",
@@ -115,13 +115,13 @@
   "citations": [
     {
       "url": "https://www.customs.go.jp/english/c-answer_e/keitaibetsuso/7301_e.htm",
-      "title": "Japan Customs: Customs Answer 7301 — Procedures for Importing/Exporting Household Effects for Home Relocation",
+      "title": "Japan Customs: Customs Answer 7301: Procedures for Importing/Exporting Household Effects for Home Relocation",
       "authority_type": "national_gov",
       "language": "en"
     },
     {
       "url": "https://www.customs.go.jp/english/c-answer_e/keitaibetsuso/7102_e.htm",
-      "title": "Japan Customs: Customs Answer 7102 — Passenger & Unaccompanied Baggage Declaration (Form C-5360)",
+      "title": "Japan Customs: Customs Answer 7102: Passenger & Unaccompanied Baggage Declaration (Form C-5360)",
       "authority_type": "national_gov",
       "language": "en"
     },

@@ -132,7 +132,7 @@ fn furusato_calculator_ssr_initial_gensen_and_drawer_hygiene() {
         "Drawer RHS toggle must not display iDeCo or Optional badge: {rhs_slice}"
     );
 
-    // GET /tools/furusato?mode=gensen switches cleanly without validation errors and renders Box-Finder
+    // GET /tools/furusato?mode=gensen switches without validation errors and renders Box-Finder
     let gensen_init = srv.get("/tools/furusato?mode=gensen");
     assert_ssr_hygiene(&gensen_init, &defined, "GET /tools/furusato?mode=gensen");
     let g_html = gensen_init.text();
@@ -382,7 +382,7 @@ fn furusato_calculator_validation_my_number_and_localization() {
     let srv = TestServer::start();
     let defined = defined_css_classes();
 
-    // 1. Negative, underscore, and invalid mode inputs render inline error banner cleanly
+    // 1. Negative, underscore, and invalid mode inputs render inline error banner
     let neg = srv.get("/tools/furusato?annual_salary_yen=-500");
     assert_ssr_hygiene(&neg, &defined, "GET /tools/furusato negative");
     let neg_html = neg.text();

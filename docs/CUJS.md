@@ -1,10 +1,10 @@
-# Critical User Journeys (CUJs) — End-to-End Test Specification
+# Critical User Journeys (CUJs): End-to-End Test Specification
 
 All 9 Critical User Journeys below are implemented as automated end-to-end tests in [`tests/cuj_e2e.rs`](../tests/cuj_e2e.rs) running against a live Rust `japanhandbook-server`, real SQLite WAL storage, disk-backed encrypted blobs, the client-side OpenSSL vault crypto SDK, the client-side local matcher, the Pure-Rust zero-JS SSR UI, and the compiled `japanhandbook` CLI binary.
 
 ---
 
-## CUJ 1: Sangenjaya (Setagaya-ku) Family Navigating Daycare & Babysitters (Zero-Knowledge)
+## CUJ 1: Sangenjaya (Setagaya-ku) Family Daycare & Babysitters (Zero-Knowledge)
 - **Test**: `cuj1_sangenjaya_family_daycare_babysitter_zero_knowledge_journey`
 - **Persona**: Long-term resident parent living in Sangenjaya (Setagaya-ku) with a 2-year-old child.
 - **Flow**:
@@ -54,12 +54,12 @@ All 9 Critical User Journeys below are implemented as automated end-to-end tests
   1. Queries `?life_stage=leaving_japan`, `?q=納税管理人` (Japanese statutory term search), and `?topic=hello-work` across domains.
   2. Runs `japanhandbook audit-citations --min-verified-date 2026-12-01` and verifies all guides and primary citations pass with zero issues.
 
-## CUJ 7: Exterior (*Gaiko*) Contractor Trap — Matching Portal Honeypot & Illegal Sub-¥5M Split
+## CUJ 7: Exterior (*Gaiko*) Contractor Trap: Referral Portal Bias & Illegal Sub-¥5M Split
 - **Test**: `cuj7_exterior_gaiko_matching_portal_and_illegal_5m_split_scam_check`
 - **Persona**: Foreign homeowner building a custom house who received a ¥10M exterior quote via a Japanese multi-quote matching portal (*ikkatsu mitsumori*).
 - **Flow**:
   1. Submits quote parameters to `POST /api/v1/scam-check/analyze` (referral portal, ¥10M total, 50% upfront, unverified MLIT license, offer to split into two sub-¥5M contracts, all-*isshiki* lump sum, unexplained back-of-contract clauses, builder warranty interface conflict).
-  2. Verifies `CRITICAL` verdict firing `REFERRAL_PORTAL_HONEYPOT`, `UNVERIFIED_OR_MISSING_5M_LICENSE`, `ILLEGAL_CONTRACT_SPLITTING`, `EXTREME_UPFRONT_DEPOSIT`, `OPAQUE_LUMP_SUM_QUOTE`, `ABUSIVE_CONTRACT_CLAUSES`, and `HOUSE_WARRANTY_INTERFACE_RISK`, citing MLIT ETSURAN2 and `building-a-house-exterior-gaiko-kanto`.
+  2. Verifies critical verdict firing `REFERRAL_PORTAL_HONEYPOT`, `UNVERIFIED_OR_MISSING_5M_LICENSE`, `ILLEGAL_CONTRACT_SPLITTING`, `EXTREME_UPFRONT_DEPOSIT`, `OPAQUE_LUMP_SUM_QUOTE`, `ABUSIVE_CONTRACT_CLAUSES`, and `HOUSE_WARRANTY_INTERFACE_RISK`, citing MLIT ETSURAN2 and `building-a-house-exterior-gaiko-kanto`.
   3. Submits the same scenario through the zero-JS Pure-Rust SSR HTML form (`POST /scam-check`) and verifies `script-src 'none'` CSP and rendered critical verdict with zero `<script>` tags.
 
 ## CUJ 8: Solar Subsidy 17-Yr/6-Yr Clawback Trap, High-APR Affiliate Loan & Cross-Border Tax/FX Check

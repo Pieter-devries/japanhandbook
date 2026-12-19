@@ -5,7 +5,7 @@ Keeps JapanHandbook slim, fast, and auditable across every commit and PR:
 1. Release binary size caps (japanhandbook-server & japanhandbook CLI).
 2. Direct [dependencies] cap and total Cargo.lock package cap.
 3. Zero duplicate crate versions (`cargo tree --duplicates`).
-4. Strict `unsafe` FFI allowlist (ONLY `src/crypto.rs` and `src/main.rs`).
+4. Strict `unsafe` FFI allowlist (only `src/crypto.rs` and `src/main.rs`).
 """
 
 from __future__ import annotations
@@ -18,7 +18,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
-# Tight, conscious budgets — bump explicitly in a PR only with justification.
+# Tight binary size budgets; bump explicitly in a PR only with justification.
 MAX_SERVER_BYTES = int(6.0 * 1024 * 1024)  # 6.0 MiB (currently ~5.0 MiB incl. 1.4 MiB embedded JSON)
 MAX_CLI_BYTES = int(5.0 * 1024 * 1024)     # 5.0 MiB (currently ~4.0 MiB incl. 1.4 MiB embedded JSON)
 MAX_DIRECT_DEPS = 6                        # Currently 5

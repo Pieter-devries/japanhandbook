@@ -325,7 +325,7 @@ pub fn render_area_markdown(area: &AreaHub) -> String {
         format!("last_verified_at: {}", area.last_verified_at),
         "---".to_string(),
         String::new(),
-        format!("# {} ({}) — {} Hub", area.name, area.japanese_name, area.region()),
+        format!("# {} ({}): {} Hub", area.name, area.japanese_name, area.region()),
         String::new(),
         area.summary.clone(),
         String::new(),

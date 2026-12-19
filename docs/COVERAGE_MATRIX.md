@@ -1,7 +1,7 @@
-# JapanHandbook — Exhaustive Japanese Civic Taxonomy & Ministry-Backed Coverage Matrix
+# JapanHandbook: Japanese Civic Taxonomy & Ministry-Backed Coverage Matrix
 
 > **Last Audited:** 2026-12-13  
-> **Live Corpus Baseline:** **94 guides** · **13 regional hubs** (10 Kanto + 3 Kansai) · **16 City Hall counter packets** · **14 zero-JS calculators/tools** · **4 structured datasets** · **100% EN / JA / zh-Hans parity**.  
+> **Live Corpus Baseline:** **94 guides** · **13 regional hubs** (10 Kanto + 3 Kansai) · **16 City Hall counter packets** · **14 zero-JS calculators/tools** · **4 structured datasets** · **Full EN / JA / zh-Hans parity**.  
 > **Methodology:** Cross-referenced Japan's Immigration Services Agency (*Guidebook on Living and Working*, `moj.go.jp`) plus all **18 national ministries & statutory agencies**, municipal ordinances, and 2025/2026 statutory edge cases against every guide, tool, area hub, and counter packet in this repository.
 
 ---
@@ -188,7 +188,7 @@
 ### Genre 8: Mobility, Driving, Bicycles & Aviation/Drones (NPA / MLIT)
 | Sub-Genre / Topic | Status | JapanHandbook Guide / Tool / Packet | Authority | Edge Cases & Backlog Notes |
 |---|---|---|---|---|
-| Converting a Foreign Driver's License (*Gaiten Kirikae*) — Kanto | Covered | `driving-license-conversion-car-ownership-kanto` · `/packets/converting-drivers-license` | NPA / Police | Covers JAF translation, exempt countries, 3-month rule |
+| Converting a Foreign Driver's License (*Gaiten Kirikae*): Kanto | Covered | `driving-license-conversion-car-ownership-kanto` · `/packets/converting-drivers-license` | NPA / Police | Covers JAF translation, exempt countries, 3-month rule |
 | *Gaiten Kirikae* 2025/2026 Stricter Rules & Osaka Kadoma/Komyoike | **Missing** | — *(Filed: GitHub Issue **#3**)* | NPA / Osaka Police | **P0:** Expanded 50-question written test, strict residency proof (no hotel-address tourists), Kansai centers |
 | Japanese License Renewal, Gold Status, Points & Zero-Tolerance DUI | Covered | `japanese-license-renewal-gold-points-tickets-kanto` | NPA | Covers Maina License integration & 0.03% BAC passenger liability |
 | Buying a Used Car, *Shaken*, Parking Cert (*Shako Shomei*) & Kei Plates | Covered | `buying-used-car-shaken-taxes-parking-kanto` | MLIT / NPA | Covers 2km parking radius & mandatory *Jibaiseki* vs voluntary insurance |
@@ -209,7 +209,7 @@
 | Online Shopping Subscriptions, Dark Patterns & Gym Cancellations | Covered | `online-shopping-subscription-gym-cancellation-traps-kanto` | CAA | Amended Specified Commercial Transactions Act final-screen rules |
 | Small Claims Court (*Shogaku Sosho*) & Civil Mediation | Covered | `small-claims-court-civil-mediation-disputes-kanto` | Courts / Houterasu | <= ¥600,000 1-day court procedure & Houterasu low-income legal aid |
 | Domestic Violence, Stalking Protection Orders & Safe Visa Pathways | Covered | `domestic-violence-stalking-emergency-shelters-kanto` | NPA / ISA / CFA | *Shien Sochi* address secrecy & independent Long-Term Resident visa |
-| Defamation Law (*Meiyo Kison*), Cyber Scams & Online Harassment | Covered | `defamation-privacy-cyber-scams-online-harassment-kanto` | MOJ / NPA | **Critical edge case:** Truth is NOT an automatic defense to criminal defamation in Japan (Penal Code Art. 230) |
+| Defamation Law (*Meiyo Kison*), Cyber Scams & Online Harassment | Covered | `defamation-privacy-cyber-scams-online-harassment-kanto` | MOJ / NPA | **Critical edge case:** Truth is not an automatic defense to criminal defamation in Japan (Penal Code Art. 230) |
 | Neighborhood Disputes, Noise & Civil Mediation | Covered | `neighborhood-disputes-noise-earthquakes-evacuation-kanto` | Local / NPA | Landlord escalation before `#9110` / `110` |
 | Wills, Estate Planning & Cross-Border Inheritance | Covered | `wills-estate-planning-inheritance-foreigners-kanto` | MOJ / NTA | Notarized *Kosei Shosho Yuigon* vs holographic wills |
 | Criminal Arrest Rights, 23-Day Detention & Consular Access | **Missing** | — | MOJ / NPA / MOFA | **P1:** *Toban Bengoshi* (free 1st duty lawyer visit), 48h+24h+20d detention rules, right to embassy notification |
@@ -233,9 +233,9 @@
 | Importing Prescription & OTC Medicines (*Yunyu Kakuninsho*) | Covered | `medications-prescriptions-adhd-controlled-drugs-kanto` · `/tools/medicine-checker` | MHLW | Zero-tolerance stimulants (Adderall/pseudoephedrine limits) |
 | Importing Pets (180-Day Rabies Titer Test & Quarantine) | Covered | `pets-dogs-registration-rabies-quarantine-kanto` | MAFF (AQS) | Microchip → 2 rabies shots → FAVN titer → 180-day wait → 40-day advance notice |
 | Prohibited Food, Meat, Fruit & Plant Imports (MAFF Quarantine) | **Missing** | — | MAFF (`maff.go.jp/aqs/`, `pps/`) | **P1:** Up to ¥3M fine / 3 years prison for bringing beef jerky, sausages, fresh fruit, or seeds |
-| CBD, Hemp & 2024/2025 Zero-Tolerance THC Residual Limits | Partial | `medications-prescriptions-adhd-controlled-drugs-kanto` | MHLW (NCD) | **P1:** Dec 2024 Revised Cannabis Control Act ("use" crime + ultra-strict THC ppm limits on CBD oils/gummies) |
+| CBD, Hemp & 2024/2025 Zero-Tolerance THC Residual Limits | Partial | `medications-prescriptions-adhd-controlled-drugs-kanto` | MHLW (NCD) | **P1:** Dec 2024 Revised Cannabis Control Act ("use" crime + strict THC ppm limits on CBD oils/gummies) |
 | Bringing Cash / Gold / Crypto Hardware Over ¥1,000,000 | **Missing** | — *(brief mention in remittances guide)* | Japan Customs | **P2:** Mandatory Customs cash declaration (>¥1M) & gold-bullion consumption tax smuggling penalties |
-| Duty-Free Shopping Rules for Residents vs. Short-Term Visitors | **Missing** | — | NTA / Japan Customs | **P2:** Foreign residents CANNOT use tax-free (*Menzei*) shopping; 2026 airport-refund shift |
+| Duty-Free Shopping Rules for Residents vs. Short-Term Visitors | **Missing** | — | NTA / Japan Customs | **P2:** Foreign residents cannot use tax-free (*Menzei*) shopping; 2026 airport-refund shift |
 
 ### Genre 12: Disasters, Emergencies, End-of-Life & Regional Expansion (FDMA / JMA / MOFA)
 | Sub-Genre / Topic | Status | JapanHandbook Guide / Tool / Packet | Authority | Edge Cases & Backlog Notes |
@@ -243,14 +243,14 @@
 | Earthquake Evacuation, Hazard Maps & Emergency Kit Prep | Covered | `neighborhood-disputes-noise-earthquakes-evacuation-kanto` · `utilities-garbage-sodai-gomi-disaster-prep-kanto` | JMA / FDMA / Cabinet | Covers *Shindo* seismic scale, J-Alert, 171 Disaster Message Dial |
 | Death in Japan, 7-Day Notice, Cremation & Repatriation | Covered | `death-in-japan-funerals-reporting-repatriation-kanto` | MHLW / MOJ / MOFA | 7-day death registration, ¥50k–¥70k municipal funeral grant, embassy repatriation |
 | Kanto Regional Hubs (10 Cities/Wards) | Covered | `/areas/{setagaya-ku,minato-ku,shibuya-ku,shinjuku-ku,meguro-ku,yokohama-shi,kawasaki-shi,kamakura-shi,saitama-shi,chiba-shi}` | Local `.lg.jp` | City Hall hours, English desks, daycare, solar, hazards |
-| Kansai Regional Hubs (Osaka, Kyoto & Kobe) | Covered | `/areas/{osaka-shi,kyoto-shi,kobe-shi}` · `moving-living-kansai-osaka-kyoto-kobe` | Local `.lg.jp` | 100% live-verified + FY2026 Kyokai Kenpo rates |
-| Leaving Japan Cleanly (Tax Rep, Pension, Utilities, Moving Out) | Covered | `consumer-rights-cooling-off-leaving-japan-kanto` · `/journeys/changing-jobs-or-leaving` · `/packets/moving-out-leaving-japan` | MIC / NTA / JPS | Appointing a *Nozei Kanrinin* (Tax Representative) before departure |
+| Kansai Regional Hubs (Osaka, Kyoto & Kobe) | Covered | `/areas/{osaka-shi,kyoto-shi,kobe-shi}` · `moving-living-kansai-osaka-kyoto-kobe` | Local `.lg.jp` | Verified live + FY2026 Kyokai Kenpo rates |
+| Leaving Japan (Tax Rep, Pension, Utilities, Moving Out) | Covered | `consumer-rights-cooling-off-leaving-japan-kanto` · `/journeys/changing-jobs-or-leaving` · `/packets/moving-out-leaving-japan` | MIC / NTA / JPS | Appointing a *Nozei Kanrinin* (Tax Representative) before departure |
 | Consular Registration, Overseas Voting & Embassy Services | Partial | `embassy-apostille-official-translations-kanto` | MOFA / Embassies | **P2:** Emergency passport replacement, birth CRBA, notarization |
 | Heatstroke (*Netchusho*) Alerts, Typhoons & Train Suspensions (*Keikaku Unkyu*) | Partial | `home-disaster-insurance-claims-typhoon-earthquake-kanto` | JMA / MOE | **P2:** Special Heatstroke Alert, planned rail shutdowns, *Chien Shomeisho* delay slips |
-| Chubu / Tokai Hub Expansion (Nagoya / Aichi — #2 Foreign Population) | **Missing** | — | Nagoya City (`city.nagoya.jp`) | **P1:** Aichi Prefecture has Japan's 2nd-largest foreign resident population |
-| Kyushu Hub Expansion (Fukuoka City — Startup Visa & Tech Hub) | **Missing** | — | Fukuoka City (`city.fukuoka.lg.jp`) | **P1:** Major startup/remote-worker destination |
-| Hokkaido Hub Expansion (Sapporo — Winter Heating, Snow, Kerosene Rules) | **Missing** | — | Sapporo City (`city.sapporo.jp`) | **P2:** Cold-climate plumbing freeze prevention (*Mizunuki*), studded tires, kerosene heaters |
-| Okinawa Hub Expansion (Naha — Typhoons, Car Dependency, Humidity/Mold) | **Missing** | — | Naha City (`city.naha.okinawa.jp`) | **P2:** Distinct climate, typhoon prep, car-first transit |
+| Chubu / Tokai Hub Expansion (Nagoya / Aichi: #2 Foreign Population) | **Missing** | — | Nagoya City (`city.nagoya.jp`) | **P1:** Aichi Prefecture has Japan's 2nd-largest foreign resident population |
+| Kyushu Hub Expansion (Fukuoka City: Startup Visa & Tech Hub) | **Missing** | — | Fukuoka City (`city.fukuoka.lg.jp`) | **P1:** Major startup/remote-worker destination |
+| Hokkaido Hub Expansion (Sapporo: Winter Heating, Snow, Kerosene Rules) | **Missing** | — | Sapporo City (`city.sapporo.jp`) | **P2:** Cold-climate plumbing freeze prevention (*Mizunuki*), studded tires, kerosene heaters |
+| Okinawa Hub Expansion (Naha: Typhoons, Car Dependency, Humidity/Mold) | **Missing** | — | Naha City (`city.naha.okinawa.jp`) | **P2:** Distinct climate, typhoon prep, car-first transit |
 
 ---
 

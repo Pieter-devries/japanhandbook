@@ -149,7 +149,7 @@ fn parse_inputs(body: &Value, rules: &crate::rules::CalculatorRules) -> ApiResul
             || crate::services::salary_tax::is_explicitly_empty(body, "annual_gross_yen"))
     {
         return Err(ApiError::bad_request(
-            "Annual base salary is required — enter an amount above ¥0 (e.g. 7,500,000).",
+            "Annual base salary is required: enter an amount above ¥0 (e.g. 7,500,000).",
         ));
     }
 
@@ -611,7 +611,7 @@ pub fn calculate_furusato_limit(body: &Value) -> ApiResult<Value> {
     let mut warnings = Vec::new();
     if input.mode == FurusatoMode::Gensen && !input.slip_gross_provided {
         warnings.push(
-            "Gensen Box 1 (Gross pay) was omitted — enter Box 1 directly to verify the ¥20,000,000 One-Stop salary cutoff accurately."
+            "Gensen Box 1 (Gross pay) was omitted; enter Box 1 directly to verify the ¥20,000,000 One-Stop salary cutoff accurately."
                 .to_string(),
         );
     }

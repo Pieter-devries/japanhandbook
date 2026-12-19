@@ -163,7 +163,7 @@ impl Db {
 
             if let Some((rev, old_terms, old_sections, old_citations)) = existing {
                 // Refresh unmodified seed rows (revision 1) when bundled seed content improves,
-                // while NEVER overwriting guides with merged community PR revisions (rev > 1).
+                // while never overwriting guides with merged community PR revisions (rev > 1).
                 if rev == 1
                     && (old_terms != terms_json
                         || old_sections != sections_json

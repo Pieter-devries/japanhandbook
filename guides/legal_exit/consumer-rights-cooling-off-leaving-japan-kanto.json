@@ -1,6 +1,6 @@
 {
   "slug": "consumer-rights-cooling-off-leaving-japan-kanto",
-  "title": "Consumer Rights (Cooling-Off & Hotline 188), Legal Aid & Leaving Japan Cleanly",
+  "title": "Consumer Rights (Cooling-Off & Hotline 188), Legal Aid & Leaving Japan",
   "summary": "How to cancel high-pressure sales contracts within 8 or 20 days, get free help from Consumer Hotline 188 and Houterasu legal aid, and complete your municipal, tax, pension, and airport exit steps when leaving Japan permanently.",
   "category": "legal-exit",
   "region": "kanto",
@@ -61,12 +61,12 @@
     }
   ],
   "sections": {
-    "national_framework": "Two national legal frameworks protect foreign residents in everyday disputes and when leaving Japan. First, under the Act on Specified Commercial Transactions, you have an unconditional legal Cooling-Off right to cancel certain high-pressure contracts—within 8 days for door-to-door sales (such as unsolicited roof, solar, or telecom visits), telemarketing, and specified service contracts, and within 20 days for multi-level marketing. You can send Cooling-Off notices electronically by email or web form (save screenshots and timestamps) or by certified mail, with free mediation through Consumer Hotline 188 and multilingual legal aid through the Japan Legal Support Center (Houterasu). Second, leaving Japan permanently requires a clear sequence: file an Overseas Moving-Out Notice (Kaigai Tenshutsu Todoke) at your city or ward office up to 14 days before your flight; settle final municipal Resident Tax (Juminzei); appoint a Japan-resident Tax Agent (Nozei Kanrinin) at your tax office if you need to file a final income tax return or reclaim the 20.42% tax withheld from a pension lump-sum withdrawal; check Japan's Exit Tax (Kokugai Tenshutsuji Kazei), which applies to Permanent Residents and Spouse visa holders who have lived in Japan for more than 5 of the last 10 years and hold ¥100 million or more in covered securities; and turn in your Residence Card at airport immigration if you are not returning.",
-    "local_lookup_playbook": "If you have an urgent contract dispute—such as a gym, beauty clinic, home repair, rental, or mobile plan—dial 188 to reach your local Kanto Consumer Affairs Center, or contact the National Consumer Affairs Center's multilingual line. When planning a permanent move out of Japan, search your city or ward name with \"海外転出届 手続き\" and review the National Tax Agency's departure guidance at least 60 days ahead so apartment notice, oversized trash pickup, utility shutoffs, and tax agent filings finish before your flight.",
+    "national_framework": "Two national legal frameworks protect foreign residents in everyday disputes and when leaving Japan. First, under the Act on Specified Commercial Transactions, you have an unconditional legal Cooling-Off right to cancel certain high-pressure contracts; within 8 days for door-to-door sales (such as unsolicited roof, solar, or telecom visits), telemarketing, and specified service contracts, and within 20 days for multi-level marketing. You can send Cooling-Off notices electronically by email or web form (save screenshots and timestamps) or by certified mail, with free mediation through Consumer Hotline 188 and multilingual legal aid through the Japan Legal Support Center (Houterasu). Second, leaving Japan permanently requires a clear sequence: file an Overseas Moving-Out Notice (Kaigai Tenshutsu Todoke) at your city or ward office up to 14 days before your flight; settle final municipal Resident Tax (Juminzei); appoint a Japan-resident Tax Agent (Nozei Kanrinin) at your tax office if you need to file a final income tax return or reclaim the 20.42% tax withheld from a pension lump-sum withdrawal; check Japan's Exit Tax (Kokugai Tenshutsuji Kazei), which applies to Permanent Residents and Spouse visa holders who have lived in Japan for more than 5 of the last 10 years and hold ¥100 million or more in covered securities; and turn in your Residence Card at airport immigration if you are not returning.",
+    "local_lookup_playbook": "If you have an urgent contract dispute (such as a gym, beauty clinic, home repair, rental, or mobile plan) dial 188 to reach your local Kanto Consumer Affairs Center, or contact the National Consumer Affairs Center's multilingual line. When planning a permanent move out of Japan, search your city or ward name with \"海外転出届 手続き\" and review the National Tax Agency's departure guidance at least 60 days ahead so apartment notice, oversized trash pickup, utility shutoffs, and tax agent filings finish before your flight.",
     "worked_examples": [
       {
         "municipality": "Tokyo & Kanto Consumer Affairs Centers (Hotline 188 & Houterasu)",
-        "details": "The Tokyo Metropolitan Comprehensive Consumer Center in Iidabashi—along with municipal centers in Yokohama, Saitama, and Chiba—helps residents draft valid Cooling-Off notices and contacts aggressive businesses on your behalf. For civil lawsuits, debt issues, or family disputes, Houterasu offers multilingual consultations and income-qualified legal fee assistance."
+        "details": "The Tokyo Metropolitan Comprehensive Consumer Center in Iidabashi (along with municipal centers in Yokohama, Saitama, and Chiba) helps residents draft valid Cooling-Off notices and contacts aggressive businesses on your behalf. For civil lawsuits, debt issues, or family disputes, Houterasu offers multilingual consultations and income-qualified legal fee assistance."
       },
       {
         "municipality": "Leaving Kanto Around New Year (December vs. January Timing)",
@@ -74,7 +74,7 @@
       }
     ],
     "common_traps": [
-      "Assuming Cooling-Off covers normal store or online shopping: Statutory Cooling-Off applies to door-to-door sales, telemarketing, and specified high-pressure contracts—not ordinary in-store purchases or standard online shopping, which follow the seller's stated return policy (or an 8-day buyer-paid return rule if no policy is stated).",
+      "Assuming Cooling-Off covers normal store or online shopping: Statutory Cooling-Off applies to door-to-door sales, telemarketing, and specified high-pressure contracts, not ordinary in-store purchases or standard online shopping, which follow the seller's stated return policy (or an 8-day buyer-paid return rule if no policy is stated).",
       "Leaving in early January instead of late December: Staying registered on January 1 triggers a full extra year of municipal Resident Tax billed in June, even if you leave Japan a few days later.",
       "Closing your Japanese bank account too early: Keep one account active until your rental deposit refund, final utility charges, final paycheck, or tax refund finish clearing, while checking your bank's non-resident closure rules in advance.",
       "Overlooking Japan's Exit Tax on investments: Permanent Residents and Spouse visa holders who have lived in Japan more than 5 of the last 10 years and hold ¥100 million or more in covered securities face tax on unrealized gains when leaving unless they arrange a deferral with collateral."
@@ -102,7 +102,7 @@
     },
     {
       "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1478.htm",
-      "title": "National Tax Agency: Exit Tax (Kokugai Tenshutsuji Kazei Seido — No. 1478)",
+      "title": "National Tax Agency: Exit Tax (Kokugai Tenshutsuji Kazei Seido: No. 1478)",
       "authority_type": "national_gov",
       "language": "ja"
     },

@@ -207,7 +207,7 @@ fn commit_cf_connecting_ip_preferred_and_trust_proxy_respected() {
     );
     assert_eq!(fallback_limited.status, 429);
 
-    // Duplicate or empty+duplicate CF-Connecting-IP headers are rejected cleanly with 400
+    // Duplicate or empty+duplicate CF-Connecting-IP headers are rejected with 400
     let (dup_cf_status, _) = send_raw_http(
         &srv.base_url,
         b"GET /api/v1/guides HTTP/1.1\r\nHost: localhost\r\nCF-Connecting-IP: 203.0.113.60\r\nCF-Connecting-IP: 203.0.113.61\r\nX-Forwarded-For: 198.51.100.99\r\nConnection: close\r\n\r\n",
@@ -437,7 +437,7 @@ fn commit1_login_oversized_password_rejected_and_form_hash_preserved() {
     );
     assert_eq!(resp.status, 422);
 
-    // Unencoded '#' in application/x-www-form-urlencoded POST body must NOT truncate field values
+    // Unencoded '#' in application/x-www-form-urlencoded POST body must not truncate field values
     let (reg_status, _) = send_raw_http(
         &srv.base_url,
         b"POST /register HTTP/1.1\r\nHost: localhost\r\nContent-Type: application/x-www-form-urlencoded\r\nContent-Length: 74\r\n\r\nemail=hashpass@example.com&display_name=HashUser&password=Strong#Pass12345",
@@ -485,7 +485,7 @@ fn commit1_proposal_bounds_search_bounds_and_requests_panel() {
     let author_auth = format!("Bearer {author_tok}");
     let maint_auth = format!("Bearer {maint_tok}");
 
-    // Exceeding body_markdown (100000) or citations (30) must be rejected cleanly
+    // Exceeding body_markdown (100000) or citations (30) must be rejected with validation error
     let too_many_topics: Vec<String> = (0..40).map(|i| format!("topic-{i}")).collect();
     let over_topics = srv.json(
         "POST",
@@ -733,7 +733,7 @@ fn commit2_review_preview_toctou_patch_and_request_linking() {
     assert_eq!(after_req["request"]["status"], "open");
     assert!(after_req["request"]["linked_proposal_id"].is_null());
 
-    // Now a valid proposal merged renders ONLY authoritative links (blocking non-.jp / // links)
+    // Now a valid proposal merged renders only authoritative links (blocking non-.jp / // links)
     let p2 = srv.json(
         "POST",
         "/api/v1/proposals",
@@ -787,7 +787,7 @@ fn commit2_reserved_guest_bootstrap_revocation_csrf_and_headers() {
         assert_eq!(r.status, 422, "expected 422 for {reserved}");
     }
 
-    // Register user -> mint default key via SSR /account (must NOT have vault scopes) -> verify headers
+    // Register user -> mint default key via SSR /account (must not have vault scopes) -> verify headers
     let (_, old_tok) = srv.register_user("rotate_c2@example.com", "RotateUser");
     let cookie_hdr = format!("jp_session={old_tok}");
     let acct = srv.get_with_headers("/account", &[("Cookie", &cookie_hdr)]);
@@ -972,7 +972,7 @@ fn commit3_my_number_unicode_separators_uuids_and_url_bypasses() {
     ];
 
     // Strict mode (non-prose route, e.g. /api/v1/vault/items metadata/error path):
-    // EVERY bypass payload (12-digit obfuscations AND katakana/hiragana/suffixed keywords) must fail 422
+    // Every bypass payload (12-digit obfuscations and katakana/hiragana/suffixed keywords) must fail 422
     for bad in bypass_payloads {
         let r = srv.json(
             "POST",
@@ -1100,7 +1100,7 @@ fn commit3_vault_b64_duplicate_keys_headers_and_log_redaction() {
         assert_eq!(r.status, 422, "vault smuggle {smuggle} should return 422");
     }
 
-    // 2. Duplicate JSON key before benign overwrite must STILL return 422
+    // 2. Duplicate JSON key before benign overwrite must still return 422
     let dup_json = br#"{"title":"123456789012","title":"Benign title","question":"Valid text here","region":"kanto"}"#;
     let mut raw_req = format!(
         "POST /api/v1/requests HTTP/1.1\r\nHost: localhost\r\nAuthorization: {auth_hdr}\r\nContent-Type: application/json\r\nContent-Length: {}\r\n\r\n",
@@ -1111,7 +1111,7 @@ fn commit3_vault_b64_duplicate_keys_headers_and_log_redaction() {
     let (st_dup_json, body_dup_json) = send_raw_http(&srv.base_url, &raw_req);
     assert_eq!(st_dup_json, 422, "{body_dup_json}");
 
-    // 3. Duplicate form field on POST /requests must STILL return 422
+    // 3. Duplicate form field on POST /requests must still return 422
     let dup_form = "title=Benign&title=123456789012&question=Valid+question+text";
     let (st_dup_form, _) = send_raw_http(
         &srv.base_url,
@@ -1143,7 +1143,7 @@ fn commit3_vault_b64_duplicate_keys_headers_and_log_redaction() {
         422
     );
 
-    // 5. Log redaction & sanitization: PII path in 422 / 404 probes must NOT appear in logs
+    // 5. Log redaction & sanitization: PII path in 422 / 404 probes must not appear in logs
     let mn_probe = srv.get("/api/v1/vault/items/987654321098");
     assert_eq!(mn_probe.status, 422);
     let not_found_probe = srv.get("/secret-unmatched-probe-path-xyz");
@@ -1196,7 +1196,7 @@ fn commit4_medicine_combo_safety_preserves_plain_tylenol() {
 fn commit4_calculators_wareki_scam_checklist_tax_and_calendar() {
     let srv = TestServer::start();
 
-    // 1. Loan amortization near-zero APR must NOT produce NaN / ¥0 monthly payment
+    // 1. Loan amortization near-zero APR must not produce NaN / ¥0 monthly payment
     let loan = srv.json(
         "POST",
         "/api/v1/tools/loan-finder",
@@ -1339,7 +1339,7 @@ fn commit4_calculators_wareki_scam_checklist_tax_and_calendar() {
     );
     assert_eq!(bad_movein.status, 422);
 
-    // 6. Scam check: invalid sales_channel rejected; "sketch" does NOT trigger "etc" phishing false positive
+    // 6. Scam check: invalid sales_channel rejected; "sketch" does not trigger "etc" phishing false positive
     let bad_chan = srv.json(
         "POST",
         "/api/v1/scam-check/analyze",
@@ -1546,7 +1546,7 @@ fn commit7_strict_guard_percent_encoded_and_spaced_katakana_dash() {
 fn commit8_review_remediation_false_positives_docs_and_review_actions() {
     let srv = TestServer::start();
 
-    // 1. Legitimate .go.jp Referer & Chrome UA version digits must NOT false-positive 422
+    // 1. Legitimate .go.jp Referer & Chrome UA version digits must not false-positive 422
     let ok_home = srv.get_with_headers(
         "/",
         &[
@@ -1562,7 +1562,7 @@ fn commit8_review_remediation_false_positives_docs_and_review_actions() {
     );
     assert_eq!(ok_ipv4_ref.status, 200);
 
-    // 2. Normal phone/duration/date-path/English prose must NOT false-positive 422
+    // 2. Normal phone/duration/date-path/English prose must not false-positive 422
     let safe_notes = srv.json(
         "POST",
         "/api/v1/scam-check/analyze",

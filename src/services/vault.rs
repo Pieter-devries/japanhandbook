@@ -529,7 +529,7 @@ pub fn delete_vault_item(db: &Db, user_id: &str, id: &str) -> ApiResult<()> {
     Ok(())
 }
 
-// ---------- Encrypted Document Blobs ----------
+// Encrypted Document Blobs
 
 fn safe_blob_path(blobs_root: &Path, user_id: &str, doc_id: &str) -> ApiResult<(PathBuf, String)> {
     if !uuid_regex().is_match(user_id) || !uuid_regex().is_match(doc_id) {

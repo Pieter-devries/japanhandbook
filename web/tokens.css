@@ -1,14 +1,12 @@
-/* ==========================================================================
-   JapanHandbook — Design Tokens (single source of visual truth)
+/* JapanHandbook Design Tokens
    Theme: Warm Cream Civic Handbook
-   Swap the entire look (colour, type, spacing, radii, elevation) by editing
-   ONLY this file. web/handbook.css consumes these variables exclusively.
-   ========================================================================== */
+   Swap colours, typography, spacing, radii, and elevation in this file.
+   web/handbook.css consumes these variables. */
 
 :root {
   color-scheme: light dark;
 
-  /* ---- Paper & surfaces ------------------------------------------------- */
+  /* Paper & surfaces */
   --bg-paper: #f7f4ed;          /* washi cream page */
   --bg-paper-subtle: #efeae0;   /* recessed wells, hover on paper */
   --bg-paper-deep: #e8e2d4;     /* pressed / selected on paper */
@@ -16,18 +14,18 @@
   --bg-surface-hover: #fbfaf6;
   --bg-overlay: rgba(247, 244, 237, 0.92); /* sticky header glass */
 
-  /* ---- Lines ------------------------------------------------------------ */
+  /* Lines */
   --border-stone: #e4dfd3;      /* hairlines, card borders */
   --border-strong: #cfc8b8;     /* inputs, buttons */
   --border-ink: #1c1b18;        /* emphatic rules */
 
-  /* ---- Ink -------------------------------------------------------------- */
+  /* Ink */
   --ink-primary: #1c1b18;       /* sumi ink */
   --ink-secondary: #4a463f;
   --ink-muted: #615c54;         /* >=4.5:1 AA even on --bg-paper-deep */
   --ink-inverse: #ffffff;
 
-  /* ---- Brand: Japanese indigo (ai-iro) ---------------------------------- */
+  /* Brand: Japanese indigo (ai-iro) */
   --accent-indigo: #1f3a5f;
   --accent-indigo-hover: #172c48;
   --accent-indigo-soft: #eaf0f7;
@@ -36,23 +34,23 @@
   --focus-outline: #1f3a5f;
   --selection-bg: #eaf0f7;
 
-  /* ---- Semantic: traps & critical (restrained vermilion) ---------------- */
+  /* Semantic: traps & critical (vermilion) */
   --accent-vermilion: #b03425;  /* >=4.5:1 AA even on --bg-paper-deep */
   --accent-vermilion-hover: #962b1f;
   --accent-vermilion-soft: #fbf1ee;
   --accent-vermilion-line: rgba(176, 52, 37, 0.24);
 
-  /* ---- Semantic: safe / verified (sage) --------------------------------- */
+  /* Semantic: safe / verified (sage) */
   --accent-sage: #22543d;
   --accent-sage-soft: #eaf2ed;
   --accent-sage-line: rgba(34, 84, 61, 0.22);
 
-  /* ---- Semantic: caution (amber) ---------------------------------------- */
+  /* Semantic: caution (amber) */
   --accent-amber: #8a5210;
   --accent-amber-soft: #fcf5e8;
   --accent-amber-line: rgba(138, 82, 16, 0.26);
 
-  /* ---- Typography ------------------------------------------------------- */
+  /* Typography */
   /* Swap --font-heading to a serif (e.g. "Source Serif 4", "Noto Serif JP")
      for an editorial print look. System stacks only: no web-font requests. */
   --font-heading: "Inter", "Noto Sans JP", "Hiragino Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -62,12 +60,12 @@
   --font-mono: ui-monospace, "SFMono-Regular", "JetBrains Mono", Menlo, Consolas, monospace;
 
   /* Type scale (mobile base; headings grow fluidly to desktop) */
-  --text-tab: 0.75rem;    /* 12px — 5-tab mobile bottom nav labels */
-  --text-2xs: 0.75rem;    /* 12px — pills, eyebrow, metadata */
-  --text-xs: 0.8125rem;   /* 13px — meta */
-  --text-sm: 0.9375rem;   /* 15px — UI text */
-  --text-base: 1rem;      /* 16px — body (never below on inputs: no iOS zoom) */
-  --text-lg: 1.125rem;    /* 18px — lead */
+  --text-tab: 0.75rem;    /* 12px: 5-tab mobile bottom nav labels */
+  --text-2xs: 0.75rem;    /* 12px: pills, eyebrow, metadata */
+  --text-xs: 0.8125rem;   /* 13px: meta */
+  --text-sm: 0.9375rem;   /* 15px: UI text */
+  --text-base: 1rem;      /* 16px: body (never below on inputs: no iOS zoom) */
+  --text-lg: 1.125rem;    /* 18px: lead */
   --text-xl: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);     /* h3 / section */
   --text-2xl: clamp(1.5rem, 1.25rem + 1vw, 2rem);        /* h2 / guide h1 */
   --text-3xl: clamp(1.875rem, 1.4rem + 2vw, 2.75rem);    /* hero */
@@ -85,7 +83,7 @@
   --tracking-tight: -0.02em;
   --tracking-eyebrow: 0.06em;
 
-  /* ---- Spacing (4px base) ----------------------------------------------- */
+  /* Spacing (4px base) */
   --space-1: 0.25rem;  /* 4  */
   --space-2: 0.5rem;   /* 8  */
   --space-3: 0.75rem;  /* 12 */
@@ -97,14 +95,14 @@
   --space-12: 3rem;    /* 48 */
   --space-16: 4rem;    /* 64 */
 
-  /* ---- Radii ------------------------------------------------------------ */
+  /* Radii */
   --radius-sm: 6px;
   --radius-md: 10px;
   --radius-lg: 14px;
   --radius-xl: 20px;
   --radius-pill: 999px;
 
-  /* ---- Elevation & craft atmosphere ------------------------------------ */
+  /* Elevation & decorative accents */
   --shadow-subtle: 0 1px 2px rgba(28, 27, 24, 0.05);
   --shadow-card: 0 1px 2px rgba(28, 27, 24, 0.04), 0 2px 8px rgba(28, 27, 24, 0.04);
   --shadow-raised: 0 4px 14px rgba(28, 27, 24, 0.08), 0 1px 3px rgba(28, 27, 24, 0.05);
@@ -125,14 +123,14 @@
   --motif-opacity-hero: 0.055;
   --motif-opacity-footer: 0.035;
 
-  /* ---- Motion ----------------------------------------------------------- */
+  /* Motion */
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
   --dur-fast: 120ms;
   --dur-base: 180ms;
   --dur-slow: 260ms;
 
-  /* ---- Layout ----------------------------------------------------------- */
+  /* Layout */
   --max-width: 1240px;
   --narrow-width: 760px;        /* forms, flows, hero */
   --reading-width: 68ch;        /* guide prose measure */
@@ -150,18 +148,16 @@
   color-scheme: light;
 }
 
-/* ==========================================================================
-   Night Mode — Sumi Night (炭夜)
+/* Night Mode: Sumi Night (炭夜)
    Automatic via OS prefers-color-scheme: dark (unless user selected Light),
    or forced via explicit user preference (<html data-theme="dark">).
-   All foreground/background pairs verified >= 4.5:1 WCAG AA (most >= 7:1 AAA).
-   ========================================================================== */
+   All foreground/background pairs verified >= 4.5:1 WCAG AA (most >= 7:1 AAA). */
 
 @media screen and (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
 
-    /* ---- Paper & surfaces ----------------------------------------------- */
+    /* Paper & surfaces */
     --bg-paper: #131417;          /* deep warm sumi charcoal */
     --bg-paper-subtle: #1a1c21;   /* recessed wells, hover on paper */
     --bg-paper-deep: #23262e;     /* pressed / selected / code wells */
@@ -169,18 +165,18 @@
     --bg-surface-hover: #252831;
     --bg-overlay: rgba(19, 20, 23, 0.90); /* sticky header glass */
 
-    /* ---- Lines ---------------------------------------------------------- */
+    /* Lines */
     --border-stone: #2c303a;      /* hairlines, card borders */
     --border-strong: #434957;     /* inputs, buttons */
     --border-ink: #ece9e2;        /* emphatic rules */
 
-    /* ---- Ink ------------------------------------------------------------ */
+    /* Ink */
     --ink-primary: #ece9e2;       /* warm washi ivory ink */
     --ink-secondary: #c5c1b8;
     --ink-muted: #9c978d;         /* >=5.2:1 AA even on --bg-paper-deep */
     --ink-inverse: #0f1116;       /* deep sumi ink on luminous solid accents */
 
-    /* ---- Brand: Moonlit Japanese indigo (ai-iro) ------------------------ */
+    /* Brand: Moonlit Japanese indigo (ai-iro) */
     --accent-indigo: #8ab8f0;
     --accent-indigo-hover: #a8cbf6;
     --accent-indigo-soft: #1b283b;
@@ -189,23 +185,23 @@
     --focus-outline: #8ab8f0;
     --selection-bg: rgba(138, 184, 240, 0.28);
 
-    /* ---- Semantic: traps & critical (warm coral vermilion) -------------- */
+    /* Semantic: traps & critical (warm coral vermilion) */
     --accent-vermilion: #f28574;
     --accent-vermilion-hover: #f7a194;
     --accent-vermilion-soft: #301a19;
     --accent-vermilion-line: rgba(242, 133, 116, 0.34);
 
-    /* ---- Semantic: safe / verified (moss sage) -------------------------- */
+    /* Semantic: safe / verified (moss sage) */
     --accent-sage: #72ca9a;
     --accent-sage-soft: #172b21;
     --accent-sage-line: rgba(114, 202, 154, 0.32);
 
-    /* ---- Semantic: caution (warm lantern amber) ------------------------- */
+    /* Semantic: caution (warm lantern amber) */
     --accent-amber: #ebb25c;
     --accent-amber-soft: #2d2213;
     --accent-amber-line: rgba(235, 178, 92, 0.34);
 
-    /* ---- Elevation & craft atmosphere ----------------------------------- */
+    /* Elevation & craft atmosphere */
     --shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.32);
     --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.36), 0 4px 12px rgba(0, 0, 0, 0.28);
     --shadow-raised: 0 6px 18px rgba(0, 0, 0, 0.48), 0 2px 6px rgba(0, 0, 0, 0.32);
@@ -231,7 +227,7 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
 
-  /* ---- Paper & surfaces ------------------------------------------------- */
+  /* Paper & surfaces */
   --bg-paper: #131417;          /* deep warm sumi charcoal */
   --bg-paper-subtle: #1a1c21;   /* recessed wells, hover on paper */
   --bg-paper-deep: #23262e;     /* pressed / selected / code wells */
@@ -239,18 +235,18 @@
   --bg-surface-hover: #252831;
   --bg-overlay: rgba(19, 20, 23, 0.90); /* sticky header glass */
 
-  /* ---- Lines ------------------------------------------------------------ */
+  /* Lines */
   --border-stone: #2c303a;      /* hairlines, card borders */
   --border-strong: #434957;     /* inputs, buttons */
   --border-ink: #ece9e2;        /* emphatic rules */
 
-  /* ---- Ink -------------------------------------------------------------- */
+  /* Ink */
   --ink-primary: #ece9e2;       /* warm washi ivory ink */
   --ink-secondary: #c5c1b8;
   --ink-muted: #9c978d;         /* >=5.2:1 AA even on --bg-paper-deep */
   --ink-inverse: #0f1116;       /* deep sumi ink on luminous solid accents */
 
-  /* ---- Brand: Moonlit Japanese indigo (ai-iro) -------------------------- */
+  /* Brand: Moonlit Japanese indigo (ai-iro) */
   --accent-indigo: #8ab8f0;
   --accent-indigo-hover: #a8cbf6;
   --accent-indigo-soft: #1b283b;
@@ -259,23 +255,23 @@
   --focus-outline: #8ab8f0;
   --selection-bg: rgba(138, 184, 240, 0.28);
 
-  /* ---- Semantic: traps & critical (warm coral vermilion) ---------------- */
+  /* Semantic: traps & critical (warm coral vermilion) */
   --accent-vermilion: #f28574;
   --accent-vermilion-hover: #f7a194;
   --accent-vermilion-soft: #301a19;
   --accent-vermilion-line: rgba(242, 133, 116, 0.34);
 
-  /* ---- Semantic: safe / verified (moss sage) ---------------------------- */
+  /* Semantic: safe / verified (moss sage) */
   --accent-sage: #72ca9a;
   --accent-sage-soft: #172b21;
   --accent-sage-line: rgba(114, 202, 154, 0.32);
 
-  /* ---- Semantic: caution (warm lantern amber) --------------------------- */
+  /* Semantic: caution (warm lantern amber) */
   --accent-amber: #ebb25c;
   --accent-amber-soft: #2d2213;
   --accent-amber-line: rgba(235, 178, 92, 0.34);
 
-  /* ---- Elevation & craft atmosphere ------------------------------------- */
+  /* Elevation & craft atmosphere */
   --shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.32);
   --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.36), 0 4px 12px rgba(0, 0, 0, 0.28);
   --shadow-raised: 0 6px 18px rgba(0, 0, 0, 0.48), 0 2px 6px rgba(0, 0, 0, 0.32);

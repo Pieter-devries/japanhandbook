@@ -121,7 +121,7 @@ fn ac2_non_wiki_pr_workflow_and_info_request_queue_auto_fulfillment() {
         assert_eq!(res.json().unwrap()["error"]["code"], expected_code);
     }
 
-    // 3. Submit create_guide proposal linked to info request -> pending_review, NOT published
+    // 3. Submit create_guide proposal linked to info request -> pending_review, not published
     let prop_resp = srv.json(
         "POST",
         "/api/v1/proposals",

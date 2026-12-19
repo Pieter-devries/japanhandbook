@@ -1057,7 +1057,7 @@ fn guide_pages_render_scannable_prose_and_pass_css_hygiene() {
     let srv = TestServer::start();
     let defined = defined_css_classes();
 
-    // Narrative guide (buying land): lead + scannable rule cards + local playbook card
+    // Narrative guide (buying land): lead + structured rule cards + local playbook card
     let land_resp = srv.get("/guides/buying-land-hazard-maps-ground-surveys-kanto");
     assert_ssr_hygiene(&land_resp, &defined, "GET /guides/buying-land");
     let land_html = land_resp.text();
@@ -1343,7 +1343,7 @@ fn medicine_checker_and_form_helper_e2e_ssr_api_cli_validation_and_guard() {
     let srv = TestServer::start();
     let css_classes = defined_css_classes();
 
-    // 1. SSR hygiene + 100% CSS class coverage across all states
+    // 1. SSR hygiene and full CSS class coverage across all states
     for path in [
         "/tools",
         "/developers",
@@ -1575,7 +1575,7 @@ fn zh_hans_reader_language_set_lang_cookie_accept_language_and_overlays() {
     let srv = TestServer::start();
     let defined = defined_css_classes();
 
-    // 1. Default English behavior remains 100% unchanged (with Vary header and footer switcher)
+    // 1. Default English behavior remains unchanged (with Vary header and footer switcher)
     let home_en = srv.get("/");
     assert_ssr_hygiene(&home_en, &defined, "GET / (en default)");
     assert_eq!(home_en.header("content-language"), Some("en"));
@@ -1644,7 +1644,7 @@ fn zh_hans_reader_language_set_lang_cookie_accept_language_and_overlays() {
     assert!(https_cookie.contains("jp_lang=zh-Hans"));
     assert!(https_cookie.contains("; Secure"));
 
-    // Clear / unknown lang resets cookie cleanly
+    // Clear / unknown lang resets cookie properly
     let clear_lang = srv.get("/set-lang?lang=clear&next=/guides");
     assert_eq!(clear_lang.status, 302);
     assert_eq!(clear_lang.header("location"), Some("/guides"));
@@ -1716,7 +1716,7 @@ fn zh_hans_reader_language_set_lang_cookie_accept_language_and_overlays() {
         assert!(html.contains("您所在市区 · 建筑确认申请、景观条例与绿化规定"));
     }
 
-    // Combining jp_lang=zh-Hans + jp_city=kamakura-shi personalizes Chinese subtitles cleanly
+    // Combining jp_lang=zh-Hans + jp_city=kamakura-shi personalizes Chinese subtitles
     let zh_city = http_request(
         &srv.base_url,
         "GET",
@@ -2094,7 +2094,7 @@ fn japanese_full_content_renders_natively_across_guides_areas_packets_and_tools(
                 "記入例：",
                 "日本の主要公的申請書 5種類の記入項目ガイド",
             ],
-            &["Where to file:", "Japan&rsquo;s 5 scariest forms"],
+            &["Where to file:", "Annotated field-by-field guides for key Japanese government forms"],
         ),
     ];
 
@@ -2205,7 +2205,7 @@ fn quiet_japanese_craft_motion_motifs_hanko_and_display_type() {
 
     // 2. Homepage renders both distinct inline SVG seigaiha motifs (hero & footer) with zero inline style
     let home = srv.get("/");
-    assert_ssr_hygiene(&home, &defined, "GET / (Quiet Japanese Craft)");
+    assert_ssr_hygiene(&home, &defined, "GET / (homepage styling)");
     let home_html = home.text();
     assert!(home_html.contains(r#"class="motif-seigaiha motif-seigaiha-hero no-print""#));
     assert!(home_html.contains(r#"id="jp-seigaiha-hero""#));
@@ -2215,7 +2215,7 @@ fn quiet_japanese_craft_motion_motifs_hanko_and_display_type() {
 
     // 3. Guide detail page renders 2px reading progress bar + hanko verification/official seals
     let guide = srv.get("/guides/lost-stolen-residence-card-passport-kanto");
-    assert_ssr_hygiene(&guide, &defined, "GET guide (Quiet Japanese Craft)");
+    assert_ssr_hygiene(&guide, &defined, "GET guide (guide styling)");
     let guide_html = guide.text();
     assert!(guide_html.contains(r#"class="reading-progress no-print""#));
     assert!(guide_html.contains(r#"<span class="hanko-seal" aria-hidden="true">済</span>"#));
@@ -2223,7 +2223,7 @@ fn quiet_japanese_craft_motion_motifs_hanko_and_display_type() {
 
     // 4. Counter-ready modal renders hanko stamp & display Japanese phrase class
     let counter = srv.get("/counter/lost-stolen-residence-card-passport-kanto/0");
-    assert_ssr_hygiene(&counter, &defined, "GET counter (Quiet Japanese Craft)");
+    assert_ssr_hygiene(&counter, &defined, "GET counter (counter styling)");
     let counter_html = counter.text();
     assert!(counter_html.contains(r#"<span class="hanko-seal" aria-hidden="true">窓口</span>"#));
     assert!(counter_html.contains(r#"class="counter-modal-jp""#));
@@ -2234,7 +2234,7 @@ fn kansai_areas_kenpo_rates_checklist_compare_and_instant_search() {
     let srv = TestServer::start();
     let defined = defined_css_classes();
 
-    // 1. All 3 Kansai area hubs render cleanly in EN & JA with official .lg.jp citations
+    // 1. All 3 Kansai area hubs render in EN & JA with official .lg.jp citations
     for (slug, jp_name, phone) in [
         ("osaka-shi", "大阪市", "06-6208-8181"),
         ("kyoto-shi", "京都市", "075-222-3111"),
@@ -2373,7 +2373,7 @@ fn seo_sitemap_robots_markdown_negotiation_and_cheap_agent_fact_api() {
     assert_eq!(pkt_md.status, 200);
     assert!(pkt_md.text().contains("## Primary Sources"));
 
-    // 4. Ultra-cheap /api/v1/agent/fact (JSON + Markdown + ETag 304 + My Number 422 guard)
+    // 4. Low-token /api/v1/agent/fact (JSON + Markdown + ETag 304 + My Number 422 guard)
     let f_osa = srv.get("/api/v1/agent/fact?q=Osaka").json().unwrap();
     assert_eq!(f_osa["kind"], "area");
     assert_eq!(f_osa["slug"], "osaka-shi");
@@ -2430,7 +2430,7 @@ fn seo_sitemap_robots_markdown_negotiation_and_cheap_agent_fact_api() {
     // 5. Security & CDN Cache-Key Guards:
     //    - Reject CRLF/control characters in percent-encoded paths (zero Link header injection)
     //    - Verify Vary: Accept on negotiated HTML & JSON routes and canonical Vary: Accept-Encoding on robots/sitemap
-    //    - Verify EVERY <loc> path in /sitemap.xml resolves to 200 OK (zero 404s!)
+    //    - Verify every <loc> path in /sitemap.xml resolves to 200 OK (zero 404s)
     assert_eq!(srv.get("/areas/%0D%0Aosaka-shi").status, 400);
     assert_eq!(
         srv.get("/packets/applying-for-daycare-hoikuen%0D%0AX-Evil:1").status,
@@ -2588,7 +2588,7 @@ fn search_result_cards_and_city_pills_localize_in_zh_hans_and_ja() {
         );
     }
 
-    // 3. Tool quick-preset chips & checklist form labels localize cleanly in zh-Hans
+    // 3. Tool quick-preset chips & checklist form labels localize in zh-Hans
     for (path, expected_zh, leaked_en) in [
         ("/tools/mail-decoder?lang=zh-Hans", "红黄催缴信封（督促状）", "Red / yellow notice"),
         ("/tools/take-home?lang=zh-Hans", "年薪 500 万日元・东京・上班族", "¥5M Tokyo employee"),

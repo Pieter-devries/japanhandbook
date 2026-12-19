@@ -693,7 +693,7 @@ def render_markdown_report(report: dict[str, Any]) -> str:
         for item in drift_items:
             tools_str = ", ".join(f"`{t}`" for t in item["tools"])
             refs_str = ", ".join(f"`{p}`" for p in item["param_refs"])
-            lines.append(f"#### `{item['id']}` — {item['title']}")
+            lines.append(f"#### `{item['id']}`: {item['title']}")
             lines.append(f"- **Authority**: {item['authority']}")
             lines.append(f"- **Source**: {item['url']}")
             lines.append(f"- **Tools**: {tools_str}")
@@ -857,7 +857,7 @@ def main(argv: list[str] | None = None) -> int:
 
     print(
         f"Upstream drift check ({report['mode']}, date={report['checked_date']}): "
-        f"{report['status'].upper()} — {checked} watch(es), "
+        f"{report['status'].upper()}: {checked} watch(es), "
         f"{ok_count} ok, {drift_count} drift, {warn_count} warning(s), "
         f"{len(offline_errors)} config error(s)."
     )

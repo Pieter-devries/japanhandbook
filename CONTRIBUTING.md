@@ -1,6 +1,6 @@
 # Contributing to JapanHandbook
 
-Thank you for helping make everyday life in Japan clearer and safer for foreign residents!
+Thank you for helping make everyday life in Japan clearer and safer for foreign residents.
 
 ## Dual License Terms (Code vs. Civic Content)
 
@@ -18,7 +18,7 @@ By submitting a Pull Request on GitHub, opening an issue with suggested content,
 
 ## Non-Negotiable Engineering & Editorial Standards
 
-1. **100% Pure Rust & Zero Browser JavaScript**: Never introduce `.js`, `.mjs`, `.cjs`, `.ts`, `.tsx`, `.jsx`, `.html`, `package.json`, or Node/npm tooling anywhere in the repository. All UI is server-rendered in Rust (`src/web_ui*.rs`) under `Content-Security-Policy: script-src 'none'`, styled with pure CSS (`web/tokens.css`, `web/handbook.css`).
+1. **Pure Rust & Zero Browser JavaScript**: Never introduce `.js`, `.mjs`, `.cjs`, `.ts`, `.tsx`, `.jsx`, `.html`, `package.json`, or Node/npm tooling anywhere in the repository. All UI is server-rendered in Rust (`src/web_ui*.rs`) under `Content-Security-Policy: script-src 'none'`, styled with pure CSS (`web/tokens.css`, `web/handbook.css`).
 2. **Primary Citations Only (Zero Hallucination)**: Every factual rule, statutory deadline, tax threshold, or ward procedure in `guides/`, `areas/`, `packets/`, and `data_sources/` must cite live-verified official `.go.jp`, `.lg.jp`, municipal, or primary statutory/lender URLs. Never invent URLs, APRs, or deadlines.
 3. **Zero PII & Strict My Number Prohibition**: Never submit or commit personal names, emails, phone numbers, home addresses, vendor names, secrets, or 12-digit Japanese My Numbers (`個人番号`).
 4. **Tests & Quality Gates**: Before opening a Pull Request, run the full local gate:

@@ -2,22 +2,22 @@
   "slug": "registering-marriage",
   "title": "Filing a Marriage Registration (Kon'in Todoke)",
   "japanese_title": "婚姻届の手続き（国際結婚含む）",
-  "where_to_go": "Your ward or city hall — Family Registry Counter (戸籍課 / 戸籍住民課). Always do a free document pre-check (事前確認) 1–2 weeks before your target wedding date",
-  "deadline": "No legal deadline — your marriage becomes legally effective on the exact date the ward office accepts the Kon'in Todoke",
+  "where_to_go": "Your ward or city hall: Family Registry Counter (戸籍課 / 戸籍住民課). Always do a free document pre-check (事前確認) 1–2 weeks before your target wedding date",
+  "deadline": "No legal deadline: your marriage becomes legally effective on the exact date the ward office accepts the Kon'in Todoke",
   "typical_fee": "Free to file (¥350 for standard Certificate of Acceptance 婚姻届受理証明書; ¥1,400 for decorative commemorative certificate)",
   "estimated_time": "30–90 minutes (international marriages take longer for staff to verify foreign documents and translations)",
   "what_to_bring": [
-    "Completed Marriage Registration Form (婚姻届) — signed by BOTH partners AND 2 adult witnesses aged 18+ (foreign witnesses are allowed; seals are optional)",
-    "Certificate of Legal Capacity to Contract Marriage (婚姻要件具備証明書 — or embassy affidavit/alternative document if your country does not issue one) for each foreign partner",
-    "Birth Certificate (出生証明書) and/or Nationality Certificate / Passport copy (exact extra documents vary by nationality and municipality — confirm during pre-check!)",
-    "Full Japanese translations of EVERY foreign-language document, each signed with the translator's full name, address, and date (you or your partner may translate them yourselves)",
+    "Completed Marriage Registration Form (婚姻届); signed by both partners and 2 adult witnesses aged 18+ (foreign witnesses are allowed; seals are optional)",
+    "Certificate of Legal Capacity to Contract Marriage (婚姻要件具備証明書, or embassy affidavit/alternative document if your country does not issue one) for each foreign partner",
+    "Birth Certificate (出生証明書) and/or Nationality Certificate / Passport copy (exact extra documents vary by nationality and municipality; confirm during pre-check)",
+    "Full Japanese translations of every foreign-language document, each signed with the translator's full name, address, and date (you or your partner may translate them yourselves)",
     "Residence Cards (在留カード), Passports (パスポート), and My Number Cards for both partners",
     "If either partner is Japanese: confirm whether a Koseki Tohon is still requested (since March 2024, Japanese nationals generally no longer need to attach a paper Koseki Tohon, though confirming during pre-check avoids surprises)"
   ],
   "steps": [
     "At least 3–6 weeks ahead, book an embassy appointment to obtain your Certificate of Legal Capacity to Contract Marriage (婚姻要件具備証明書) or sworn affidavit of eligibility to marry.",
     "Pick up a blank Kon'in Todoke (婚姻届) from Ward Office and translate all foreign certificates into Japanese (include a translator signature line: 'Translated by [Name], [Address], [Date]').",
-    "Visit the ward office Family Registry counter (戸籍課) 1–2 weeks BEFORE your chosen date for a free Document Pre-Check (事前確認) — international marriages have country-specific quirks and pre-checking prevents same-day rejection.",
+    "Visit the ward office Family Registry counter (戸籍課) 1–2 weeks before your chosen date for a free Document Pre-Check (事前確認); international marriages have country-specific quirks and pre-checking prevents same-day rejection.",
     "Have 2 adult witnesses (18 or older, Japanese or foreign) complete and sign the right side of the Kon'in Todoke.",
     "Submit the verified packet in person on your chosen wedding date and request 2 copies of the Certificate of Acceptance of Marriage (婚姻届受理証明書) for your embassy, employer, and future Spouse Visa application.",
     "If either partner is changing their surname or updating a Japanese Family Register (戸籍), ask how many days until the updated Koseki Tohon is ready (usually 1–2 weeks), and update your My Number Card or apply for a Spouse Visa if applicable."
@@ -50,9 +50,9 @@
   ],
   "watch_out": [
     "Never submit an international marriage at the after-hours night window without a pre-check: After-hours guards only hold your envelope; if a translation or nationality document is missing a detail, your legal marriage date can be rejected or delayed.",
-    "Getting married does NOT automatically grant a Spouse Visa: Your current visa remains unchanged until you file a Change of Status of Residence (在留資格変更許可申請) at Immigration.",
+    "Getting married does not automatically grant a Spouse Visa: Your current visa remains unchanged until you file a Change of Status of Residence (在留資格変更許可申請) at Immigration.",
     "Check whether you also must register the marriage with your home country: Some embassies recognize a Japanese ward-office marriage automatically; others require you to report it or get an Apostille from Japan's Ministry of Foreign Affairs (MOFA).",
-    "Japanese-foreign couples do NOT automatically share a surname: Unlike two Japanese nationals, a Japanese spouse keeps their birth surname unless they file a separate Surname Change Notice (氏の変更届) within 6 months of marriage."
+    "Japanese-foreign couples do not automatically share a surname: Unlike two Japanese nationals, a Japanese spouse keeps their birth surname unless they file a separate Surname Change Notice (氏の変更届) within 6 months of marriage."
   ],
   "related_guide_slug": "spouse-visa-marriage-divorce-kanto",
   "citations": [

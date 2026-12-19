@@ -45,7 +45,7 @@ fi
 echo "OK  Pre-publish PII & secret gate passed ($(find "$STAGE_DIR" -type f | wc -l) clean files)."
 
 if [ "$REMOTE_URL" = "--dry-run" ]; then
-  echo "Dry-run complete — export snapshot is 100% clean and ready to push."
+  echo "Dry-run complete: export snapshot is clean and ready to push."
   exit 0
 fi
 

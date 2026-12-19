@@ -23,7 +23,7 @@ use std::process::{Command, Stdio};
 #[command(
     name = "japanhandbook",
     version,
-    about = "JapanHandbook CLI — AI-agent corpus, calculators, ward hubs, counter packets, local matching, and zero-knowledge vault client"
+    about = "JapanHandbook CLI: AI-agent corpus, calculators, ward hubs, counter packets, local matching, and zero-knowledge vault client"
 )]
 struct Cli {
     /// Base URL of a running JapanHandbook server (env: JAPANHANDBOOK_URL / JLG_URL, default: http://127.0.0.1:3000)
@@ -181,7 +181,7 @@ enum Commands {
     },
     /// Idempotently sync embedded Kanto seed guides into the SQLite database
     SyncGuides,
-    /// Audit all guides for valid authoritative primary citations, uniqueness, and freshness
+    /// Audit all guides for valid primary citations, uniqueness, and freshness
     AuditCitations {
         /// Fail if any guide's last_verified_at is older than YYYY-MM-DD
         #[arg(long)]
@@ -214,7 +214,7 @@ enum Commands {
         #[command(subcommand)]
         action: VaultCmd,
     },
-    /// Run 100% local client-side guide matching against a household profile JSON (zero PII sent to server)
+    /// Run local client-side guide matching against a household profile JSON (zero PII sent to server)
     Match {
         #[arg(long)]
         profile_json: String,

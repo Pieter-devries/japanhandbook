@@ -2,15 +2,15 @@
   "slug": "converting-drivers-license",
   "title": "Converting a foreign driver's license (Gaimen Kirikae)",
   "japanese_title": "外国運転免許証の切替（外免切替）",
-  "where_to_go": "Your prefectural Driver's License Center — Tokyo: Fuchu or Samezu (Koto handles test-exempt countries ONLY); Kanagawa: Futamatagawa; Saitama: Konosu; Chiba: Makuhari",
-  "deadline": "Book online weeks in advance — an International Driving Permit (IDP) is only valid for 1 year from your initial entry into Japan, and your foreign license must still be valid on the application date",
+  "where_to_go": "Your prefectural Driver's License Center: Tokyo: Fuchu or Samezu (Koto handles test-exempt countries only); Kanagawa: Futamatagawa; Saitama: Konosu; Chiba: Makuhari",
+  "deadline": "Book online weeks in advance: an International Driving Permit (IDP) is only valid for 1 year from your initial entry into Japan, and your foreign license must still be valid on the application date",
   "typical_fee": "Approx. ¥4,000–¥5,000 for JAF translation + approx. ¥2,550 application/exam fee per attempt + approx. ¥2,050–¥2,350 license issuance fee (exact fees vary slightly by prefecture and whether you choose a physical or Maina-integrated license)",
   "estimated_time": "Half day to full day for document screening & vision/written test; non-exempt applicants usually return on a separate booked date for the practical driving test",
   "what_to_bring": [
-    "Valid original foreign driver's license (外国運転免許証) — plus any older expired licenses showing your original issue date",
-    "Official Japanese translation of your foreign license — ONLY from JAF (Japan Automobile Federation), your embassy/consulate, or designated agencies (self-translations are rejected)",
-    "Current and ALL previous Passports (パスポート) proving you lived in the issuing country for at least 3 cumulative months AFTER the license was issued",
-    "Juminhyo resident certificate (住民票の写し) showing nationality, status of residence, and period of stay (特定事項記載 — My Number omitted), issued within 6 months",
+    "Valid original foreign driver's license (外国運転免許証), plus any older expired licenses showing your original issue date",
+    "Official Japanese translation of your foreign license: only from JAF (Japan Automobile Federation), your embassy/consulate, or designated agencies (self-translations are rejected)",
+    "Current and all previous Passports (パスポート) proving you lived in the issuing country for at least 3 cumulative months after the license was issued",
+    "Juminhyo resident certificate (住民票の写し) showing nationality, status of residence, and period of stay (特定事項記載; My Number omitted), issued within 6 months",
     "Residence Card (在留カード)",
     "1–2 ID photos (3.0cm × 2.4cm, taken within 6 months, plain background)",
     "Eyeglasses or contact lenses if needed for the vision check (0.7+ both eyes, 0.3+ each eye)",
@@ -18,11 +18,11 @@
   ],
   "steps": [
     "Order an official Japanese translation of your foreign license from JAF (online with 7-Eleven pickup is fastest) or your embassy.",
-    "Check whether your issuing country (or U.S. state) is on Japan's 29 test-exempt list (免除対象国・地域) — exempt applicants skip both the written and practical driving tests; everyone else must pass both.",
+    "Check whether your issuing country (or U.S. state) is on Japan's 29 test-exempt list (免除対象国・地域); exempt applicants skip both the written and practical driving tests; everyone else must pass both.",
     "Book a document-screening appointment online via your prefectural police reservation portal (Tokyo Metropolitan Police requires advance online booking; walk-ins are turned away).",
     "On appointment day, arrive 30 minutes early, submit your documents for the residency and license-history interview (スタッフとの面談), and pay the examination fee.",
     "Complete the vision test (視力検査). If your country is test-exempt, you take your photo and receive your Japanese license the same day.",
-    "If your country is non-exempt, take the stricter 50-question Knowledge Check (知識確認 — effective Oct 2025, requires 45/50 or 90% to pass; available in English and multiple languages), then book and pass the closed-course Practical Driving Test (技能確認) before license issuance."
+    "If your country is non-exempt, take the stricter 50-question Knowledge Check (知識確認; effective Oct 2025, requires 45/50 or 90% to pass; available in English and multiple languages), then book and pass the closed-course Practical Driving Test (技能確認) before license issuance."
   ],
   "counter_phrases": [
     {
@@ -51,10 +51,10 @@
     }
   ],
   "watch_out": [
-    "October 2025 test tightening: Non-exempt applicants now face a 50-question knowledge exam requiring 45/50 (90%) correct answers (up from 7/10 previously) and stricter practical-course checks at crosswalks and intersections — study Japan's Rules of the Road before going.",
-    "Prove 3 full months in the issuing country AFTER license issue: If your license was renewed recently without showing the original issue date, or your passport uses e-gates without stamps, bring official driving records and employment/school proof.",
+    "October 2025 test tightening: Non-exempt applicants now face a 50-question knowledge exam requiring 45/50 (90%) correct answers (up from 7/10 previously) and stricter practical-course checks at crosswalks and intersections; study Japan's Rules of the Road before going.",
+    "Prove 3 full months in the issuing country after license issue: If your license was renewed recently without showing the original issue date, or your passport uses e-gates without stamps, bring official driving records and employment/school proof.",
     "Do not book Koto Testing Center if you are non-exempt: In Tokyo, Koto only processes the 29 test-exempt countries/states; everyone else must book Fuchu or Samezu.",
-    "Take 1–2 paid practice lessons on the test course: For non-exempt drivers, the Japanese practical test grades exaggerated mirror/blind-spot checks, curb alignment, and stop-line precision — a 2-hour conversion prep lesson dramatically boosts pass rates."
+    "Take 1–2 paid practice lessons on the test course: For non-exempt drivers, the Japanese practical test grades exaggerated mirror/blind-spot checks, curb alignment, and stop-line precision; a 2-hour conversion prep lesson often improves pass rates."
   ],
   "related_guide_slug": "driving-license-conversion-car-ownership-kanto",
   "citations": [

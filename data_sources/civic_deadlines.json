@@ -47,8 +47,8 @@
       "date_label": "Jan 1 (Annual)",
       "window_days": null,
       "trigger": "Living in Japan on January 1",
-      "summary": "Whichever municipality holds your Juminhyo (Resident Certificate) on January 1 bills your entire upcoming fiscal year's Resident Tax starting June — even if you move or leave Japan on January 2!",
-      "watch_out": "Departing Japan permanently BEFORE January 1 (with completed 転出届 move-out) avoids the next year's Resident Tax assessment on the prior calendar year's income; departing on January 2 leaves the full-year Resident Tax owed via your Tax Agent.",
+      "summary": "Whichever municipality holds your Juminhyo (Resident Certificate) on January 1 bills your entire upcoming fiscal year's Resident Tax starting June, even if you move or leave Japan on January 2.",
+      "watch_out": "Departing Japan permanently before January 1 (with completed 転出届 move-out) avoids the next year's Resident Tax assessment on the prior calendar year's income; departing on January 2 leaves the full-year Resident Tax owed via your Tax Agent.",
       "action_steps": [
         "If leaving Japan permanently in late December/early January, file Moving-Out (転出届) before Jan 1 and appoint a Tax Representative (納税管理人) if needed.",
         "If moving between Kanto wards around New Year, note which city held your address on Jan 1 so you expect the June bill from that ward."
@@ -80,7 +80,7 @@
       "window_days": null,
       "trigger": "Made Furusato Nozei donations during the prior calendar year (<= 5 municipalities)",
       "summary": "Deadline for Furusato Nozei One-Stop Exception forms (or online Mynaportal/municipality e-submissions) for prior-year donations to reach each recipient municipality.",
-      "watch_out": "If you file Kakutei Shinkoku later for ANY reason (medical deductions, >¥200k side income, Year-1 mortgage credit, RSU income), ALL One-Stop filings are automatically cancelled — you must re-declare EVERY Furusato Nozei donation on your Kakutei Shinkoku!",
+      "watch_out": "If you file Kakutei Shinkoku later for any reason (medical deductions, >¥200k side income, Year-1 mortgage credit, RSU income), all One-Stop filings are automatically cancelled; you must re-declare every Furusato Nozei donation on your Kakutei Shinkoku.",
       "action_steps": [
         "Submit One-Stop forms (paper postmarked/received by Jan 10 or online via Mynaportal) if donating to <= 5 municipalities and not filing Kakutei Shinkoku.",
         "If filing Kakutei Shinkoku, gather all donation receipt XML/certificates instead and include every donation in your tax return."
@@ -188,7 +188,7 @@
       "window_days": null,
       "trigger": "Moving residences during Japan's March–April relocation peak",
       "summary": "Kanto ward offices experience 2–3 hour waits in late March and early April. Filing Moving-Out online via Mynaportal and reserving ward slots in advance prevents missing your 14-day legal window.",
-      "watch_out": "Never let moving queues push your move-in registration (転入届) past 14 days — immigration fines and bank/NHI delays can result.",
+      "watch_out": "Never let moving queues push your move-in registration (転入届) past 14 days: immigration fines and bank/NHI delays can result.",
       "action_steps": [
         "Submit Moving-Out online via Mynaportal up to 14 days before your move date.",
         "Book an oversized trash (Sodai-gomi) pickup 3–4 weeks ahead and check Saturday counter openings in your ward."
@@ -219,7 +219,7 @@
       "date_label": "Mar 31 (Annual)",
       "window_days": null,
       "trigger": "Invoice-registered freelancers / taxable sole proprietors, plus expiring municipal health vouchers",
-      "summary": "Statutory filing and payment deadline for individual Consumption Tax (消費税) returns — later than the Mar 15 Income Tax deadline — and the final day of Japan's fiscal year for annual health checkup vouchers and many municipal eco grants.",
+      "summary": "Statutory filing and payment deadline for individual Consumption Tax (消費税) returns (later than the Mar 15 Income Tax deadline) and the final day of Japan's fiscal year for annual health checkup vouchers and many municipal eco grants.",
       "watch_out": "Using the Qualified Invoice System (インボイス制度) 20% special transitional rule ('2割特例') still requires filing a Consumption Tax return by Mar 31.",
       "action_steps": [
         "File and pay your Consumption Tax return via e-Tax by Mar 31 (even if claiming the 20% Invoice System relief).",
@@ -258,7 +258,7 @@
       "window_days": null,
       "trigger": "Selling, scrapping, or transferring a car/kei car/motorcycle around March",
       "summary": "Annual Automobile Tax and Kei Vehicle Tax are assessed strictly on whoever is registered as owner on the Transportation Bureau / Kei Registry on April 1. Also marks the annual switch for National Pension (FY2026 ¥17,920/mo) and Employment Insurance (0.50%) rates.",
-      "watch_out": "Kei car tax is NOT prorated if you scrap or sell on April 2 — finish title transfer (名義変更) or deregistration (廃車) BEFORE March 31 to avoid a full-year bill.",
+      "watch_out": "Kei car tax is not prorated if you scrap or sell on April 2: finish title transfer (名義変更) or deregistration (廃車) before March 31 to avoid a full-year bill.",
       "action_steps": [
         "If selling or junking a vehicle before spring, confirm title transfer completes at the Transport Bureau by March 31.",
         "Budget for FY rate adjustments effective April 1 on National Pension and Employment Insurance."
@@ -290,7 +290,7 @@
       "window_days": null,
       "trigger": "Homeowners and land owners checking municipal property tax assessments",
       "summary": "Statutory April inspection period when property owners can inspect local land and building valuation ledgers (縦覧) and file formal valuation objections if a home assessment is inaccurate, plus prepare for Q1 property tax installments.",
-      "watch_out": "Wait until after May/June invoices arrives and you miss the statutory valuation-review window; check your enclosed 課税明細書 carefully against residential land discounts.",
+      "watch_out": "Wait until after May/June invoices arrive and you miss the statutory valuation-review window; check your enclosed 課税明細書 carefully against residential land discounts.",
       "action_steps": [
         "Review your Fixed Asset Tax assessment notice when it arrives in April–June.",
         "Confirm residential land reductions (住宅用地の特例) and new-build 3-to-5-year discounts were applied properly."
@@ -354,7 +354,7 @@
       "window_days": null,
       "trigger": "Vehicle owners receiving May tax envelopes",
       "summary": "Annual payment deadline across Tokyo and Kanto prefectures/municipalities for Automobile Tax (ordinary/compact cars) and Kei Vehicle Tax (yellow-plate cars & motorcycles).",
-      "watch_out": "You CANNOT complete your vehicle's Shaken inspection if Automobile/Kei Tax is unpaid — keep the stamped receipt stub or verify electronic tax confirmation.",
+      "watch_out": "You cannot complete your vehicle's Shaken inspection if Automobile/Kei Tax is unpaid; keep the stamped receipt stub or verify electronic tax confirmation.",
       "action_steps": [
         "Pay the May payment slip via convenience store, eL-QR mobile payment, or credit card before May 31.",
         "Store the stamped 車検用納税証明書 stub safely in your vehicle documents."
@@ -384,9 +384,9 @@
       "end_day": 30,
       "date_label": "Jun 1 – Jun 30 (Annual)",
       "window_days": null,
-      "trigger": "All tax residents and NHI enrollees (especially Year-2 residents seeing Resident Tax kick in!)",
-      "summary": "June marks the start of the new Resident Tax & NHI billing year. Salaried employees start monthly Special Collection deductions (check Year-2 paycheck drop!), while direct-pay residents owe Q1 Resident Tax by June 30 (Q2 Aug, Q3 Oct, Q4 Jan).",
-      "watch_out": "Year-2 surprise: residents who arrived last year saw ¥0 Resident Tax in Year 1 and experience an abrupt paycheck reduction starting June of Year 2. Verify Furusato Nozei credits on your May/June strip!",
+      "trigger": "All tax residents and NHI enrollees (especially Year-2 residents seeing Resident Tax kick in)",
+      "summary": "June marks the start of the new Resident Tax & NHI billing year. Salaried employees start monthly Special Collection deductions (check Year-2 paycheck drop), while direct-pay residents owe Q1 Resident Tax by June 30 (Q2 Aug, Q3 Oct, Q4 Jan).",
+      "watch_out": "Year-2 surprise: residents who arrived last year saw ¥0 Resident Tax in Year 1 and experience an abrupt paycheck reduction starting June of Year 2. Verify Furusato Nozei credits on your May/June strip.",
       "action_steps": [
         "Verify Furusato Nozei and dependent credits on your May/June Resident Tax strip (特別徴収税額決定通知書).",
         "If paying directly (普通徴収), pay Q1 by June 30 and enroll in bank auto-debit to avoid missing Q2 (Aug 31), Q3 (Oct 31), and Q4 (Jan 31)."
@@ -417,7 +417,7 @@
       "date_label": "Jun 30 (Annual)",
       "window_days": null,
       "trigger": "Permanent Tax Residents (5+ years in past 10 years, or Japanese nationals) holding >¥50M total overseas assets on Dec 31",
-      "summary": "Mandatory annual disclosure (国外財産調書) filed with your Tax Office if you are a Permanent Tax Resident (5+ years in Japan out of the past 10) AND hold total assets outside Japan exceeding ¥50,000,000 on December 31.",
+      "summary": "Mandatory annual disclosure (国外財産調書) filed with your Tax Office if you are a Permanent Tax Resident (5+ years in Japan out of the past 10) and hold total assets outside Japan exceeding ¥50,000,000 on December 31.",
       "watch_out": "Filing accurately cuts underreporting penalties by 5% if an audit occurs; failing to file adds +5% penalty tax (and intentional non-filing carries criminal penalties under the Act on Submission of Statement of Overseas Assets).",
       "action_steps": [
         "Use our Tax Residency Checker (/tools/tax-residency) to confirm whether you have crossed the 5-year Permanent Tax Resident threshold.",
@@ -449,10 +449,10 @@
       "date_label": "Jul 1 – Jul 10 (Annual)",
       "window_days": null,
       "trigger": "Salaried employees enrolled in company Shakai Hoken",
-      "summary": "Employers submit employees' April, May, and June gross pay (including overtime and commuting allowances!) between Jul 1–10 to reset Health Insurance and Kosei Nenkin Standard Monthly Remuneration grades from September through next August.",
-      "watch_out": "Heavy overtime or high commuting allowances in April–June pushes your social insurance grade up for the ENTIRE coming 12 months starting with your September/October payslip!",
+      "summary": "Employers submit employees' April, May, and June gross pay (including overtime and commuting allowances) between Jul 1–10 to reset Health Insurance and Kosei Nenkin Standard Monthly Remuneration grades from September through next August.",
+      "watch_out": "Heavy overtime or high commuting allowances in April–June pushes your social insurance grade up for the entire coming 12 months starting with your September/October payslip.",
       "action_steps": [
-        "Note that April–June gross pay (not just base salary) determines your Shakai Hoken bracket from September onward.",
+        "Note that April–June gross pay (base salary plus allowances and overtime) determines your Shakai Hoken bracket from September onward.",
         "Check your September/October paycheck deductions to confirm your updated Standard Monthly Remuneration grade."
       ],
       "related_guide_slugs": ["health-insurance-high-cost-medical-kanto", "nisa-ideco-pensions-retirement-kanto"],
@@ -482,7 +482,7 @@
       "window_days": null,
       "trigger": "Peak Kanto typhoon season & annual earthquake readiness check",
       "summary": "Japan's national Disaster Prevention Day marks peak typhoon season and the annual check of home emergency kits (7-day water/food, battery bank, portable toilet), earthquake furniture anchors, and your ward's designated evacuation shelter.",
-      "watch_out": "Verify your home fire insurance includes optional Earthquake Insurance (地震保険 — up to 50% of fire coverage) and inspect whether your street sits in a river or inland-water flood zone.",
+      "watch_out": "Verify your home fire insurance includes optional Earthquake Insurance (地震保険; up to 50% of fire coverage) and inspect whether your street sits in a river or inland-water flood zone.",
       "action_steps": [
         "Locate your nearest designated evacuation shelter (指定避難所) on your ward's Hazard Map or GSI Disaportal.",
         "Test emergency battery lights, check bottled water expiry dates, and save digital copies of passports/Residence Cards."
@@ -520,7 +520,7 @@
       "window_days": null,
       "trigger": "Parents of infants/toddlers (ages 0–5) seeking licensed daycare starting next April",
       "summary": "Primary municipal application round (一次募集) across Kanto wards/cities for next April's licensed Hoikuen intake. Exact dates differ by ward (typically late October through late November).",
-      "watch_out": "Missing the autumn primary round leaves almost zero 1-year-old openings for April in popular Kanto wards; tour facilities in summer/early fall and get Employment Certificates (就労証明書) signed by both parents' HR departments early!",
+      "watch_out": "Missing the autumn primary round leaves almost zero 1-year-old openings for April in popular Kanto wards; tour facilities in summer/early fall and get Employment Certificates (就労証明書) signed by both parents' HR departments early.",
       "action_steps": [
         "Download your ward's April Hoikuen Guidebook (入園案内) in September/October to check exact ward cutoff dates and point rules.",
         "Request signed Employment Certificates (就労証明書) from HR for both parents and prepare your Counter Packet.",
@@ -559,7 +559,7 @@
       "window_days": null,
       "trigger": "Salaried employees claiming dependents, spouse, iDeCo, life/earthquake insurance, or Year 2+ mortgage credit",
       "summary": "Annual HR window where employees submit deduction forms (扶養控除等申告書, 基礎・配偶者控除申告書, 保険料控除申告書) plus October insurance/iDeCo postcards and Year 2+ mortgage certificates so December paychecks reconcile over/under-withheld income tax.",
-      "watch_out": "Sending money abroad to claim Non-Resident Dependents (国外居住親族) requires strict remittance receipts (>= ¥380,000/yr per adult dependent aged 30–69 unless student/disabled) and official relationship translations!",
+      "watch_out": "Sending money abroad to claim Non-Resident Dependents (国外居住親族) requires strict remittance receipts (>= ¥380,000/yr per adult dependent aged 30–69 unless student/disabled) and official relationship translations.",
       "action_steps": [
         "Collect all October Life/Earthquake Insurance and iDeCo deduction postcards plus Year 2+ mortgage balance certificates.",
         "Prepare overseas remittance proofs and translated family certificates if claiming dependents abroad.",
@@ -598,10 +598,10 @@
       "window_days": null,
       "trigger": "Anyone maximizing annual Furusato Nozei, NISA tax-free investment quotas, or calendar-year medical expenses",
       "summary": "Payment settlement by 23:59 JST on Dec 31 is required for Furusato Nozei donations to count toward the current tax year. Also marks the final calendar-year deadline for NISA annual contributions (Tsumitate ¥1.2M / Growth ¥2.4M) and aggregating Jan 1–Dec 31 medical expenses (>¥100k deduction).",
-      "watch_out": "For NISA stock/fund trades, your trade must SETTLE (受渡日) — not just be ordered — before Dec 31, so place final NISA trades ~3–4 business days before year-end!",
+      "watch_out": "For NISA stock/fund trades, your trade must settle (受渡日), rather than merely being ordered, before Dec 31, so place final NISA trades ~3–4 business days before year-end.",
       "action_steps": [
         "Calculate your Safe Furusato Nozei Cap via /tools/take-home before donating to avoid exceeding the ¥2,000 net-cost ceiling.",
-        "Confirm Furusato payment completes by Dec 31 (bank transfers made on Dec 31 afternoon may settle in January!).",
+        "Confirm Furusato payment completes by Dec 31 (bank transfers made on Dec 31 afternoon may settle in January).",
         "Complete final NISA trades several business days before Dec 31 so settlement falls inside the calendar year."
       ],
       "related_guide_slugs": ["furusato-nozei-medical-deductions-gift-tax-kanto", "nisa-ideco-pensions-retirement-kanto"],
@@ -627,20 +627,20 @@
       "id": "before-solar-contract-subsidy-approval",
       "kind": "life_event",
       "category": "housing",
-      "title": "CRITICAL: Obtain Subsidy Grant Approval BEFORE Signing Solar/Battery Contract",
+      "title": "Required sequence: Obtain Subsidy Grant Approval Before Signing Solar/Battery Contract",
       "japanese_title": "補助金「交付決定前着工」禁止ルール（契約・工事着手前）",
       "month": null,
       "day": null,
       "end_month": null,
       "end_day": null,
-      "date_label": "BEFORE signing contract",
+      "date_label": "Before signing contract",
       "window_days": 14,
       "countdown_direction": "before",
       "trigger": "Planning rooftop solar panels, home storage batteries, or eco-renovation in Tokyo/Kanto",
-      "summary": "Cool Net Tokyo and most Kanto municipal solar/battery/renovation subsidies enforce strict 交付決定前着工 (No work or binding contract prior to grant decision). Signing a binding installation contract or starting construction early permanently disqualifies the subsidy!",
-      "watch_out": "Door-to-door sales reps often claim 'sign today and we'll apply for the subsidy later' — verify your exact ward and Cool Net Tokyo pre-application sequence FIRST.",
+      "summary": "Cool Net Tokyo and most Kanto municipal solar/battery/renovation subsidies enforce strict 交付決定前着工 (No work or binding contract prior to grant decision). Signing a binding installation contract or starting construction early permanently disqualifies the subsidy.",
+      "watch_out": "Door-to-door sales reps often claim 'sign today and we'll apply for the subsidy later'; verify your exact ward and Cool Net Tokyo pre-application sequence first.",
       "action_steps": [
-        "Verify whether your planned subsidy (Tokyo Cool Net Tokyo vs. municipal ward grant) requires pre-approval BEFORE contract signing vs. BEFORE installation.",
+        "Verify whether your planned subsidy (Tokyo Cool Net Tokyo vs. municipal ward grant) requires pre-approval before contract signing vs. before installation.",
         "Wait for written grant approval (交付決定通知) before signing binding work orders or paying deposits.",
         "Check if the quote exceeds ¥5,000,000 (requiring an official Construction Business License) and audit shinpan loan APRs."
       ],
@@ -667,12 +667,12 @@
       "day": null,
       "end_month": null,
       "end_day": null,
-      "date_label": "Up to 14 days BEFORE move",
+      "date_label": "Up to 14 days before move",
       "window_days": 14,
       "countdown_direction": "before",
       "trigger": "Moving to a different ward/city in Japan (or departing Japan permanently)",
-      "summary": "Before moving to a different municipality (or leaving Japan), file a Moving-Out Notice (転出届) at your old ward office OR online via Mynaportal (Hikkoshi Onestop) to receive your Moving-Out Certificate / electronic clearance.",
-      "watch_out": "Moving within the SAME ward/city does NOT use 転出届 — you file a Moving-Within-Ward Notice (転居届) within 14 days after moving instead.",
+      "summary": "Before moving to a different municipality (or leaving Japan), file a Moving-Out Notice (転出届) at your old ward office or online via Mynaportal (Hikkoshi Onestop) to receive your Moving-Out Certificate / electronic clearance.",
+      "watch_out": "Moving within the same ward/city does not use 転出届: you file a Moving-Within-Ward Notice (転居届) within 14 days after moving instead.",
       "action_steps": [
         "File Moving-Out online via Mynaportal (if holding an active Maina Card) or in person at your old ward office up to 14 days before your move.",
         "Cancel water, gas, electricity, fiber internet, and Sodai-gomi separately 1–3 weeks ahead.",
@@ -704,8 +704,8 @@
       "date_label": "Within 14 days of move-in",
       "window_days": 14,
       "trigger": "Arriving in Japan or moving into a new home",
-      "summary": "Mandatory registration under the Basic Resident Registration Act and Immigration Control Act. Your ward office updates your Juminhyo AND prints your new address onto the back of your Residence Card in one counter visit.",
-      "watch_out": "Do not forget to bring everyone's Maina Cards with PINs (leaving a Maina Card un-updated for >90 days after moving permanently deactivates it!). Late registration >14 days risks fines up to ¥200,000.",
+      "summary": "Mandatory registration under the Basic Resident Registration Act and Immigration Control Act. Your ward office updates your Juminhyo and prints your new address onto the back of your Residence Card in one counter visit.",
+      "watch_out": "Do not forget to bring everyone's Maina Cards with PINs (leaving a Maina Card un-updated for >90 days after moving permanently deactivates it). Late registration >14 days risks fines up to ¥200,000.",
       "action_steps": [
         "Bring Residence Cards, Moving-Out Certificate (or tell reception you filed via Mynaportal), passports (if from abroad), and Maina Cards.",
         "Request 1–2 Juminhyo copies after finishing to open bank accounts or convert your driver's license.",
@@ -782,8 +782,8 @@
       "date_label": "Within 14 days of leaving / joining",
       "window_days": 14,
       "trigger": "Resigning from an employer, starting a new job, company merger/name change, or changing schools",
-      "summary": "Mandatory ISA reporting duty under Immigration Control Act Art. 19-16 for work-visa and student-visa holders. Applies SEPARATELY when leaving your old organization AND again when joining your new organization.",
-      "watch_out": "Missing the 14-day filing window (even if HR promised to handle visa paperwork) frequently triggers 1-year visa renewals instead of 3/5-year renewals — delaying Permanent Residency eligibility!",
+      "summary": "Mandatory ISA reporting duty under Immigration Control Act Art. 19-16 for work-visa and student-visa holders. Applies separately when leaving your old organization and again when joining your new organization.",
+      "watch_out": "Missing the 14-day filing window (even if HR promised to handle visa paperwork) frequently triggers 1-year visa renewals instead of 3/5-year renewals, delaying Permanent Residency eligibility.",
       "action_steps": [
         "Submit free online via the ISA Electronic Notification Portal (入管庁電子届出システム) within 14 days of your last working day.",
         "Submit a second notification within 14 days of your start date at the new company and save both PDF receipts."
@@ -821,7 +821,7 @@
       "window_days": 14,
       "trigger": "Divorce or bereavement while holding Spouse of Japanese National, Spouse of PR, or Dependent visa",
       "summary": "Holders of Spouse or Dependent statuses must formally notify Immigration within 14 days of divorce or spousal bereavement, and plan a Status of Residence change (e.g. to Work or Long-Term Resident) because failing to engage in spousal activities for 6+ months risks visa revocation.",
-      "watch_out": "Filing municipal divorce paperwork (離婚届) at City Hall does NOT notify Immigration — you must file the separate ISA Spouse Notification.",
+      "watch_out": "Filing municipal divorce paperwork (離婚届) at City Hall does not notify Immigration; you must file the separate ISA Spouse Notification.",
       "action_steps": [
         "Submit the 配偶者に関する届出 to Immigration online, by mail, or in person within 14 days.",
         "Consult FRESC or an immigration scrivener promptly regarding switching to Long-Term Resident (定住者) or Work status within 6 months."
@@ -853,11 +853,11 @@
       "window_days": 14,
       "inclusive_day_one": true,
       "trigger": "Birth of a baby in Japan (count birth date as Day 1)",
-      "summary": "File the Birth Certificate (出生届 — signed by doctor/midwife at hospital) at your Ward/City Hall within 14 days of birth, and simultaneously apply for Child Allowance (児童手当) and the Municipal Child Medical Card (乳幼児医療証).",
-      "watch_out": "Wait until after 14 days and you miss the statutory filing deadline; also note Child Allowance pays from the month following application (or within 15 days of birth if late-month) — never delay!",
+      "summary": "File the Birth Certificate (出生届; signed by doctor/midwife at hospital) at your Ward/City Hall within 14 days of birth, and simultaneously apply for Child Allowance (児童手当) and the Municipal Child Medical Card (乳幼児医療証).",
+      "watch_out": "Wait until after 14 days and you miss the statutory filing deadline; also note Child Allowance pays from the month following application (or within 15 days of birth if late-month); never delay.",
       "action_steps": [
         "Bring the hospital-signed 出生届, Mother & Child Handbook (母子健康手帳), parents' Residence Cards, and bank book to City Hall within 14 days.",
-        "Request 2–3 copies of 出生届受理証明書 (Acceptance Certificate) + updated Juminhyo for your embassy passport filing and Immigration's 30-day baby visa!",
+        "Request 2–3 copies of 出生届受理証明書 (Acceptance Certificate) + updated Juminhyo for your embassy passport filing and Immigration's 30-day baby visa.",
         "Apply for Child Allowance and the Child Medical Card at the adjacent counter on the same day."
       ],
       "related_guide_slugs": ["registering-newborn-baby-30-day-visa-kanto", "pregnancy-childbirth-allowances-kanto"],
@@ -892,8 +892,8 @@
       "date_label": "Within 30 days of birth",
       "window_days": 30,
       "trigger": "Baby born in Japan to non-Japanese parents (staying >60 days past birth)",
-      "summary": "A baby born in Japan to two foreign parents can stay up to 60 days without a visa, but you MUST file an Application for Permission to Acquire Status of Residence (在留資格取得許可申請) at Immigration within 30 days of birth if staying longer.",
-      "watch_out": "You do NOT need to wait for the baby's foreign passport to arrive before filing at Immigration within 30 days — apply with the Birth Acceptance Certificate & Juminhyo first and submit the passport later!",
+      "summary": "A baby born in Japan to two foreign parents can stay up to 60 days without a visa, but you must file an Application for Permission to Acquire Status of Residence (在留資格取得許可申請) at Immigration within 30 days of birth if staying longer.",
+      "watch_out": "You do not need to wait for the baby's foreign passport to arrive before filing at Immigration within 30 days; apply with the Birth Acceptance Certificate & Juminhyo first and submit the passport later.",
       "action_steps": [
         "Bring your baby's 出生届受理証明書, household Juminhyo, parents' passports & Residence Cards, and tax/employment certificates to Immigration within 30 days.",
         "Apply separately at your home embassy for the baby's passport as soon as ward certificates are ready."
@@ -926,10 +926,10 @@
       "inclusive_day_one": true,
       "trigger": "Receiving a written contract from door-to-door sales, telemarketing, or fiber/mobile telecom",
       "summary": "Unconditional 8-day cancellation right (20 days for MLM/business-opportunity contracts) counting the day you received the statutory written contract as Day 1. Covers doorstep roof/solar/water pitches, cold-call switches, and fiber/SIM plans.",
-      "watch_out": "Cooling-Off takes effect on the POSTMARK date (発信主義) when sent via trackable mail (簡易書留 / 特定記録郵便) or email with saved screenshots — never rely on verbal phone calls!",
+      "watch_out": "Cooling-Off takes effect on the postmark date (発信主義) when sent via trackable mail (簡易書留 / 特定記録郵便) or email with saved screenshots; never rely on verbal phone calls.",
       "action_steps": [
         "Copy our 8-Day Cooling-Off or Telecom Cancellation Japanese notice from /scam-check.",
-        "Send by email/web form (saving dated screenshots) AND by registered mail (簡易書留) postmarked on or before Day 8.",
+        "Send by email/web form (saving dated screenshots) and by registered mail (簡易書留) postmarked on or before Day 8.",
         "If pressured or refused a refund, immediately call Consumer Hotline 188."
       ],
       "related_guide_slugs": ["scam-detection-contractor-contract-traps-kanto", "consumer-rights-cooling-off-leaving-japan-kanto", "mobile-sim-home-internet-nhk-kanto"],
@@ -964,8 +964,8 @@
       "date_label": "Within 20 days of job separation",
       "window_days": 20,
       "trigger": "Leaving an employer after >= 2 months of Kyokai Kenpo / Health Union coverage",
-      "summary": "After leaving a job, you can either join municipal NHI (within 14 days) OR elect Kyokai Kenpo Voluntary Continuation (任意継続) within 20 calendar days of separation (caps your monthly calculation base at ¥300,000 SMR, often much cheaper than NHI if you earned a high prior-year salary!).",
-      "watch_out": "The 20-day limit is strict (even 1 day late disqualifies you), and if you had a job layoff (会社都合), municipal NHI's 30% involuntary-unemployment income discount can sometimes beat Voluntary Continuation — compare both numbers first!",
+      "summary": "After leaving a job, you can either join municipal NHI (within 14 days) or elect Kyokai Kenpo Voluntary Continuation (任意継続) within 20 calendar days of separation (caps your monthly calculation base at ¥300,000 SMR, often much cheaper than NHI if you earned a high prior-year salary).",
+      "watch_out": "The 20-day limit is strict (even 1 day late disqualifies you), and if you had a job layoff (会社都合), municipal NHI's 30% involuntary-unemployment income discount can sometimes beat Voluntary Continuation; compare both numbers first.",
       "action_steps": [
         "Compare your municipal NHI estimate (based on prior-year taxable income) against Kyokai Kenpo Voluntary Continuation (capped around ~¥30k–¥35k/mo incl. dependent family coverage).",
         "If choosing Voluntary Continuation, postmark/submit the form to Kyokai Kenpo within 20 days of losing coverage."
@@ -996,8 +996,8 @@
       "date_label": "Within 2 months of startup (or by Mar 15)",
       "window_days": 60,
       "trigger": "Starting freelance / sole-proprietor work (開業日)",
-      "summary": "To unlock the ¥650,000 Blue Return tax deduction (青色申告特別控除), loss carryforward (3 years), and family salary deductions in Year 1, file your Blue Return Approval Application with the Tax Office within 2 months of starting business (or by March 15 if opened Jan 1–Jan 15).",
-      "watch_out": "If you miss the 2-month window in your first year, you are stuck on White Return (¥0 extra deduction) until the next calendar year! Also note the ¥650,000 tier requires double-entry bookkeeping + e-Tax filing.",
+      "summary": "To qualify for the ¥650,000 Blue Return tax deduction (青色申告特別控除), loss carryforward (3 years), and family salary deductions in Year 1, file your Blue Return Approval Application with the Tax Office within 2 months of starting business (or by March 15 if opened Jan 1–Jan 15).",
+      "watch_out": "If you miss the 2-month window in your first year, you are stuck on White Return (¥0 extra deduction) until the next calendar year. Also note the ¥650,000 tier requires double-entry bookkeeping + e-Tax filing.",
       "action_steps": [
         "Submit Opening Notification (個人事業の開業届出書) and Blue Return Approval Application (所得税の青色申告承認申請書) within 2 months of starting.",
         "Enroll in double-entry cloud/ledger bookkeeping and e-Tax to secure the full ¥650,000 deduction."
@@ -1029,8 +1029,8 @@
       "window_days": 60,
       "countdown_direction": "before",
       "trigger": "Approaching car Shaken expiry or 2 months surrounding your birthday on driver's license expiry year",
-      "summary": "Vehicle Shaken inspection can now be completed up to 2 months before expiry without losing any validity period (extended from 1 month under MLIT reform!). Driver's licenses renew in the 2-month window from 1 month before to 1 month after your birthday.",
-      "watch_out": "Driving even 1 day with an expired Shaken or expired Jibaiseki mandatory insurance carries severe criminal penalties and license suspension. Remember Tokyo license renewals require advance online booking!",
+      "summary": "Vehicle Shaken inspection can now be completed up to 2 months before expiry without losing any validity period (extended from 1 month under MLIT reform). Driver's licenses renew in the 2-month window from 1 month before to 1 month after your birthday.",
+      "watch_out": "Driving even 1 day with an expired Shaken or expired Jibaiseki mandatory insurance carries severe criminal penalties and license suspension. Remember Tokyo license renewals require advance online booking.",
       "action_steps": [
         "Book Shaken up to 2 months early and bring your May Vehicle Tax payment certificate (納税証明書) if needed.",
         "For driver's license renewal, book your police station / Licensing Center slot as soon as your birthday postcard arrives."
@@ -1068,11 +1068,11 @@
       "window_days": 90,
       "countdown_direction": "before",
       "trigger": "3 months prior to Residence Card or Maina Card expiration date",
-      "summary": "Immigration accepts Period of Stay renewals starting 3 months before your Residence Card expires (online or in person). Once you get your new Residence Card — OR BEFORE your current Maina Card expires if visa review is pending — visit City Hall to extend your Maina Card.",
-      "watch_out": "Renewing your visa at Immigration NEVER updates your Maina Card or bank KYC records automatically! Missing your Maina Card expiry by 1 day permanently invalidates it (¥1,000 + ~1 month wait to reissue), and failing to upload your new Residence Card triggers bank account freezes.",
+      "summary": "Immigration accepts Period of Stay renewals starting 3 months before your Residence Card expires (online or in person). Once you get your new Residence Card (or before your current Maina Card expires if visa review is pending) visit City Hall to extend your Maina Card.",
+      "watch_out": "Renewing your visa at Immigration never updates your Maina Card or bank KYC records automatically. Missing your Maina Card expiry by 1 day permanently invalidates it (¥1,000 + ~1 month wait to reissue), and failing to upload your new Residence Card triggers bank account freezes.",
       "action_steps": [
         "Submit your visa renewal at 3 months remaining (grants an automatic 2-month Immigration grace period if screening runs past expiry).",
-        "If visa screening is still pending near expiry, visit City Hall BEFORE card expiry for a 2-month Maina Card special extension.",
+        "If visa screening is still pending near expiry, visit City Hall before card expiry for a 2-month Maina Card special extension.",
         "Upload your new Residence Card to every bank, broker, and credit card as soon as picked up."
       ],
       "related_guide_slugs": ["visa-renewal-change-status-switching-jobs-kanto", "maina-card-mynaportal-health-insurance-kanto", "visas-permanent-residency-hsp-kanto"],
@@ -1104,16 +1104,16 @@
       "day": null,
       "end_month": null,
       "end_day": null,
-      "date_label": "2–4 weeks BEFORE flight (+2 yrs pension)",
+      "date_label": "2–4 weeks before flight (+2 yrs pension)",
       "window_days": 14,
       "countdown_direction": "before",
       "trigger": "Departing Japan permanently (plus <= 1 yr for Hello Work / <= 2 yrs for Pension Lump-Sum)",
       "summary": "Before flying out permanently: (1) file Moving-Out (転出届) at City Hall, (2) appoint a Tax Representative (納税管理人) if you owe Resident Tax or expect a Kakutei Shinkoku refund / Pension Lump-Sum 20.42% tax refund, (3) formally cancel utilities, fiber, mobile, NHK, and banks, and (4) file for Pension Lump-Sum Withdrawal within 2 years after leaving Japan.",
-      "watch_out": "Never cancel your bank account before receiving any final salary, deposit refund, or Furusato/tax refund unless your appointed Tax Representative can receive domestic JPY transfers on your behalf! Also check Social Security Totalization Agreements BEFORE taking a Pension Lump-Sum, because claiming the lump sum erases those contribution months permanently.",
+      "watch_out": "Never cancel your bank account before receiving any final salary, deposit refund, or Furusato/tax refund unless your appointed Tax Representative can receive domestic JPY transfers on your behalf. Also check Social Security Totalization Agreements before taking a Pension Lump-Sum, because claiming the lump sum erases those contribution months permanently.",
       "action_steps": [
         "Submit Tax Agent Notification (納税管理人の届出書) at your Tax Office / Ward Office before leaving if you expect refunds or remaining Resident Tax.",
         "File Moving-Out (転出届) up to 14 days before departure and surrender/punch your Residence Card at airport immigration (unless keeping a valid Re-entry Permit).",
-        "Apply for Pension Lump-Sum Withdrawal (脱退一時金) within 2 years of losing Japanese residency (and claim back the 20.42% Kosei Nenkin withholding tax via your Tax Agent!)."
+        "Apply for Pension Lump-Sum Withdrawal (脱退一時金) within 2 years of losing Japanese residency (and claim back the 20.42% Kosei Nenkin withholding tax via your Tax Agent)."
       ],
       "related_guide_slugs": ["consumer-rights-cooling-off-leaving-japan-kanto", "pension-lump-sum-withdrawal-vs-totalization-kanto"],
       "related_packet_slugs": ["moving-out-leaving-japan"],
@@ -1144,15 +1144,15 @@
       "day": null,
       "end_month": null,
       "end_day": null,
-      "date_label": "3 months BEFORE expiry date",
+      "date_label": "3 months before expiry date",
       "window_days": 90,
       "countdown_direction": "before",
       "trigger": "Expiration date printed on your Jiritsu Shien Iryo (1-year) or Mental Disability Certificate (2-year)",
       "summary": "Neither the 10% outpatient psychiatric copay (Jiritsu Shien Iryo, valid 1 year) nor the Mental Disability Certificate (Seishin Shogaisha Hoken Fukushi Techo, valid 2 years) renews automatically. Filing opens 3 months before expiry at your ward or city Disability Welfare desk.",
-      "watch_out": "Every second year you can file both renewals together (Simultaneous Application / 同時申請) using ONE psychiatrist diagnosis certificate (¥5,000–¥10,000) instead of paying twice. Letting your certificate lapse snaps copays back to 30% and pauses JR/Toei transit discounts.",
+      "watch_out": "Every second year you can file both renewals together (Simultaneous Application / 同時申請) using one psychiatrist diagnosis certificate (¥5,000–¥10,000) instead of paying twice. Letting your certificate lapse snaps copays back to 30% and pauses JR/Toei transit discounts.",
       "action_steps": [
         "Pick up your city hall's exact renewal form 3 months before the expiration date printed on your card/certificate.",
-        "Confirm whether this year requires a fresh psychiatrist diagnosis form (診断書 — every 2 years) or paperwork-only renewal.",
+        "Confirm whether this year requires a fresh psychiatrist diagnosis form (診断書; every 2 years) or paperwork-only renewal.",
         "Submit at City Hall Disability Welfare desk (障害福祉課) with a 4cm × 3cm photo if renewing the Disability Certificate, and verify the JR Class 1 / Class 2 stamp."
       ],
       "related_guide_slugs": [

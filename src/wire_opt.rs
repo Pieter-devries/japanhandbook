@@ -1,4 +1,4 @@
-//! Zero-dependency, 100% safe Pure-Rust wire-size optimizations:
+//! Zero-dependency, safe Rust wire-size optimizations:
 //! - Lossless in-memory CSS minification (`minify_css`)
 //! - Lossless inter-tag HTML whitespace minification (`minify_html`)
 //! - RFC 1952 Gzip + RFC 1951 LZ77/Fixed-Huffman compression (`gzip_compress`)
@@ -179,7 +179,7 @@ fn update_preserve_depth(tag: &str, depth: &mut usize) {
     }
 }
 
-// ---------- Pure-Rust RFC 1952 Gzip + RFC 1951 Fixed-Huffman LZ77 Deflate ----------
+// Pure-Rust RFC 1952 Gzip + RFC 1951 Fixed-Huffman LZ77 Deflate
 
 const CRC32_TABLE: [u32; 256] = {
     let mut table = [0u32; 256];

@@ -26,5 +26,5 @@ Use together with `.agents/skills/review-stack/SKILL.md` before finalizing commi
    ```
 5. Run a **Multi-Model Fresh-Context Review (Gemini + Claude)**:
    - **Gemini reviewer**: Invoke a fresh-context read-only subagent (`Model: "pro"`) pasting `jj --no-pager status` and the exact changed file paths to audit for regressions, unrequested deletions, CSP/CSRF/My-Number safety, CLI/API parity, and zero-hallucination claims.
-   - **Claude reviewer**: Check `swarm(action="models", all=true)`. When Claude quota `> 0%`, spawn a strictly read-only Swarm verifier pinned to `claude-opus-5-5-high` (`workspace: "inherit"`, brief forbidding edits/commits/secret reads). When Claude quota is `"0%"`, log that Claude quota is exhausted and skip gracefully.
-6. Remediate all `CRITICAL`, `HIGH`, and `MEDIUM` findings and re-run `./scripts/dev.sh gate` before finalizing.
+   - **Claude reviewer**: Check `swarm(action="models", all=true)`. When Claude quota `> 0%`, spawn a strictly read-only Swarm verifier pinned to `claude-opus-5-5-high` (`workspace: "inherit"`, brief forbidding edits/commits/secret reads). When Claude quota is `"0%"`, log that Claude quota is exhausted and skip that step.
+6. Remediate all critical, high, and medium findings and re-run `./scripts/dev.sh gate` before finalizing.

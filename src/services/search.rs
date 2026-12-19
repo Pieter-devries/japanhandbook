@@ -250,7 +250,7 @@ const STOP_WORDS: &[&str] = &[
 /// 10 Area Hubs, 16 Counter Packets, and 7 Tools so messy natural-language questions surface
 /// exact Japanese statutory guides even without knowing Japanese terms.
 const INTENT_RULES: &[(&[&str], &[&str])] = &[
-    // --- Family & Parenting ---
+    // Family & Parenting
     (
         &["baby", "pregnant", "pregnancy", "birth", "maternity", "paternity", "newborn", "expecting"],
         &["pregnancy", "childbirth", "child-allowance", "childcare-leave", "shussan", "boshi"],
@@ -295,7 +295,7 @@ const INTENT_RULES: &[(&[&str], &[&str])] = &[
         &["custody", "joint-custody", "kyodo", "shinken", "hague", "child-support", "yoikuhi", "rikon", "chotei", "family-court", "abduction"],
         &["divorce", "child-custody", "hague-convention", "custody", "family-court"],
     ),
-    // --- Housing, Home Buying, Renting, Building & Moving ---
+    // Housing, Home Buying, Renting, Building & Moving
     (
         &["solar", "panel", "panels", "battery", "batteries", "pv", "roof", "fit", "coolnet", "clawback", "shinpan", "光伏", "太阳能", "蓄电池", "太陽光"],
         &["solar", "solar-panels", "batteries", "subsidies", "energy", "scam-check"],
@@ -384,7 +384,7 @@ const INTENT_RULES: &[(&[&str], &[&str])] = &[
         &["noise", "neighbor", "neighbors", "neighbour", "neighbours", "evacuation", "bousai", "shelter"],
         &["neighborhood-disputes", "noise", "earthquakes", "evacuation", "disaster-prep"],
     ),
-    // --- Immigration, Visas & Ward Office ---
+    // Immigration, Visas & Ward Office
     (
         &["visa", "visas", "pr", "permanent", "residency", "hsp", "points", "immigration", "shinagawa", "isa", "zairyu", "永住", "绿卡", "高度人才", "高度专门职", "永住権"],
         &["visas", "immigration", "permanent-residency", "hsp", "notifications"],
@@ -437,7 +437,7 @@ const INTENT_RULES: &[(&[&str], &[&str])] = &[
         &["move", "moving", "address", "ward", "yakusho", "cityhall", "juminhyo", "inkan", "hanko", "seal", "jitsuin", "stamp", "certificate", "tenshutsu", "tennyu", "搬家", "迁入", "转出", "住民票", "印章", "印鉴", "引越し", "転入", "転出"],
         &["ward-office", "moving", "juminhyo", "inkan", "certificates", "mynaportal"],
     ),
-    // --- Taxes, Finance & Banking ---
+    // Taxes, Finance & Banking
     (
         &["tax", "taxes", "filing", "kakutei", "shinkoku", "nenmatsu", "gensen", "juminzei", "zeimusho", "overseas-assets", "etax", "non-permanent", "npr", "报税", "退税", "确定申告", "住民税", "確定申告"],
         &["taxes", "kakutei-shinkoku", "juminzei", "asset-reporting", "finance"],
@@ -490,7 +490,7 @@ const INTENT_RULES: &[(&[&str], &[&str])] = &[
         &["life-insurance", "insurance-deduction", "seimei", "hoken", "kojo", "jishin"],
         &["life-insurance", "earthquake-insurance", "tax-deductions", "taxes", "finance"],
     ),
-    // --- Work, Business & Retirement ---
+    // Work, Business & Retirement
     (
         &["job", "work", "employer", "fired", "dismissal", "resign", "resignation", "overtime", "leave", "vacation", "yukyu", "labor", "labour", "salary", "unpaid"],
         &["labor-law", "employment", "contracts", "unemployment", "hello-work", "disputes"],
@@ -523,7 +523,7 @@ const INTENT_RULES: &[(&[&str], &[&str])] = &[
         &["freelance", "freelancing", "contractor", "sole", "proprietor", "kojin", "kaigyo", "aoiro", "blue-return", "incorporate", "company", "startup", "business", "jetro", "jfc"],
         &["freelancing", "sole-proprietor", "business", "incorporation", "invoice-system", "loans"],
     ),
-    // --- Healthcare ---
+    // Healthcare
     (
         &["doctor", "hospital", "clinic", "health", "insurance", "shakai", "nhi", "copay", "kogaku", "sick-leave", "shobyo", "看病", "医保", "医院", "健康保险", "健康保険"],
         &["healthcare", "health-insurance", "hospitals", "kogaku-ryoyohi", "sick-leave"],
@@ -568,7 +568,7 @@ const INTENT_RULES: &[(&[&str], &[&str])] = &[
         &["nursing", "kaigo", "long-term-care", "age-40", "disability", "care-insurance"],
         &["nursing-care", "kaigo-hoken", "disability", "disability-certificate", "healthcare"],
     ),
-    // --- Mobility, Cars, Transit & Shipping ---
+    // Mobility, Cars, Transit & Shipping
     (
         &["drive", "driving", "driver", "license", "licence", "gaimen", "kirikae", "car", "cars", "vehicle", "jibaiseki", "samezu", "fuchu", "carseat", "驾照", "换驾照", "开车", "運転免許", "外免切替"],
         &["driving", "drivers-license", "cars", "shaken", "insurance", "mobility"],
@@ -597,7 +597,7 @@ const INTENT_RULES: &[(&[&str], &[&str])] = &[
         &["mail", "package", "parcel", "delivery", "deliveries", "customs", "duty", "duties", "import", "importing", "fuzai", "redelivery", "forwarding", "tensou", "japan-post"],
         &["mail", "deliveries", "customs", "duties", "importing"],
     ),
-    // --- Legal, Consumer Rights, Safety & Leaving Japan ---
+    // Legal, Consumer Rights, Safety & Leaving Japan
     (
         &["small-claims", "shogaku", "sosho", "sue", "lawsuit", "court", "mediation", "minji-chotei", "600000", "summary-court"],
         &["small-claims", "civil-mediation", "disputes", "courts", "legal-exit"],
@@ -630,7 +630,7 @@ const INTENT_RULES: &[(&[&str], &[&str])] = &[
         &["cooling", "cancel", "cancellation", "188", "consumer", "lawyer", "legal", "houterasu", "leave", "leaving", "depart", "departure", "exit", "nozei-kanrinin", "tax-agent"],
         &["consumer-rights", "cooling-off", "legal-aid", "leaving-japan", "exit-tax", "contracts"],
     ),
-    // --- Kanto Neighborhoods -> Municipalities ---
+    // Kanto Neighborhoods -> Municipalities
     (&["sangenjaya", "futako", "shimokitazawa", "setagaya", "世田谷", "世田谷区"], &["setagaya-ku", "tokyo"]),
     (&["shibuya", "ebisu", "harajuku", "daikanyama", "yoyogi", "涩谷", "涩谷区", "渋谷", "渋谷区"], &["shibuya-ku", "tokyo"]),
     (&["shinjuku", "yotsuya", "takadanobaba", "kagurazaka", "okubo", "新宿", "新宿区"], &["shinjuku-ku", "tokyo"]),
@@ -645,7 +645,7 @@ const INTENT_RULES: &[(&[&str], &[&str])] = &[
     (&["kyoto", "kokoka", "shijo", "karasuma", "京都", "京都市"], &["kyoto-shi", "kyoto", "kansai"]),
     (&["kobe", "sannomiya", "hyogo", "kicc", "rokko", "神戸", "神戸市", "神户", "神户市", "兵庫", "兵库"], &["kobe-shi", "hyogo", "kansai"]),
     (&["kansai", "kinki", "関西", "近畿", "关西"], &["osaka-shi", "kyoto-shi", "kobe-shi"]),
-    // --- Calculators, Mail Decoder, Calendar, Phrasebook, Checklist & Area Compare ---
+    // Calculators, Mail Decoder, Calendar, Phrasebook, Checklist & Area Compare
     (
         &["take-home", "takehome", "net-pay", "tedori", "paycheck", "shakai-hoken", "kyokai-kenpo", "withholding", "税后", "税后薪资", "到手工资", "手取り"],
         &["take-home", "taxes", "furusato-nozei", "health-insurance", "pension"],
@@ -954,7 +954,7 @@ struct TargetedSnippet {
     anchor: Option<String>,
 }
 
-/// Strip markdown emphasis (`**bold**`, `*italic*`, `` `code` ``) cleanly for plain-text snippets.
+/// Strip markdown emphasis (`**bold**`, `*italic*`, `` `code` ``) for plain-text snippets.
 pub fn strip_md_emphasis(raw: &str) -> String {
     let no_bold_code = raw.replace("**", "").replace('`', "");
     let chars: Vec<char> = no_bold_code.chars().collect();
@@ -1536,7 +1536,7 @@ fn append_form_helper_entities(
                 "kind_label": "Form helper",
                 "slug": "form-helper",
                 "title": "Wareki Era Converter & Japanese Paper-Form Helper",
-                "summary": "Convert Western/Wareki dates (Meiji to Reiwa) and read field-by-field kanji cheat sheets for 5 recurring Japanese forms.",
+                "summary": "Convert Western/Wareki dates (Meiji to Reiwa) and read field-by-field kanji guides for 5 common Japanese forms.",
                 "url": "/tools/form-helper",
                 "score": wareki_score,
             }),

@@ -219,7 +219,7 @@ fn parse_optional_income(body: &Value) -> ApiResult<Option<u64>> {
 fn parse_inputs(body: &Value, mi: &crate::rules::MoveInRules) -> ApiResult<MoveInInput> {
     if matches!(body.get("monthly_rent_yen"), Some(Value::String(s)) if s.trim().is_empty()) {
         return Err(ApiError::validation(
-            "Monthly base rent is required — enter an amount in yen (e.g. 120,000).",
+            "Monthly base rent is required: enter an amount in yen (e.g. 120,000).",
             "monthly_rent_yen",
         ));
     }
@@ -375,17 +375,17 @@ fn compute_affordability(
     let (status, guidance) = if ratio_pct <= mi.affordability_comfortable_pct {
         (
             "comfortable",
-            "Monthly rent + management fee is <= 25% of your net monthly income — healthy cash-flow margin.",
+            "Monthly rent + management fee is <= 25% of your net monthly income: healthy cash-flow margin.",
         )
     } else if ratio_pct <= mi.affordability_tight_pct {
         (
             "tight",
-            "Monthly rent + management fee is 25%–33% of net income — manageable, though tight if utilities or Resident Tax kick in next June.",
+            "Monthly rent + management fee is 25%–33% of net income: manageable, though tight if utilities or Resident Tax kick in next June.",
         )
     } else {
         (
             "strained",
-            "Monthly rent + management fee exceeds 33% of net income — high risk of screening rejection and budget strain.",
+            "Monthly rent + management fee exceeds 33% of net income: high risk of screening rejection and budget strain.",
         )
     };
     let upfront_months = round_one_decimal(totals.total_upfront_yen as f64 / net_income as f64);
@@ -423,7 +423,7 @@ fn audit_red_flags(
             "critical",
             "Illegal brokerage fee (> 1.0 month + 10% tax)",
             format!(
-                "Real Estate Brokerage Act Art. 46 & MLIT Notice No. 1552 cap residential tenant brokerage at 1.0 month rent + 10% tax (max ¥{}). Your quote charges {:.2} months (¥{}) — verify current terms directly with agency/landlord and refuse illegal excess charges.",
+                "Real Estate Brokerage Act Art. 46 & MLIT Notice No. 1552 cap residential tenant brokerage at 1.0 month rent + 10% tax (max ¥{}). Your quote charges {:.2} months (¥{}); verify current terms directly with agency/landlord and refuse excess charges.",
                 format_yen((input.monthly_rent_yen as f64 * max_brokerage_taxed).round() as u64),
                 input.brokerage_months,
                 format_yen(totals.brokerage_with_tax_yen)
@@ -436,7 +436,7 @@ fn audit_red_flags(
             "high",
             "Brokerage > 0.5 month without prior consent (Art. 46)",
             format!(
-                "Under MLIT Notice No. 1552, residential brokerage defaults to <= 0.5 month + 10% tax (¥{}). Charging {:.2} months (¥{}) requires your explicit prior consent BEFORE engaging the broker (媒介依頼時の事前承諾) — not retroactively at signing.",
+                "Under MLIT Notice No. 1552, residential brokerage defaults to <= 0.5 month + 10% tax (¥{}). Charging {:.2} months (¥{}) requires your explicit prior consent before engaging the broker (媒介依頼時の事前承諾), not retroactively at signing.",
                 format_yen((input.monthly_rent_yen as f64 * default_brokerage_taxed).round() as u64),
                 input.brokerage_months,
                 format_yen(totals.brokerage_with_tax_yen)
@@ -467,7 +467,7 @@ fn audit_optional_upsells(input: &MoveInInput, flags: &mut Vec<Value>) {
             "elevated",
             "Optional disinfection / antibacterial fee (室内消毒費)",
             format!(
-                "¥{} charged for disinfection/pest spray — typically a high-margin optional agency upsell. Ask whether removal is permitted before signing.",
+                "¥{} charged for disinfection/pest spray: typically a high-margin optional agency upsell. Ask whether removal is permitted before signing.",
                 format_yen(input.disinfection_fee_yen)
             ),
         );
@@ -479,7 +479,7 @@ fn audit_optional_upsells(input: &MoveInInput, flags: &mut Vec<Value>) {
             "elevated",
             "24-hour support add-on (24時間安心サポート)",
             format!(
-                "¥{} charged for 24h hotline/lockout support — check if your fire insurance or building management already covers emergencies and ask if optional.",
+                "¥{} charged for 24h hotline/lockout support; check if your fire insurance or building management already covers emergencies and ask if optional.",
                 format_yen(input.support_24h_yen)
             ),
         );
@@ -491,7 +491,7 @@ fn audit_optional_upsells(input: &MoveInInput, flags: &mut Vec<Value>) {
             "high",
             "Admin / document preparation fee (書類作成費・事務手数料)",
             format!(
-                "¥{} charged for admin/document paperwork — under Real Estate Brokerage Act Art. 46 and MLIT interpretations, broker-charged admin or document fees count toward the statutory brokerage commission cap (0.5 mo + tax default, max 1.0 mo + tax) and cannot be tacked on as extra fees for standard lease work.",
+                "¥{} charged for admin/document paperwork. Under Real Estate Brokerage Act Art. 46 and MLIT interpretations, broker-charged admin or document fees count toward the statutory brokerage commission cap (0.5 mo + tax default, max 1.0 mo + tax) and cannot be tacked on as extra fees for standard lease work.",
                 format_yen(input.document_fee_yen)
             ),
         );
@@ -574,7 +574,7 @@ fn build_sunk_breakdown_rows(input: &MoveInInput, totals: &MoveInTotals) -> Vec<
             "Lock / Key Replacement Fee",
             "鍵交換費用",
             input.lock_change_yen,
-            "Upfront security swap — confirm whether mandatory in lease terms".to_string(),
+            "Upfront security swap; confirm whether mandatory in lease terms".to_string(),
         ),
     ];
     if totals.padded_fees_yen > 0 {
@@ -584,7 +584,7 @@ fn build_sunk_breakdown_rows(input: &MoveInInput, totals: &MoveInTotals) -> Vec<
             "消毒費・24時間サポート・書類作成費",
             totals.padded_fees_yen,
             format!(
-                "Disinfection ¥{} + 24h Support ¥{} + Document Fee ¥{} — challenge optional items",
+                "Disinfection ¥{} + 24h Support ¥{} + Document Fee ¥{} (challenge optional items)",
                 format_yen(input.disinfection_fee_yen),
                 format_yen(input.support_24h_yen),
                 format_yen(input.document_fee_yen)
@@ -602,7 +602,7 @@ fn build_breakdown(input: &MoveInInput, totals: &MoveInTotals) -> Vec<Value> {
             "敷金",
             totals.shikikin_yen,
             format!(
-                "{:.2} months × ¥{} base rent — refundable minus tenant-fault repairs (MLIT 6-yr depreciation)",
+                "{:.2} months × ¥{} base rent (refundable minus tenant-fault repairs, MLIT 6-yr depreciation)",
                 input.shikikin_months,
                 format_yen(input.monthly_rent_yen)
             ),
@@ -706,7 +706,7 @@ fn build_verdict(input: &MoveInInput, totals: &MoveInTotals, flags: &[Value]) ->
         totals.rent_multiplier
     );
     let detail = if has_critical || has_high {
-        "Potential Real Estate Brokerage Act Art. 46 or padded-fee red flags detected — send the fee-check message below before paying. Verify current terms directly with agency/landlord."
+        "Potential Real Estate Brokerage Act Art. 46 or padded-fee red flags detected; send the fee-check message below before paying. Verify current terms directly with agency/landlord."
     } else if input.lease_type == LeaseType::Ur {
         "UR '4 Zeros' structure keeps sunk fees minimal (mostly refundable deposit + prepaid rent). Verify current terms directly with agency/landlord."
     } else {
@@ -733,7 +733,7 @@ fn build_warnings(input: &MoveInInput, totals: &MoveInTotals, flags: &[Value]) -
         ));
     }
     warnings.push(
-        "Proration uses a 30-day convention and fee practices vary by landlord — verify current terms directly with agency/landlord before transferring funds."
+        "Proration uses a 30-day convention and fee practices vary by landlord; verify current terms directly with agency/landlord before transferring funds."
             .to_string(),
     );
     warnings
@@ -795,7 +795,7 @@ pub fn estimate_movein_cost(body: &Value) -> ApiResult<Value> {
 
     Ok(json!({
         "tool": "movein-cost",
-        "disclaimer": "Estimate uses standard 30-day proration and MLIT guidelines — verify current terms directly with agency/landlord.",
+        "disclaimer": "Estimate uses standard 30-day proration and MLIT guidelines; verify current terms directly with agency/landlord.",
         "inputs": build_inputs_json(&input),
         "summary": {
             "monthly_rent_yen": input.monthly_rent_yen,

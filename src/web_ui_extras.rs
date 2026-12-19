@@ -320,9 +320,7 @@ fn render_chips(chips: &[(&str, &str)]) -> String {
     format!(r#"<div class="suggestion-chips no-print">{out}</div>"#)
 }
 
-// =============================================================================
 // 1. Take-Home Pay & Furusato Nozei Calculator (/tools/take-home)
-// =============================================================================
 
 fn take_home_kenpo_label(prefecture: &str) -> String {
     match crate::rules::try_calculator_rules() {
@@ -488,13 +486,13 @@ fn render_take_home_form(src: Option<&Value>) -> String {
         gross_label = t(lang, "takehome.gross_label", "Annual gross compensation (¥ JPY)"),
         gross_hint = t(lang, "takehome.gross_hint", "Total salary + bonuses (or annual business net profit for freelancers)."),
         pref_label = t(lang, "takehome.pref_label", "Prefecture (FY2026 Kyokai Kenpo rate)"),
-        opt_tyo = pref_opt("takehome.pref_tyo_tpl", "Tokyo — Kanto (FY2026: {rate} health)", "tokyo"),
-        opt_kng = pref_opt("takehome.pref_kng_tpl", "Kanagawa — Kanto (FY2026: {rate} health)", "kanagawa"),
-        opt_sai = pref_opt("takehome.pref_sai_tpl", "Saitama — Kanto (FY2026: {rate} health)", "saitama"),
-        opt_chb = pref_opt("takehome.pref_chb_tpl", "Chiba — Kanto (FY2026: {rate} health)", "chiba"),
-        opt_osa = pref_opt("takehome.pref_osa_tpl", "Osaka — Kansai (FY2026: {rate} health)", "osaka"),
-        opt_kyo = pref_opt("takehome.pref_kyo_tpl", "Kyoto — Kansai (FY2026: {rate} health)", "kyoto"),
-        opt_hyo = pref_opt("takehome.pref_hyo_tpl", "Hyogo — Kansai (FY2026: {rate} health)", "hyogo"),
+        opt_tyo = pref_opt("takehome.pref_tyo_tpl", "Tokyo (Kanto, FY2026: {rate} health)", "tokyo"),
+        opt_kng = pref_opt("takehome.pref_kng_tpl", "Kanagawa (Kanto, FY2026: {rate} health)", "kanagawa"),
+        opt_sai = pref_opt("takehome.pref_sai_tpl", "Saitama (Kanto, FY2026: {rate} health)", "saitama"),
+        opt_chb = pref_opt("takehome.pref_chb_tpl", "Chiba (Kanto, FY2026: {rate} health)", "chiba"),
+        opt_osa = pref_opt("takehome.pref_osa_tpl", "Osaka (Kansai, FY2026: {rate} health)", "osaka"),
+        opt_kyo = pref_opt("takehome.pref_kyo_tpl", "Kyoto (Kansai, FY2026: {rate} health)", "kyoto"),
+        opt_hyo = pref_opt("takehome.pref_hyo_tpl", "Hyogo (Kansai, FY2026: {rate} health)", "hyogo"),
         regime_legend = t(lang, "takehome.regime_legend", "Insurance & tax regime"),
         emp_title = t(lang, "takehome.emp_title", "Company employee (Shakai Hoken)"),
         emp_desc = t(lang, "takehome.emp_desc", "Employer splits Kyokai Kenpo health & Kosei Nenkin pension 50/50"),
@@ -512,8 +510,8 @@ fn render_take_home_form(src: Option<&Value>) -> String {
         deps_label = t(lang, "takehome.deps_label", "Qualifying dependents (aged 16+)"),
         deps_hint = t(lang, "takehome.deps_hint", "Children aged 0–15 receive ¥0 tax deduction (replaced by Child Allowance); ages 19–22 qualify for ¥630,000 (verify age tiers)."),
         blue_label = t(lang, "takehome.blue_label", "Blue Return e-Tax deduction (freelancers)"),
-        blue_yes = t(lang, "takehome.blue_yes_tpl", "Yes — ¥650,000 Blue Return ({term})").replace("{term}", "青色申告"),
-        blue_no = t(lang, "takehome.blue_no", "No — White Return / ¥0"),
+        blue_yes = t(lang, "takehome.blue_yes_tpl", "Yes: ¥650,000 Blue Return ({term})").replace("{term}", "青色申告"),
+        blue_no = t(lang, "takehome.blue_no", "No: White Return / ¥0"),
         chk_40_lbl = t(lang, "takehome.chk_40_64", "Aged 40–64 (adds Nursing Care / Kaigo insurance)"),
         chk_sp_lbl = t(lang, "takehome.chk_spouse", "Qualifying spouse deduction"),
         chk_y1_lbl = t(lang, "takehome.chk_year1", "First year in Japan (Year-1 paycheck Resident Tax is ¥0; billed June Year 2)"),
@@ -879,9 +877,7 @@ pub fn render_take_home_page(
     ))
 }
 
-// =============================================================================
 // 1B. Dedicated Furusato Nozei Limit & Remaining Room Calculator (/tools/furusato)
-// =============================================================================
 
 fn build_furusato_url(mode: &str, lang: ReaderLang, extra: &[(&str, &str)]) -> String {
     let mut params: Vec<(&str, &str)> = Vec::new();
@@ -1696,7 +1692,7 @@ fn render_furusato_result(res: &Value) -> String {
         ReaderLang::En => (
             "Safe remaining room",
             if over_hard > 0 {
-                format!("Pause donations — {over_str} above estimated statutory ceiling")
+                format!("Pause donations: {over_str} above estimated statutory ceiling")
             } else if remaining > 0 {
                 format!("You can safely donate {rem_str} more before Dec 31")
             } else {
@@ -1760,7 +1756,7 @@ fn render_furusato_result(res: &Value) -> String {
             ReaderLang::En => (
                 "Kakutei Shinkoku required (One-Stop N/A)",
                 "File by Mar 15",
-                format!("Triggered by: {reasons_str}. Any One-Stop applications are voided when filing — declare every donation receipt on your tax return."),
+                format!("Triggered by: {reasons_str}. Any One-Stop applications are voided when filing; declare every donation receipt on your tax return."),
             ),
         };
         format!(
@@ -2094,9 +2090,7 @@ pub fn render_furusato_page(
     ))
 }
 
-// =============================================================================
 // 2. Apartment Move-In Cost & Affordability Estimator (/tools/movein-cost)
-// =============================================================================
 
 fn render_movein_form(prefill: Option<&Value>, result: Option<&Value>) -> String {
     let base = result.and_then(|r| r.get("inputs")).or(prefill);
@@ -2647,9 +2641,7 @@ pub fn render_movein_cost_page(
     ))
 }
 
-// =============================================================================
 // 3. Japanese Mail & Notice Decoder (/tools/mail-decoder)
-// =============================================================================
 
 fn render_mail_detail(item: &Value) -> String {
     let lang = i18n::current_reader_lang();
@@ -3252,9 +3244,7 @@ pub fn render_mail_decoder_page(
     ))
 }
 
-// =============================================================================
 // 4. Bilingual Bureaucracy Phrasebook (/phrases)
-// =============================================================================
 
 fn render_phrase_filters(payload: &Value, q: &str, active_cat: &str) -> String {
     let lang = i18n::current_reader_lang();
@@ -3466,7 +3456,7 @@ pub fn render_phrases_page(payload: &Value, viewer: Option<&ViewerSession>) -> A
             "関東ガイド全体から抽出した公式窓口フレーズ（全 {total} 語中 {filtered} 語を表示中）。2段組みで印刷でき、カードをタップすると窓口で見せられる全画面表示になります。"
         ),
         ReaderLang::En => format!(
-            "Showing {filtered} of {total} verified Japanese bureaucracy terms across all Kanto guides. Print this page as a compact 2-column cheat sheet or tap any card for a full-screen counter sign."
+            "Showing {filtered} of {total} verified Japanese bureaucracy terms across all Kanto guides. Print this page as a compact 2-column reference sheet or tap any card for a full-screen counter sign."
         ),
     };
 
@@ -3513,9 +3503,7 @@ pub fn render_phrases_page(payload: &Value, viewer: Option<&ViewerSession>) -> A
     ))
 }
 
-// =============================================================================
 // 5. Resident Calendar & Deadlines (.ics) (/calendar)
-// =============================================================================
 
 fn month_name(m: u64, lang: ReaderLang) -> &'static str {
     match (m, lang) {
@@ -4008,9 +3996,7 @@ pub fn render_calendar_page(
     ))
 }
 
-// =============================================================================
 // 6. Stateless "My Japan Checklist" (/checklist)
-// =============================================================================
 
 fn profile_has_age_bucket(profile: &Value, min_age: u64, max_age: u64) -> bool {
     profile
@@ -4414,7 +4400,7 @@ fn render_checklist_guides_and_deadlines(payload: &Value) -> String {
                     <div class="cluster"><span class="pill pill-amber">{}</span><span class="pill">{}</span></div>
                     {ics_action}
                   </div>
-                  <label class="bring-item"><input type="checkbox" /><span><strong>{}</strong> &mdash; {}</span></label>
+                  <label class="bring-item"><input type="checkbox" /><span><strong>{}</strong>: {}</span></label>
                   <p class="meta"><strong>{watch_lbl}</strong> {} <a href="{}">{cal_lbl} &rarr;</a></p>
                 </div>"#,
                 esc(date_lbl),
@@ -4825,9 +4811,7 @@ pub fn render_checklist_page(
     ))
 }
 
-// =============================================================================
 // 7. Side-by-Side Ward Comparison (/areas/compare)
-// =============================================================================
 
 fn render_compare_picker(options: &[Value], active: &[String]) -> String {
     let lang = i18n::current_reader_lang();
@@ -4858,7 +4842,7 @@ fn render_compare_picker(options: &[Value], active: &[String]) -> String {
                 .filter(|s| !s.trim().is_empty())
                 .unwrap_or_else(|| crate::web_ui::localized_prefecture_label(str_at(o, "prefecture"), lang));
             opts.push_str(&format!(
-                r#"<option value="{}"{}>{} &mdash; {}</option>"#,
+                r#"<option value="{}"{}>{}: {}</option>"#,
                 esc(slug),
                 selected_attr(cur == slug),
                 esc(name),
@@ -5736,9 +5720,7 @@ pub fn render_areas_compare_page(
     ))
 }
 
-// =============================================================================
 // 8. Japan Medicine & Prescription Import Checker (/tools/medicine-checker)
-// =============================================================================
 
 fn medicine_verdict_style(verdict: &str, lang: ReaderLang) -> (&'static str, &'static str, &'static str) {
     let ds_label = i18n::localized_medicine_dataset(lang)
@@ -6262,9 +6244,7 @@ pub fn render_medicine_checker_page(
     ))
 }
 
-// =============================================================================
 // 9. Wareki Era Converter & Japanese Paper-Form Helper (/tools/form-helper)
-// =============================================================================
 
 fn render_wareki_conversion(conv: &Value) -> String {
     let lang = i18n::current_reader_lang();
@@ -6612,7 +6592,7 @@ pub fn render_form_helper_page(
                 "Japanese era (元号)",
                 "Era year (use 1 for 元年)",
                 "Example: 平成2年 &rarr; 1990, 昭和64年 &rarr; 1989, 令和8年 &rarr; 2026.",
-                "Quick Wareki cheat table (1980&ndash;2026)",
+                "Quick Wareki reference table (1980&ndash;2026)",
                 "Annotated field-by-field guides for key Japanese government forms",
             ),
         };

@@ -121,7 +121,7 @@ fn ac3_zero_knowledge_vault_items_documents_isolation_and_zero_plaintext_in_stor
         404
     );
 
-    // 5. Inspect SQLite DB bytes, WAL bytes, disk blobs, filenames, and server logs for ZERO plaintext PII!
+    // 5. Inspect SQLite DB bytes, WAL bytes, disk blobs, filenames, and server logs for zero plaintext PII
     let forbidden_needles = [
         "Sangenjaya-Secret-Block-99",
         "licensed babysitter",

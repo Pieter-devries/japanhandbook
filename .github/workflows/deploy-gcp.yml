@@ -22,7 +22,7 @@ jobs:
     runs-on: ubuntu-latest
     environment: production
     # Auto-deploy only after JapanHandbook CI succeeds on push to main, or on manual dispatch on main.
-    # Gracefully skips on forks that have not configured GCP_* repository variables.
+    # Skips automatically on forks that have not configured GCP_* repository variables.
     if: >-
       vars.GCP_PROJECT_ID != '' &&
       vars.GCP_WIF_PROVIDER != '' &&

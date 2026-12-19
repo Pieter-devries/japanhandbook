@@ -30,7 +30,7 @@ gcloud config set project YOUR_GCP_PROJECT_ID
 ```bash
 GCP_PROJECT=YOUR_GCP_PROJECT_ID ./ops/gcp/provision.sh --mode cloudflare
 ```
-*(Prefer direct HTTPS without Cloudflare? Pass `--mode caddy` instead — this opens ports `80/443` and auto-provisions Let's Encrypt TLS via `ops/gcp/Caddyfile`.)*
+*(Prefer direct HTTPS without Cloudflare? Pass `--mode caddy` instead; this opens ports `80/443` and auto-provisions Let's Encrypt TLS via `ops/gcp/Caddyfile`.)*
 
 ### 3. Create a Cloudflare Tunnel & Write `/etc/japanhandbook/prod.env` on the VM
 In **Cloudflare Zero Trust → Networks → Tunnels → Create a tunnel**:
@@ -76,7 +76,7 @@ gcloud compute ssh japanhandbook-prod --zone=asia-northeast1-a --project=YOUR_GC
 
 ## Keyless GitHub Actions CD (Workload Identity Federation + OS Login)
 
-Automated deploys run via `.github/workflows/deploy-gcp.yml` whenever `JapanHandbook CI` completes cleanly on a `push` to `main` (or via manual `workflow_dispatch` on `main`), with **zero static GCP JSON keys**:
+Automated deploys run via `.github/workflows/deploy-gcp.yml` whenever `JapanHandbook CI` succeeds on a `push` to `main` (or via manual `workflow_dispatch` on `main`), with **zero static GCP JSON keys**:
 
 1. Provision Workload Identity Federation (`github-actions` pool + `github-japanhandbook` OIDC provider), enable VM OS Login (`enable-oslogin=TRUE`), and bind a least-privilege deployer service account (`japanhandbook-deployer`):
    ```bash

@@ -376,7 +376,7 @@ pub fn render_ops_dashboard(snap: &TelemetrySnapshot, refresh_secs: Option<u32>)
     <section class="ops-card">
       <div class="ops-card-head">
         <h2>Status Breakdown &amp; Rate Limiters</h2>
-        <span class="ops-muted">Active IP buckets — Public: {pub_act}/{pub_cap} &middot; Auth: {auth_act}/{auth_cap} &middot; 404: {nf_act}/{nf_cap}</span>
+        <span class="ops-muted">Active IP buckets: Public {pub_act}/{pub_cap} &middot; Auth {auth_act}/{auth_cap} &middot; 404 {nf_act}/{nf_cap}</span>
       </div>
       <div class="ops-table-wrap">
         <table class="ops-table">
@@ -390,7 +390,7 @@ pub fn render_ops_dashboard(snap: &TelemetrySnapshot, refresh_secs: Option<u32>)
           </tbody>
         </table>
       </div>
-      <p class="ops-muted ops-top-gap">429 breakdown (lifetime) — Public: {rl_pub} &middot; Auth: {rl_auth} &middot; 404 Probes: {rl_nf}</p>
+      <p class="ops-muted ops-top-gap">429 breakdown (lifetime): Public {rl_pub} &middot; Auth {rl_auth} &middot; 404 Probes {rl_nf}</p>
     </section>
 
     <section class="ops-two-col">

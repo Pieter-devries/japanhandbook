@@ -2,26 +2,26 @@
   "slug": "opening-japanese-bank-account",
   "title": "Opening a Japanese bank account at a branch",
   "japanese_title": "銀行口座の新規開設手続き",
-  "where_to_go": "A branch near your home address or workplace (megabanks such as MUFG, SMBC, Mizuho; Japan Post Bank ゆうちょ銀行; or English-friendly banks such as Prestia / SBI Shinsei) — book a branch appointment online first",
+  "where_to_go": "A branch near your home address or workplace (megabanks such as MUFG, SMBC, Mizuho; Japan Post Bank ゆうちょ銀行; or English-friendly banks such as Prestia / SBI Shinsei); book a branch appointment online first",
   "deadline": "Complete your Ward Office Moving-In registration first so your Japanese address is printed on the back of your Residence Card",
-  "typical_fee": "Free to open a standard ordinary savings account (普通預金) — bring ¥1,000 cash for an optional opening deposit (paper passbooks may carry a ¥1,100 issuance fee at megabanks, whereas digital passbooks are free)",
+  "typical_fee": "Free to open a standard ordinary savings account (普通預金); bring ¥1,000 cash for an optional opening deposit (paper passbooks may carry a ¥1,100 issuance fee at megabanks, whereas digital passbooks are free)",
   "estimated_time": "45–90 minutes at a branch (book an appointment in advance; walk-ins are frequently turned away at megabanks)",
   "what_to_bring": [
-    "Residence Card (在留カード) WITH your current Japanese address printed on the back and at least 3–6 months of remaining validity",
-    "Passport (パスポート) and/or My Number Card (マイナンバーカード — increasingly requested for KYC and overseas remittance setup)",
-    "Proof of employment or school enrollment: Certificate of Employment (在職証明書), offer letter, employee ID (社員証), or Student ID (学生証) — critical if you arrived in Japan less than 6 months ago",
-    "Working Japanese mobile phone number (090 / 080 / 070 — required for SMS one-time passwords and banking apps)",
-    "Personal seal (銀行印 — non-Shachihata), though several major banks now allow a handwritten signature or seal-less app accounts",
+    "Residence Card (在留カード) with your current Japanese address printed on the back and at least 3–6 months of remaining validity",
+    "Passport (パスポート) and/or My Number Card (マイナンバーカード, increasingly requested for KYC and overseas remittance setup)",
+    "Proof of employment or school enrollment: Certificate of Employment (在職証明書), offer letter, employee ID (社員証), or Student ID (学生証); critical if you arrived in Japan less than 6 months ago",
+    "Working Japanese mobile phone number (090 / 080 / 070; required for SMS one-time passwords and banking apps)",
+    "Personal seal (銀行印; non-Shachihata), though several major banks now allow a handwritten signature or seal-less app accounts",
     "Utility bill, lease contract, or Juminhyo copy as secondary address proof (helpful if your Residence Card address was just updated)",
-    "Your full name written in exact Katakana matching your company payroll (ask HR how your name is spelled in Katakana so salary transfers do not bounce!)"
+    "Your full name written in exact Katakana matching your company payroll (ask HR how your name is spelled in Katakana so salary transfers do not bounce)."
   ],
   "steps": [
-    "Check the 6-month residency rule before choosing a bank: Under Japan's Foreign Exchange Act (FEFTA), residents in Japan for under 6 months are often treated as 'non-residents' at ordinary branches unless employed by a Japanese entity — Japan Post Bank (Yucho) and employer-supported megabank branches accept newcomers right away, while many online banks require 6+ months in Japan.",
-    "Book a branch appointment online (来店予約) at the branch closest to your home or office — megabanks often refuse account opening at branches outside your home/work area.",
-    "Prepare your exact Katakana name format (especially middle names!) and confirm your account purpose (salary deposit 給与振込, rent/utility autopay 公共料金引落).",
+    "Check the 6-month residency rule before choosing a bank: Under Japan's Foreign Exchange Act (FEFTA), residents in Japan for under 6 months are often treated as 'non-residents' at ordinary branches unless employed by a Japanese entity; Japan Post Bank (Yucho) and employer-supported megabank branches accept newcomers right away, while many online banks require 6+ months in Japan.",
+    "Book a branch appointment online (来店予約) at the branch closest to your home or office; megabanks often refuse account opening at branches outside your home/work area.",
+    "Prepare your exact Katakana name format (especially middle names) and confirm your account purpose (salary deposit 給与振込, rent/utility autopay 公共料金引落).",
     "At the counter, complete the KYC screening (anti-money-laundering questions about employer, nationality, tax residency/TIN, and source of funds) and set up your 4-digit ATM PIN and mobile banking app.",
-    "Note that your physical Cash Card (キャッシュカード) is usually mailed by registered mail (簡易書留) to your home address 1–2 weeks later — if you miss delivery, reschedule redelivery promptly or the bank may freeze the new account.",
-    "Once active, keep your bank updated whenever you renew your Residence Card or change address — banks routinely restrict ATM/transfer functions if the Residence Card expiry date on file lapses."
+    "Note that your physical Cash Card (キャッシュカード) is usually mailed by registered mail (簡易書留) to your home address 1–2 weeks later; if you miss delivery, reschedule redelivery promptly or the bank may freeze the new account.",
+    "Once active, keep your bank updated whenever you renew your Residence Card or change address; banks routinely restrict ATM/transfer functions if the Residence Card expiry date on file lapses."
   ],
   "counter_phrases": [
     {
@@ -50,16 +50,16 @@
     }
   ],
   "watch_out": [
-    "Under-6-month 'Non-Resident' trap: If you arrived under 6 months ago and are not working for a Japanese office, Japan Post Bank may open a restricted account that blocks domestic/international wires until you pass 6 months — bring your Japanese employment proof to qualify as a resident.",
+    "Under-6-month 'Non-Resident' trap: If you arrived under 6 months ago and are not working for a Japanese office, Japan Post Bank may open a restricted account that blocks domestic/international wires until you pass 6 months; bring your Japanese employment proof to qualify as a resident.",
     "Middle-name mismatch breaks salary and direct debit: Japanese banking systems have strict character limits for Katakana names; give HR a photo of the exact Katakana name printed on your bank app/passbook before your first payday.",
     "Never ignore bank 'Residence Card update' letters: Under Financial Services Agency AML rules, Japanese banks freeze transfers and ATM withdrawals if you do not submit your renewed Residence Card before the old expiry date on file.",
-    "Avoid selling or lending a bank account when leaving Japan: Always close unused bank accounts before departing Japan permanently — transferring an account to anyone else is a serious criminal offense in Japan."
+    "Avoid selling or lending a bank account when leaving Japan: Always close unused bank accounts before departing Japan permanently; transferring an account to anyone else is a serious criminal offense in Japan."
   ],
   "related_guide_slug": "opening-bank-account-credit-cards-cashless-kanto",
   "citations": [
     {
       "url": "https://www.fsa.go.jp/user/livinginjapan.html",
-      "title": "Financial Services Agency (FSA): Living in Japan — Guide to Opening a Bank Account and Sending Money (Multilingual)",
+      "title": "Financial Services Agency (FSA): Living in Japan: Guide to Opening a Bank Account and Sending Money (Multilingual)",
       "authority_type": "national_gov",
       "language": "bilingual"
     },

@@ -374,7 +374,7 @@ mod tests {
         assert_eq!(dec.content, b"PDFDATA");
         assert_eq!(dec.meta["filename"], "tax.pdf");
 
-        // Verify legacy jlg-vault-doc-v1 / jlg-vault-doc-meta-v1 envelope also decrypts cleanly.
+        // Verify legacy jlg-vault-doc-v1 / jlg-vault-doc-meta-v1 envelope also decrypts.
         let legacy_meta_json = serde_json::to_vec(&json!({
             "filename": "old.pdf",
             "mime_type": "application/pdf",

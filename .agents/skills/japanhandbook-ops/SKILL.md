@@ -1,13 +1,13 @@
 ---
 name: japanhandbook-ops
 description: >-
-  Well-lit developer and operations commands for JapanHandbook via ./scripts/dev.sh:
+  Standard developer and operations commands for JapanHandbook via ./scripts/dev.sh:
   fast-check, full lint_gate, live k3s smoke checks, Docker + k3s cluster
   deploy, citation link audit, jj stack-gate, doctor, worker dry-run, and clean
   GitHub publish dry-run.
 ---
 
-# JapanHandbook Well-Lit Dev & Ops Guide (`./scripts/dev.sh`)
+# JapanHandbook Standard Dev & Ops Guide (`./scripts/dev.sh`)
 
 Always prefer `./scripts/dev.sh` subcommands over improvising raw Cargo, Docker, `kubectl`, or `jj` loops.
 
@@ -33,7 +33,7 @@ Always prefer `./scripts/dev.sh` subcommands over improvising raw Cargo, Docker,
 ## Colocated `jj` Reminder
 - Working repo is colocated Git + Jujutsu (`jj 0.46.0`) with `trunk()` aliased to `main`.
 - Before pushing to GitHub, advance the `main` bookmark if needed (`jj bookmark set main -r @-`) and run `jj git push --bookmark main` (or `git push -u origin main`).
-- Remember `.git/hooks/pre-commit` fires on `git commit`, NOT `jj commit` — always run `./scripts/dev.sh gate` or `./scripts/dev.sh stack-gate` before pushing a `jj` stack.
+- Remember `.git/hooks/pre-commit` fires on `git commit`, not `jj commit`; always run `./scripts/dev.sh gate` or `./scripts/dev.sh stack-gate` before pushing a `jj` stack.
 
 ### Upstream Drift Monitoring
 - `./scripts/dev.sh drift --offline`: Validate `data_sources/upstream_watches.json` (schema, 12-tool coverage, authoritative URLs, `param_refs` JSON dot-paths).

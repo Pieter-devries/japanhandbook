@@ -22,7 +22,7 @@ const LEGACY_BROKEN_SUBSTRINGS: &[&str] = &[
 
 #[test]
 fn calculator_rules_loads_and_all_sources_are_authoritative() {
-    let rules = try_load_calculator_rules().expect("calculator_rules.json must load cleanly");
+    let rules = try_load_calculator_rules().expect("calculator_rules.json must load");
     assert!(rules.schema_version >= 1);
     assert_eq!(rules.default_tax_year, 2026);
     assert!(rules.take_home.supported_tax_years.contains(&2025));
@@ -226,8 +226,8 @@ fn single_source_of_truth_parity_between_rules_areas_api_and_ssr_ui() {
     let max_basic_man = rules.max_basic_deduction_yen(2026) / 10_000;
 
     let th_en = srv.get("/tools/take-home").text();
-    assert!(th_en.contains(&format!("Tokyo — Kanto (FY2026: {tyo_emp} health)")));
-    assert!(th_en.contains(&format!("Osaka — Kansai (FY2026: {osa_emp} health)")));
+    assert!(th_en.contains(&format!("Tokyo (Kanto, FY2026: {tyo_emp} health)")));
+    assert!(th_en.contains(&format!("Osaka (Kansai, FY2026: {osa_emp} health)")));
     assert!(th_en.contains("¥1,040k Basic Deduction"));
     assert_eq!(max_basic_k, 1_040);
 

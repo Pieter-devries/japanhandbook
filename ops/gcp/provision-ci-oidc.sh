@@ -35,7 +35,7 @@ DEPLOYER_SA_EMAIL="${DEPLOYER_SA_NAME}@${PROJECT}.iam.gserviceaccount.com"
 WIF_POOL_NAME="projects/${PROJECT_NUMBER}/locations/global/workloadIdentityPools/${POOL_ID}"
 WIF_PROVIDER_NAME="${WIF_POOL_NAME}/providers/${PROVIDER_ID}"
 # Use principalSet by attribute.repository rather than principal://.../subject/... because
-# slashes in `refs/heads/main` do not match GCP IAM subject principals cleanly; the OIDC
+# slashes in `refs/heads/main` do not match GCP IAM subject principals directly; the OIDC
 # provider's attributeCondition strictly enforces ref, deploy-gcp.yml workflow, and production environment.
 PRINCIPAL="principalSet://iam.googleapis.com/${WIF_POOL_NAME}/attribute.repository/${GITHUB_REPO}"
 CONDITION="assertion.repository == '${GITHUB_REPO}' && assertion.ref == 'refs/heads/main' && assertion.job_workflow_ref == '${GITHUB_REPO}/.github/workflows/deploy-gcp.yml@refs/heads/main' && assertion.environment == 'production'"

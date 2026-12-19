@@ -12,7 +12,7 @@ use serde_json::json;
 fn search_benchmark_80_messy_foreigner_queries_top3_relevance() {
     let srv = TestServer::start();
 
-    // 80 real-world messy foreigner queries: typos, plain English, kanji, romaji, and ward names
+    // 80 practical messy foreigner queries: typos, plain English, kanji, romaji, and ward names
     // spanning original, Phase 2, Phase 3, and Cohesive v1.1 guides & tools.
     let cases: &[(&str, &[&str])] = &[
         // Typos & romaji
@@ -21,7 +21,7 @@ fn search_benchmark_80_messy_foreigner_queries_top3_relevance() {
         ("morgage flat35", &["mortgages-home-loans-buying-property-kanto"]),
         ("bicycel blue ticket fine", &["bicycles-registration-insurance-traffic-fines-kanto"]),
         ("naturlization kika", &["naturalization-kika-vs-permanent-residency-kanto"]),
-        // Plain English — Family & Parenting
+        // Plain English: Family & Parenting
         ("having a baby in tokyo", &["pregnancy-childbirth-allowances-kanto", "prenatal-checkups-choosing-hospital-birth-plan-kanto"]),
         ("epidural birth plan maternity hospital", &["prenatal-checkups-choosing-hospital-birth-plan-kanto"]),
         ("newborn baby 30 day visa", &["registering-newborn-baby-30-day-visa-kanto"]),
@@ -30,7 +30,7 @@ fn search_benchmark_80_messy_foreigner_queries_top3_relevance() {
         ("sick child daycare food allergy 8000", &["child-safety-allergies-sick-child-care-kanto"]),
         ("divorce joint custody hague convention", &["divorce-child-custody-hague-convention-kanto"]),
         ("babysitter subsidy tokyo", &["babysitters-childcare-support-kanto"]),
-        // Plain English — Housing & Moving
+        // Plain English: Housing & Moving
         ("buying old akiya used home inspection 1981", &["buying-used-homes-akiya-inspections-kanto"]),
         ("realtor charging 1 month brokerage fee key money", &["real-estate-broker-fees-key-money-negotiation-kanto"]),
         ("moving company cancel fee hikkoshi quote", &["moving-companies-estimates-change-of-address-kanto"]),
@@ -44,13 +44,13 @@ fn search_benchmark_80_messy_foreigner_queries_top3_relevance() {
         ("condo mansion kanri kumiai reserve fund", &["condo-mansion-ownership-management-kanto"]),
         ("dog rabies quarantine microchip", &["pets-dogs-registration-rabies-quarantine-kanto"]),
         ("fiber internet sim card nhk", &["mobile-sim-home-internet-nhk-kanto"]),
-        // Plain English — Mobility & Shipping
+        // Plain English: Mobility & Shipping
         ("buying used car shaken parking shako", &["buying-used-car-shaken-taxes-parking-kanto"]),
         ("renewing gold drivers license violation points", &["japanese-license-renewal-gold-points-tickets-kanto"]),
         ("suica commuter pass shinkansen etc highway toll", &["commuter-passes-ic-cards-etc-highway-tolls-kanto"]),
         ("international shipping household goods customs c-5360", &["international-shipping-moving-household-goods-kanto"]),
         ("convert foreign drivers license gaimen kirikae", &["driving-license-conversion-car-ownership-kanto"]),
-        // Plain English — Immigration
+        // Plain English: Immigration
         ("leaving japan over 1 year keep pr re-entry permit", &["re-entry-permits-long-overseas-trips-kanto"]),
         ("lost stolen residence card passport", &["lost-stolen-residence-card-passport-kanto"]),
         ("student visa graduating job hunting 28 hours", &["student-visa-working-graduating-job-hunting-kanto"]),
@@ -58,7 +58,7 @@ fn search_benchmark_80_messy_foreigner_queries_top3_relevance() {
         ("invite parents short term visitor visa", &["bringing-parents-short-term-visitor-invitations-kanto"]),
         ("embassy apostille notary certified translation", &["embassy-apostille-official-translations-kanto"]),
         ("permanent residency 80 points hsp", &["visas-permanent-residency-hsp-kanto"]),
-        // Plain English — Taxes, Finance & Banking
+        // Plain English: Taxes, Finance & Banking
         ("credit card rejected cic credit score", &["credit-card-rejections-building-credit-history-kanto"]),
         ("pension lump sum withdrawal totalization", &["pension-lump-sum-withdrawal-vs-totalization-kanto"]),
         ("inheritance gift tax overseas assets foreign resident", &["inheritance-gift-tax-rules-foreign-residents-kanto"]),
@@ -66,19 +66,19 @@ fn search_benchmark_80_messy_foreigner_queries_top3_relevance() {
         ("freelance invoice system consumption tax inboisu", &["invoice-system-consumption-tax-freelancers-kanto"]),
         ("corporate bank account kk gk director salary", &["business-bank-accounts-corporate-taxes-japan-kanto"]),
         ("wire money overseas remittance wise", &["currency-exchange-overseas-remittances-kanto"]),
-        // Plain English — Work
+        // Plain English: Work
         ("job offer naitei rescinded probation non compete", &["job-offers-probation-non-compete-severance-kanto"]),
         ("remote work foreign employer eor taxes", &["remote-work-foreign-employer-eor-taxes-kanto"]),
         ("injured at work commuting accident rosai", &["workplace-injury-workers-comp-rosai-kanto"]),
         ("retiring in japan pension nenkin net age 65", &["retiring-in-japan-pension-claims-senior-benefits-kanto"]),
         ("employer forcing me to resign overtime", &["labor-law-employment-contracts-disputes-kanto"]),
-        // Plain English — Healthcare
+        // Plain English: Healthcare
         ("find english speaking doctor hospital referral surcharge", &["finding-english-doctors-referrals-large-hospitals-kanto"]),
         ("chronic illness intractable disease nanbyo cancer screening", &["chronic-illness-intractable-disease-subsidies-kanto"]),
         ("glasses contact lenses eye doctor ganka lasik", &["eye-care-glasses-contact-lenses-hearing-aids-kanto"]),
         ("flu covid shingles travel vaccine clinic", &["vaccinations-flu-covid-travel-clinics-kanto"]),
         ("hospital surgery consent medical interpreter", &["hospitalization-surgery-consent-medical-interpreters-kanto"]),
-        // Plain English — Legal & Exit
+        // Plain English: Legal & Exit
         ("sue landlord small claims court 600000 mediation", &["small-claims-court-civil-mediation-disputes-kanto"]),
         ("domestic violence stalking emergency shelter hide address", &["domestic-violence-stalking-emergency-shelters-kanto"]),
         ("cancel gym subscription dark pattern chargeback", &["online-shopping-subscription-gym-cancellation-traps-kanto"]),
@@ -265,7 +265,7 @@ fn search_benchmark_80_messy_foreigner_queries_top3_relevance() {
     let pct = (passed as f64 / total as f64) * 100.0;
     assert!(
         pct >= 95.0,
-        "Search benchmark Top-3 relevance {passed}/{total} ({pct:.1}%) < 95%!\nFailures:\n{}",
+        "Search benchmark Top-3 relevance {passed}/{total} ({pct:.1}%) < 95%\nFailures:\n{}",
         failures.join("\n")
     );
 }
@@ -667,7 +667,7 @@ fn loan_finder_verified_lenders_amortization_and_traps() {
     }
 
     // 1. Non-PR work visa + English needed buying a house:
-    // PRESTIA is eligible with full_bilingual; Flat 35 & MUFG/Mizuho/BoY & SBI Shinsei are ineligible!
+    // PRESTIA is eligible with full_bilingual; Flat 35 & MUFG/Mizuho/BoY & SBI Shinsei are ineligible
     let house_non_pr = tools::find_loans(&json!({
         "purpose": "house_buy",
         "visa_status": "work_visa_3plus",
@@ -695,7 +695,7 @@ fn loan_finder_verified_lenders_amortization_and_traps() {
     // Amortization math compares 2.4% vs 0.9% benchmark and shows positive yen savings
     assert!(house_non_pr["amortization_comparison"]["interest_difference_jpy"].as_i64().unwrap() > 10_000_000);
 
-    // 2. Spouse of Japanese/PR unlocks SBI Shinsei, but Flat 35 STILL requires PR
+    // 2. Spouse of Japanese/PR qualifies for SBI Shinsei, but Flat 35 still requires PR
     let house_spouse = tools::find_loans(&json!({
         "purpose": "house_buy",
         "visa_status": "spouse_jp_or_pr",
@@ -952,7 +952,7 @@ fn chinese_and_japanese_search_benchmark_and_ui_hygiene() {
     );
     assert!(
         !parents_html.contains("暂未收录关于"),
-        "/?q=父母&lang=zh-Hans must NOT show empty state"
+        "/?q=父母&lang=zh-Hans must not show empty state"
     );
 
     // Exact mode (exact=1) and /guides?q=父母 must also work in Chinese
@@ -981,7 +981,7 @@ fn chinese_and_japanese_search_benchmark_and_ui_hygiene() {
         "/api/v1/search/suggest?q=父母 must return localized suggestions"
     );
 
-    // Related chips (`相关`) on zh-Hans must render cleanly and NEVER leak Japanese hiragana/katakana
+    // Related chips (`相关`) on zh-Hans must render properly and never leak Japanese hiragana/katakana
     // or unrelated low-scoring tax terms like 修正申告・更正の請求
     for q in ["親", "父母"] {
         let html = srv

@@ -3,7 +3,7 @@
   "name": "Yokohama City",
   "japanese_name": "横浜市",
   "prefecture": "Kanagawa",
-  "summary": "Japan's second-largest city, organized into 18 wards with a comprehensive English resident portal, a daily multilingual city call center, and dedicated foreign resident support through YOKE.",
+  "summary": "Japan's second-largest city, organized into 18 wards with a dedicated English resident portal, a daily multilingual city call center, and dedicated foreign resident support through YOKE.",
   "city_hall": {
     "name": "Yokohama City Hall (Main Office; resident procedures handled at each of the 18 Ward Offices)",
     "address": "6-50-10 Hon-cho, Naka-ku, Yokohama, Kanagawa 231-0005",
@@ -23,7 +23,7 @@
     },
     {
       "topic": "Solar & Eco Subsidies",
-      "summary": "Homeowners can check Yokohama's residential solar and storage battery incentives (including joint-purchase programs) alongside Kanagawa Prefecture's home energy grants—always secure pre-approval before signing contracts.",
+      "summary": "Homeowners can check Yokohama's residential solar and storage battery incentives (including joint-purchase programs) alongside Kanagawa Prefecture's home energy grants; always secure pre-approval before signing contracts.",
       "guide_slug": "solar-panels-subsidies-kanto"
     },
     {

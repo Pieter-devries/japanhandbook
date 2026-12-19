@@ -2,12 +2,12 @@
   "slug": "registering-newborn-baby",
   "title": "Registering a newborn baby (Ward Office + 30-Day Visa)",
   "japanese_title": "出生届・児童手当・在留資格取得の手続き",
-  "where_to_go": "Part 1: Ward/City Hall — Family Registry (戸籍課) & Child Support (子育て支援課). Part 2: Regional Immigration Bureau (出入国在留管理局)",
+  "where_to_go": "Part 1: Ward/City Hall: Family Registry (戸籍課) & Child Support (子育て支援課). Part 2: Regional Immigration Bureau (出入国在留管理局)",
   "deadline": "Birth Notice within 14 days (counting the birth date as Day 1); Child Allowance within 15 days; Immigration Status Acquisition within 30 days of birth",
   "typical_fee": "Free for Birth Notice, Child Allowance, and Immigration Status Acquisition (¥350 per Birth Acceptance Certificate; ¥200–¥300 per Juminhyo)",
   "estimated_time": "60–90 minutes at Ward Office; 1–3 hours at Regional Immigration Bureau",
   "what_to_bring": [
-    "Hospital-signed Birth Notification Form (出生届 — right half completed and stamped by the delivering doctor or midwife)",
+    "Hospital-signed Birth Notification Form (出生届; right half completed and stamped by the delivering doctor or midwife)",
     "Mother and Child Health Handbook (母子健康手帳)",
     "Both parents' Residence Cards (在留カード), Passports, and My Number Cards",
     "Bank book or cash card of the higher-earning parent (for Child Allowance 児童手当 direct deposit)",
@@ -16,11 +16,11 @@
   ],
   "steps": [
     "Within 14 days of birth, take the hospital-signed Birth Notification (出生届) and Boshi Techo to the ward office Family Registry counter (戸籍課).",
-    "Immediately request 2 copies of the Certificate of Acceptance of Birth Notification (出生届受理証明書) — you need one for Immigration and one for your embassy/passport application.",
+    "Immediately request 2 copies of the Certificate of Acceptance of Birth Notification (出生届受理証明書); you need one for Immigration and one for your embassy/passport application.",
     "Walk to the Child Support counter (子育て支援課) on the same day to apply for Child Allowance (児童手当) and your municipality's free Child Medical Expense Subsidy Card (子ども医療費助成医療証).",
-    "Request a full household Juminhyo (住民票の写し — 世帯全員) showing the newborn once the birth is entered (some wards issue it same-day; others take 1–2 business days).",
+    "Request a full household Juminhyo (住民票の写し; 世帯全員) showing the newborn once the birth is entered (some wards issue it same-day; others take 1–2 business days).",
     "Enroll the baby in health insurance: go to the National Health Insurance desk if you are on NHI, or submit the Birth Acceptance Certificate to your employer's HR if you are on Shakai Hoken.",
-    "Within 30 days of birth (if neither parent is Japanese and the baby will stay over 60 days), visit the Regional Immigration Bureau to file the Application for Acquisition of Status of Residence (在留資格取得許可申請) — you do NOT need the baby's foreign passport yet to file."
+    "Within 30 days of birth (if neither parent is Japanese and the baby will stay over 60 days), visit the Regional Immigration Bureau to file the Application for Acquisition of Status of Residence (在留資格取得許可申請); you do not need the baby's foreign passport yet to file."
   ],
   "counter_phrases": [
     {

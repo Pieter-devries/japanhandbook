@@ -96,16 +96,14 @@ pub fn list_tools() -> Value {
                 "api_path": "/api/v1/tools/form-helper",
                 "title": "Wareki Era Converter & Japanese Paper-Form Helper",
                 "japanese_title": "和暦・西暦変換＆役所・入管・確定申告 書類記入ガイド",
-                "summary": "Convert exact Western dates and Japanese Wareki eras (Reiwa, Heisei, Showa, Taisho, Meiji) with transition-year warnings, plus field-by-field kanji guides for Japan's 5 scariest recurring forms.",
+                "summary": "Convert exact Western dates and Japanese Wareki eras (Reiwa, Heisei, Showa, Taisho, Meiji) with transition-year warnings, plus field-by-field kanji guides for 5 common Japanese forms.",
                 "keywords": ["wareki", "era", "reiwa", "heisei", "showa", "taisho", "meiji", "gannen", "japanese year", "paper form", "form helper", "tennyu todoke", "tax certificate", "visa extension", "furusato one-stop", "jiritsu shien", "和暦", "西暦", "令和", "平成", "昭和", "元年", "転入届", "課税証明書", "在留期間更新", "ワンストップ特例"]
             }
         ]
     })
 }
 
-// -----------------------------------------------------------------------------
 // Tolerant JSON / HTML-Form Input Extractors
-// -----------------------------------------------------------------------------
 
 pub(crate) fn parse_str<'a>(body: &'a Value, key: &str) -> Option<&'a str> {
     body.get(key)
@@ -314,9 +312,7 @@ pub(crate) fn format_signed_yen(amount: i64) -> String {
     }
 }
 
-// -----------------------------------------------------------------------------
 // Calculator 1: ISA Permanent Residency & HSP Points Calculator
-// -----------------------------------------------------------------------------
 
 pub fn calculate_pr_points(body: &Value) -> ApiResult<Value> {
     let track = parse_str(body, "track")
@@ -670,7 +666,7 @@ pub fn calculate_pr_points(body: &Value) -> ApiResult<Value> {
                 0.0,
                 "low",
                 "You appear eligible to apply for Permanent Residency now (80+ points, 1-year track).",
-                format!("Your estimated score is {total_points} points (80+ required) and you have held 80+ points for at least 1 year with a {current_visa_length_years}-year visa. You do NOT need to switch to an HSP visa first — you can apply directly from a regular work visa by submitting proof of 80+ points both 1 year ago and today."),
+                format!("Your estimated score is {total_points} points (80+ required) and you have held 80+ points for at least 1 year with a {current_visa_length_years}-year visa. You do not need to switch to an HSP visa first: you can apply directly from a regular work visa by submitting proof of 80+ points both 1 year ago and today."),
             )
         } else if hsp_3y_ok && has_long_visa {
             (
@@ -707,7 +703,7 @@ pub fn calculate_pr_points(body: &Value) -> ApiResult<Value> {
             let headline = if !has_long_visa && rem == 0.0 {
                 "You hit 80+ points, but need a 3- or 5-year visa before applying."
             } else {
-                "You qualify for the 1-year PR fast track (80+ points) — keep maintaining your score."
+                "You qualify for the 1-year PR fast track (80+ points); keep maintaining your score."
             };
             (
                 "fast_track_1y",
@@ -728,7 +724,7 @@ pub fn calculate_pr_points(body: &Value) -> ApiResult<Value> {
                 (rem * 10.0).round() / 10.0,
                 "elevated",
                 "You qualify for the 3-year PR fast track (70+ points).",
-                format!("Your estimated score is {total_points} points. You need {:.1} more year(s) at 70+ points — or just {pts_to_80} more point(s) (e.g., JLPT N2/N1, salary step, or license) to unlock the 1-year track.", rem),
+                format!("Your estimated score is {total_points} points. You need {:.1} more year(s) at 70+ points, or {pts_to_80} more point(s) (e.g., JLPT N2/N1, salary step, or license) to qualify for the 1-year track.", rem),
             )
         } else {
             let rem_10y = (pr.standard_pr_years_in_japan - years_in_japan)
@@ -741,7 +737,7 @@ pub fn calculate_pr_points(body: &Value) -> ApiResult<Value> {
                 false,
                 (rem_10y * 10.0).round() / 10.0,
                 "elevated",
-                "Not yet at 70 HSP points — check the quickest ways to close the gap.",
+                "Not yet at 70 HSP points; check the quickest ways to close the gap.",
                 format!("Your estimated HSP score is {total_points} points ({pts_to_70} points short of the 70-point 3-year fast track). On the standard 10-year route, you have roughly {:.1} year(s) remaining.", rem_10y),
             )
         };
@@ -756,7 +752,7 @@ pub fn calculate_pr_points(body: &Value) -> ApiResult<Value> {
         "Order your municipal tax certificates (課税証明書 & 納税証明書) and check your Nenkin Net record for zero late or unpaid months.".to_string(),
     ];
     if !has_long_visa {
-        next_steps.push("When renewing your current visa, keep taxes/pension spotless or switch to HSP (which grants a 5-year visa automatically) to unlock PR eligibility.".to_string());
+        next_steps.push("When renewing your current visa, keep taxes/pension spotless or switch to HSP (which grants a 5-year visa automatically) to qualify for PR eligibility.".to_string());
     }
     if (55..pr.hsp_fast_track_1y_points).contains(&total_points) {
         next_steps.push("Fastest point boosters: JLPT N2 (+10) or N1 (+15), a Japanese national IT/professional license (+5 each, max +10), or reaching the next ISA salary bracket.".to_string());
@@ -795,9 +791,7 @@ pub fn calculate_pr_points(body: &Value) -> ApiResult<Value> {
     }))
 }
 
-// -----------------------------------------------------------------------------
 // Calculator 2: 5-Year Tax Residency, Overseas Asset Report & Exit Tax Checker
-// -----------------------------------------------------------------------------
 
 pub fn check_tax_residency(body: &Value) -> ApiResult<Value> {
     let currently_living_in_japan = parse_bool(body, "currently_living_in_japan", true);
@@ -925,7 +919,7 @@ pub fn check_tax_residency(body: &Value) -> ApiResult<Value> {
         } else if is_japanese_national || months_in_japan > tr.npr_max_months_in_10y {
             (
                 "permanent_tax_resident",
-                "Permanent Tax Resident (永住者 — tax sense)",
+                "Permanent Tax Resident (永住者, tax sense)",
                 Some(0u32),
                 "Taxed on worldwide income regardless of whether money is remitted to Japan. Note: this is purely a tax status under the 5-year rule and is completely separate from immigration Permanent Residency (PR).",
             )
@@ -962,7 +956,7 @@ pub fn check_tax_residency(body: &Value) -> ApiResult<Value> {
         }
     } else if oar_required {
         format!(
-            "REQUIRED: As a Permanent Tax Resident holding ¥{} (> ¥50,000,000) in overseas assets on December 31, you must file the Statement of Overseas Assets (国外財産調書) with your tax office by June 30 of the following year.",
+            "Required: As a Permanent Tax Resident holding ¥{} (> ¥50,000,000) in overseas assets on December 31, you must file the Statement of Overseas Assets (国外財産調書) with your tax office by June 30 of the following year.",
             format_yen(overseas_assets_jpy)
         )
     } else {
@@ -976,7 +970,7 @@ pub fn check_tax_residency(body: &Value) -> ApiResult<Value> {
                 && (total_worldwide_assets_jpy >= tr.assets_liabilities_paired_assets_threshold_yen
                     || exit_tax_securities_jpy >= tr.exit_tax_securities_threshold_yen)));
     let alr_detail = if alr_required {
-        "REQUIRED: You meet the NTA Statement of Assets and Liabilities (財産債務調書) threshold (≥ ¥1B assets, OR > ¥20M income with ≥ ¥300M assets / ≥ ¥100M exit-tax securities). Deadline: June 30.".to_string()
+        "Required: You meet the NTA Statement of Assets and Liabilities (財産債務調書) threshold (≥ ¥1B assets, or > ¥20M income with ≥ ¥300M assets / ≥ ¥100M exit-tax securities). Deadline: June 30.".to_string()
     } else {
         "Not required based on the income and asset figures entered.".to_string()
     };
@@ -993,13 +987,13 @@ pub fn check_tax_residency(body: &Value) -> ApiResult<Value> {
 
     let exit_tax_detail = if exit_tax_at_risk {
         format!(
-            "AT RISK IF LEAVING JAPAN: You hold ¥{} (≥ ¥100,000,000) in covered securities AND have spent {:.1} years (> 5 years) in Japan on a Table 2 visa (PR / Spouse / Long-Term Resident). Moving out of Japan triggers deemed capital-gains tax (~15.315% national) on unrealized gains unless you appoint a tax agent and apply for a 5–10 year deferral.",
+            "At risk if leaving Japan: You hold ¥{} (≥ ¥100,000,000) in covered securities and have spent {:.1} years (> 5 years) in Japan on a Table 2 visa (PR / Spouse / Long-Term Resident). Moving out of Japan triggers deemed capital-gains tax (~15.315% national) on unrealized gains unless you appoint a tax agent and apply for a 5–10 year deferral.",
             format_yen(exit_tax_securities_jpy),
             years_on_table2
         )
     } else if exit_tax_approaching {
         format!(
-            "WATCH THE 5-YEAR TABLE-2 CLOCK: You hold ¥{} in covered securities on a Table 2 visa ({:.1} years so far). Exit Tax will apply once you exceed 5.0 years on a Table 2 visa within the prior 10 years.",
+            "Watch the 5-year Table 2 clock: You hold ¥{} in covered securities on a Table 2 visa ({:.1} years so far). Exit Tax will apply once you exceed 5.0 years on a Table 2 visa within the prior 10 years.",
             format_yen(exit_tax_securities_jpy),
             years_on_table2
         )
@@ -1013,7 +1007,7 @@ pub fn check_tax_residency(body: &Value) -> ApiResult<Value> {
             "Not applicable while living outside Japan, and your covered securities are under the ¥100,000,000 threshold.".to_string()
         }
     } else if exit_tax_securities_jpy >= exit_tax_threshold && visa_table == "table_1" && !is_japanese_national {
-        "EXEMPT ON TABLE 1 VISA: Even with ≥ ¥100,000,000 in securities, years lived on Table 1 visas (Work, HSP, Student, Dependent) do NOT count toward the 5-year Exit Tax clock. However, switching to PR or a Spouse visa starts the 5-year Table 2 clock.".to_string()
+        "Exempt on Table 1 visa: Even with ≥ ¥100,000,000 in securities, years lived on Table 1 visas (Work, HSP, Student, Dependent) do not count toward the 5-year Exit Tax clock. However, switching to PR or a Spouse visa starts the 5-year Table 2 clock.".to_string()
     } else {
         "Not triggered: Covered financial securities are under the ¥100,000,000 Exit Tax threshold (cash and real estate do not count toward this threshold).".to_string()
     };
@@ -1021,7 +1015,7 @@ pub fn check_tax_residency(body: &Value) -> ApiResult<Value> {
     let mut warnings: Vec<String> = Vec::new();
     if residency_status == "non_permanent_resident" && has_foreign_source_income && remits_to_japan {
         warnings.push(
-            "Remittance trap: As a Non-Permanent Tax Resident with foreign-source income, ANY transfer into Japan in the same calendar year — including spending on a foreign credit card paid from an overseas bank account or ATM withdrawals — can make that foreign-source income taxable in Japan up to the remitted amount."
+            "Remittance trap: As a Non-Permanent Tax Resident with foreign-source income, any transfer into Japan in the same calendar year (including spending on a foreign credit card paid from an overseas bank account or ATM withdrawals) can make that foreign-source income taxable in Japan up to the remitted amount."
                 .to_string(),
         );
     }
@@ -1059,9 +1053,9 @@ pub fn check_tax_residency(body: &Value) -> ApiResult<Value> {
         (
             "elevated",
             if residency_status == "permanent_tax_resident" {
-                "You are a Permanent Tax Resident — worldwide income is reportable in Japan."
+                "You are a Permanent Tax Resident: worldwide income is reportable in Japan."
             } else {
-                "You are a Non-Permanent Tax Resident — watch remittance and clock rules."
+                "You are a Non-Permanent Tax Resident: watch remittance and clock rules."
             },
             worldwide_income_scope.to_string(),
         )
@@ -1156,9 +1150,7 @@ pub fn check_tax_residency(body: &Value) -> ApiResult<Value> {
     }))
 }
 
-// -----------------------------------------------------------------------------
 // Calculator 3: MLIT Rental Move-Out & 6-Year Wallpaper Depreciation Estimator
-// -----------------------------------------------------------------------------
 
 pub fn estimate_moveout_cost(body: &Value) -> ApiResult<Value> {
     if body
@@ -1245,7 +1237,7 @@ pub fn estimate_moveout_cost(body: &Value) -> ApiResult<Value> {
             (
                 depreciated.min(claimed_wallpaper_jpy),
                 format!(
-                    "Even for tenant-caused damage (e.g., smoking or pet scratches), MLIT guidelines depreciate wallpaper straight-line over 6 years (72 months) down to ¥1. After {months_lived} months, remaining value is {wallpaper_remaining_pct:.1}% — and only the damaged m²/wall panel should be charged, not the entire apartment."
+                    "Even for tenant-caused damage (e.g., smoking or pet scratches), MLIT guidelines depreciate wallpaper straight-line over 6 years (72 months) down to ¥1. After {months_lived} months, remaining value is {wallpaper_remaining_pct:.1}%; only the damaged m²/wall panel should be charged, not the entire apartment."
                 ),
             )
         } else {
@@ -1275,7 +1267,7 @@ pub fn estimate_moveout_cost(body: &Value) -> ApiResult<Value> {
             (
                 est,
                 format!(
-                    "For deep scratches or water damage caused by tenant negligence, MLIT states the tenant owes only repair of the damaged m²/boards — we hold the billed ¥{} as a worst-case ceiling until you obtain an itemized m² repair invoice proving they are not billing for whole-room replacement.",
+                    "For deep scratches or water damage caused by tenant negligence, MLIT states the tenant owes only repair of the damaged m²/boards; we hold the billed ¥{} as a worst-case ceiling until you obtain an itemized m² repair invoice proving they are not billing for whole-room replacement.",
                     format_yen(claimed_flooring_jpy)
                 ),
             )
@@ -1411,13 +1403,13 @@ pub fn estimate_moveout_cost(body: &Value) -> ApiResult<Value> {
     let (verdict_level, verdict_headline, verdict_summary) = if potential_overcharge_jpy >= 50_000 {
         (
             "critical",
-            format!("Likely overcharged by about ¥{} — do not sign or pay yet.", format_yen(potential_overcharge_jpy)),
+            format!("Likely overcharged by about ¥{}; do not sign or pay yet.", format_yen(potential_overcharge_jpy)),
             format!("Based on {months_lived} months of tenancy (wallpaper remaining value: {wallpaper_remaining_pct:.1}%), your estimated fair share is around ¥{} out of the ¥{} claimed.", format_yen(fair_total), format_yen(claimed_total_jpy)),
         )
     } else if potential_overcharge_jpy > 0 {
         (
             "high",
-            format!("Possible overcharge of about ¥{} — ask for an MLIT-compliant breakdown.", format_yen(potential_overcharge_jpy)),
+            format!("Possible overcharge of about ¥{}; ask for an MLIT-compliant breakdown.", format_yen(potential_overcharge_jpy)),
             "Some items appear to shift normal wear-and-tear or undepreciated wallpaper costs onto you. Send the Japanese request below before agreeing to deductions.".to_string(),
         )
     } else if claimed_total_jpy == 0 {
@@ -1429,7 +1421,7 @@ pub fn estimate_moveout_cost(body: &Value) -> ApiResult<Value> {
     } else {
         (
             "elevated",
-            "No obvious MLIT wear-and-tear violation found — still request itemized receipts."
+            "No obvious MLIT wear-and-tear violation found; still request itemized receipts."
                 .to_string(),
             "Even when a cleaning clause or tenant damage applies, you have the right to see itemized unit prices, before/after photos, and contractor receipts before settling."
                 .to_string(),
@@ -1461,7 +1453,7 @@ pub fn estimate_moveout_cost(body: &Value) -> ApiResult<Value> {
     });
 
     let next_steps = vec![
-        "Do NOT sign a move-out settlement sheet (退去立会確認書) on the spot if you disagree with the charges — you can sign only that the walkthrough occurred, or take the quote home to review.".to_string(),
+        "Do not sign a move-out settlement sheet (退去立会確認書) on the spot if you disagree with the charges; you can sign only that the walkthrough occurred, or take the quote home to review.".to_string(),
         "Send the Japanese itemized-breakdown request above by email or registered mail so there is a written record.".to_string(),
         "If the management company refuses to follow MLIT guidelines, call the Consumer Hotline on 188 or the Tokyo/prefectural housing consultation desk.".to_string(),
         format!(
@@ -1498,9 +1490,7 @@ pub fn estimate_moveout_cost(body: &Value) -> ApiResult<Value> {
     }))
 }
 
-// -----------------------------------------------------------------------------
 // Calculator 4: Verified Foreigner-Friendly Loan Finder & Amortization Checker
-// -----------------------------------------------------------------------------
 
 #[derive(Debug, Clone, Deserialize)]
 struct VerifiedLoansDataset {
@@ -1734,7 +1724,7 @@ pub fn find_loans(body: &Value) -> ApiResult<Value> {
             (
                 "conditional",
                 2u8,
-                "High-cost warning (typically 15%–18% APR) — avoid for purchases you can pay in lump sum or finance with a purpose loan.".to_string(),
+                "High-cost warning (typically 15%–18% APR): avoid for purchases you can pay in lump sum or finance with a purpose loan.".to_string(),
             )
         } else if purpose == "business_startup"
             && matches!(visa_status.as_str(), "work_visa_3plus" | "work_visa_under3")
@@ -1743,7 +1733,7 @@ pub fn find_loans(body: &Value) -> ApiResult<Value> {
             (
                 "conditional",
                 1u8,
-                "Standard employee work visas do not permit independent company management — you must hold or switch to a business-permitting visa (Business Manager, PR, Spouse, or Long-Term Resident) before JFC disbursement.".to_string(),
+                "Standard employee work visas do not permit independent company management; you must hold or switch to a business-permitting visa (Business Manager, PR, Spouse, or Long-Term Resident) before JFC disbursement.".to_string(),
             )
         } else if japanese_ability == "english_needed" && needs_jp {
             conditional_count += 1;
@@ -1761,7 +1751,7 @@ pub fn find_loans(body: &Value) -> ApiResult<Value> {
                 "eligible",
                 0u8,
                 format!(
-                    "Visa matches (partial English support — confirm mortgage-specific language requirements): {}",
+                    "Visa matches (partial English support; confirm mortgage-specific language requirements): {}",
                     lender.english_support_note
                 ),
             )
@@ -1868,7 +1858,7 @@ pub fn find_loans(body: &Value) -> ApiResult<Value> {
             "interest_difference_jpy": interest_diff,
             "monthly_difference_jpy": monthly_diff,
             "note": format!(
-                "Illustrative level-payment amortization over {term_years} years comparing {:.2}% APR against an illustrative {:.2}% benchmark rate. Actual monthly rates vary by bank and credit screening — verify exact rates directly with lenders.",
+                "Illustrative level-payment amortization over {term_years} years comparing {:.2}% APR against an illustrative {:.2}% benchmark rate. Actual monthly rates vary by bank and credit screening; verify exact rates directly with lenders.",
                 cmp_apr, bench_apr
             ),
         });
@@ -1886,7 +1876,7 @@ pub fn find_loans(body: &Value) -> ApiResult<Value> {
         }
         if visa_status == "spouse_jp_or_pr" {
             warnings.push(
-                "Marriage does NOT waive Permanent Residency on JHF Flat 35 (though SBI Shinsei PowerSmart allows non-PR applicants if the Japanese/PR spouse joins as joint guarantor)."
+                "Marriage does not waive Permanent Residency on JHF Flat 35 (though SBI Shinsei PowerSmart allows non-PR applicants if the Japanese/PR spouse joins as joint guarantor)."
                     .to_string(),
             );
         }
@@ -1907,7 +1897,7 @@ pub fn find_loans(body: &Value) -> ApiResult<Value> {
         if warnings.iter().any(|w| w.starts_with("ILLEGAL INTEREST RATE")) {
             (
                 "critical",
-                "Quoted APR exceeds Japan's statutory Interest Rate Restriction Act cap — do not sign.",
+                "Quoted APR exceeds Japan's statutory Interest Rate Restriction Act cap; do not sign.",
                 "Under Japan's Interest Rate Restriction Act, interest above 20% (<¥100k), 18% (¥100k–¥999k), or 15% (≥¥1M) is void. Compare verified bank or public lenders below.",
             )
         } else if eligible_count == 0 && conditional_count == 0 {
@@ -1919,26 +1909,26 @@ pub fn find_loans(body: &Value) -> ApiResult<Value> {
         } else if eligible_count == 0 {
             (
                 "elevated",
-                "Conditional options found — check Japanese-language or visa-status requirements.",
+                "Conditional options found; check Japanese-language or visa-status requirements.",
                 "Some verified lenders match parts of your profile, but require independent Japanese contract comprehension or a specific visa pathway. Confirm directly with each lender before paying any deposit.",
             )
         } else {
             (
                 "low",
                 "Verified lender options match your visa and language profile.",
-                "Compare collateral/title rules, down-payment/LTV limits, and total interest below — and always confirm current monthly rates and LTV terms directly with each lender before signing.",
+                "Compare collateral/title rules, down-payment/LTV limits, and total interest below, and always confirm current monthly rates and LTV terms directly with each lender before signing.",
             )
         };
 
     let mut next_steps = vec![
         "Confirm current monthly interest rates, LTV/down-payment limits, and screening rules directly with each bank before signing any sales contract.".to_string(),
-        "Compare the effective APR (実質年率) and total yen repaid — not just the monthly payment — especially against dealer loans, Zan-kure balloon plans, or shinpan solar loans.".to_string(),
+        "Compare the effective APR (実質年率) and total yen repaid, rather than only the monthly payment, especially against dealer loans, Zan-kure balloon plans, or shinpan solar loans.".to_string(),
     ];
     if matches!(purpose.as_str(), "house_buy" | "house_build_exterior") {
-        next_steps.push("Do NOT sign a separate car loan, solar installment contract, or revolving credit balance while your mortgage screening is active.".to_string());
+        next_steps.push("Do not sign a separate car loan, solar installment contract, or revolving credit balance while your mortgage screening is active.".to_string());
     }
     if purpose == "car" {
-        next_steps.push("Ask your bank for a My Car loan pre-approval BEFORE visiting the dealership so you get legal vehicle title (所有者) on Day 1 and can benchmark dealer financing.".to_string());
+        next_steps.push("Ask your bank for a My Car loan pre-approval before visiting the dealership so you get legal vehicle title (所有者) on Day 1 and can benchmark dealer financing.".to_string());
     }
     if purpose == "solar_reform" {
         next_steps.push("Check whether solar/reform can be bundled into a home mortgage or JHF Green Reform Loan (paired with insulation) before accepting a contractor's shinpan loan.".to_string());

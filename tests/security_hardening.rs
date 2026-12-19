@@ -344,7 +344,7 @@ fn tier2_security_headers_host_cookie_clear_site_data_and_security_txt() {
     assert_eq!(acct_host.status, 200);
     assert!(acct_host.text().contains("Host User"));
 
-    // Legacy jp_session cookie still authenticates seamlessly during transition
+    // Legacy jp_session cookie still authenticates during transition
     let acct_legacy = srv.get_with_headers(
         "/account",
         &[("Cookie", &format!("jp_session={raw_token}"))],
@@ -371,7 +371,7 @@ fn tier2_security_headers_host_cookie_clear_site_data_and_security_txt() {
     );
     assert_eq!(twelve_digit_other.status, 422);
 
-    // Extract CSRF token and verify 403 CSRF-rejected logout does NOT emit Clear-Site-Data
+    // Extract CSRF token and verify 403 CSRF-rejected logout does not emit Clear-Site-Data
     let acct_html = acct_host.text();
     let csrf_marker = r#"name="csrf_token" value=""#;
     let csrf_start = acct_html.find(csrf_marker).expect("csrf_token in /account") + csrf_marker.len();
@@ -421,7 +421,7 @@ fn tier2_security_headers_host_cookie_clear_site_data_and_security_txt() {
         401
     );
 
-    // Unauthenticated API logout (401) must NOT emit Clear-Site-Data
+    // Unauthenticated API logout (401) must not emit Clear-Site-Data
     let unauth_api_logout = srv.json("POST", "/api/v1/auth/logout", &[], None);
     assert_eq!(unauth_api_logout.status, 401);
     assert!(unauth_api_logout.header("clear-site-data").is_none());

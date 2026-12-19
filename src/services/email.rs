@@ -81,7 +81,7 @@ pub fn build_password_reset_message(
                     .to_string(),
                 "Choose a new password".to_string(),
                 format!("This single-use link expires in {ttl_minutes} minutes."),
-                "If you did not request this, you can safely ignore this email — your password has not changed."
+                "If you did not request this, you can safely ignore this email; your password has not changed."
                     .to_string(),
                 "If the button above does not open, paste this link into your browser:"
                     .to_string(),

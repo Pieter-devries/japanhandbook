@@ -1411,7 +1411,7 @@ mod tests {
         ];
         assert!(assert_form_pairs_no_my_number(&calc_form).is_ok());
 
-        // Short vault base64 ciphertext with `/` separating digit substrings passes cleanly
+        // Short vault base64 ciphertext with `/` separating digit substrings passes
         let vault_payload = json!({
             "crypto_envelope": {
                 "alg": "AES-256-GCM",

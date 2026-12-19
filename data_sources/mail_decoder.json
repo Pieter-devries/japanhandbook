@@ -48,7 +48,7 @@
       "urgency_label": "Keep & verify (auto-deducted from salary)",
       "typical_deadline": "Monthly payroll withholding June–May (no separate trip or payment needed)",
       "summary": "Your annual Municipal + Prefectural Resident Tax (approx. 10% of prior year's taxable income + ¥5,000 flat levy incl. Forest Environment Tax) deducted automatically from monthly paychecks starting in June.",
-      "verification_rule": "Do NOT pay this by convenience-store slip unless you leave your job — check that your Furusato Nozei / dependent deductions appear in the 控除 (Deductions) box and tax credit (税額控除額) column.",
+      "verification_rule": "Do not pay this by convenience-store slip unless you leave your job: check that your Furusato Nozei / dependent deductions appear in the 控除 (Deductions) box and tax credit (税額控除額) column.",
       "paper_anatomy": [
         {
           "japanese": "特別徴収税額",
@@ -70,7 +70,7 @@
         }
       ],
       "action_steps": [
-        "Keep this strip safely — it proves your income/deductions and confirms Furusato Nozei credits were applied.",
+        "Keep this strip safely: it proves your income/deductions and confirms Furusato Nozei credits were applied.",
         "If Furusato Nozei or dependents are missing, contact your city's Resident Tax Division (住民税課) to file a corrected return (更正の請求).",
         "Note that if this is your second June in Japan, your monthly paycheck drops because Year 1 had ¥0 Resident Tax."
       ],
@@ -109,7 +109,7 @@
       "reading": "じゅうみんぜいのうぜいつうちしょ・のうふしょ／とくそくじょう",
       "romaji": "Juminzei nozei tsuchisho / nofusho / tokusokujo",
       "sender": "Your Ward/City Tax Division (市民税課 / 税務課)",
-      "envelope_clues": "A4 window envelope arriving in June with 4 quarterly barcode slips (第1期–第4期) — OR a yellow/red/pink envelope stamped 督促状 (Final Demand) or 催告書 if overdue.",
+      "envelope_clues": "A4 window envelope arriving in June with 4 quarterly barcode slips (第1期–第4期), or a yellow/red/pink envelope stamped 督促状 (Final Demand) or 催告書 if overdue.",
       "urgency": "high",
       "urgency_label": "Pay by due date (or urgent if marked 督促状 / red/yellow)",
       "typical_deadline": "4 annual installments: end of June, August, October, and January (or 10 days on 督促状)",
@@ -126,13 +126,13 @@
           "japanese": "全期前納用・期別",
           "reading": "ぜんきぜんのうよう・きべつ",
           "english": "Full-year lump sum vs. single installment slip",
-          "what_to_check": "Pay EITHER the single lump-sum slip OR the 4 quarterly slips (第1期〜第4期) — never pay both!"
+          "what_to_check": "Pay either the single lump-sum slip or the 4 quarterly slips (第1期〜第4期); never pay both."
         },
         {
           "japanese": "督促状 / 延滞金",
           "reading": "とくそくじょう / えんたいきん",
           "english": "Overdue reminder / late interest penalty",
-          "what_to_check": "If stamped 督促状, pay immediately at a convenience store, bank, or ward counter; even 1 unpaid day can trigger Permanent Residency rejection."
+          "what_to_check": "If stamped 督促状, pay immediately at a convenience store, bank, or ward counter, because even 1 unpaid day can trigger Permanent Residency rejection."
         }
       ],
       "action_steps": [
@@ -141,7 +141,7 @@
         "Keep stamped payment receipts for at least 5 years as proof for Permanent Residency or mortgage screening."
       ],
       "watch_out": [
-        "Yellow, pink, or red envelopes marked 督促状 (Tokusokujo) or 催告書 (Saikokusho) mean an overdue bill risking late fees and account seizure — do not ignore them, and call your ward tax desk if you need an installment plan."
+        "Yellow, pink, or red envelopes marked 督促状 (Tokusokujo) or 催告書 (Saikokusho) mean an overdue bill risking late fees and account seizure; do not ignore them, and call your ward tax desk if you need an installment plan."
       ],
       "counter_phrase_ja": "住民税の納付書について、支払い方法や分割納付の相談をしたいです。",
       "counter_phrase_reading": "じゅうみんぜいののうふしょについて、しはらいほうほうやぶんかつのうふのそうだんをしたいです。",
@@ -177,10 +177,10 @@
       "sender": "Your Employer (distributed Dec–Jan, or within 1 month of leaving a job)",
       "envelope_clues": "Half-A5 or A4 slip titled 給与所得の源泉徴収票 showing 支払金額 (gross pay) and 源泉徴収税額 (tax withheld).",
       "urgency": "low",
-      "urgency_label": "Important record — keep for taxes, loans & visas",
+      "urgency_label": "Important record: keep for taxes, loans & visas",
       "typical_deadline": "Employers must issue by Jan 31 (or within 1 month of job separation); needed by Mar 15 if filing Kakutei Shinkoku",
       "summary": "Official summary of your calendar-year gross salary, employment income deduction, social insurance paid, and national income tax withheld by your employer.",
-      "verification_rule": "Issued directly by your employer HR/payroll — verify your total gross salary (支払金額) and whether Year-End Adjustment (年末調整) was completed.",
+      "verification_rule": "Issued directly by your employer HR/payroll: verify your total gross salary (支払金額) and whether Year-End Adjustment (年末調整) was completed.",
       "paper_anatomy": [
         {
           "japanese": "支払金額",
@@ -202,12 +202,12 @@
         }
       ],
       "action_steps": [
-        "Save the original PDF or paper slip — banks, landlords, and Immigration frequently request it.",
+        "Save the original PDF or paper slip: banks, landlords, and Immigration frequently request it.",
         "If you worked two jobs, earned >¥200k side income, or had >¥100k medical expenses, use the numbers here to file Kakutei Shinkoku (Feb 16–Mar 15).",
         "If you resigned mid-year, confirm your former employer sent this slip within 1 month so your next employer or tax return can reconcile over-withheld tax."
       ],
       "watch_out": [
-        "Employers are legally required under the Income Tax Act to provide this slip when you leave — do not skip collecting it before changing jobs."
+        "Employers are legally required under the Income Tax Act to provide this slip when you leave; do not skip collecting it before changing jobs."
       ],
       "counter_phrase_ja": "確定申告や住宅ローンのために源泉徴収票の発行をお願いします。",
       "counter_phrase_reading": "かくていしんこくやじゅうたくろーんのためにげんせんちょうしゅうひょうのはっこうをおねがいします。",
@@ -246,13 +246,13 @@
       "urgency_label": "Check action vs. refund receipt",
       "typical_deadline": "Filing period Feb 16–Mar 15; refund payouts typically 3–6 weeks after filing",
       "summary": "Official National Tax Agency correspondence either reminding prior filers of filing deadlines, confirming a bank transfer refund (還付金), or notifying an underpayment.",
-      "verification_rule": "The National Tax Agency NEVER asks for ATM transfers, convenience-store gift cards, or SMS click-through logins for tax refunds or seizures — verify directly on e-Tax or by calling your Tax Office's listed number.",
+      "verification_rule": "The National Tax Agency never asks for ATM transfers, convenience-store gift cards, or SMS click-through logins for tax refunds or seizures; verify directly on e-Tax or by calling your Tax Office's listed number.",
       "paper_anatomy": [
         {
           "japanese": "還付金額 / 振込予定日",
           "reading": "かんぷきんがく / ふりこみよていび",
           "english": "Refund amount / scheduled bank deposit date",
-          "what_to_check": "If titled 振込通知書, money is deposited automatically — you do not need to go to an ATM."
+          "what_to_check": "If titled 振込通知書, money is deposited automatically: you do not need to go to an ATM."
         },
         {
           "japanese": "予定納税額",
@@ -273,7 +273,7 @@
         "If it asks questions (お尋ね) or demands overdue tax, call the Tax Office number verified on nta.go.jp before acting."
       ],
       "watch_out": [
-        "SMS or emails claiming 'Unpaid national tax — pay immediately via link' are phishing scams; NTA does not issue seizure notices via SMS."
+        "SMS or emails claiming 'Unpaid national tax: pay immediately via link' are phishing scams; NTA does not issue seizure notices via SMS."
       ],
       "counter_phrase_ja": "税務署から届いた通知書の内容と必要な手続きを確認したいです。",
       "counter_phrase_reading": "ぜいむしょからとどいたつうちしょのないようとひつようなてつづきをかくにんしたいです。",
@@ -367,12 +367,12 @@
       "reading": "まいなかーどこうふ・でんししょうめいしょゆうこうきげんつうちしょ",
       "romaji": "Maina kado kofu / denshi shomeisho yuko kigen tsuchisho",
       "sender": "Your Ward/City Office & J-LIS (地方公共団体情報システム機構)",
-      "envelope_clues": "White/blue window envelope with a barcode slip or postcard telling you your IC card is ready to pick up, OR arriving 2–3 months before your 5th birthday to renew the IC electronic certificate (電子証明書).",
+      "envelope_clues": "White/blue window envelope with a barcode slip or postcard telling you your IC card is ready to pick up, or arriving 2–3 months before your 5th birthday to renew the IC electronic certificate (電子証明書).",
       "urgency": "high",
       "urgency_label": "Act before printed birthday/expiry deadline",
-      "typical_deadline": "Must renew ON OR BEFORE the printed card or electronic certificate expiry date (free before expiry; ¥1,000 if expired)",
+      "typical_deadline": "Must renew on or before the printed card or electronic certificate expiry date (free before expiry; ¥1,000 if expired)",
       "summary": "Official municipal letter notifying you either that your new national IC card is ready at City Hall, or that your 5-year digital certificates (or 10-year card) need an in-person counter refresh.",
-      "verification_rule": "Never send photos of your national ID number or card back to private websites or SMS links — bring the letter and your Residence Card in person to your City Hall counter.",
+      "verification_rule": "Never send photos of your national ID number or card back to private websites or SMS links; bring the letter and your Residence Card in person to your City Hall counter.",
       "paper_anatomy": [
         {
           "japanese": "電子証明書有効期限",
@@ -390,10 +390,10 @@
       "action_steps": [
         "Check whether your ward requires an appointment for the IC card counter.",
         "Bring this notice, your physical IC card, your Residence Card, and your 4-digit PIN + 6–16-character password.",
-        "Wait: if your visa renewal is still pending near expiry, go BEFORE the card expires to request a 2-month special extension (特例期間延長)."
+        "Wait: if your visa renewal is still pending near expiry, go before the card expires to request a 2-month special extension (特例期間延長)."
       ],
       "watch_out": [
-        "Renewing your Residence Card at Immigration NEVER auto-extends your municipal IC card; missing the expiry date by 1 day permanently invalidates the card and disconnects Maina Health Insurance."
+        "Renewing your Residence Card at Immigration never auto-extends your municipal IC card; missing the expiry date by 1 day permanently invalidates the card and disconnects Maina Health Insurance."
       ],
       "counter_phrase_ja": "電子証明書の有効期限通知書が届いたので更新手続きをお願いします。",
       "counter_phrase_reading": "でんししょうめいしょのゆうこうきげんつうちしょがとどいたのでこうしんてつづきをおねがいします。",
@@ -432,7 +432,7 @@
       "urgency_label": "Pay monthly slips or cancel promptly if joining employer insurance",
       "typical_deadline": "Monthly due dates (typically end of each month from June through March)",
       "summary": "Annual municipal health insurance premium notice based on your household's prior-year Japanese income. Covers freelancers, students, and anyone not enrolled in company Shakai Hoken.",
-      "verification_rule": "Issued only by your municipality with convenience-store barcodes or bank auto-debit details. If you joined company Shakai Hoken, you must visit City Hall to cancel Kokuhou — it never cancels automatically!",
+      "verification_rule": "Issued only by your municipality with convenience-store barcodes or bank auto-debit details. If you joined company Shakai Hoken, you must visit City Hall to cancel Kokuhou; it never cancels automatically.",
       "paper_anatomy": [
         {
           "japanese": "年間保険料額",
@@ -448,9 +448,9 @@
         }
       ],
       "action_steps": [
-        "Pay each monthly slip on time (or set up bank auto-debit 口座振替) — unpaid NHI premiums block visa and PR renewals.",
+        "Pay each monthly slip on time (or set up bank auto-debit 口座振替); unpaid NHI premiums block visa and PR renewals.",
         "If your income dropped sharply or you were involuntarily laid off, ask City Hall about statutory premium reductions.",
-        "If you start a job with company Shakai Hoken, bring BOTH your new insurance details and NHI paperwork to City Hall within 14 days to stop double billing."
+        "If you start a job with company Shakai Hoken, bring both your new insurance details and NHI paperwork to City Hall within 14 days to stop double billing."
       ],
       "watch_out": [
         "Leaving a company with Shakai Hoken requires joining NHI within 14 days; starting a new job with Shakai Hoken requires actively withdrawing from NHI to avoid double bills."
@@ -487,9 +487,9 @@
       "reading": "こくみんねんきんほけんりょうのうふしょ",
       "romaji": "Kokumin nenkin hokenryo nofusho",
       "sender": "Japan Pension Service (日本年金機構 / local Pension Office 年金事務所)",
-      "envelope_clues": "Booklet of monthly payment slips (FY2026 ¥17,920/month) — OR a blue/yellow/pink special reminder envelope (特別催告状) if unpaid.",
+      "envelope_clues": "Booklet of monthly payment slips (FY2026 ¥17,920/month), or a blue/yellow/pink special reminder envelope (特別催告状) if unpaid.",
       "urgency": "high",
-      "urgency_label": "Pay or apply for exemption — never ignore pink/red reminders",
+      "urgency_label": "Pay or apply for exemption; never ignore pink/red reminders",
       "typical_deadline": "End of the following month for each monthly premium (e.g. April due May 31)",
       "summary": "Monthly flat pension bills (¥17,920/month in FY2026) for Category 1 insured persons (freelancers, students, unemployed, or dependents not covered by a spouse's Kosei Nenkin).",
       "verification_rule": "Real slips pay directly to Japan Pension Service via convenience store, Pay-easy, credit card, or bank debit. Never pay to an individual's bank account or via SMS link.",
@@ -509,11 +509,11 @@
       ],
       "action_steps": [
         "Pay on time via convenience store, smartphone barcode app, or pre-pay 6/12/24 months for a discount.",
-        "If you cannot afford ¥17,920/month due to low/zero Japanese income (or student status), immediately apply for an Exemption (免除) or Student Deferral (学生納付特例) at City Hall — approved exemptions count toward PR compliance!",
+        "If you cannot afford ¥17,920/month due to low/zero Japanese income (or student status), immediately apply for an Exemption (免除) or Student Deferral (学生納付特例) at City Hall; approved exemptions count toward PR compliance.",
         "If you have a new full-time job with Kosei Nenkin, confirm HR enrolled you as Category 2 so Category 1 bills stop."
       ],
       "watch_out": [
-        "Even 1 overdue unpaid pension month within the past 2 years is a common reason for Permanent Residency rejection, whereas formally approved exemptions/deferrals do NOT count as delinquency."
+        "Even 1 overdue unpaid pension month within the past 2 years is a common reason for Permanent Residency rejection, whereas formally approved exemptions/deferrals do not count as delinquency."
       ],
       "counter_phrase_ja": "国民年金の納付書や免除（学生納付特例）の申請について相談したいです。",
       "counter_phrase_reading": "こくみんねんきんののうふしょやめんじょ（がくせいのうふとくれい）のしんせいについてそうだんしたいです。",
@@ -547,18 +547,18 @@
       "reading": "ねんきんていきびん",
       "romaji": "Nenkin teikibin",
       "sender": "Japan Pension Service (日本年金機構)",
-      "envelope_clues": "Blue folded pressure-sealed postcard arriving around your birth month (or an A4 blue envelope at milestone ages 35, 45, and 59). NOT a bill!",
+      "envelope_clues": "Blue folded pressure-sealed postcard arriving around your birth month (or an A4 blue envelope at milestone ages 35, 45, and 59); not a bill.",
       "urgency": "low",
-      "urgency_label": "Informational statement — check for gaps & keep",
+      "urgency_label": "Informational statement: check for gaps & keep",
       "typical_deadline": "No payment due; review annually around your birthday month",
       "summary": "Your annual official Japanese pension contribution history showing total paid months, any missing/unpaid months, and estimated future old-age pension.",
-      "verification_rule": "Purely an informational statement — it NEVER asks for money. Check the access key on the back if setting up Nenkin Net online.",
+      "verification_rule": "Purely an informational statement: it never asks for money. Check the access key on the back if setting up Nenkin Net online.",
       "paper_anatomy": [
         {
           "japanese": "これまでの加入期間",
           "reading": "これまでのかにゅうきかん",
           "english": "Total months enrolled / paid",
-          "what_to_check": "Look for gaps (未納 mino) marked '-' or blank spaces between jobs — gaps hurt PR applications and future pension eligibility (120-month minimum or totalization agreement)."
+          "what_to_check": "Look for gaps (未納 mino) marked '-' or blank spaces between jobs: gaps hurt PR applications and future pension eligibility (120-month minimum or totalization agreement)."
         },
         {
           "japanese": "アクセスキー",
@@ -570,7 +570,7 @@
       "action_steps": [
         "Inspect the recent 12–24 months table to verify every month shows enrollment (第1号/第2号/第3号) with zero unpaid gaps.",
         "Log into Nenkin Net (via Mynaportal) to download full contribution proof when preparing for Permanent Residency.",
-        "Keep the statement safely — it lists your Basic Pension Number (基礎年金番号) needed for a future Lump-Sum Withdrawal."
+        "Keep the statement safely: it lists your Basic Pension Number (基礎年金番号) needed for a future Lump-Sum Withdrawal."
       ],
       "watch_out": [
         "If you worked abroad in a country with a Social Security Totalization Agreement with Japan (US, UK, Germany, France, Australia, etc.), check whether you hold a Certificate of Coverage."
@@ -612,13 +612,13 @@
       "urgency_label": "Verify approval status & reapply annually if needed",
       "typical_deadline": "Exemption period runs Jul–Jun (Students: Apr–Mar); must renew annually unless auto-continuation (継続審査) is approved",
       "summary": "Official approval or rejection notice for National Pension premium relief. Approved partial exemptions still require paying the remaining fraction on new payment slips.",
-      "verification_rule": "Confirm whether it says 承認 (Approved) vs. 却下 (Rejected), and whether it is 全額免除 (100% exempt) or 一部免除 (3/4, 1/2, or 1/4 exempt — where you MUST still pay the remainder).",
+      "verification_rule": "Confirm whether it says 承認 (Approved) vs. 却下 (Rejected), and whether it is 全額免除 (100% exempt) or 一部免除 (3/4, 1/2, or 1/4 exempt, where you must still pay the remainder).",
       "paper_anatomy": [
         {
           "japanese": "承認 / 却下",
           "reading": "しょうにん / きゃっか",
           "english": "Approved / Rejected",
-          "what_to_check": "If 1/2 or 3/4 exempt, failing to pay the remaining balance turns the ENTIRE month into unpaid (未納)!"
+          "what_to_check": "If 1/2 or 3/4 exempt, failing to pay the remaining balance turns the entire month into unpaid (未納)."
         },
         {
           "japanese": "対象期間",
@@ -669,7 +669,7 @@
       "sender": "Your Ward/City Public Health Center (保健センター / 健康推進課)",
       "envelope_clues": "Large envelope or postcard containing color-coded screening coupons (受診券) or children's routine vaccination pre-screening sheets (予診票) with expiry dates.",
       "urgency": "low",
-      "urgency_label": "Free/subsidized benefit — book clinic before voucher expires",
+      "urgency_label": "Free/subsidized benefit: book clinic before voucher expires",
       "typical_deadline": "Check printed voucher validity date (often fiscal year end March 31 or age-specific window)",
       "summary": "Official municipal vouchers giving free or heavily discounted annual health checkups (for NHI members 40+, dependents, or seniors), cancer screenings, and routine childhood immunizations.",
       "verification_rule": "Valid at participating local clinics (指定医療機関) listed in the enclosed booklet; bring the voucher and your Health Insurance / Maina Health Card (and Mother & Child Handbook for children).",
@@ -689,7 +689,7 @@
       ],
       "action_steps": [
         "Pick a participating clinic from the enclosed municipal list and mention you are using a ward voucher (区/市の受診券).",
-        "Do NOT fill in the signature until the clinic visit if instructed, or follow the thermometer/fasting notes printed on the back.",
+        "Do not fill in the signature until the clinic visit if instructed, or follow the thermometer/fasting notes printed on the back.",
         "For children's vaccines, always bring the 母子健康手帳 (Mother & Child Handbook) alongside the 予診票."
       ],
       "watch_out": [
@@ -732,7 +732,7 @@
       "urgency_label": "Daycare acceptance/waitlist needs fast follow-up",
       "typical_deadline": "Usually 1–2 weeks to accept/enroll if offered a spot, or apply for Round 2 (二次募集) / Childcare Leave extension if waitlisted",
       "summary": "Confirms either your monthly Child Allowance payout schedule or whether your child received a licensed Hoikuen placement (内定/入園決定) or waitlist letter (利用調整結果通知書/不承諾通知書).",
-      "verification_rule": "Waitlist letters (保留/不承諾通知書) are crucial official proof required by Hello Work and HR to extend paid Childcare Leave (育児休業延長) past age 1!",
+      "verification_rule": "Waitlist letters (保留/不承諾通知書) are required official proof needed by Hello Work and HR to extend paid Childcare Leave (育児休業延長) past age 1.",
       "paper_anatomy": [
         {
           "japanese": "内定 / 保留（不承諾）",
@@ -792,19 +792,19 @@
       "urgency_label": "Request redelivery within ~7 days before return to sender",
       "typical_deadline": "Usually held for 7 days from attempted delivery",
       "summary": "A courier attempted delivery while you were away and left a physical paper slip in your mailbox so you can pick a new time slot or pickup locker.",
-      "verification_rule": "Real redelivery notices in Japan are physical paper slips in your mailbox (or official app notifications from an account you registered). NEVER click an SMS link asking for credit card details or ¥300 redelivery fees!",
+      "verification_rule": "Real redelivery notices in Japan are physical paper slips in your mailbox (or official app notifications from an account you registered). Never click an SMS link asking for credit card details or ¥300 redelivery fees.",
       "paper_anatomy": [
         {
           "japanese": "追跡番号 / お問い合わせ番号",
           "reading": "ついせきばんごう / おといあわせばんごう",
           "english": "Tracking / inquiry number",
-          "what_to_check": "Use this 11–12 digit tracking number ONLY on the official courier website (post.japanpost.jp / kuronekoyamato / sagawa) — never enter bank or card info."
+          "what_to_check": "Use this 11–12 digit tracking number only on the official courier website (post.japanpost.jp / kuronekoyamato / sagawa); never enter bank or card info."
         },
         {
           "japanese": "保管期限",
           "reading": "ほかんきげん",
           "english": "Storage hold deadline",
-          "what_to_check": "After this date (usually 7 days), parcels or official letters return to the sender (ward office, bank, or Immigration!)."
+          "what_to_check": "After this date (usually 7 days), parcels or official letters return to the sender (ward office, bank, or Immigration)."
         },
         {
           "japanese": "書留 / 本人限定",
@@ -816,10 +816,10 @@
       "action_steps": [
         "Scan the paper slip's QR code or manually enter the official courier website URL and request free redelivery (再配達) by time slot (e.g. 19:00–21:00).",
         "If marked 郵便局で保管 (held at post office), you can pick it up in person with your Residence Card and the slip.",
-        "If you received an SMS instead of a paper slip claiming 'missed parcel — update address/card', delete it immediately as smishing."
+        "If you received an SMS instead of a paper slip claiming 'missed parcel: update address/card', delete it immediately as smishing."
       ],
       "watch_out": [
-        "Fake missed-delivery SMS messages ('不在のため荷物を持ち帰りました') are one of Japan's most common phishing scams; redelivery by real carriers is ALWAYS free."
+        "Fake missed-delivery SMS messages ('不在のため荷物を持ち帰りました') are one of Japan's most common phishing scams; redelivery by real carriers is always free."
       ],
       "counter_phrase_ja": "不在連絡票の郵便物を受け取りに来ました。",
       "counter_phrase_reading": "ふざいれんらくひょうのゆうびんぶつをうけとりにきました。",
@@ -853,12 +853,12 @@
       "reading": "ほんにんげんていうけとりゆうびんぶつとうごとうちゃくのおしらせ",
       "romaji": "Honnin gentei uketori yubinbutsu go-tochaku no oshirase",
       "sender": "Japan Post (from your bank, credit card company, or government agency)",
-      "envelope_clues": "Official white/blue notification envelope or card stating 本人限定受取 (Identity-Verified Delivery Only) — usually your new credit card, bank cash card, or official ID notice.",
+      "envelope_clues": "Official white/blue notification envelope or card stating 本人限定受取 (Identity-Verified Delivery Only): usually your new credit card, bank cash card, or official ID notice.",
       "urgency": "elevated",
       "urgency_label": "Arrange in-person ID verification before 10-day hold expires",
       "typical_deadline": "Usually held at your local main post office for 10 days",
       "summary": "Banks and card issuers use Identity-Restricted Registered Mail (本人限定受取) so only the named recipient can receive the envelope after presenting photo ID.",
-      "verification_rule": "Only you (not a spouse or roommate!) can receive this mail, and the exact Roman/katakana name on your Residence Card must match the bank/card application.",
+      "verification_rule": "Only you (not a spouse or roommate) can receive this mail, and the exact Roman/katakana name on your Residence Card must match the bank/card application.",
       "paper_anatomy": [
         {
           "japanese": "本人限定受取（特例型）",
@@ -870,11 +870,11 @@
           "japanese": "差出人",
           "reading": "さしだしにん",
           "english": "Sender name (e.g. bank or card company)",
-          "what_to_check": "Check the sender's name carefully because middle-name truncation mismatches can cause the courier to reject handover!"
+          "what_to_check": "Check the sender's name carefully because middle-name truncation mismatches can cause the courier to reject handover."
         }
       ],
       "action_steps": [
-        "Schedule delivery when YOU are personally home, or visit the listed Japan Post branch with photo ID showing your current address.",
+        "Schedule delivery when you are personally home, or visit the listed Japan Post branch with photo ID showing your current address.",
         "Make sure the name on your Residence Card matches the recipient name printed on the notice.",
         "If rejected due to a missing middle name or katakana mismatch, contact the sending bank immediately to reissue using your exact Residence Card spelling."
       ],
@@ -907,12 +907,12 @@
       "reading": "こくさいゆうびんぶつかぜいつうちしょ／がいこくからとうちゃくしたゆうびんぶつのぜいかんてつづきのおしらせ",
       "romaji": "Kokusai yubinbutsu kazei tsuchisho / Zeikan tetsuzuki no oshirase",
       "sender": "Japan Customs (税関) via Japan Post International Office",
-      "envelope_clues": "Official customs slip or green/white postcard stating customs duty + import consumption tax due on arrival, OR asking for invoice/content details before clearance.",
+      "envelope_clues": "Official customs slip or green/white postcard stating customs duty + import consumption tax due on arrival, or asking for invoice/content details before clearance.",
       "urgency": "high",
       "urgency_label": "Respond or pay duty to release parcel from customs",
       "typical_deadline": "Usually held up to 1 month before return/abandonment; check printed date",
       "summary": "Triggered when an overseas parcel exceeds ¥10,000 dutiable value (or contains dutiable leather/knitwear/alcohol/food) or lacks clear itemized customs invoices.",
-      "verification_rule": "Real postal customs charges (items under ¥200,000) are usually collected in cash by the mail carrier at your door (plus ¥200 Japan Post handling fee), or via official Customs clearance documentation — never via random SMS links!",
+      "verification_rule": "Real postal customs charges (items under ¥200,000) are usually collected in cash by the mail carrier at your door (plus ¥200 Japan Post handling fee), or via official Customs clearance documentation, never via random SMS links.",
       "paper_anatomy": [
         {
           "japanese": "関税・消費税・地方消費税",
@@ -933,7 +933,7 @@
         "If the parcel contains prescription medicine or >1-month supplements, check MHLW Yakkan Shoumei / Import Confirmation rules."
       ],
       "watch_out": [
-        "Shipping personal household goods separately when moving? Mark 'Unaccompanied Baggage' (別送品) and submit Customs Form C-5360 at airport arrival to avoid full import tax!"
+        "Shipping personal household goods separately when moving? Mark 'Unaccompanied Baggage' (別送品) and submit Customs Form C-5360 at airport arrival to avoid full import tax."
       ],
       "counter_phrase_ja": "外国から届いた荷物の税関手続きと課税金額について確認したいです。",
       "counter_phrase_reading": "がいこくからとどいたにもつのぜいかんてつづきとかぜいきんがくについてかくにんしたいです。",
@@ -969,10 +969,10 @@
       "sender": "Tokyo Bureau of Waterworks (東京都水道局) or Municipal Waterworks Bureau",
       "envelope_clues": "Narrow thermal meter slip (検針票) left every 2 months in your mailbox, followed by an A4/envelope payment slip (請求書・納入通知書) if not on auto-pay.",
       "urgency": "elevated",
-      "urgency_label": "Bi-monthly bill — set up credit card / auto-debit",
+      "urgency_label": "Bi-monthly bill: set up credit card / auto-debit",
       "typical_deadline": "Usually ~30 days from billing date (every 2 months)",
       "summary": "Bi-monthly municipal water and sewerage meter slip showing cubic meters (m³) used and total yen owed. Often missed by newcomers because water starts/bills separately from electricity.",
-      "verification_rule": "The narrow slip titled ご使用水量等のお知らせ is ONLY the meter readout unless it carries a barcode; payment comes on the separate 納入通知書 (or auto-debits automatically if enrolled).",
+      "verification_rule": "The narrow slip titled ご使用水量等のお知らせ is only the meter readout unless it carries a barcode; payment comes on the separate 納入通知書 (or auto-debits automatically if enrolled).",
       "paper_anatomy": [
         {
           "japanese": "お客様番号",
@@ -990,7 +990,7 @@
       "action_steps": [
         "Pay any enclosed barcode slip at a convenience store or smartphone payment app before the printed due date.",
         "Use your お客様番号 on the slip to register credit-card or bank auto-debit via the waterworks portal/app.",
-        "If usage spikes suddenly with no change in habits, check for a running toilet or leak — municipalities sometimes reduce leak surcharges with plumber repair proof."
+        "If usage spikes suddenly with no change in habits, check for a running toilet or leak; municipalities sometimes reduce leak surcharges with plumber repair proof."
       ],
       "watch_out": [
         "When moving out, remember to cancel water separately (not via your landlord) using your お客様番号 3–5 business days before departure."
@@ -1020,19 +1020,19 @@
       "japanese_title": "電気・ガスご使用量のお知らせ／契約切替確認書・供給停止予告",
       "reading": "でんき・がすごしようりょうのおしらせ／けいやくきりかえかくにんしょ",
       "romaji": "Denki gasu go-shiyoryo no oshirase / Keiyaku kirikae kakuninsho",
-      "sender": "Your Electricity/Gas Utility (TEPCO, Tokyo Gas, etc.) — OR an unsolicited reseller claiming to check meters",
-      "envelope_clues": "Monthly meter readout slip/postcard — OR an unscheduled postcard/flyer claiming 'your building's electricity plan is switching' and asking for your supply point number.",
+      "sender": "Your Electricity/Gas Utility (TEPCO, Tokyo Gas, etc.), or an unsolicited reseller claiming to check meters",
+      "envelope_clues": "Monthly meter readout slip/postcard, or an unscheduled postcard/flyer claiming 'your building's electricity plan is switching' and asking for your supply point number.",
       "urgency": "high",
-      "urgency_label": "Routine bill — OR verify before giving meter IDs to strangers",
+      "urgency_label": "Routine bill (or verify before giving meter IDs to strangers)",
       "typical_deadline": "Monthly payment due date (~30 days); 8-day cooling-off if tricked into switching utility/telecom",
-      "summary": "Monthly energy usage & payment slip OR a deceptive door-to-door/postcard switch notice trying to sign you onto a third-party electricity/gas plan.",
-      "verification_rule": "NEVER show your 22-digit Supply Point Identification Number (供給地点特定番号) or Customer Number to unsolicited callers or flyers — giving those numbers lets resellers switch your provider!",
+      "summary": "Monthly energy usage & payment slip or a deceptive door-to-door/postcard switch notice trying to sign you onto a third-party electricity/gas plan.",
+      "verification_rule": "Never show your 22-digit Supply Point Identification Number (供給地点特定番号) or Customer Number to unsolicited callers or flyers; giving those numbers lets resellers switch your provider.",
       "paper_anatomy": [
         {
           "japanese": "供給地点特定番号",
           "reading": "きょうきゅうちてんとくていばんごう",
           "english": "22-digit utility supply point ID",
-          "what_to_check": "Treat like a password against unwanted switches; keep private except when YOU initiate a move or plan change."
+          "what_to_check": "Treat like a password against unwanted switches; keep private except when you initiate a move or plan change."
         },
         {
           "japanese": "停止予告通知",
@@ -1085,8 +1085,8 @@
       "urgency": "elevated",
       "urgency_label": "Check whether you actually own a TV / One-Seg tuner",
       "typical_deadline": "Due date printed if already contracted; never sign a contract on the spot if you have no TV-capable receiver",
-      "summary": "Under Broadcast Act Art. 64, anyone who installs equipment capable of receiving NHK broadcasts (a TV, TV tuner PC, car navigation TV, or One-Seg phone) must conclude a reception contract — residents without any receiver do NOT owe fees.",
-      "verification_rule": "If addressed generically to 居住者様 (Resident) and you have no TV or TV tuner, you are NOT obligated to contract; if you already signed a contract, cancel formally when removing your TV or leaving Japan.",
+      "summary": "Under Broadcast Act Art. 64, anyone who installs equipment capable of receiving NHK broadcasts (a TV, TV tuner PC, car navigation TV, or One-Seg phone) must conclude a reception contract; residents without any receiver do not owe fees.",
+      "verification_rule": "If addressed generically to 居住者様 (Resident) and you have no TV or TV tuner, you are not obligated to contract; if you already signed a contract, cancel formally when removing your TV or leaving Japan.",
       "paper_anatomy": [
         {
           "japanese": "地上契約 / 衛星契約",
@@ -1098,7 +1098,7 @@
           "japanese": "解約届",
           "reading": "かいやくどどけ",
           "english": "Formal cancellation notice",
-          "what_to_check": "Simply leaving an apartment or ignoring bills while contracted does NOT stop charges — call NHK to submit cancellation when departing Japan or disposing of your TV."
+          "what_to_check": "Simply leaving an apartment or ignoring bills while contracted does not stop charges; call NHK to submit cancellation when departing Japan or disposing of your TV."
         }
       ],
       "action_steps": [
@@ -1120,7 +1120,7 @@
       "citations": [
         {
           "url": "https://elaws.e-gov.go.jp/document?lawid=325AC0000000132",
-          "title": "e-Gov Laws: Broadcast Act (Article 64 — Duty to Conclude Reception Contract)",
+          "title": "e-Gov Laws: Broadcast Act (Article 64: Duty to Conclude Reception Contract)",
           "authority_type": "national_gov",
           "language": "ja"
         },
@@ -1141,12 +1141,12 @@
       "reading": "ちんたいしゃくけいやくこうしんのおしらせ／たいきょじせいさんしょ",
       "romaji": "Chintaishaku keiyaku koshin no oshirase / Taikyo-ji seisansho",
       "sender": "Your Property Management Company (管理会社) or Landlord",
-      "envelope_clues": "Letter arriving 2–3 months before your 2-year lease anniversary asking for Renewal Fee (更新料) & fire insurance renewal — OR a post-move-out itemized deduction bill deducting from your deposit (敷金).",
+      "envelope_clues": "Letter arriving 2–3 months before your 2-year lease anniversary asking for Renewal Fee (更新料) & fire insurance renewal, or a post-move-out itemized deduction bill deducting from your deposit (敷金).",
       "urgency": "high",
-      "urgency_label": "Audit against MLIT 6-year depreciation BEFORE signing!",
+      "urgency_label": "Audit against MLIT 6-year depreciation before signing.",
       "typical_deadline": "Move-out notice typically 1–2 months before leaving; audit settlement before signing/paying",
       "summary": "Either a 2-year lease renewal packet (usually 1 month rent 更新料 + guarantor renewal + fire insurance) or a move-out restoration invoice (原状回復費用) deducting wallpaper, cleaning, or lock charges from your deposit.",
-      "verification_rule": "Under Civil Code Art. 621 & MLIT Genjo Kaifuku Guidelines, you NEVER owe for normal wear and tear (sunlight fading, furniture dents, pinholes) and full-room wallpaper replacement depreciates to ¥1 after 6 years!",
+      "verification_rule": "Under Civil Code Art. 621 & MLIT Genjo Kaifuku Guidelines, you never owe for normal wear and tear (sunlight fading, furniture dents, pinholes) and full-room wallpaper replacement depreciates to ¥1 after 6 years.",
       "paper_anatomy": [
         {
           "japanese": "更新料・火災保険料",
@@ -1158,16 +1158,16 @@
           "japanese": "原状回復費・経過年数",
           "reading": "げんじょうかいふくひ・けいかねんすう",
           "english": "Restoration charge & tenancy years",
-          "what_to_check": "Verify wallpaper (クロス) is charged ONLY by damaged m²/panel and reduced by 6-year straight-line depreciation."
+          "what_to_check": "Verify wallpaper (クロス) is charged only by damaged m²/panel and reduced by 6-year straight-line depreciation."
         }
       ],
       "action_steps": [
-        "NEVER sign a move-out settlement sheet at key handover if it includes flat-rate wallpaper, key change, or vague repair items — take it home to audit.",
+        "Never sign a move-out settlement sheet at key handover if it includes flat-rate wallpaper, key change, or vague repair items; take it home to audit.",
         "Run the landlord's bill through our Move-Out Deposit Estimator (/tools/moveout-cost) and send the polite Japanese MLIT breakdown request.",
         "For renewals, check if giving move-out notice (解約予告) is better if moving within 6 months."
       ],
       "watch_out": [
-        "Watch for 'Key Replacement' (鍵交換) or 'Antibacterial Spray' billed on move-out — unless stated in a valid special clause (特約), normal lock changes belong to the landlord."
+        "Watch for 'Key Replacement' (鍵交換) or 'Antibacterial Spray' billed on move-out; unless stated in a valid special clause (特約), normal lock changes belong to the landlord."
       ],
       "counter_phrase_ja": "国交省の原状回復ガイドラインに基づき、経年劣化を除いた項目別明細と減価償却計算をお願いします。",
       "counter_phrase_reading": "こっこうしょうのげんじょうかいふくがいどらいんにもとづき、けいねんれっかをのぞいたこうもくべつめいさいとげんかしょうきゃくけいさんをおねがいします。",
@@ -1203,10 +1203,10 @@
       "sender": "Your Bank, Credit Card Issuer, or Brokerage (銀行・証券会社)",
       "envelope_clues": "Official sealed bank envelope arriving shortly before or after your Residence Card expiration date asking you to submit a copy/upload of your renewed Residence Card.",
       "urgency": "critical",
-      "urgency_label": "CRITICAL: Submit updated Residence Card or account may be frozen!",
+      "urgency_label": "Urgent: Submit updated Residence Card or account may be frozen.",
       "typical_deadline": "Before the bank's stated cutoff date (often 30–60 days past old Residence Card expiry)",
       "summary": "Under FSA Anti-Money Laundering (AML/KYC) rules, Japanese banks and brokers freeze transfers, ATMs, and salary deposits if foreign account holders fail to update their Residence Card expiry after visa renewal.",
-      "verification_rule": "Verify via your bank's official app or customer portal (or branch) — NEVER click unverified SMS links asking for your bank PIN or password!",
+      "verification_rule": "Verify via your bank's official app or customer portal (or branch); never click unverified SMS links asking for your bank PIN or password.",
       "paper_anatomy": [
         {
           "japanese": "提出期限",
@@ -1218,13 +1218,13 @@
           "japanese": "特例期間中の場合",
           "reading": "とくれいきかんちゅうのばあい",
           "english": "If your visa renewal is still pending",
-          "what_to_check": "Send a photo of BOTH sides of your current card showing the ISA 'Application in Progress' stamp (or online receipt) and notify the bank so they extend the grace period."
+          "what_to_check": "Send a photo of both sides of your current card showing the ISA 'Application in Progress' stamp (or online receipt) and notify the bank so they extend the grace period."
         }
       ],
       "action_steps": [
         "Log directly into your bank's official smartphone app or website (not via random SMS links) to upload front & back of your renewed Residence Card.",
-        "If you are in the 2-month ISA pending extension period, send proof of pending renewal BEFORE the bank's deadline.",
-        "Check ALL bank accounts, securities brokers (NISA), and credit cards — each institution tracks visa expiry independently!"
+        "If you are in the 2-month ISA pending extension period, send proof of pending renewal before the bank's deadline.",
+        "Check all bank accounts, securities brokers (NISA), and credit cards: each institution tracks visa expiry independently."
       ],
       "watch_out": [
         "Even dormant accounts holding your utility auto-debits or rent transfers will freeze outgoing payments if you ignore this letter."
@@ -1254,13 +1254,13 @@
       "japanese_title": "架空請求はがき・偽SMS（法務省・裁判所・税関・国税庁騙り）",
       "reading": "かくうせいきゅうはがき・にせSMS",
       "romaji": "Kaku seikyu hagaki / Nise SMS",
-      "sender": "SCAM / Fraudsters impersonating 法務省 (Ministry of Justice), 裁判所 (Courts), 国税庁 (Tax Agency), or Delivery Firms",
-      "envelope_clues": "Plain postcard claiming 'Civil Suit Final Notice / 民事訴訟最終通告書' or 'Unpaid consumption fee / 消費料金未納' asking you to call a 03/050 phone number, OR an SMS claiming tax/delivery seizure with a short link.",
+      "sender": "Scam / Fraudsters impersonating 法務省 (Ministry of Justice), 裁判所 (Courts), 国税庁 (Tax Agency), or Delivery Firms",
+      "envelope_clues": "Plain postcard claiming 'Civil Suit Final Notice / 民事訴訟最終通告書' or 'Unpaid consumption fee / 消費料金未納' asking you to call a 03/050 phone number, or an SMS claiming tax/delivery seizure with a short link.",
       "urgency": "critical",
-      "urgency_label": "LIKELY SCAM — DO NOT call the printed number or pay!",
+      "urgency_label": "Likely scam: Do not call the printed number or pay.",
       "typical_deadline": "Scammers invent fake 'today / within 48 hours' deadlines to induce panic",
       "summary": "Classic Japanese billing-fraud postcard (架空請求) or smishing text impersonating courts, the Ministry of Justice, or tax/customs authorities to scare residents into calling a scam call center or paying via gift cards/crypto.",
-      "verification_rule": "Real Japanese court lawsuits ALWAYS arrive via Special Service Registered Mail (特別送達) handed directly to you with a signature — NEVER by ordinary postcard (はがき) or SMS! Never call the phone number printed on the suspicious card.",
+      "verification_rule": "Real Japanese court lawsuits always arrive via Special Service Registered Mail (特別送達) handed directly to you with a signature, never by ordinary postcard (はがき) or SMS. Never call the phone number printed on the suspicious card.",
       "paper_anatomy": [
         {
           "japanese": "民事訴訟最終通告書 / 差し押さえ予告",
@@ -1276,7 +1276,7 @@
         }
       ],
       "action_steps": [
-        "DO NOT call the phone number or scan the QR/URL printed on the card or SMS.",
+        "Do not call the phone number or scan the QR/URL printed on the card or SMS.",
         "Verify independently via official .go.jp websites or call the Consumer Hotline 188 (消費者ホットライン) or Police #9110.",
         "Keep the card/screenshot if you already shared info or paid, and report immediately to your local police station (警察署)."
       ],
@@ -1315,18 +1315,18 @@
       "reading": "むりょうやね・はいかんてんけんちらし／ほうもんはんばいけいやくしょめん",
       "romaji": "Muryo yane / haikan tenken chirashi / Homon hanbai keiyaku shomen",
       "sender": "Private Door-to-Door Contractors (often claiming nearby construction noticed roof damage)",
-      "envelope_clues": "Flyer offering 'free drone/roof/drain inspection in your neighborhood today' OR a carbon-copy contract signed at your doorstep (契約書面) after an uninvited visit.",
+      "envelope_clues": "Flyer offering 'free drone/roof/drain inspection in your neighborhood today' or a carbon-copy contract signed at your doorstep (契約書面) after an uninvited visit.",
       "urgency": "critical",
-      "urgency_label": "Do NOT let strangers onto your roof — 8-day Cooling-Off if signed!",
+      "urgency_label": "Do not let strangers onto your roof: 8-day Cooling-Off if signed.",
       "typical_deadline": "Strict 8-day Cooling-Off window from receiving the written contract (特定商取引法)",
       "summary": "High-risk door-to-door inspection sales pitch (点検商法) where agents inspect your roof/pipes for 'free', show scary photos, and pressure you into signing a ¥1M–¥3M repair contract on the spot.",
-      "verification_rule": "Under the Specified Commercial Transactions Act, any contract signed after an unsolicited door visit or phone pitch can be cancelled unconditionally within 8 days via written notice (クーリング・オフ) — even if scaffolding was already discussed!",
+      "verification_rule": "Under the Specified Commercial Transactions Act, any contract signed after an unsolicited door visit or phone pitch can be cancelled unconditionally within 8 days via written notice (クーリング・オフ), even if scaffolding was already discussed.",
       "paper_anatomy": [
         {
           "japanese": "クーリング・オフに関する事項",
           "reading": "くーりんぐ・おふにかんするじこう",
           "english": "Red-bordered Cooling-Off statutory box",
-          "what_to_check": "If the written contract omits the legally required red-text 8-day Cooling-Off notice, your cancellation period NEVER expires until properly issued!"
+          "what_to_check": "If the written contract omits the legally required red-text 8-day Cooling-Off notice, your cancellation period never expires until properly issued."
         },
         {
           "japanese": "建設業許可番号",
@@ -1337,11 +1337,11 @@
       ],
       "action_steps": [
         "If not yet signed: politely decline ('結構です') and never allow uninvited visitors onto your roof or inside your house.",
-        "If you already signed after a door visit or cold call: send our 8-Day Cooling-Off notice (/scam-check) immediately via email (save screenshot) AND registered mail (簡易書留) within 8 days.",
-        "For solar/eco renovations, NEVER sign any contract before obtaining Cool Net Tokyo / municipal subsidy pre-approval (交付決定前着工)."
+        "If you already signed after a door visit or cold call: send our 8-Day Cooling-Off notice (/scam-check) immediately via email (save screenshot) and registered mail (簡易書留) within 8 days.",
+        "For solar/eco renovations, never sign any contract before obtaining Cool Net Tokyo / municipal subsidy pre-approval (交付決定前着工)."
       ],
       "watch_out": [
-        "Never fall for 'Sign today to get half off because scaffolding is next door' — that is the #1 Tenken Shoho scam script in Kanto."
+        "Never fall for 'Sign today to get half off because scaffolding is next door'; that is the #1 Tenken Shoho scam script in Kanto."
       ],
       "counter_phrase_ja": "訪問販売の契約について特定商取引法に基づきクーリング・オフ（無条件解約）を通知します。",
       "counter_phrase_reading": "ほうもんはんばいのけいやくについてとくていしょうとりひきほうにもとづきくーりんぐ・おふをつうちします。",
@@ -1377,10 +1377,10 @@
       "sender": "Immigration Services Agency (東京出入国在留管理局 / Yokohama / Saitama / Chiba branch)",
       "envelope_clues": "Official white/blue postcard you self-addressed during counter filing (or ISA online notification email), stamped with a pickup date and fee instructions.",
       "urgency": "critical",
-      "urgency_label": "APPROVED — Pick up new Residence Card before deadline!",
+      "urgency_label": "Approved: Pick up new Residence Card before deadline.",
       "typical_deadline": "Typically within 2 weeks–1 month (and before your 2-month special extension expires)",
-      "summary": "Your visa renewal, status change, or Permanent Residency application is ready for pickup at Immigration (or if flagged for additional interview/rejection, the box indicates a separate instruction). Payable ONLY upon approval.",
-      "verification_rule": "Under the Oct 1, 2026 tiered ISA fee schedule (payable ONLY upon approval), extensions/changes cost: 1-year ¥33,000 counter / ¥27,000 online; 3-year ¥64,000 counter / ¥56,000 online; 5-year ¥75,000 counter / ¥65,000 online; Permanent Residency ¥200,000 (counter only). Legacy ¥6,000 / ¥10,000 transitional fees apply ONLY to applications accepted before Oct 1, 2026. Buy Revenue Stamps (収入印紙) for counter pickups, or pay via convenience store / internet banking for online filings.",
+      "summary": "Your visa renewal, status change, or Permanent Residency application is ready for pickup at Immigration (or if flagged for additional interview/rejection, the box indicates a separate instruction). Payable only upon approval.",
+      "verification_rule": "Under the Oct 1, 2026 tiered ISA fee schedule (payable only upon approval), extensions/changes cost: 1-year ¥33,000 counter / ¥27,000 online; 3-year ¥64,000 counter / ¥56,000 online; 5-year ¥75,000 counter / ¥65,000 online; Permanent Residency ¥200,000 (counter only). Legacy ¥6,000 / ¥10,000 transitional fees apply only to applications accepted before Oct 1, 2026. Buy Revenue Stamps (収入印紙) for counter pickups, or pay via convenience store / internet banking for online filings.",
       "paper_anatomy": [
         {
           "japanese": "収入印紙欄 / 手数料納付",
@@ -1397,11 +1397,11 @@
       ],
       "action_steps": [
         "Check the pickup deadline and approved fee amount on the back of the postcard (or in your ISA online account).",
-        "Counter filings: buy the exact Revenue Stamps (収入印紙) at a post office or Immigration convenience store BEFORE lining up. Online filings: complete payment via convenience store or internet banking.",
-        "CRITICAL: Immediately after picking up your new Residence Card, visit your Ward Office to extend your Maina Card AND upload the new card to your banks!"
+        "Counter filings: buy the exact Revenue Stamps (収入印紙) at a post office or Immigration convenience store before lining up. Online filings: complete payment via convenience store or internet banking.",
+        "Critical: Immediately after picking up your new Residence Card, visit your Ward Office to extend your Maina Card and upload the new card to your banks."
       ],
       "watch_out": [
-        "Budget for the Oct 1, 2026 tiered ISA fees (online renewal/change saves ¥6,000–¥10,000 vs. counter; PR is ¥200,000 and counter-only), and remember Immigration NEVER updates your Maina Card or bank KYC records."
+        "Budget for the Oct 1, 2026 tiered ISA fees (online renewal/change saves ¥6,000–¥10,000 vs. counter; PR is ¥200,000 and counter-only), and remember Immigration never updates your Maina Card or bank KYC records."
       ],
       "counter_phrase_ja": "在留期間更新（永住許可）の通知はがきが届きました。新しい在留カードを受け取りに来ました。",
       "counter_phrase_reading": "ざいりゅうきかんこうしんのつうちはがきがとどきました。あたらしいざいりゅうかーどをうけとりにきました。",
@@ -1446,13 +1446,13 @@
       "japanese_title": "所属機関等に関する届出／配偶者に関する届出（14日以内）",
       "reading": "しょぞくきかんとうにかんするとどけで／はいぐうしゃにかんするとどけで",
       "romaji": "Shozoku kikan-to ni kansuru todokede / Haigusha ni kansuru todokede",
-      "sender": "Immigration Services Agency (出入国在留管理局) — or HR separation reminder packet",
+      "sender": "Immigration Services Agency (出入国在留管理局), or HR separation reminder packet",
       "envelope_clues": "Notice or HR exit packet reminding foreign employees, students, or spouse-visa holders of their mandatory 14-day Immigration reporting duty.",
       "urgency": "high",
       "urgency_label": "File online within 14 days of leaving/joining or divorce",
       "typical_deadline": "Strictly within 14 days of resigning, starting a new job/school, or divorce/bereavement",
       "summary": "Immigration law requires most work/student visa holders to report employer/school changes within 14 days (and Spouse visa holders to report divorce/bereavement within 14 days). Can be filed free online via the ISA e-Notification portal.",
-      "verification_rule": "Even if your company says 'HR handles everything', YOU personally hold the legal duty to file the individual 所属機関に関する届出 (Notification of Contracting/Affiliated Organization).",
+      "verification_rule": "Even if your company says 'HR handles everything', you personally hold the legal duty to file the individual 所属機関に関する届出 (Notification of Contracting/Affiliated Organization).",
       "paper_anatomy": [
         {
           "japanese": "活動機関 / 契約機関",
@@ -1464,7 +1464,7 @@
           "japanese": "オンライン届出完了メール",
           "reading": "おんらいんとどけでかんりょうめーる",
           "english": "Submission confirmation receipt",
-          "what_to_check": "Save screenshots/PDFs of both your leaving-job filing and joining-new-job filing for your next visa or PR application!"
+          "what_to_check": "Save screenshots/PDFs of both your leaving-job filing and joining-new-job filing for your next visa or PR application."
         }
       ],
       "action_steps": [
@@ -1473,7 +1473,7 @@
         "If on a Spouse Visa and divorced/widowed, file the Spouse Notification within 14 days and prepare a status change within 6 months."
       ],
       "watch_out": [
-        "Failing to file the 14-day notice can result in fines and frequently causes 1-year visa renewals instead of 3/5-year renewals (blocking PR!)."
+        "Failing to file the 14-day notice can result in fines and frequently causes 1-year visa renewals instead of 3/5-year renewals (blocking PR)."
       ],
       "counter_phrase_ja": "転職（退職・入社）に伴う所属機関に関する届出を確認したいです。",
       "counter_phrase_reading": "てんしょくにともなうしょぞくきかんにかんするとどけでをかくにんしたいです。",
@@ -1509,10 +1509,10 @@
       "sender": "Digital Agency Mynaportal / Your Previous & New Ward Offices",
       "envelope_clues": "Mynaportal app/email message confirming your online Moving-Out (転出届) status moved to '完了 (Processed)', reminding you to visit your new ward office.",
       "urgency": "high",
-      "urgency_label": "Still MUST visit your new Ward Office within 14 days of move-in!",
+      "urgency_label": "Still must visit your new Ward Office within 14 days of move-in.",
       "typical_deadline": "Within 14 days of moving into your new address (and no later than 30 days after planned move-out date)",
-      "summary": "Confirms your online move-out notice via Mynaportal (Hikkoshi Onestop) so you do NOT need a paper Moving-Out Certificate — however, you still MUST appear in person at your new ward office.",
-      "verification_rule": "Mynaportal only replaces the paper 転出証明書 at your old city; it NEVER updates the back of your Residence Card or your IC chip remotely.",
+      "summary": "Confirms your online move-out notice via Mynaportal (Hikkoshi Onestop) so you do not need a paper Moving-Out Certificate; however, you still must appear in person at your new ward office.",
+      "verification_rule": "Mynaportal only replaces the paper 転出証明書 at your old city; it never updates the back of your Residence Card or your IC chip remotely.",
       "paper_anatomy": [
         {
           "japanese": "転出証明書不要（特例転出）",
@@ -1524,7 +1524,7 @@
           "japanese": "来庁予定日",
           "reading": "らいちょうよていび",
           "english": "Scheduled move-in office visit date",
-          "what_to_check": "Ensure Mynaportal shows 完了 (Processed) BEFORE going to the new ward office so your data has synced."
+          "what_to_check": "Ensure Mynaportal shows 完了 (Processed) before going to the new ward office so your data has synced."
         }
       ],
       "action_steps": [
@@ -1533,7 +1533,7 @@
         "Remember to update your Residence Card back and Maina Card chip within 90 days of moving or the Maina Card will deactivate."
       ],
       "watch_out": [
-        "Never skip the in-person new ward visit thinking online filing finished the move — failing to file 転入届 within 14 days breaches Immigration law."
+        "Never skip the in-person new ward visit thinking online filing finished the move; failing to file 転入届 within 14 days breaches Immigration law."
       ],
       "counter_phrase_ja": "マイナポータルで転出届を提出済みです。転入届と在留カードの住所変更をお願いします。",
       "counter_phrase_reading": "まいなぽーたるでてんしゅつとどけをていしゅつずみです。てんにゅうとどけとざいりゅうかーどのじゅうしょへんこうをおねがいします。",
@@ -1567,18 +1567,18 @@
       "reading": "じどうしゃぜいのうぜいつうちしょ／うんてんめんきょしょうこうしんれんらくしょ／こうつうはんそくこくちしょ",
       "romaji": "Jidoshazei nozei tsuchisho / Menkyo koshin renrakusho / Kotsu hansoku kokuchisho",
       "sender": "Prefectural Tax Office / Metropolitan Police Department (警察署・運転免許試験場)",
-      "envelope_clues": "May envelope with car tax barcode slip (自動車税), birthday-month driver's license postcard (更新連絡はがき), OR a blue/white traffic fine slip (青切符/放置違反金納付書).",
+      "envelope_clues": "May envelope with car tax barcode slip (自動車税), birthday-month driver's license postcard (更新連絡はがき), or a blue/white traffic fine slip (青切符/放置違反金納付書).",
       "urgency": "high",
       "urgency_label": "Strict payment/renewal window (risks license lapse or car tax seizure)",
       "typical_deadline": "Car tax: May 31; Traffic fine (青切符): ~7 days; License renewal: 1 month before to 1 month after birthday",
-      "summary": "Covers annual May Automobile/Kei Vehicle Tax bills (assessed on the April 1 registered owner), driver's license renewal postcards (運転免許証更新連絡書 — strictly for motor-vehicle licenses), and minor traffic violation Blue Tickets (青切符), while bicycle traffic enforcement uses separate Blue Tickets (青切符) effective April 2026.",
-      "verification_rule": "Driver's license renewal postcards cover motor-vehicle license renewal, whereas minor traffic violations (青切符 — including separate bicycle Blue Tickets from Apr 2026) paid within the printed ~7-day bank/post-office window close administratively without criminal court. Keep the tax payment receipt (納税証明書) if your Shaken renewal is coming up!",
+      "summary": "Covers annual May Automobile/Kei Vehicle Tax bills (assessed on the April 1 registered owner), driver's license renewal postcards (運転免許証更新連絡書; strictly for motor-vehicle licenses), and minor traffic violation Blue Tickets (青切符), while bicycle traffic enforcement uses separate Blue Tickets (青切符) effective April 2026.",
+      "verification_rule": "Driver's license renewal postcards cover motor-vehicle license renewal, whereas minor traffic violations (青切符, including separate bicycle Blue Tickets from Apr 2026) paid within the printed ~7-day bank/post-office window close administratively without criminal court. Keep the tax payment receipt (納税証明書) if your Shaken renewal is coming up.",
       "paper_anatomy": [
         {
           "japanese": "車検用納税証明書",
           "reading": "しゃけんようのうぜいしょうめいしょ",
           "english": "Tax payment certificate stub for Shaken",
-          "what_to_check": "Do NOT throw away the stamped receipt stub after paying Vehicle Tax — keep it in your glovebox."
+          "what_to_check": "Do not throw away the stamped receipt stub after paying Vehicle Tax: keep it in your glovebox."
         },
         {
           "japanese": "優良・一般・違反運転者区分",
@@ -1593,7 +1593,7 @@
         "For a Blue Ticket (青切符), pay at a bank/post office within the short printed deadline unless formally contesting."
       ],
       "watch_out": [
-        "Regular white-plate cars (自動車税) receive a monthly prorated refund upon deregistration (抹消登録); only kei cars (軽自動車税) have NO monthly refund, so complete kei transfers or deregistration BEFORE March 31 to avoid owing the full year!"
+        "Regular white-plate cars (自動車税) receive a monthly prorated refund upon deregistration (抹消登録); only kei cars (軽自動車税) have no monthly refund, so complete kei transfers or deregistration before March 31 to avoid owing the full year."
       ],
       "counter_phrase_ja": "自動車税の納付確認（または運転免許証の更新手続き）について確認したいです。",
       "counter_phrase_reading": "じどうしゃぜいののうふかくにんについてかくにんしたいです。",
@@ -1635,10 +1635,10 @@
       "sender": "Your Ward/City Office or Tokyo/Prefectural Education Board",
       "envelope_clues": "Plastic-wrapped wallet card (マル乳 / マル子 / マル青医療証) arriving annually in September/October, or high-school/international-school subsidy eligibility letters.",
       "urgency": "low",
-      "urgency_label": "Important money-saver — carry card to every clinic visit",
+      "urgency_label": "Important money-saver: carry card to every clinic visit",
       "typical_deadline": "Renewed annually (Oct 1 cycle in most Tokyo wards); apply promptly after moving or birth",
       "summary": "Municipal Child Medical Expense Subsidy Card granting ¥0 (or nominal ¥200–¥500) outpatient/hospital visits for children up to high school age (Tokyo 23 wards cover through age 18 without income caps), plus Tokyo's 018 Support / tuition grants.",
-      "verification_rule": "Always present BOTH your child's Health Insurance / Maina Card AND this municipal medical card (医療証) at Kanto clinics and pharmacies.",
+      "verification_rule": "Always present both your child's Health Insurance / Maina Card and this municipal medical card (医療証) at Kanto clinics and pharmacies.",
       "paper_anatomy": [
         {
           "japanese": "有効期間",
@@ -1655,7 +1655,7 @@
       ],
       "action_steps": [
         "Check your child's name, birth date, and valid-from date on the new card and replace the expired card in your wallet.",
-        "If you moved into a new ward/city, apply for the new ward's child medical card immediately — the old ward's card becomes void on move-out.",
+        "If you moved into a new ward/city, apply for the new ward's child medical card immediately; the old ward's card becomes void on move-out.",
         "Check Tokyo 018 Support and private/international school tuition subsidies if your child is enrolled."
       ],
       "watch_out": [
@@ -1696,9 +1696,9 @@
       "envelope_clues": "Large carbon/green-bordered A3/A4 form (離職票-1 and 離職票-2) mailed by your former employer 1–2 weeks after your last day.",
       "urgency": "high",
       "urgency_label": "Bring to Hello Work immediately to start unemployment benefits",
-      "typical_deadline": "Must claim within 1 year of separation (and check separation reason code before signing!)",
+      "typical_deadline": "Must claim within 1 year of separation (and check separation reason code before signing)",
       "summary": "Official Employment Insurance Separation Certificate required by Hello Work to calculate your daily Basic Allowance (基本手当) and determine your benefit wait: effective April 1, 2025, standard voluntary resignation (自己都合) carries a 1-month benefit restriction after the 7-day wait (3 months only for disciplinary dismissal or repeated voluntary resignations within 5 years), vs. ~7 days total for company dismissal/redundancy.",
-      "verification_rule": "CHECK Box 7 (離職理由 Reason for Separation) on 離職票-2! If HR forced/asked you to resign (退職勧奨) but marked 'personal voluntary resignation (自己都合)', tell Hello Work immediately to contest it with your emails!",
+      "verification_rule": "Check Box 7 (離職理由 Reason for Separation) on 離職票-2. If HR forced/asked you to resign (退職勧奨) but marked 'personal voluntary resignation (自己都合)', tell Hello Work immediately to contest it with your emails.",
       "paper_anatomy": [
         {
           "japanese": "離職理由欄（離職票-2）",
@@ -1716,10 +1716,10 @@
       "action_steps": [
         "Inspect the separation reason code on 離職票-2 before visiting Hello Work.",
         "Bring 離職票-1 & 離職票-2, Residence Card, bank book/card, and ID photos to your nearest Hello Work immediately (even while on a work visa, keep job-hunting records).",
-        "Remember to also enroll in National Health Insurance / Kyokai Kenpo Voluntary Continuation and National Pension within 14–20 days!"
+        "Remember to also enroll in National Health Insurance / Kyokai Kenpo Voluntary Continuation and National Pension within 14–20 days."
       ],
       "watch_out": [
-        "Waiting months to visit Hello Work eats into your 1-year total claim window — apply as soon as 離職票 arrives."
+        "Waiting months to visit Hello Work eats into your 1-year total claim window: apply as soon as 離職票 arrives."
       ],
       "counter_phrase_ja": "離職票を持参しました。雇用保険の基本手当の申請と離職理由の確認をお願いします。",
       "counter_phrase_reading": "りしょくひょうをじさんしました。こようほけんのきほんてあてのしんせいとりしょくりゆうのかくにんをおねがいします。",
@@ -1755,8 +1755,8 @@
       "sender": "Real Estate Brokerage Agency (不動産仲介会社)",
       "envelope_clues": "PDF or itemized fee quote sheet listing 敷金 (deposit), 礼金 (key money), 仲介手数料 (brokerage), 保証料 (guarantor), 抗菌施工 (spray), and 24時間サポート.",
       "urgency": "high",
-      "urgency_label": "Audit BEFORE paying or signing — optional add-ons & brokerage cap!",
-      "typical_deadline": "Must challenge BEFORE signing contract or paying initial move-in wire transfer",
+      "urgency_label": "Audit before paying or signing: optional add-ons & brokerage cap.",
+      "typical_deadline": "Must challenge before signing contract or paying initial move-in wire transfer",
       "summary": "Upfront rental move-in quote detailing refundable deposit, non-refundable key money, brokerage commission, guarantor company fees, and optional agency add-ons.",
       "verification_rule": "Under Real Estate Brokerage Act Art. 46 (MLIT Notice No. 1552), brokerage commission is capped at 0.5 month + 10% tax unless you gave explicit prior consent to 1.0 month before engagement; spray/24h support/document fees are typically removable optional add-ons.",
       "paper_anatomy": [
@@ -1867,18 +1867,18 @@
       "reading": "はざーどまっぷ・ひなんじょうほう",
       "romaji": "Hazado mappu / Hinan joho",
       "sender": "Your Ward/City Disaster Management Office / JMA (気象庁)",
-      "envelope_clues": "Ward-wide folded flood/earthquake map booklet delivered to mailboxes OR emergency alert SMS/area mail during typhoons/heavy rain (Level 3 / Level 4 / Level 5).",
+      "envelope_clues": "Ward-wide folded flood/earthquake map booklet delivered to mailboxes or emergency alert SMS/area mail during typhoons/heavy rain (Level 3 / Level 4 / Level 5).",
       "urgency": "critical",
       "urgency_label": "Level 4 Evacuation Instruction = Evacuate immediately before danger peaks",
       "typical_deadline": "Level 3 (elderly/families with young children evacuate) -> Level 4 (all residents evacuate immediately)",
       "summary": "Official ward flood/landslide/tsunami hazard map showing your designated evacuation shelter (指定避難所) or a live municipal Alert Level 3–5 evacuation warning.",
-      "verification_rule": "Level 4 (避難指示) means evacuate NOW while routes are still passable — do NOT wait for Level 5 (緊急安全確保), which means disaster is already occurring!",
+      "verification_rule": "Level 4 (避難指示) means evacuate now while routes are still passable; do not wait for Level 5 (緊急安全確保), which means disaster is already occurring.",
       "paper_anatomy": [
         {
           "japanese": "指定避難所 / 指定緊急避難場所",
           "reading": "していひなんじょ / していきんきゅうひなんばしょ",
           "english": "Overnight shelter vs. immediate emergency site",
-          "what_to_check": "Mark the nearest elementary school or public hall on your offline phone map BEFORE typhoon season."
+          "what_to_check": "Mark the nearest elementary school or public hall on your offline phone map before typhoon season."
         },
         {
           "japanese": "警戒レベル3・4・5",
@@ -1893,7 +1893,7 @@
         "Install multilingual Tokyo Bousai / Safety Tips alerts on your phone."
       ],
       "watch_out": [
-        "Underground rooms, riverbanks, and basement garages flood fatally quickly during Kanto typhoons — never go check cars in underground garages during Level 4 alerts."
+        "Underground rooms, riverbanks, and basement garages flood fatally quickly during Kanto typhoons; never go check cars in underground garages during Level 4 alerts."
       ],
       "counter_phrase_ja": "自宅周辺の指定避難所と水害・地震のハザードマップを確認したいです。",
       "counter_phrase_reading": "じたくしゅうへんのしていひなんじょとすいがい・じしんのはざーどまっぷをかくにんしたいです。",
@@ -1990,9 +1990,9 @@
       "envelope_clues": "Confirmation email/SMS with collection date + 受付番号 (Reservation Number), paired with municipal sticker vouchers (A券/B券) bought at convenience stores.",
       "urgency": "elevated",
       "urgency_label": "Stick labels & set out by 8:00 AM on reserved morning",
-      "typical_deadline": "Must buy exact ward stickers and attach before 8:00 AM on collection day (note: 2–4 week wait in March moving season!)",
-      "summary": "Confirmation and fee stickers required for furniture/items exceeding ~30 cm (varies by city). Each ward uses its own exclusive sticker series — neighboring city stickers will NOT be picked up!",
-      "verification_rule": "Write your Reception Number (受付番号) or name on the ward sticker and stick it visibly onto each item. Note appliances under the Home Appliance Recycling Law (TV, fridge, AC, washer) CANNOT go in Sodai-gomi!",
+      "typical_deadline": "Must buy exact ward stickers and attach before 8:00 AM on collection day (note: 2–4 week wait in March moving season)",
+      "summary": "Confirmation and fee stickers required for furniture/items exceeding ~30 cm (varies by city). Each ward uses its own exclusive sticker series; neighboring city stickers will not be picked up.",
+      "verification_rule": "Write your Reception Number (受付番号) or name on the ward sticker and stick it visibly onto each item. Note appliances under the Home Appliance Recycling Law (TV, fridge, AC, washer) cannot go in Sodai-gomi.",
       "paper_anatomy": [
         {
           "japanese": "受付番号 / 収集日",
@@ -2004,7 +2004,7 @@
           "japanese": "処理手数料（A券・B券）",
           "reading": "しょりてすうりょう",
           "english": "Sticker fee tiers (e.g. ¥200 / ¥300 / ¥400 units)",
-          "what_to_check": "Buy stickers inside the EXACT municipality where you live."
+          "what_to_check": "Buy stickers inside the exact municipality where you live."
         }
       ],
       "action_steps": [
@@ -2049,10 +2049,10 @@
       "sender": "Your Mortgage Lender (Bank or JHF Flat 35)",
       "envelope_clues": "Sealed postcard or A4 letter arriving in October/November showing your December 31 projected mortgage principal balance.",
       "urgency": "elevated",
-      "urgency_label": "Save for Year 1 Kakutei Shinkoku or Year 2+ HR Nencho!",
-      "typical_deadline": "Submit to employer Year-End Adjustment (Nov–Dec) in Year 2+; Year 1 MUST be filed via Kakutei Shinkoku (Feb 16–Mar 15)",
+      "urgency_label": "Save for Year 1 Kakutei Shinkoku or Year 2+ HR Nencho.",
+      "typical_deadline": "Submit to employer Year-End Adjustment (Nov–Dec) in Year 2+; Year 1 must be filed via Kakutei Shinkoku (Feb 16–Mar 15)",
       "summary": "Official bank balance certificate needed to claim Japan's annual Housing Loan Tax Credit (住宅ローン控除, 0.7% of year-end loan balance directly off Income/Resident Tax for 10–13 years).",
-      "verification_rule": "In your first tax year after buying a home, you MUST file Kakutei Shinkoku yourself (cannot use employer Year-End Adjustment); from Year 2 onward, submit this bank certificate + the NTA 9-year bundle sheet to HR.",
+      "verification_rule": "In your first tax year after buying a home, you must file Kakutei Shinkoku yourself (cannot use employer Year-End Adjustment); from Year 2 onward, submit this bank certificate + the NTA 9-year bundle sheet to HR.",
       "paper_anatomy": [
         {
           "japanese": "年末残高予定額",
@@ -2073,7 +2073,7 @@
         "Year 2+: hand this certificate + the NTA green/white multi-year form to your employer during November Year-End Adjustment."
       ],
       "watch_out": [
-        "If you forget to file Year 1 via Kakutei Shinkoku, you can still file a retroactive refund return (還付申告) up to 5 years later — don't leave hundreds of thousands of yen on the table!"
+        "If you forget to file Year 1 via Kakutei Shinkoku, you can still file a retroactive refund return (還付申告) up to 5 years later; don't leave hundreds of thousands of yen on the table."
       ],
       "counter_phrase_ja": "住宅ローン控除の年末残高証明書を年末調整（または確定申告）に提出したいです。",
       "counter_phrase_reading": "じゅうたくろーんこうじょのねんまつざんだかしょうめいしょをねんまつちょうせいにたいしゅつしたいです。",
@@ -2109,10 +2109,10 @@
       "sender": "Your Life, Medical, iDeCo, or Home/Earthquake Insurer",
       "envelope_clues": "Folded postcard arriving in October–November marked 控除証明書 (Tax Deduction Certificate) or 小規模企業共済等掛金払込証明書 (for iDeCo).",
       "urgency": "low",
-      "urgency_label": "Tax credit slip — submit to HR in Nov/Dec or keep for Kakutei Shinkoku",
+      "urgency_label": "Tax credit slip: submit to HR in Nov/Dec or keep for Kakutei Shinkoku",
       "typical_deadline": "Company Year-End Adjustment (Nov–Dec) or Kakutei Shinkoku (Feb 16–Mar 15)",
-      "summary": "Official tax deduction certificates for private life insurance, nursing/medical policies, iDeCo retirement contributions (100% deductible!), and earthquake insurance (up to ¥50,000 income tax deduction).",
-      "verification_rule": "Do NOT discard October insurance postcards — submitting them lowers both your Income Tax and next June's Resident Tax!",
+      "summary": "Official tax deduction certificates for private life insurance, nursing/medical policies, iDeCo retirement contributions (100% deductible), and earthquake insurance (up to ¥50,000 income tax deduction).",
+      "verification_rule": "Do not discard October insurance postcards: submitting them lowers both your Income Tax and next June's Resident Tax.",
       "paper_anatomy": [
         {
           "japanese": "証明額 / 申告額",
@@ -2130,7 +2130,7 @@
       "action_steps": [
         "Collect all October–November postcards (Life, Earthquake, and iDeCo) into one envelope.",
         "Upload the XML e-Postcard file or attach the physical postcards to your employer's Year-End Adjustment form.",
-        "Note: standard tenant fire insurance WITHOUT an earthquake rider is NOT deductible — only the earthquake insurance portion qualifies."
+        "Note: standard tenant fire insurance without an earthquake rider is not deductible; only the earthquake insurance portion qualifies."
       ],
       "watch_out": [
         "Missing iDeCo's November 掛金払込証明書 forfeits your biggest tax deduction unless you later file Kakutei Shinkoku."
