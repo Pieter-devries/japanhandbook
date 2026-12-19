@@ -8,18 +8,18 @@
   "estimated_time": "15–30 minutes at Ward Office or Tax Office (5 minutes at a convenience store kiosk for the latest municipal year)",
   "what_to_bring": [
     "Residence Card (在留カード) or My Number Card (マイナンバーカード) with your 4-digit PIN (needed for convenience store printing or e-Tax)",
-    "Exact list of which tax years (年度) you need — Immigration asks for 1 year (work visa renewal), 3 years (HSP 70-point PR), or 5 years (standard PR)",
-    "Cash (¥300–¥3,000 in coins/small bills) or revenue stamps (収入印紙 — available inside the Tax Office) for fees",
+    "Exact list of which tax years (年度) you need: Immigration asks for 1 year (work visa renewal), 3 years (HSP 70-point PR), or 5 years (standard PR)",
+    "Cash (¥300–¥3,000 in coins/small bills) or revenue stamps (収入印紙; available inside the Tax Office) for fees",
     "Your previous municipality's name and address if you lived in a different city on January 1 of any requested year (you must request that year's municipal certificate from that city by mail or in person)",
     "Exact National Tax certificate type if visiting the Tax Office (税務署): ask for Nozei Shomeisho Sono-San (納税証明書 その3) for Permanent Residency, or Sono-Ichi / Sono-Ni (その1・その2) for mortgages and loans"
   ],
   "steps": [
-    "Confirm whether you need municipal Resident Tax certificates (住民税の課税証明書・納税証明書 — from Ward Office) or National Tax certificates (国税の納税証明書 その1/2/3 — from the Tax Office 税務署), or BOTH (Permanent Residency requires both!).",
+    "Confirm whether you need municipal Resident Tax certificates (住民税の課税証明書・納税証明書 from Ward Office) or National Tax certificates (国税の納税証明書 その1/2/3 from the Tax Office 税務署), or both (Permanent Residency requires both).",
     "For the latest single fiscal year of municipal Resident Tax, you can skip Ward Office and print both Kazei and Nozei Shomeisho at a 7-Eleven, Lawson, or FamilyMart multi-copy machine using your My Number Card.",
-    "For multiple past years (e.g., 3–5 years for Permanent Residency), visit the Ward Office Tax Counter (税務課) — or mail a postal request to any previous ward where you lived on January 1 of an earlier year.",
+    "For multiple past years (e.g., 3–5 years for Permanent Residency), visit the Ward Office Tax Counter (税務課), or mail a postal request to any previous ward where you lived on January 1 of an earlier year.",
     "Fill out the Tax Certificate Request Form (税務証明交付申請書), checking both Taxation/Income Certificate (課税・非課税証明書) and Tax Payment Certificate (納税証明書) for every required fiscal year.",
-    "Make sure the boxes for total income (総所得金額) and deductions (控除内訳) are NOT hidden — Immigration rejects abridged certificates.",
-    "If you also need National Tax Certificate No. 3 (納税証明書 その3 — proving zero unpaid national taxes for PR), visit your local National Tax Office (税務署) or request a PDF/counter pickup online via e-Tax (¥370 instead of ¥400) covering all 5 required tax types."
+    "Make sure the boxes for total income (総所得金額) and deductions (控除内訳) are not hidden; Immigration rejects abridged certificates.",
+    "If you also need National Tax Certificate No. 3 (納税証明書 その3, proving zero unpaid national taxes for PR), visit your local National Tax Office (税務署) or request a PDF/counter pickup online via e-Tax (¥370 instead of ¥400) covering all 5 required tax types."
   ],
   "counter_phrases": [
     {
@@ -49,9 +49,9 @@
   ],
   "watch_out": [
     "Two different offices issue 'Nozei Shomeisho': Ward Office issues municipal Resident Tax certificates; the National Tax Office (税務署) issues National Tax certificates (その1・その2・その3). Permanent Residency requires both.",
-    "Previous cities hold earlier years: Each fiscal year's Resident Tax certificate is only held by the municipality where you lived on January 1 of that year — if you moved within the past 5 years, plan 1–2 weeks to request old years by mail.",
+    "Previous cities hold earlier years: Each fiscal year's Resident Tax certificate is only held by the municipality where you lived on January 1 of that year; if you moved within the past 5 years, plan 1–2 weeks to request old years by mail.",
     "Convenience store kiosks only print the latest year: Multi-copy kiosks generally cannot issue 3- or 5-year bundles, and they do not print certificates for previous municipalities.",
-    "Unpaid tax shows immediately: If you switched jobs and missed a self-paid Resident Tax slip (普通徴収), pay it first and bring the stamped receipt — unpaid tax on a certificate can trigger an automatic visa or PR denial."
+    "Unpaid tax shows immediately: If you switched jobs and missed a self-paid Resident Tax slip (普通徴収), pay it first and bring the stamped receipt; unpaid tax on a certificate can trigger an automatic visa or PR denial."
   ],
   "related_guide_slug": "taxes-kakutei-shinkoku-banking-kanto",
   "citations": [

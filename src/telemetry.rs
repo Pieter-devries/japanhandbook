@@ -1340,7 +1340,7 @@ mod tests {
             assert_eq!(w60_before.s5xx, 1);
         }
 
-        // Old slot recycled after 60 minutes overwrites earlier data cleanly
+        // Old slot recycled after 60 minutes overwrites earlier data
         collector.record_request_at(
             base_min + 60,
             "2026-12-17T01:10:00Z".into(),

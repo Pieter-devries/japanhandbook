@@ -350,7 +350,7 @@ mod tests {
 
     #[test]
     fn loads_calculator_rules_with_authoritative_sources() {
-        let rules = try_load_calculator_rules().expect("calculator_rules.json must load cleanly");
+        let rules = try_load_calculator_rules().expect("calculator_rules.json must load");
         assert!(rules.schema_version >= 1);
         assert!(rules.take_home.supported_tax_years.contains(&2026));
         assert!(rules.take_home.supported_tax_years.contains(&2025));

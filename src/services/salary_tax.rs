@@ -264,7 +264,7 @@ pub(crate) fn parse_tax_year(body: &Value) -> ApiResult<u32> {
 fn parse_inputs(body: &Value, rules: &crate::rules::CalculatorRules) -> ApiResult<TakeHomeInput> {
     if is_explicitly_empty(body, "annual_gross_yen") {
         return Err(ApiError::bad_request(
-            "Annual gross compensation is required — enter an amount in yen (e.g. 5,000,000).",
+            "Annual gross compensation is required: enter an amount in yen (e.g. 5,000,000).",
         ));
     }
     let annual_gross_yen =
@@ -463,9 +463,9 @@ fn compute_freelancer_social(
     let nhi_yen = (medical_support + care).min(nhi.total_nhi_cap_yen);
 
     let nhi_note = if input.age_40_to_64 {
-        "Kanto benchmark NHI estimate (~10.5% + ¥65k base, +2.4% / ¥17k nursing care age 40–64, ¥1,090,000 cap) — verify exact municipal NHI/tax rates with your city office"
+        "Kanto benchmark NHI estimate (~10.5% + ¥65k base, +2.4% / ¥17k nursing care age 40–64, ¥1,090,000 cap); verify exact municipal NHI/tax rates with your city office"
     } else {
-        "Kanto benchmark NHI estimate (~10.5% of net income over ¥430k + ¥65k base, ¥920,000 cap) — verify exact municipal NHI/tax rates with your city office"
+        "Kanto benchmark NHI estimate (~10.5% of net income over ¥430k + ¥65k base, ¥920,000 cap); verify exact municipal NHI/tax rates with your city office"
     };
 
     let rows = vec![
@@ -847,16 +847,16 @@ fn build_warnings(
     }
     if input.employment_mode == EmploymentMode::Freelancer {
         warnings.push(
-            "Freelancer NHI & tax note: National Health Insurance varies by ward/city — verify exact municipal NHI/tax rates with your city office. Because sole proprietors file Kakutei Shinkoku, declare Furusato Nozei on your annual return rather than using One-Stop Exception forms."
+            "Freelancer NHI & tax note: National Health Insurance varies by ward/city; verify exact municipal NHI/tax rates with your city office. Because sole proprietors file Kakutei Shinkoku, declare Furusato Nozei on your annual return rather than using One-Stop Exception forms."
                 .to_string(),
         );
         warnings.push(
-            "Individual Enterprise Tax (個人事業税) not modeled: Most statutory sole-proprietor trades owe ~5% prefectural enterprise tax on business income over ¥2,900,000/yr (before Blue Return deduction) — verify trade status with your prefectural tax office."
+            "Individual Enterprise Tax (個人事業税) not modeled: Most statutory sole-proprietor trades owe ~5% prefectural enterprise tax on business income over ¥2,900,000/yr (before Blue Return deduction); verify trade status with your prefectural tax office."
                 .to_string(),
         );
         if input.blue_return_650k {
             warnings.push(
-                "Blue Return ¥650,000 e-Tax requirement: Claiming the full ¥650,000 deduction requires double-entry bookkeeping AND e-Tax filing (or approved electronic ledger); paper Blue Return filing is capped at ¥550,000."
+                "Blue Return ¥650,000 e-Tax requirement: Claiming the full ¥650,000 deduction requires double-entry bookkeeping and e-Tax filing (or approved electronic ledger); paper Blue Return filing is capped at ¥550,000."
                     .to_string(),
             );
         }
@@ -869,7 +869,7 @@ fn build_warnings(
         }
         if input.ideco_monthly_yen > 0 {
             warnings.push(
-                "Employee iDeCo cap note: Employees without a corporate pension may contribute up to ¥23,000/mo; if enrolled in a corporate DB/DC pension plan, statutory limits drop to ¥20,000/mo (DC-only) or ¥12,000/mo (with DB) — verify your company plan limit."
+                "Employee iDeCo cap note: Employees without a corporate pension may contribute up to ¥23,000/mo; if enrolled in a corporate DB/DC pension plan, statutory limits drop to ¥20,000/mo (DC-only) or ¥12,000/mo (with DB). Verify your company plan limit."
                     .to_string(),
             );
         }
@@ -887,7 +887,7 @@ fn build_warnings(
         );
     } else {
         warnings.push(
-            "2025 Income Tax & FY2025 comparison mode: uses 2025 Income Tax brackets and Basic/Employment Deductions (¥950k max basic, ¥650k min employment — matching FY2026 Resident Tax on 2025 income), FY2025 Kyokai Kenpo rates, ¥17,510/mo National Pension, and 0.55% Employment Insurance."
+            "2025 Income Tax & FY2025 comparison mode: uses 2025 Income Tax brackets and Basic/Employment Deductions (¥950k max basic, ¥650k min employment, matching FY2026 Resident Tax on 2025 income), FY2025 Kyokai Kenpo rates, ¥17,510/mo National Pension, and 0.55% Employment Insurance."
                 .to_string(),
         );
     }
@@ -931,7 +931,7 @@ fn build_related_guides(mode: EmploymentMode) -> Vec<Value> {
 fn build_furusato_guide(input: &TakeHomeInput, tax: &TaxResult) -> Value {
     let mut notes = vec![
         "Safe cap adds a ¥4,000 buffer below the statutory formula cap and rounds down to ¥1,000 to protect against small deduction shifts.".to_string(),
-        "Actual limits shift with housing-loan credits (住宅ローン控除), medical deductions, iDeCo, and dependents — verify before donating.".to_string(),
+        "Actual limits shift with housing-loan credits (住宅ローン控除), medical deductions, iDeCo, and dependents; verify before donating.".to_string(),
     ];
     if input.employment_mode == EmploymentMode::Freelancer {
         notes.push(
@@ -962,7 +962,7 @@ fn build_breakdown_rows(
         "Resident Tax (Income Levy + Per-Capita)"
     };
     let rt_suffix = if input.first_year_in_japan {
-        " — Year-1 is ¥0; kicks in June Year 2"
+        " (Year-1 is ¥0; kicks in June Year 2)"
     } else {
         ""
     };

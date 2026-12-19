@@ -2,22 +2,22 @@
   "slug": "registering-personal-seal-inkan",
   "title": "Registering an official personal seal (Inkan / Jitsuin)",
   "japanese_title": "印鑑登録・印鑑登録証明書の手続き",
-  "where_to_go": "Your ward or city hall — Resident Affairs / Seal Registration Counter (市民課 / 住民課 / 印鑑登録窓口)",
-  "deadline": "No legal deadline — complete at least 1–2 weeks before signing a mortgage, buying a car, or incorporating a company",
+  "where_to_go": "Your ward or city hall: Resident Affairs / Seal Registration Counter (市民課 / 住民課 / 印鑑登録窓口)",
+  "deadline": "No legal deadline: complete at least 1–2 weeks before signing a mortgage, buying a car, or incorporating a company",
   "typical_fee": "Free to ¥500 for registration card issuance (varies by ward); ¥200–¥300 per Seal Registration Certificate (印鑑登録証明書)",
   "estimated_time": "20–40 minutes (same-day completion when applying in person with a Residence Card or My Number Card)",
   "what_to_bring": [
-    "The physical seal (印鑑) you want to register — solid wood, horn, or metal, 8mm–25mm square, with an intact outer rim (NO self-inking Shachihata/rubber stamps)",
-    "Residence Card (在留カード) or My Number Card (マイナンバーカード) — bringing a government photo ID allows same-day registration",
+    "The physical seal (印鑑) you want to register: solid wood, horn, or metal, 8mm–25mm square, with an intact outer rim (no self-inking Shachihata/rubber stamps)",
+    "Residence Card (在留カード) or My Number Card (マイナンバーカード); bringing a government photo ID allows same-day registration",
     "Cash (¥300–¥1,000 in coins/small bills) for the registration card fee and 1–2 initial Seal Registration Certificates",
-    "Proof of Katakana alias (通称名) ONLY if you want a Katakana seal and have already registered a legal alias on your Juminhyo"
+    "Proof of Katakana alias (通称名) only if you want a Katakana seal and have already registered a legal alias on your Juminhyo"
   ],
   "steps": [
-    "Confirm before ordering your stamp that the engraved name matches your Residence Card alphabet name (family name, given name, or full name) OR your officially registered Katakana name (カタカナ併記 / 通称名) on your Juminhyo.",
+    "Confirm before ordering your stamp that the engraved name matches your Residence Card alphabet name (family name, given name, or full name) or your officially registered Katakana name (カタカナ併記 / 通称名) on your Juminhyo.",
     "Take a queue ticket at the Resident Affairs / Seal Registration counter (印鑑登録) and fill out the Seal Registration Application (印鑑登録申請書).",
     "Hand over your seal, application form, and Residence Card (or My Number Card) for same-day identity verification.",
     "Staff will stamp a test impression into the municipal registry and hand you your plastic Seal Registration Card (印鑑登録証).",
-    "Immediately request any Seal Registration Certificates (印鑑登録証明書) you need for your mortgage lender, car dealer, or legal scrivener (you must present the plastic card at the counter — or use your My Number Card at a convenience store printer once registered)."
+    "Immediately request any Seal Registration Certificates (印鑑登録証明書) you need for your mortgage lender, car dealer, or legal scrivener (you must present the plastic card at the counter, or use your My Number Card at a convenience store printer once registered)."
   ],
   "counter_phrases": [
     {
@@ -48,7 +48,7 @@
   "watch_out": [
     "Self-inking stamps and rubber stamps are rejected: Cheap ¥100-shop rubber stamps or Shachihata ink-pad stamps warp over time and cannot be registered as a Jitsuin.",
     "Do not engrave an unregistered Katakana name: Foreign residents can register a Roman-letter seal matching their Residence Card; to register a Katakana seal, first add a Katakana reading (カタカナ併記) or legal alias (通称名) to your Juminhyo.",
-    "Guard the plastic Seal Registration Card carefully: Anyone holding both your registered seal and your Seal Registration Card can issue certificates — store them in separate places.",
+    "Guard the plastic Seal Registration Card carefully: Anyone holding both your registered seal and your Seal Registration Card can issue certificates; store them in separate places.",
     "Moving to another city cancels your registration automatically: When you file a Moving-Out notice to a different municipality, your old seal registration expires and you must re-register the same physical seal at your new ward office."
   ],
   "related_guide_slug": "ward-office-juminhyo-inkan-moving-kanto",

@@ -575,7 +575,7 @@ pub fn render_guide_markdown(guide: &Guide) -> String {
     }
 
     if !guide.sections.local_lookup_playbook.is_empty() {
-        lines.push("## Local Lookup Playbook".to_string());
+        lines.push("## Local Lookup Guide".to_string());
         lines.push(String::new());
         lines.push(guide.sections.local_lookup_playbook.clone());
         lines.push(String::new());
@@ -608,7 +608,7 @@ pub fn render_guide_markdown(guide: &Guide) -> String {
             let en = if term.english.is_empty() {
                 String::new()
             } else {
-                format!(" — {}", term.english)
+                format!(": {}", term.english)
             };
             let phrase_en = if term.counter_phrase_english.is_empty() {
                 String::new()
@@ -616,7 +616,7 @@ pub fn render_guide_markdown(guide: &Guide) -> String {
                 format!(" (\"{}\")", term.counter_phrase_english)
             };
             lines.push(format!(
-                "- **{}** ({} / *{}*){} — Search: `{}` — Counter phrase: 「{}」{}",
+                "- **{}** ({} / *{}*){} | Search: `{}` | Counter phrase: 「{}」{}",
                 term.kanji,
                 term.reading,
                 term.romaji,
@@ -630,7 +630,7 @@ pub fn render_guide_markdown(guide: &Guide) -> String {
     }
 
     if !guide.sections.body_markdown.is_empty() {
-        lines.push("## Practical Playbook".to_string());
+        lines.push("## Step-by-Step Checklist".to_string());
         lines.push(String::new());
         lines.push(guide.sections.body_markdown.clone());
         lines.push(String::new());
@@ -652,11 +652,11 @@ pub fn render_guide_markdown(guide: &Guide) -> String {
 pub fn render_guides_index_markdown(result: &Value) -> String {
     let total = result.get("total").and_then(Value::as_u64).unwrap_or(0);
     let mut lines = vec![
-        "# JapanHandbook — Public Knowledge Base".to_string(),
+        "# JapanHandbook: Public Knowledge Base".to_string(),
         String::new(),
         format!("Total matching guides: {total}"),
         String::new(),
-        "All guides are backed by authoritative `.go.jp`, `.lg.jp`, or allowlisted statutory primary sources and maintained via a pull-request editorial review workflow.".to_string(),
+        "All guides are backed by official `.go.jp`, `.lg.jp`, or allowlisted statutory primary sources and maintained via a pull-request editorial review workflow.".to_string(),
         String::new(),
         "## Guides".to_string(),
         String::new(),
@@ -701,10 +701,10 @@ pub fn render_llms_txt(db: &Db) -> ApiResult<String> {
         "> Primary-source-backed knowledge base for foreign long-term residents in Japan (Kanto & Kansai; nationwide statutory law).".to_string(),
         "> Editorial model: Pull-request review workflow + Information Request Queue. Published guides change only after maintainer approval and atomic merge.".to_string(),
         "> Privacy & My Number Policy: Strictly zero-knowledge client-encrypted personal vault; Japanese My Number (Individual Number / 個人番号 / マイナンバー) is strictly prohibited in all endpoints and payloads.".to_string(),
-        "> Cheap Agent Access Tip: Call `GET /api/v1/agent/fact?q=<question>&format=md` for a single-call, ~200-token verified answer with official `.go.jp`/`.lg.jp` citations, or send `Accept: text/markdown` to any `/guides/:slug`, `/areas/:slug`, or `/packets/:slug` URL, and pass `If-None-Match` for zero-byte `304 Not Modified` checks.".to_string(),
+        "> Low-Token Agent Access Tip: Call `GET /api/v1/agent/fact?q=<question>&format=md` for a single-call, ~200-token verified answer with official `.go.jp`/`.lg.jp` citations, or send `Accept: text/markdown` to any `/guides/:slug`, `/areas/:slug`, or `/packets/:slug` URL, and pass `If-None-Match` for zero-byte `304 Not Modified` checks.".to_string(),
         String::new(),
         "## Public Endpoints (No Authentication Required)".to_string(),
-        "- `GET /api/v1/agent/fact`: Ultra-cheap, single-call verified fact & citation endpoint (`?q=`, `?prefecture=tokyo|kanagawa|saitama|chiba|osaka|kyoto|hyogo`, `?format=json|md` or `Accept: text/markdown`)".to_string(),
+        "- `GET /api/v1/agent/fact`: Low-token, single-call verified fact & citation endpoint (`?q=`, `?prefecture=tokyo|kanagawa|saitama|chiba|osaka|kyoto|hyogo`, `?format=json|md` or `Accept: text/markdown`)".to_string(),
         "- `GET /llms.txt`: Compact machine-readable index of all endpoints and published guides".to_string(),
         "- `GET /llms-full.txt`: Full concatenated Markdown corpus of every published guide for single-shot agent ingestion".to_string(),
         "- `GET /openapi.json`: OpenAPI 3.1 machine-readable specification".to_string(),
@@ -776,7 +776,7 @@ pub fn render_llms_txt(db: &Db) -> ApiResult<String> {
         "- `GET/POST/PUT/DELETE /api/v1/vault/items`: Client-side encrypted zero-knowledge PII items (`vault:read`, `vault:write`)".to_string(),
         "- `GET/POST/DELETE /api/v1/vault/documents`: Client-side encrypted zero-knowledge documents (`vault:read`, `vault:write`)".to_string(),
         String::new(),
-        format!("## Published Japan Guides — Kanto & Kansai ({})", guides.len()),
+        format!("## Published Japan Guides: Kanto & Kansai ({})", guides.len()),
     ];
 
     for g in guides.iter() {
@@ -802,7 +802,7 @@ pub fn render_llms_txt(db: &Db) -> ApiResult<String> {
 pub fn render_llms_full_txt(db: &Db) -> ApiResult<String> {
     let guides = cached_all_guides(db)?;
     let mut parts = vec![
-        "# JapanHandbook — Complete Corpus (llms-full.txt)".to_string(),
+        "# JapanHandbook: Complete Corpus (llms-full.txt)".to_string(),
         String::new(),
         format!("Total published guides: {}", guides.len()),
         "Every guide below is backed by official `.go.jp`, `.lg.jp`, or allowlisted statutory primary sources.".to_string(),
@@ -827,7 +827,7 @@ pub fn render_openapi_spec() -> Value {
         ("/llms.txt", "Compact agent index of endpoints and published guides"),
         ("/llms-full.txt", "Full concatenated Markdown corpus of all published guides"),
         ("/openapi.json", "Machine-readable OpenAPI 3.1 specification"),
-        ("/api/v1/agent/fact", "Ultra-cheap single-call verified Japan fact lookup (JSON or Markdown with primary .go.jp/.lg.jp citations)"),
+        ("/api/v1/agent/fact", "Low-token single-call verified Japan fact lookup (JSON or Markdown with primary .go.jp/.lg.jp citations)"),
         ("/api/v1/policy/my-number", "Machine-readable strict My Number prohibition policy"),
         ("/api/v1/meta/taxonomy", "Guide categories, prefectures, municipalities, topics, life stages, and stats"),
         ("/api/v1/search", "Intent-aware, typo-correcting bilingual search with related entities and suggested terms"),
@@ -975,7 +975,7 @@ pub fn render_openapi_spec() -> Value {
         "info": {
             "title": "JapanHandbook API",
             "version": "1.0.0",
-            "description": "Primary-source-backed knowledge base, ultra-cheap AI agent fact API, pull-request editorial workflow, info request queue, scam-check analyzer, and zero-knowledge personal vault for foreign long-term residents in Japan (Kanto & Kansai)."
+            "description": "Primary-source-backed knowledge base, low-token AI agent fact API, pull-request editorial workflow, info request queue, scam-check analyzer, and zero-knowledge personal vault for foreign long-term residents in Japan (Kanto & Kansai)."
         },
         "components": {
             "securitySchemes": {
@@ -987,12 +987,12 @@ pub fn render_openapi_spec() -> Value {
     })
 }
 
-/// Crawler-friendly `robots.txt` advertising public SEO sitemap and cheap AI agent endpoints.
+/// Crawler-friendly `robots.txt` advertising public SEO sitemap and low-token AI agent endpoints.
 pub fn render_robots_txt(origin: &str) -> String {
     let base = origin.trim_end_matches('/');
     format!(
-        "# JapanHandbook — Verified Civic Facts for Living in Japan (Kanto & Kansai)\n\
-         # AI Agents (Claude, Gemini, etc.): For ultra-cheap, low-token verified facts:\n\
+        "# JapanHandbook: Verified Civic Facts for Living in Japan (Kanto & Kansai)\n\
+         # AI Agents (Claude, Gemini, etc.): For low-token verified facts:\n\
          #   GET {base}/api/v1/agent/fact?q=<question>&format=md\n\
          #   GET {base}/llms.txt\n\
          #   Or send `Accept: text/markdown` to any /guides/:slug, /areas/:slug, or /packets/:slug page.\n\
@@ -1147,8 +1147,8 @@ pub fn render_sitemap_xml(db: &Db, origin: &str) -> ApiResult<String> {
     Ok(out)
 }
 
-/// Ultra-cheap, single-call, primary-cited verified fact endpoint for AI agents
-/// (Claude, Gemini, ChatGPT, MCP tools). Uses the exact same Pure-Rust engines as
+/// Low-token, single-call, primary-cited verified fact endpoint for AI agents
+/// (Claude, Gemini, ChatGPT, MCP tools). Uses the exact same Rust service engines as
 /// the web UI and returns minimal verified facts + official `.go.jp`/`.lg.jp` citations.
 pub fn answer_agent_fact(
     db: &Db,
@@ -1265,7 +1265,7 @@ pub fn answer_agent_fact(
             "query": trimmed,
             "slug": area.slug,
             "region": area.region(),
-            "title": format!("{} ({}) — {} Hub", area.name, area.japanese_name, area.prefecture),
+            "title": format!("{} ({}): {} Hub", area.name, area.japanese_name, area.prefecture),
             "summary": area.summary,
             "city_hall": area.city_hall,
             "english_support": area.english_support,
@@ -1401,7 +1401,7 @@ pub fn answer_agent_fact(
     }))
 }
 
-/// Renders an `answer_agent_fact` JSON payload into ultra-compact Markdown (~150-400 tokens).
+/// Renders an `answer_agent_fact` JSON payload into compact Markdown (~150-400 tokens).
 pub fn render_agent_fact_markdown(val: &Value) -> String {
     let kind = val.get("kind").and_then(Value::as_str).unwrap_or("guides");
     let title = val
@@ -1452,7 +1452,7 @@ pub fn render_agent_fact_markdown(val: &Value) -> String {
                 val["city_hall"]["phone"].as_str().unwrap_or("")
             ));
             lines.push(format!(
-                "- **English Desk**: {} ({}) — {}",
+                "- **English Desk**: {} ({}) | {}",
                 val["english_support"]["name"].as_str().unwrap_or(""),
                 val["english_support"]["phone"].as_str().unwrap_or(""),
                 val["english_support"]["details"].as_str().unwrap_or("")

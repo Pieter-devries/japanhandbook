@@ -50,7 +50,7 @@
   },
   "entries": {
     "adderall-amphetamine": {
-      "limit_summary": "允许携带 0 毫克（全面禁止）— 依据日本《觉醒剂取缔法》严禁携带入境。",
+      "limit_summary": "允许携带 0 毫克（全面禁止）：依据日本《觉醒剂取缔法》严禁携带入境。",
       "action_required": "即使持有有效的海外处方或医生诊断书，在任何情况下也绝不要将「Adderall」带入日本。出行前请与主治医生沟通，更换为日本获批的替代药物（如专注达「Concerta」、托莫西汀或胍法辛）。",
       "watch_out": "机场海关哪怕查获仅 1 粒药片，也可能面临逮捕、拘留与强制遣返；也绝对不要尝试邮寄至日本。",
       "citation_titles": [
@@ -58,7 +58,7 @@
       ]
     },
     "dexedrine-dextroamphetamine": {
-      "limit_summary": "允许携带 0 毫克（全面禁止）— 依据日本《觉醒剂取缔法》列为严禁兴奋剂。",
+      "limit_summary": "允许携带 0 毫克（全面禁止）：依据日本《觉醒剂取缔法》列为严禁兴奋剂。",
       "action_required": "请将所有右旋苯丙胺制剂留在家中。出发前咨询国内医生改换日本合法的 ADHD 治疗方案，并在出行前查阅厚生劳动省麻药取缔部（NCD）最新成分表。",
       "watch_out": "个人旅客携带苯丙胺或右旋苯丙胺不存在任何进口许可制度，海外处方无法免除刑事追究。",
       "citation_titles": [
@@ -188,7 +188,7 @@
       ]
     },
     "vicks-levmetamfetamine": {
-      "limit_summary": "允许携带 0 毫克（全面禁止）— 属于甲基苯丙胺异构体，依据日本《觉醒剂取缔法》严禁入境。",
+      "limit_summary": "允许携带 0 毫克（全面禁止）：属于甲基苯丙胺异构体，依据日本《觉醒剂取缔法》严禁入境。",
       "action_required": "打包任何美版鼻腔通气吸入器前，务必查看药品成分标签（「Drug Facts」）；一旦列有「levmetamfetamine」或「l-desoxyephedrine」，必须全部留在家中。",
       "watch_out": "许多旅客误以为维克斯鼻吸棒只是普通薄荷产品。英国、欧盟和亚洲常见仅含薄荷脑与樟脑的版本不含该违禁成分，因此务必核实具体有效成分栏。",
       "citation_titles": [
@@ -247,7 +247,7 @@
     "tylenol-acetaminophen": {
       "limit_summary": "一般非处方药（OTC）：个人自用 2 个月以内用量免办进口确认证。",
       "action_required": "将单方对乙酰氨基酚或扑热息痛保留在带标签的原零售包装中携带；若超过 2 个月用量，请在 impconf.mhlw.go.jp 在线申请进口确认证。",
-      "watch_out": "切勿误拿复方感冒药版本！部分「Tylenol Cold & Sinus」可能含有伪麻黄碱，而「Tylenol with Codeine」属于管制麻醉药。",
+      "watch_out": "切勿误拿复方感冒药版本。部分「Tylenol Cold & Sinus」可能含有伪麻黄碱，而「Tylenol with Codeine」属于管制麻醉药。",
       "citation_titles": [
         "厚生劳动省：个人自用药品携带入境规定（进口确认证）"
       ]
@@ -355,7 +355,7 @@
     "zyrtec-cetirizine": {
       "limit_summary": "一般非处方抗组胺药：2 个月以内用量免办进口确认证。",
       "action_required": "将单方西替利嗪保留在原零售包装盒内携带；仅在携带超过 2 个月用量时才需前往 impconf.mhlw.go.jp 申请。",
-      "watch_out": "切勿混淆单方「Zyrtec」与复方「Zyrtec-D」——后者含有伪麻黄碱，可能触犯兴奋剂原料管制规定。",
+      "watch_out": "切勿混淆单方「Zyrtec」与复方「Zyrtec-D」：后者含有伪麻黄碱，可能触犯兴奋剂原料管制规定。",
       "citation_titles": [
         "厚生劳动省：个人自用药品携带入境规定（进口确认证）"
       ]

@@ -15,7 +15,7 @@ use std::process::Command;
 
 /// CUJ 1: Settled foreign family in Sangenjaya (Setagaya-ku) with a 2-year-old looking for
 /// daycare (hoikuen) & vetted babysitters via Personal API Key + Zero-Knowledge Vault +
-/// 100% Client-Side Local Eligibility Matcher.
+/// On-device Local Eligibility Matcher.
 #[test]
 fn cuj1_sangenjaya_family_daycare_babysitter_zero_knowledge_journey() {
     let srv = TestServer::start();
@@ -129,7 +129,7 @@ fn cuj2_homeowner_solar_battery_renovation_subsidies_journey() {
     assert_eq!(reno_resp.status, 200);
     assert!(reno_resp.text().contains("Jutaku Shoene"));
 
-    // 2. Local matcher surfaces CRITICAL pre-contract sequencing alert
+    // 2. Local matcher surfaces critical pre-contract sequencing alert
     let all_guides: Vec<Guide> =
         serde_json::from_value(srv.get("/api/v1/guides").json().unwrap()["guides"].clone()).unwrap();
     let profile = LocalHouseholdProfile {
@@ -195,7 +195,7 @@ fn cuj3_year6_resident_taxes_remittances_and_my_number_guardrail_journey() {
     let fin = srv.get("/api/v1/guides?category=finance").json().unwrap();
     assert!(fin["total"].as_u64().unwrap() >= 14);
 
-    // 2. Local matcher triggers BOTH Year 6+ Permanent Tax Resident alert AND Table 2 PR Gift Tax alert
+    // 2. Local matcher triggers both Year 6+ Permanent Tax Resident alert and Table 2 PR Gift Tax alert
     let all_guides: Vec<Guide> = serde_json::from_value(fin["guides"].clone()).unwrap();
     let profile = LocalHouseholdProfile {
         prefecture: Some("tokyo".to_string()),
@@ -243,7 +243,7 @@ fn cuj3_year6_resident_taxes_remittances_and_my_number_guardrail_journey() {
     assert_eq!(blocked_req.json().unwrap()["error"]["code"], "MY_NUMBER_PROHIBITED");
 }
 
-/// CUJ 4: Full Living-Document Loop — Request -> Community Upvote -> AI Agent Drafts Cited PR ->
+/// CUJ 4: Full Living-Document Loop: Request -> Community Upvote -> AI Agent Drafts Cited PR ->
 /// Maintainer Requests Changes -> Agent Patches -> Maintainer Merges -> Published in /llms.txt &
 /// /llms-full.txt + Info Request Auto-Fulfilled.
 #[test]
@@ -344,7 +344,7 @@ fn cuj4_end_to_end_living_document_request_upvote_pr_review_merge_journey() {
         "open"
     );
 
-    // 4. Maintainer approves & merges -> immediately live in /llms.txt & /llms-full.txt AND request auto-fulfilled!
+    // 4. Maintainer approves & merges -> immediately live in /llms.txt & /llms-full.txt and request auto-fulfilled
     let merge = srv.json(
         "POST",
         &format!("/api/v1/proposals/{pr_id}/review"),
@@ -360,7 +360,7 @@ fn cuj4_end_to_end_living_document_request_upvote_pr_review_merge_journey() {
     );
 }
 
-/// CUJ 5: End-to-end `japanhandbook` Rust CLI against a live server — public scraping,
+/// CUJ 5: End-to-end `japanhandbook` Rust CLI against a live server: public scraping,
 /// zero-knowledge vault item/document roundtrip, local household matching, static corpus export,
 /// and public IP rate-limit defense.
 #[test]
@@ -427,7 +427,7 @@ fn cuj5_rust_cli_agent_workflow_export_corpus_and_rate_limit_defense() {
     let decrypted: serde_json::Value = serde_json::from_slice(&get_item.stdout).unwrap();
     assert_eq!(decrypted["budget_jpy"], 65000000);
 
-    // 3. CLI 100% local matching (zero PII sent to server)
+    // 3. CLI local matching (zero PII sent to server)
     let match_out = Command::new(cli_bin)
         .args([
             "--url",
@@ -587,11 +587,11 @@ fn cuj6_life_transition_moving_job_change_leaving_japan_and_citation_audit() {
     assert!(report["total_citations"].as_u64().unwrap() >= 300);
 }
 
-/// CUJ 7 (Real-World Homeowner Pain Point): Custom house builder vetting an independent exterior
-/// (gaiko) quote sourced from a Japanese multi-quote matching portal (一括見積もり) — catches
-/// portal honeypot risk, missing MLIT ¥5M Construction Business License, illegal sub-¥5M contract
+/// CUJ 7 (Homeowner Exterior & Licensing): Custom house builder vetting an independent exterior
+/// (gaiko) quote sourced from a Japanese multi-quote matching portal (一括見積もり); catches
+/// portal referral bias, missing MLIT ¥5M Construction Business License, illegal sub-¥5M contract
 /// splitting, 50% upfront payment demand, all-"一式" lump-sum opacity, and abusive reverse-side
-/// clauses before wiring a deposit, plus verifies the Pure-Rust zero-JS HTML form flow.
+/// clauses before wiring a deposit, plus verifies the Rust zero-JS HTML form flow.
 #[test]
 fn cuj7_exterior_gaiko_matching_portal_and_illegal_5m_split_scam_check() {
     let srv = TestServer::start();
@@ -638,7 +638,7 @@ fn cuj7_exterior_gaiko_matching_portal_and_illegal_5m_split_scam_check() {
     let related = serde_json::to_string(&body["related_guides"]).unwrap();
     assert!(related.contains("building-a-house-exterior-gaiko-kanto"));
 
-    // Verify zero-JS HTML SSR form POST /scam-check renders the same critical verdict cleanly
+    // Verify zero-JS HTML SSR form POST /scam-check renders the same critical verdict
     let form_body = "category=exterior_gaiko&sales_channel=referral_portal&quoted_total_jpy=10000000&upfront_deposit_pct=50&signal=contract_split_under_5m&signal=all_lump_sum_isshiki";
     let html_res = http_request(
         &srv.base_url,
@@ -652,15 +652,15 @@ fn cuj7_exterior_gaiko_matching_portal_and_illegal_5m_split_scam_check() {
     assert!(html_res.header("content-security-policy").unwrap().contains("script-src 'none'"));
     let html = html_res.text();
     assert!(html.contains("verdict-critical"));
-    assert!(html.contains("Stop — don&#39;t sign or pay anything yet"));
+    assert!(html.contains("Stop: don&#39;t sign or pay anything yet"));
     assert!(html.contains("Construction Business License"));
     assert!(!html.to_lowercase().contains("<script"));
 }
 
-/// CUJ 8 (Real-World Solar & Cross-Border Tax Pain Point): Homeowner evaluating a solar + battery
+/// CUJ 8 (Solar Subsidies & Cross-Border Tax): Homeowner evaluating a solar + battery
 /// quote from a referral portal with a 5.1% variable affiliate loan while planning to move within
-/// 1 year — catches the 17-yr PV / 6-yr battery MOE subsidy clawback trap and scaffolding pressure,
-/// AND checks tax/FX/phishing red flags via both API and `japanhandbook scam-check` CLI.
+/// 1 year; catches the 17-yr PV / 6-yr battery MOE subsidy clawback trap and scaffolding pressure,
+/// and checks tax/FX/phishing red flags via both API and `japanhandbook scam-check` CLI.
 #[test]
 fn cuj8_solar_subsidy_clawback_high_apr_loan_and_tax_fx_check() {
     let srv = TestServer::start();
@@ -722,7 +722,7 @@ fn cuj8_solar_subsidy_clawback_high_apr_loan_and_tax_fx_check() {
     assert!(tax_codes.contains(&"HIDDEN_FX_CONVERSION_MARKUP"));
 }
 
-/// CUJ 9: Google-style Typo Correction, Intent Expansion, Bilingual Suggestions & Pure-Rust SSR
+/// CUJ 9: Google-style Typo Correction, Intent Expansion, Bilingual Suggestions & Rust SSR
 /// Counter View (`窓口でお見せください`) with zero JS.
 #[test]
 fn cuj9_google_style_typo_intent_search_and_zero_js_counter_mode() {

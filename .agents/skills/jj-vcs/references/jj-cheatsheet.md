@@ -1,4 +1,4 @@
-# Jujutsu (`jj`) Cheatsheet (`v0.46.0` Verified)
+# Jujutsu (`jj`) Reference (`v0.46.0` Verified)
 
 > Local reference for colocated `jj` + Git repositories. All commands below avoid interactive TUI/editor prompts so both humans and AI workers can execute them deterministically.
 
@@ -33,7 +33,7 @@
 | Jump to specific commit | `jj edit <change-id>` | Immediately switches working copy to that commit |
 | Start fresh child commit | `jj new [REV]` | Starts empty `@` on top of `@` (or `<rev>`) |
 | Insert commit before `<rev>` | `jj new -B <rev> -m "msg"` | Descendants rebase above the new commit |
-| Insert commit after `<rev>` | `jj new -A <rev> -m "msg"` | Inserts cleanly mid-stack |
+| Insert commit after `<rev>` | `jj new -A <rev> -m "msg"` | Inserts mid-stack |
 
 > **Pitfall to avoid**: Bare `jj prev` / `jj next` (without `-e`) creates a *new empty commit* alongside the target revision rather than moving onto the target revision itself. Always pass `-e` when walking a stack to inspect or fix commits. Also, leaving an empty undescribed `@` auto-abandons it; run `jj new` at the tip when you want an empty working commit on top.
 
@@ -60,7 +60,7 @@
 
 ## 4. Walking & Gating a Whole Commit Stack
 
-Check out every non-empty commit in your stack from oldest to newest and run the gate script (save `TIP` and use `master..heads(@::)` — or `trunk()..heads(@::)` when a remote `origin`/`upstream` exists — so rebased descendants aren't skipped if `@` starts mid-stack):
+Check out every non-empty commit in your stack from oldest to newest and run the gate script (save `TIP` and use `master..heads(@::)`, or `trunk()..heads(@::)` when a remote `origin`/`upstream` exists, so rebased descendants aren't skipped if `@` starts mid-stack):
 
 ```bash
 TIP=$(jj --no-pager log --no-graph -r 'heads(@::)' -T 'change_id.short()')
@@ -83,7 +83,7 @@ Resolve conflicts directly inside the flagged commit (`jj edit <conflicted-id>`)
 
 ---
 
-## 5. Revset & Fileset Cheat Sheet
+## 5. Revset & Fileset Reference
 
 ### Revsets (`-r '<expr>'`)
 - `@`: current working-copy commit
@@ -119,7 +119,7 @@ Resolve conflicts directly inside the flagged commit (`jj edit <conflicted-id>`)
   ```bash
   jj git fetch
   jj rebase -d master@origin        # Rebase local work onto fetched remote bookmark
-  jj git push --bookmark <name>     # Push bookmark cleanly to Git remote
+  jj git push --bookmark <name>     # Push bookmark to Git remote
   ```
 
 ---

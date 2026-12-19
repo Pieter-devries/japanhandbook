@@ -1,11 +1,9 @@
-/* ==========================================================================
-   JapanHandbook — Handbook stylesheet (layout + components)
-   Consumes ONLY variables from web/tokens.css. Zero JavaScript: every
-   interaction is links, forms, <details>, :focus-within, :checked / :has().
-   Mobile-first: base = 390px phone; enhancements at 640 / 768 / 1024 / 1200.
-   ========================================================================== */
+/* JapanHandbook stylesheet: layout and components.
+   Consumes variables from web/tokens.css. Zero JavaScript: interactions
+   use links, forms, <details>, :focus-within, :checked, and :has().
+   Mobile-first: base = 390px phone; breakpoints at 640 / 768 / 1024 / 1200. */
 
-/* ---------- 1. Reset & base ------------------------------------------------ */
+/* Reset & base */
 
 *,
 *::before,
@@ -213,7 +211,7 @@ optgroup {
   color: var(--ink-inverse);
 }
 
-/* ---------- 2. Utilities --------------------------------------------------- */
+/* Utilities */
 
 .eyebrow {
   display: block;
@@ -282,7 +280,7 @@ optgroup {
   overflow-wrap: anywhere;
 }
 
-/* ---------- 3. Site header ------------------------------------------------- */
+/* Site header */
 
 .topbar {
   position: sticky;
@@ -440,13 +438,13 @@ optgroup {
   opacity: 0.7;
 }
 
-/* Header call-to-action (legacy Vault btn) — hidden on phone */
+/* Header call-to-action (legacy Vault btn, hidden on phone) */
 .topbar-inner > .btn,
 .topbar-cta {
   display: none;
 }
 
-/* Quiet Sign in / Account pill — always visible in topbar (mobile & desktop) */
+/* Sign in / Account pill: always visible in topbar (mobile & desktop) */
 .topbar-inner > .nav-account,
 .nav-account {
   display: inline-flex;
@@ -487,7 +485,7 @@ body:has(.hero .search-shell) .header-search {
   display: none !important;
 }
 
-/* ---------- 4. Page container & footer ------------------------------------ */
+/* Page container & footer */
 
 .container {
   flex: 1 0 auto;
@@ -632,7 +630,7 @@ body:has(.hero .search-shell) .header-search {
   padding-bottom: var(--space-8);
 }
 
-/* ---------- 5. Mobile bottom tab bar (5 tabs, above gesture bar) ---------- */
+/* Mobile bottom tab bar (5 tabs, above gesture bar) */
 
 .mobile-nav {
   position: fixed;
@@ -733,7 +731,7 @@ body:has(.hero .search-shell) .header-search {
   outline-offset: -3px;
 }
 
-/* ---------- 6. Buttons, pills, chips -------------------------------------- */
+/* Buttons, pills, chips */
 
 .btn {
   display: inline-flex;
@@ -942,7 +940,7 @@ body:has(.hero .search-shell) .header-search {
   text-decoration: none;
 }
 
-/* ---------- 7. Generic surfaces ------------------------------------------- */
+/* Generic surfaces */
 
 .page-header {
   margin: 0 0 var(--space-5);
@@ -1118,7 +1116,7 @@ body:has(.hero .search-shell) .header-search {
   margin-bottom: 0;
 }
 
-/* <details> disclosure — GOV.UK-style "show more" */
+/* <details> disclosure (GOV.UK-style "show more") */
 .disclosure {
   min-width: 0;
   max-width: 100%;
@@ -1174,7 +1172,7 @@ body:has(.hero .search-shell) .header-search {
   padding: 0 0 var(--space-4);
 }
 
-/* ---------- 8. Forms (shared) --------------------------------------------- */
+/* Forms (shared) */
 
 .form-grid,
 .flow-form {
@@ -1381,7 +1379,7 @@ body:has(.hero .search-shell) .header-search {
   margin-bottom: 0;
 }
 
-/* ---------- 9. Home: hero + smart search ---------------------------------- */
+/* Home: hero + search */
 
 .hero {
   max-width: 100%;
@@ -1628,7 +1626,7 @@ body:has(.hero .search-shell) .header-search {
   margin-bottom: 0;
 }
 
-/* Home rhythm: CTA sits cleanly whether after hero or between grids */
+/* Home spacing: CTA aligns after hero or between grids */
 .hero:has(+ .cta-card) {
   margin-bottom: var(--space-8);
 }
@@ -1740,7 +1738,7 @@ section.cta-card {
   margin-top: 2px;
 }
 
-/* ---------- 10. Home: domain grid ----------------------------------------- */
+/* Home: domain grid */
 
 .domain-grid {
   display: grid;
@@ -1861,7 +1859,7 @@ section.cta-card {
   line-height: var(--leading-snug);
 }
 
-/* ---------- 11. Guide reader (3-column) ----------------------------------- */
+/* Guide reader (3-column) */
 
 .handbook-layout {
   display: grid;
@@ -2126,7 +2124,7 @@ section.cta-card {
   margin: 0;
 }
 
-/* Readable guide prose: lead summary, scannable rule cards, and local playbook */
+/* Guide prose: lead summary, structured rule cards, and local lookup */
 .prose-lead {
   font-size: var(--text-base);
   line-height: 1.68;
@@ -2661,7 +2659,7 @@ section.cta-card {
     transform var(--dur-base) var(--ease);
 }
 
-/* Shiori (栞) — cute notched vermilion bookmark ribbon on guide links */
+/* Shiori (栞): notched vermilion bookmark ribbon on guide links */
 .related-card::before,
 .cta-card-guide::before {
   content: "";
@@ -2787,7 +2785,7 @@ section.cta-card {
   margin-top: var(--space-2);
 }
 
-/* Common traps — the one place vermilion appears in prose */
+/* Common traps: vermilion accent for caution callouts */
 .trap-card {
   position: relative;
   background: var(--accent-vermilion-soft);
@@ -2944,7 +2942,7 @@ section.cta-card {
   gap: var(--space-2);
 }
 
-/* Practical CLI block — only inside the vault's technical disclosure */
+/* CLI block inside the vault's technical disclosure */
 .playbook-pre {
   background: var(--bg-paper);
   border: 1px solid var(--border-stone);
@@ -3122,7 +3120,7 @@ section.cta-card {
   background: var(--accent-indigo-soft);
 }
 
-/* ---------- 12. Show-at-Counter (calm fullscreen) ------------------------- */
+/* Show-at-Counter (fullscreen) */
 
 .counter-page {
   background: var(--bg-paper);
@@ -3181,7 +3179,7 @@ section.cta-card {
   box-shadow: var(--shadow-popover);
 }
 
-/* Straight indigo band, clipped cleanly by the card's rounded corners */
+/* Straight indigo band, clipped by the card's rounded corners */
 .counter-modal-card::before {
   content: "";
   position: absolute;
@@ -3260,7 +3258,7 @@ section.cta-card {
   font-size: var(--text-base);
 }
 
-/* ---------- 13. "Am I Being Scammed?" progressive flow -------------------- */
+/* "Am I Being Scammed?" progressive flow */
 
 .flow {
   max-width: var(--narrow-width);
@@ -3313,7 +3311,7 @@ section.cta-card {
   margin: 0;
 }
 
-/* Step 1 — relatable situation cards */
+/* Step 1: situation cards */
 .situation-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -3421,7 +3419,7 @@ section.cta-card {
     "desc  arrow";
 }
 
-/* "Just tell us what happened" — free-text path (a small form, not a link) */
+/* Free-text path ("Just tell us what happened", a small form) */
 .situation-card-free,
 .freeform-card {
   display: block;
@@ -3495,7 +3493,7 @@ form.situation-card-free {
   box-shadow: var(--focus-ring);
 }
 
-/* Step 2 — one question per fieldset, GOV.UK style */
+/* Step 2: one question per fieldset, GOV.UK style */
 .question {
   border: 0;
   margin: 0;
@@ -3695,7 +3693,7 @@ form.situation-card-free {
   accent-color: var(--accent-indigo);
 }
 
-/* Verdict — calm, human; colour is a quiet signal, vermilion only for critical */
+/* Verdict banners: neutral tones by tier, vermilion for critical risk */
 .verdict,
 .verdict-box {
   --verdict-ink: var(--accent-indigo);
@@ -3992,7 +3990,7 @@ textarea.jp-message-text {
   line-height: var(--leading-jp);
 }
 
-/* Numbered official steps — GOV.UK step list */
+/* Numbered official steps: GOV.UK step list */
 .steps-list {
   list-style: none;
   counter-reset: step;
@@ -4049,7 +4047,7 @@ textarea.jp-message-text {
   color: var(--ink-primary);
 }
 
-/* Help contact — 188 consumer hotline etc. */
+/* Help contact: 188 consumer hotline and official desks */
 .help-contact {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
@@ -4123,7 +4121,7 @@ span.help-number {
   text-decoration: underline;
 }
 
-/* ---------- 14. Requests & Vault ------------------------------------------ */
+/* Requests & Vault */
 
 .segmented {
   display: inline-flex;
@@ -4358,7 +4356,7 @@ span.help-number {
   display: none;
 }
 
-/* ---------- 15. Phase 2: Life Journeys, All Guides & Topic Hubs ----------- */
+/* Life Journeys, All Guides & Topic Hubs */
 
 /* Life-Situation Journeys on / */
 .journey-grid {
@@ -5178,7 +5176,7 @@ span.help-number {
   text-decoration: underline;
 }
 
-/* ---------- 16. Phase 3: Utility Strip, Areas, Packets, Tools & Auth ------ */
+/* Utility Strip, Areas, Packets, Tools & Auth */
 
 /* Home 4-card utility strip (Checklist · Tools · City Hall & Phrases · Areas & Calendar) */
 .utility-strip {
@@ -6422,9 +6420,7 @@ section:has(> .packet-sheet) > .no-print,
   cursor: pointer;
 }
 
-/* ==========================================================================
-   Phase 4: Ratio Bars, Mail Decoder, Phrasebook, Calendar, Checklist & Compare
-   ========================================================================== */
+/* Ratio Bars, Mail Decoder, Phrasebook, Calendar, Checklist & Compare */
 
 /* Native <progress> ratio bars (zero inline styles) */
 .ratio-bars {
@@ -6859,7 +6855,7 @@ section:has(> .packet-sheet) > .no-print,
   opacity: 0.78;
 }
 
-/* Zero-JS Prefecture -> City cross-filter (matches iOS Safari & mobile Chrome cleanly) */
+/* Zero-JS Prefecture -> City cross-filter (iOS Safari & mobile Chrome compatible) */
 .checklist-form:has(input[name="pref"][value="tokyo"]:checked) .mun-opt:not(.mun-opt-tokyo):not(.mun-opt-any),
 .checklist-form:has(input[name="pref"][value="kanagawa"]:checked) .mun-opt:not(.mun-opt-kanagawa):not(.mun-opt-any),
 .checklist-form:has(input[name="pref"][value="saitama"]:checked) .mun-opt:not(.mun-opt-saitama):not(.mun-opt-any),
@@ -7258,7 +7254,7 @@ section:has(> .packet-sheet) > .no-print,
   padding: var(--space-3);
 }
 
-/* ---------- Medicine Import Checker & Wareki / Form Helper ---------------- */
+/* Medicine Import Checker & Wareki / Form Helper */
 
 .detail-callout-grid {
   display: grid;
@@ -7328,9 +7324,7 @@ section:has(> .packet-sheet) > .no-print,
   overflow-wrap: anywhere;
 }
 
-/* ==========================================================================
-   Responsive enhancements (mobile-first)
-   ========================================================================== */
+/* Responsive enhancements (mobile-first) */
 
 @media (max-width: 767px) {
   .chip,
@@ -8187,7 +8181,7 @@ section:has(> .packet-sheet) > .no-print,
   }
 }
 
-/* ---------- Accessibility & media preferences ----------------------------- */
+/* Accessibility & media preferences */
 
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -8436,7 +8430,7 @@ section:has(> .packet-sheet) > .no-print,
   }
 }
 
-/* ---------- 28. Speed-to-Answer: Topbar Quick Switcher, Instant Answers & Jump Bar ---------- */
+/* Topbar Quick Switcher, Instant Answers & Jump Bar */
 
 .topbar-actions {
   display: flex;
@@ -9045,7 +9039,7 @@ body:has(.hero .search-shell) .quick-prefs[data-menu="search"] {
   }
 }
 
-/* ---------- 20. Quiet Japanese Craft (Muji x Stripe, Zero-JS) ------------- */
+/* View Transitions, Display Typography & Card Hover Polish */
 
 /* Native cross-document View Transitions: app-like page cross-fade with
    anchored header & mobile nav (progressive enhancement, zero JS, gated on
@@ -9239,7 +9233,7 @@ details:not(.quick-prefs)::details-content {
   animation: jp-enter 220ms var(--ease-spring) both;
 }
 
-/* Warm Ambient Hero Wash & Editorial Display Accent */
+/* Hero background gradient & editorial display font */
 .hero {
   position: relative;
   padding: var(--space-6) var(--space-6) var(--space-6);
@@ -9263,20 +9257,20 @@ details:not(.quick-prefs)::details-content {
   letter-spacing: -0.022em;
 }
 
-/* Mincho / Serif display accent ONLY on hero headline & big counter phrases */
+/* Mincho / Serif display accent on hero headline & counter phrases */
 .counter-modal-jp,
 .phrase-jp {
   font-family: var(--font-display);
   font-weight: var(--weight-semibold);
 }
 
-/* Warm focus halo on search bars */
+/* Focus halo on search bars */
 .search-input-wrap:focus-within,
 .topbar-search:focus-within {
   box-shadow: var(--focus-halo);
 }
 
-/* Whisper-quiet inline SVG Seigaiha wave motif (hero bottom & footer top) */
+/* Subtle inline SVG Seigaiha wave motif (hero bottom & footer top) */
 .site-footer {
   position: relative;
   overflow: clip;
@@ -9313,7 +9307,7 @@ details:not(.quick-prefs)::details-content {
   mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85), transparent);
 }
 
-/* Hanko official-stamp micro-accents */
+/* Official stamp badge accents */
 .hanko-seal {
   display: inline-flex;
   align-items: center;
@@ -9340,7 +9334,7 @@ details:not(.quick-prefs)::details-content {
   color: var(--accent-indigo);
 }
 
-/* Tactile paper-lift hover, directional arrow glide & physical button press */
+/* Card hover lift, directional arrow motion & active press state */
 .journey-card,
 .guide-card,
 .tool-card,
@@ -9400,7 +9394,7 @@ details:not(.quick-prefs)::details-content {
   transform: translateY(0) scale(0.985);
 }
 
-/* Architectural ledger hairlines & aligned tabular numbers */
+/* Section divider hairlines & tabular numerals */
 .guide-section + .guide-section {
   border-top: 1px solid var(--border-stone);
   padding-top: var(--space-6);
@@ -9507,9 +9501,7 @@ table th {
   }
 }
 
-/* ==========================================================================
-   Furusato Nozei Limit & Remaining Room Calculator (/tools/furusato)
-   ========================================================================== */
+/* Furusato Nozei Limit & Remaining Room Calculator (/tools/furusato) */
 
 .fn-mode-tabs {
   display: inline-flex;
@@ -9982,9 +9974,7 @@ table th {
   }
 }
 
-/* ==========================================================================
-   Private Ops Telemetry Dashboard (ops.japanhandbook.jp)
-   ========================================================================== */
+/* Private Ops Telemetry Dashboard (ops.japanhandbook.jp) */
 .ops-body {
   margin: 0;
   background: var(--bg-paper);

@@ -262,7 +262,7 @@ class QuestionPrWorkerTests(unittest.TestCase):
         ):
             errs = []
             check_zh_quality.check_text("test.json", "title", ok, errs)
-            self.assertEqual(errs, [], f"Expected {ok!r} to pass cleanly, got {errs}")
+            self.assertEqual(errs, [], f"Expected {ok!r} to pass validation, got {errs}")
 
 
 import datetime as dt
@@ -945,7 +945,7 @@ class OpsAndWorkerSecurityTests(unittest.TestCase):
             )
             os.chmod(env_file, 0o600)
 
-            # 1. Held lockfile exits 0 cleanly without reading or modifying state
+            # 1. Held lockfile exits 0 without reading or modifying state
             lock_path = state_file.parent / "worker.lock"
             lock_path.parent.mkdir(parents=True, exist_ok=True)
             with open(lock_path, "a+", encoding="utf-8") as held:

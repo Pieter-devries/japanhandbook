@@ -149,7 +149,7 @@ fn ac6_pure_rust_zero_js_strict_csp_and_binary_sigterm_lifecycle() {
     collect_workspace_files(&manifest_dir, &mut all_files);
 
     // Strictly forbid ALL JavaScript/TypeScript/bundler/HTML files anywhere in workspace.
-    // Only pure CSS tokens/styles under web/ are permitted alongside Pure-Rust SSR.
+    // Only pure CSS tokens/styles under web/ are permitted alongside Rust SSR.
     let forbidden_exts = [
         "js", "mjs", "cjs", "ts", "jsx", "tsx", "vue", "svelte", "html", "htm", "scss", "sass",
         "less",
@@ -170,7 +170,7 @@ fn ac6_pure_rust_zero_js_strict_csp_and_binary_sigterm_lifecycle() {
         .collect();
     assert!(
         bad.is_empty(),
-        "Workspace must be 100% Pure Rust + CSS with ZERO JavaScript/Node/HTML files, found: {bad:?}"
+        "Workspace must use Pure Rust + CSS with zero JavaScript/Node/HTML files, found: {bad:?}"
     );
 
     // Spawn real `japanhandbook-server` binary on ephemeral PORT=0
@@ -214,7 +214,7 @@ fn ac6_pure_rust_zero_js_strict_csp_and_binary_sigterm_lifecycle() {
     assert_eq!(guides.status, 200);
     assert_eq!(guides.json().unwrap()["total"], all_kanto_guides().len());
 
-    // Confirm Pure-Rust SSR homepage + swappable CSS serve cleanly with strict zero-JS CSP
+    // Confirm Rust SSR homepage + swappable CSS serve with strict zero-JS CSP
     let home = http_request(&base_url, "GET", "/", &[], None).unwrap();
     assert_eq!(home.status, 200);
     assert!(home.header("content-security-policy").unwrap().contains("script-src 'none'"));

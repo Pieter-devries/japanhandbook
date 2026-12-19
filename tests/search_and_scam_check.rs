@@ -100,7 +100,7 @@ fn scam_check_cooling_off_rental_moveout_and_my_number_rejection() {
         .iter()
         .any(|f| f["code"] == "MLIT_GENJO_KAIFUKU_VIOLATION"));
 
-    // 4. My Number guard MUST block 12-digit My Number on BOTH JSON API and HTML SSR form!
+    // 4. My Number guard must block 12-digit My Number on both JSON API and HTML SSR form
     let bad_json = srv.json(
         "POST",
         "/api/v1/scam-check/analyze",
@@ -137,7 +137,7 @@ fn progressive_scam_flow_anonymous_requests_head_and_zero_indoor_baseball() {
     assert!(s1_html.contains("What&rsquo;s happening?"));
     assert!(s1_html.contains("situation=door-knock"));
     assert!(s1_html.contains("situation=deposit"));
-    assert!(s1_html.contains("Other situation — describe what happened"));
+    assert!(s1_html.contains("Other situation: describe what happened"));
     assert!(!s1_html.contains("solar_kw"));
 
     // 2. Step 2: scenario-specific form only (rental deposit has zero solar/battery fields)
@@ -205,7 +205,7 @@ fn progressive_scam_flow_anonymous_requests_head_and_zero_indoor_baseball() {
     assert_eq!(req_bad_mn.status, 422);
     assert_eq!(req_bad_mn.json().unwrap()["error"]["code"], "MY_NUMBER_PROHIBITED");
 
-    // 6. HEAD requests work cleanly on public GET routes with empty body and Content-Length
+    // 6. HEAD requests work properly on public GET routes with empty body and Content-Length
     for path in [
         "/",
         "/scam-check",
@@ -230,7 +230,7 @@ fn progressive_scam_flow_anonymous_requests_head_and_zero_indoor_baseball() {
         assert!(body.is_empty(), "HEAD {path} must have empty body");
     }
 
-    // 7. Zero indoor baseball on user-facing pages
+    // 7. Keep technical jargon off user-facing pages
     for path in [
         "/",
         "/guides/building-a-house-exterior-gaiko-kanto",

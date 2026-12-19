@@ -49,7 +49,7 @@ pub struct LocalMatchReport {
     pub matched_guides: Vec<MatchedGuide>,
 }
 
-/// Runs 100% locally against public guides JSON and a client-decrypted household profile.
+/// Runs locally against public guides JSON and a client-decrypted household profile.
 /// Zero PII leaves the user's machine.
 pub fn match_guides_locally(profile: &LocalHouseholdProfile, guides: &[Guide]) -> LocalMatchReport {
     let mut alerts = Vec::new();

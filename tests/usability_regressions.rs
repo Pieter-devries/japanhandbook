@@ -75,7 +75,7 @@ fn p0_calendar_segmented_counts_stay_accurate_under_kind_filter() {
     assert!(expected_life >= 12);
     assert_eq!(expected_all, expected_ann + expected_life);
 
-    // Filtering by kind=annual must NOT zero out life_event_count or shrink all_kind_count
+    // Filtering by kind=annual must not zero out life_event_count or shrink all_kind_count
     let ann_json = srv.get("/api/v1/calendar?kind=annual").json().unwrap();
     assert_eq!(ann_json["annual_count"].as_u64().unwrap(), expected_ann);
     assert_eq!(ann_json["life_event_count"].as_u64().unwrap(), expected_life);
@@ -388,7 +388,7 @@ fn guides_index_compact_ledger_toc_filter_and_view_toggle() {
     assert!(cards_html.contains("guides-toc-rail"));
     assert!(cards_html.contains(r##"href="/guides#guides-list""##));
 
-    // 3. Inline /guides?q=... filter uses shared search engine across HTML & Markdown and localizes cleanly
+    // 3. Inline /guides?q=... filter uses shared search engine across HTML & Markdown and localizes
     let filtered_en = srv.get("/guides?q=deposit");
     assert_eq!(filtered_en.status, 200);
     assert!(filtered_en
@@ -737,7 +737,7 @@ fn topbar_menu_delineation_and_auth_edge_cases() {
         Some("private, no-store")
     );
 
-    // 6. /account displays granted API key scopes and localizes cleanly for JA & zh-Hans
+    // 6. /account displays granted API key scopes and localizes for JA & zh-Hans
     let acct_en = srv.get_with_headers("/account", &[("Cookie", &member_cookie)]).text();
     let csrf = acct_en
         .split(r#"name="csrf_token" value=""#)
@@ -832,7 +832,7 @@ fn topbar_menu_delineation_and_auth_edge_cases() {
     assert_eq!(unauth_vote.status, 401);
     assert!(unauth_vote.text().contains(r#"href="/login""#));
 
-    // 8. Double POST /logout (already signed out) clears cookie & redirects 303 cleanly (same-origin),
+    // 8. Double POST /logout (already signed out) clears cookie & redirects 303 (same-origin),
     //    while cross-origin POST /logout is still rejected 403.
     let logout_form = format!("csrf_token={csrf}");
     let first_logout = http_request(
@@ -1407,7 +1407,7 @@ fn pr2_calculators_a11y_seo_and_empty_inputs() {
     assert!(furu_empty_gensen.contains(r#"id="fn-box2" name="slip_after_earned_yen" type="text" inputmode="numeric" autocomplete="off" class="input-yen" value="""#));
     assert!(!furu_empty_gensen.contains(r#"value="7,550,000""#));
 
-    // (4) Cleared required fields on pr-points, tax-residency, and moveout-cost reject empty strings cleanly
+    // (4) Cleared required fields on pr-points, tax-residency, and moveout-cost reject empty strings
     for (path, body, needle) in [
         (
             "/tools/pr-points",

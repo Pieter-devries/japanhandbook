@@ -61,12 +61,12 @@
     }
   ],
   "sections": {
-    "national_framework": "Always verify visa work permissions first: Permanent Residents, Spouses of Japanese nationals or Permanent Residents, and Long-Term Residents have unrestricted freelance and business rights. Holders of standard work visas (such as Engineer/Specialist in Humanities/International Services) cannot freely freelance outside their visa scope without Immigration Services Agency (ISA) Permission to Engage in Activity Other Than That Permitted (Shikakugai Katsudo Kyoka), or transitioning to a Business Manager visa (Keiei Kanri, requiring a dedicated physical office and ¥5 million in capital or two full-time Japan-resident staff) or a municipal Startup Visa. For taxes and business structures: (1) Sole Proprietors (Kojin Jigyo) submit a Business Opening Notification (Kaigyo Todoke) and a Blue Return Approval Application (Aoiro Shinkoku Shonin Shinseisho) within two months of starting—or by March 15—to unlock the ¥650,000 Blue Return special tax deduction (with double-entry bookkeeping filed via e-Tax) and a three-year business loss carryforward; (2) Under the National Tax Agency (NTA) Qualified Invoice System (Inboisu Seido), freelancers with prior-period taxable sales of ¥10 million or less remain exempt from Japanese consumption tax unless they voluntarily register as a T-number Qualified Invoice Issuer—something domestic business-to-business (B2B) clients often request, whereas export services to overseas clients are generally zero-rated; and (3) Incorporating as a Godo Kaisha (GK, an LLC-like company with around ¥60,000 minimum registration tax and no notary fee) costs less than a Kabushiki Kaisha (KK, a joint-stock corporation with around ¥150,000 minimum registration tax plus notary fees, favored for traditional prestige and venture capital fundraising). Government-backed startup loans are available through the Japan Finance Corporation (JFC).",
-    "local_lookup_playbook": "Founders in Tokyo can use the Tokyo Metropolitan Government's Business Development Center TOKYO and Tokyo One-Stop Business Establishment Center (TOSBEC in Akasaka and Shibuya) for free English guidance on company registration, Startup Visas, tax filings, and social insurance enrollment. Search \"東京開業ワンストップセンター\" or \"[市区町村名] 創業支援 特定創業支援等事業\"—completing a municipal Certified Startup Support course cuts GK or KK registration license tax in half.",
+    "national_framework": "Always verify visa work permissions first: Permanent Residents, Spouses of Japanese nationals or Permanent Residents, and Long-Term Residents have unrestricted freelance and business rights. Holders of standard work visas (such as Engineer/Specialist in Humanities/International Services) cannot freely freelance outside their visa scope without Immigration Services Agency (ISA) Permission to Engage in Activity Other Than That Permitted (Shikakugai Katsudo Kyoka), or transitioning to a Business Manager visa (Keiei Kanri, requiring a dedicated physical office and ¥5 million in capital or two full-time Japan-resident staff) or a municipal Startup Visa. For taxes and business structures: (1) Sole Proprietors (Kojin Jigyo) submit a Business Opening Notification (Kaigyo Todoke) and a Blue Return Approval Application (Aoiro Shinkoku Shonin Shinseisho) within two months of starting (or by March 15) to qualify for the ¥650,000 Blue Return special tax deduction (with double-entry bookkeeping filed via e-Tax) and a three-year business loss carryforward; (2) Under the National Tax Agency (NTA) Qualified Invoice System (Inboisu Seido), freelancers with prior-period taxable sales of ¥10 million or less remain exempt from Japanese consumption tax unless they voluntarily register as a T-number Qualified Invoice Issuer, something domestic business-to-business (B2B) clients often request, whereas export services to overseas clients are generally zero-rated; and (3) Incorporating as a Godo Kaisha (GK, an LLC-like company with around ¥60,000 minimum registration tax and no notary fee) costs less than a Kabushiki Kaisha (KK, a joint-stock corporation with around ¥150,000 minimum registration tax plus notary fees, favored for traditional prestige and venture capital fundraising). Government-backed startup loans are available through the Japan Finance Corporation (JFC).",
+    "local_lookup_playbook": "Founders in Tokyo can use the Tokyo Metropolitan Government's Business Development Center TOKYO and Tokyo One-Stop Business Establishment Center (TOSBEC in Akasaka and Shibuya) for free English guidance on company registration, Startup Visas, tax filings, and social insurance enrollment. Search \"東京開業ワンストップセンター\" or \"[市区町村名] 創業支援 特定創業支援等事業\"; completing a municipal Certified Startup Support course cuts GK or KK registration license tax in half.",
     "worked_examples": [
       {
         "municipality": "Tokyo Metropolis (TOSBEC & 50% Registration Tax Discount)",
-        "details": "The Tokyo One-Stop Business Establishment Center brings together Legal Affairs Bureau, National Tax Office, Japan Pension Service, and Immigration desks with English interpreters. Completing a participating ward's Certified Startup Support program—such as in Shibuya-ku or Setagaya-ku—provides a certificate that cuts GK registration tax from ¥60,000 to ¥30,000 (or KK from ¥150,000 to ¥75,000) and improves Japan Finance Corporation loan terms."
+        "details": "The Tokyo One-Stop Business Establishment Center brings together Legal Affairs Bureau, National Tax Office, Japan Pension Service, and Immigration desks with English interpreters. Completing a participating ward's Certified Startup Support program (such as in Shibuya-ku or Setagaya-ku) provides a certificate that cuts GK registration tax from ¥60,000 to ¥30,000 (or KK from ¥150,000 to ¥75,000) and improves Japan Finance Corporation loan terms."
       },
       {
         "municipality": "Yokohama-shi & Kanagawa (Startup Visa & SME Support)",
@@ -75,7 +75,7 @@
     ],
     "common_traps": [
       "Freelancing on a work visa without checking permissions: Taking freelance gigs outside your visa category on an Engineer/Humanities visa without Immigration approval (Shikakugai Katsudo Kyoka) risks serious immigration trouble at renewal or Permanent Residency review.",
-      "Missing the Blue Tax Return filing deadline: Failing to file the Blue Return Approval Application (Aoiro Shinkoku Shonin Shinseisho) within two months of starting business—or by March 15—costs you the ¥650,000 special deduction for your entire first tax year.",
+      "Missing the Blue Tax Return filing deadline: Failing to file the Blue Return Approval Application (Aoiro Shinkoku Shonin Shinseisho) within two months of starting business (or by March 15) costs you the ¥650,000 special deduction for your entire first tax year.",
       "Registering for the Qualified Invoice System unnecessarily: Signing up for a T-number when all of your clients are overseas or individual consumers (business-to-consumer) who do not claim Japanese consumption tax credits pulls you into avoidable consumption tax filing.",
       "Overlooking mandatory corporate social insurance: Incorporating a GK or KK legally requires enrolling even a one-person representative director in corporate health insurance and Employees' Pension (Shakai Hoken), with the company funding both the employer and employee halves."
     ],
@@ -84,13 +84,13 @@
   "citations": [
     {
       "url": "https://www.jetro.go.jp/en/invest/setting_up/",
-      "title": "JETRO: Setting Up Business in Japan (KK, GK, Branch & Visas — English)",
+      "title": "JETRO: Setting Up Business in Japan (KK, GK, Branch & Visas; English)",
       "authority_type": "national_gov",
       "language": "en"
     },
     {
       "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2070.htm",
-      "title": "National Tax Agency: Blue Return System (Aoiro Shinkoku — No. 2070)",
+      "title": "National Tax Agency: Blue Return System (Aoiro Shinkoku: No. 2070)",
       "authority_type": "national_gov",
       "language": "ja"
     },

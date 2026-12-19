@@ -21,7 +21,7 @@ cargo test --release
 ```
 
 ## 2. Microsoft Pragmatic Rust & API Guideline Rules
-- **Zero Production Panics**: Propagate errors cleanly with `?` using structured `ApiError` / `ApiResult<T>` (`src/error.rs`). Never add `.unwrap()`, `.expect()`, `panic!()`, `todo!()`, or `dbg!()` in production `src/` paths.
+- **Zero Production Panics**: Propagate errors directly with `?` using structured `ApiError` / `ApiResult<T>` (`src/error.rs`). Never add `.unwrap()`, `.expect()`, `panic!()`, `todo!()`, or `dbg!()` in production `src/` paths.
 - **Zero `unsafe` Code**: Never introduce `unsafe` blocks in JapanHandbook.
 - **Accept Borrowed Slices, Return Owned Only When Needed**: Prefer `&str`, `&[T]`, and `impl AsRef<Path>` over `&String`, `&Vec<T>`, or `&PathBuf`. Follow `as_` (cheap borrow), `to_` (conversion), and `into_` (ownership transfer) naming.
 - **Single Shared Engine Across Web, API & CLI**: Keep business logic inside `src/services/` (`tools.rs`, `search.rs`, `scam_check.rs`, `guides.rs`, `requests.rs`, `proposals.rs`) and keep `src/web_ui.rs`, `src/http_server.rs`, and `src/bin/japanhandbook.rs` as thin adapters.

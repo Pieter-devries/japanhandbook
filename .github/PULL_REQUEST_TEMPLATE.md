@@ -1,6 +1,6 @@
 ## Linked Issue
 
-<!-- REQUIRED by CI (`pr-governance`): replace N with the GitHub Issue number -->
+<!-- Required by CI (`pr-governance`): replace N with the GitHub Issue number -->
 Closes #
 
 ## Summary

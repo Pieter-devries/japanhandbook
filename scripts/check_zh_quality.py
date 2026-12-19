@@ -2,7 +2,7 @@
 """Zero-dependency Simplified Chinese (zh-Hans) translation quality & parity gate for JapanHandbook.
 
 Enforces before commit / upload:
-1. 100% file & array-length parity across all guides, areas, packets, datasets, and overlay.
+1. Full file & array-length parity across all guides, areas, packets, datasets, and overlay.
 2. Simplified Chinese script purity: rejects Traditional Chinese (繁體) characters outside
    verbatim quoted Japanese terms (`...`, "...", 「...」, 『...』, （...）).
 3. Rejects Japanese kana (hiragana/katakana) leaking into bare Chinese prose outside quotes.

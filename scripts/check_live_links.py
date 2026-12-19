@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Live HTTP link checker for JapanHandbook JSON content files (zero dependencies).
 
-Fails (exit code 1) ONLY on genuine dead links (HTTP 404/410) or invalid URLs.
+Fails (exit code 1) only on genuine dead links (HTTP 404/410) or invalid URLs.
 Temporary maintenance (503) or gov WAF bot-blocks (403) are printed as warnings.
 """
 

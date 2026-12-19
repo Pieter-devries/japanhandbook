@@ -756,7 +756,7 @@ fn json_api_reset_chunked_resend_supersession_and_multi_session_revocation() {
     );
     assert_eq!(replay.status, 400);
 
-    // Logs mention chunked email acceptance ID cleanly without PII
+    // Logs mention chunked email acceptance ID without PII
     let logs = srv.captured_logs_string();
     assert!(logs.contains("re_chunked_123"));
     assert!(!logs.contains(&tok1));
@@ -921,7 +921,7 @@ fn per_account_three_per_15_minutes_cap_and_host_injection_defense() {
         assert!(!url.contains("127.0.0.1"));
     }
 
-    // 3rd token still completes reset cleanly
+    // 3rd token still completes reset
     let third_tok = extract_reset_token(&extract_reset_url_from_email(&sent[2]));
     let complete = srv.json(
         "POST",
@@ -1081,7 +1081,7 @@ fn resend_retries_500_and_429_and_revokes_token_fail_fast_on_401() {
     let ok_tok = extract_reset_token(&extract_reset_url_from_email(&retry_reqs[1]));
     assert!(auth::verify_password_reset_token(&srv.server.state.db, &ok_tok));
 
-    // 2. 429 Too Many Requests with Retry-After: 0 retries cleanly and succeeds
+    // 2. 429 Too Many Requests with Retry-After: 0 retries and succeeds
     let mut rl_reply = MockReply::json(429, json!({ "message": "slow down" }));
     rl_reply
         .headers

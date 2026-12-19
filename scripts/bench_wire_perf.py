@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Wire-bytes & latency hillclimb benchmark for JapanHandbook.
+"""Wire-bytes & latency benchmark for JapanHandbook.
 
 Starts the compiled release server on an ephemeral localhost port (or targets --url)
 and measures exact bytes over the wire (with Accept-Encoding: gzip), raw decoded bytes,
@@ -134,7 +134,7 @@ def bench_target(host: str, port: int, iters: int) -> dict[str, Any]:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Benchmark JapanHandbook bytes over wire & latency.")
     parser.add_argument("--iters", type=int, default=15, help="Keep-alive iterations per route")
-    parser.add_argument("--label", default="run", help="Label for this hillclimb round")
+    parser.add_argument("--label", default="run", help="Label for this benchmark round")
     parser.add_argument("--save", help="Optional JSON file path to save benchmark snapshot")
     args = parser.parse_args()
 

@@ -489,7 +489,7 @@ const JOURNEYS: &[JourneyMeta] = &[
             },
             JourneyStep {
                 slug: "cross-border-taxes-rsus-foreign-tax-credits-kanto",
-                why: "Report RSUs, foreign income, and foreign tax credits cleanly.",
+                why: "Report RSUs, foreign income, and foreign tax credits.",
                 why_ja: "海外RSU（株式報酬）、国外源泉所得、外国税額控除を正しく申告します。",
                 why_zh: "合规申报海外股权激励（RSU）、境外所得与外国税额控除。",
             },
@@ -548,7 +548,7 @@ const JOURNEYS: &[JourneyMeta] = &[
             },
             JourneyStep {
                 slug: "consumer-rights-cooling-off-leaving-japan-kanto",
-                why: "Appoint a tax representative, close utilities and pensions cleanly, and wrap up before flying out.",
+                why: "Appoint a tax representative, close utilities and pensions, and wrap up before flying out.",
                 why_ja: "出国前に納税管理人の選任、海外転出届、ライフライン解約、年金手続きを完了します。",
                 why_zh: "离境前指定纳税管理人、结清水电账户、办理海外转出届并规划年金脱退一时金。",
             },
@@ -856,7 +856,7 @@ fn render_inline_portal_link(raw_url: &str, href: &str) -> String {
 
 /// Converts inline markdown (`**bold**`, `` `code` ``, `[text](https://...)`) to safe HTML,
 /// auto-linking bare or backticked authoritative official portals from `citations.rs`.
-/// Input must be plain text (NOT pre-escaped); this function escapes all literal text.
+/// Input must be plain text (not pre-escaped); this function escapes all literal text.
 fn render_inline_md(raw: &str) -> String {
     let mut out = String::with_capacity(raw.len());
     let bytes = raw.as_bytes();
@@ -911,7 +911,7 @@ fn render_inline_md(raw: &str) -> String {
                 continue;
             }
         }
-        // Link: [label](url) — allow only safe relative paths or authoritative external HTTPS URLs
+        // Link: [label](url). Allow only safe relative paths or external HTTPS URLs on official domains.
         if bytes[i] == b'[' {
             if let Some(close_bracket) = raw[i + 1..].find("](") {
                 let label = &raw[i + 1..i + 1 + close_bracket];
@@ -1502,7 +1502,7 @@ fn render_paragraphs_html(
     out
 }
 
-/// Formats `national_framework` into a calm lead + scannable rule cards (never a 25-line mobile wall of text).
+/// Formats `national_framework` into a calm lead and structured rule cards (never a 25-line mobile wall of text).
 fn render_national_framework(text: &str, citations: &[Citation]) -> String {
     let trimmed = text.trim();
     if trimmed.is_empty() {
@@ -1652,7 +1652,7 @@ fn lookup_query_subtitle(
     }
 }
 
-/// Formats `local_lookup_playbook` into a scannable card with an optional saved City Hall desk,
+/// Formats `local_lookup_playbook` into a structured card with an optional saved City Hall desk,
 /// clickable official portal buttons, and clickable Japanese search chips with reader-language subtitles.
 fn render_local_playbook(
     text: &str,
@@ -1873,8 +1873,7 @@ fn render_quick_prefs_menu(
         ));
     }
 
-    // Group areas by prefecture in deterministic regional order so the picker stays
-    // scannable and viewport-bounded whether JapanHandbook has 13 or 100+ cities.
+    // Keep the city picker compact and viewport-bounded whether JapanHandbook has 13 or 100+ cities.
     let all_areas = areas::all_areas();
     let mut by_pref: BTreeMap<(u8, &str), Vec<&areas::AreaHub>> = BTreeMap::new();
     for area in all_areas {
@@ -2593,7 +2592,7 @@ fn render_instant_answer_card(
         return format!(
             r#"<div class="instant-answer instant-answer-sage">
               <div class="instant-answer-head"><span class="instant-answer-badge">{badge_lbl}</span><span class="pill">{pref}</span></div>
-              <p class="instant-answer-title">{name} &mdash; {ch_name}</p>
+              <p class="instant-answer-title">{name}: {ch_name}</p>
               <p class="instant-answer-body">{ch_hours}</p>
               <div class="instant-answer-actions">
                 {phone_html}
@@ -2823,21 +2822,21 @@ pub(crate) fn layout_with_desc(
         None => match lang {
             ReaderLang::Ja => truncate_text(
                 &format!(
-                    "{} — 日本（関東・関西）在住の外国人向け公式出典つき生活ガイド・手取り計算・役所手続き・防犯診断。",
+                    "{}｜日本（関東・関西）在住の外国人向け公式出典つき生活ガイド・手取り計算・役所手続き・防犯診断。",
                     title
                 ),
                 160,
             ),
             ReaderLang::ZhHans => truncate_text(
                 &format!(
-                    "{} — 面向日本（关东・关西）长期外籍居民的官方来源生活指南、税后薪资计算、役所手续与防骗核查。",
+                    "{}｜面向日本（关东・关西）长期外籍居民的官方来源生活指南、税后薪资计算、役所手续与防骗核查。",
                     title
                 ),
                 160,
             ),
             ReaderLang::En => truncate_text(
                 &format!(
-                    "{} — Primary-source-backed living guide, calculators, and Kanto & Kansai city-hall handbook for foreign residents in Japan.",
+                    "{}: Primary-source-backed living guide, calculators, and Kanto & Kansai city-hall handbook for foreign residents in Japan.",
                     title
                 ),
                 160,
@@ -2850,9 +2849,9 @@ pub(crate) fn layout_with_desc(
         ReaderLang::En => "en_US",
     };
     let og_image_alt = match lang {
-        ReaderLang::Ja => "JapanHandbook — 在日外国人向け公式出典つき暮らしのハンドブック",
-        ReaderLang::ZhHans => "JapanHandbook — 面向在日外籍居民的官方来源生活指南",
-        ReaderLang::En => "JapanHandbook — Official-Source Civic Handbook for Foreign Residents in Japan",
+        ReaderLang::Ja => "JapanHandbook｜在日外国人向け公式出典つき暮らしのハンドブック",
+        ReaderLang::ZhHans => "JapanHandbook｜面向在日外籍居民的官方来源生活指南",
+        ReaderLang::En => "JapanHandbook: Official-Source Civic Handbook for Foreign Residents in Japan",
     };
     let og_type = if clean_path.starts_with("/guides/") {
         "article"
@@ -2926,14 +2925,14 @@ pub(crate) fn layout_with_desc(
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 {theme_meta}
-  <title>{title} — JapanHandbook</title>
+  <title>{title} | JapanHandbook</title>
   <meta name="description" content="{meta_desc}" />
   <meta name="robots" content="{robots_meta}" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <meta property="og:site_name" content="JapanHandbook" />
   <meta property="og:type" content="{og_type}" />
-  <meta property="og:title" content="{title} — JapanHandbook" />
+  <meta property="og:title" content="{title} | JapanHandbook" />
   <meta property="og:description" content="{meta_desc}" />
   <meta property="og:locale" content="{og_locale}" />
   <meta property="og:image" content="{og_image_url}" />
@@ -3097,8 +3096,8 @@ pub(crate) fn layout_with_desc(
     )
 }
 
-/// Whisper-quiet inline SVG *seigaiha* (concentric ocean wave) motif controlled
-/// purely by CSS color/opacity/masking (100% CSP `default-src 'self'` compliant).
+/// Subtle inline SVG *seigaiha* (concentric ocean wave) motif controlled
+/// purely by CSS color, opacity, and masking (CSP `default-src 'self'` compliant).
 fn render_seigaiha_motif(variant: &str) -> String {
     format!(
         r##"<svg class="motif-seigaiha motif-seigaiha-{v} no-print" aria-hidden="true" viewBox="0 0 480 44" preserveAspectRatio="xMidYMax slice"><defs><pattern id="jp-seigaiha-{v}" width="48" height="24" patternUnits="userSpaceOnUse"><path d="M0 24a24 24 0 0 1 48 0M7 24a17 17 0 0 1 34 0M14 24a10 10 0 0 1 20 0M-24 12a24 24 0 0 1 48 0M-17 12a17 17 0 0 1 34 0M-10 12a10 10 0 0 1 20 0M24 12a24 24 0 0 1 48 0M31 12a17 17 0 0 1 34 0M38 12a10 10 0 0 1 20 0" fill="none" stroke="currentColor" stroke-width="1"/></pattern></defs><rect width="480" height="44" fill="url(#jp-seigaiha-{v})"/></svg>"##,
@@ -4505,7 +4504,7 @@ pub fn render_guides_index_page(
         esc(ui.guides_all_title),
     );
 
-    let guides_desc = format!("{} — {}", ui.guides_all_title, ui.home_browse_by_topic);
+    let guides_desc = format!("{}: {}", ui.guides_all_title, ui.home_browse_by_topic);
     Ok(layout_with_desc(
         ui.guides_all_title,
         "handbook",
@@ -5634,7 +5633,7 @@ pub fn render_counter_page(
         String::new()
     } else {
         format!(
-            r#" <span class="counter-ref-en"{ui_lang_attr}>&mdash; {}</span>"#,
+            r#" <span class="counter-ref-en"{ui_lang_attr}>: {}</span>"#,
             esc(term_meaning)
         )
     };
@@ -5689,7 +5688,7 @@ pub fn render_counter_page(
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 {theme_meta}
   <meta name="robots" content="noindex, nofollow" />
-  <title>{header_hint} — {guide_title}</title>
+  <title>{header_hint}: {guide_title}</title>
 {css_links}
 </head>
 <body class="counter-page">
@@ -6874,11 +6873,11 @@ fn render_scam_step2(
 
 fn strip_verdict_prefix(headline: &str) -> &str {
     for prefix in [
-        "CRITICAL RISK — ",
-        "HIGH RISK — ",
-        "ELEVATED CAUTION — ",
-        "NO MAJOR STATUTORY RED FLAGS DETECTED — ",
-        "NOT ENOUGH DETAILS TO ASSESS — ",
+        "Critical risk: ",
+        "High risk: ",
+        "Elevated caution: ",
+        "No major statutory red flags detected: ",
+        "Not enough details to assess: ",
     ] {
         if let Some(rest) = headline.strip_prefix(prefix) {
             return rest.trim();
@@ -6997,7 +6996,7 @@ fn render_help_contacts(category: &str) -> String {
                 desc = t_ui(
                     lang,
                     "scam.help.env_desc",
-                    "Confirm solar and battery subsidy repayment rules directly with city hall, not only through the installer."
+                    "Confirm solar and battery subsidy repayment rules directly with city hall, rather than relying solely on the installer."
                 ),
             ));
         }
@@ -7093,7 +7092,7 @@ fn render_scam_result(
             i18n::tool_text(
                 lang,
                 "scam.result.crit_title",
-                "Stop — don't sign or pay anything yet",
+                "Stop: don't sign or pay anything yet",
             ),
             stripped_body,
         ),
@@ -7183,7 +7182,7 @@ fn render_scam_result(
             Some("over_8_days") => i18n::tool_text(
                 lang,
                 "scam.result.co_o8",
-                "Even if more than 8 days have passed, the clock does not start if required legal details were missing from the contract — call 188 to check.",
+                "Even if more than 8 days have passed, the clock does not start if required legal details were missing from the contract; call 188 to check.",
             ),
             Some("not_yet") => i18n::tool_text(
                 lang,
@@ -7876,7 +7875,7 @@ pub fn handle_requests_post(
 
     let fb = RequestFormFeedback {
         is_success: true,
-        message: "Thanks — we've added your question to the list.",
+        message: "Thanks, we've added your question to the list.",
         prev_title: "",
         prev_question: "",
         prev_city: "",
@@ -7912,7 +7911,7 @@ pub fn render_requests_page(
         ));
     }
     if reqs.is_empty() {
-        req_html.push_str(r#"<div class="empty-state">Nobody has asked yet &mdash; be the first.</div>"#);
+        req_html.push_str(r#"<div class="empty-state">Nobody has asked yet; be the first.</div>"#);
     } else {
         req_html.push_str(r#"<ul class="request-list">"#);
         for r in &reqs {
@@ -8154,7 +8153,7 @@ pub fn render_vault_page(db: &Db, viewer: Option<&ViewerSession>) -> ApiResult<S
         <li class="feature-item">
           <div>
             <strong>Only you hold the key</strong>
-            <p class="meta">Lose the passphrase and nobody &mdash; including us &mdash; can recover it.</p>
+            <p class="meta">Lose the passphrase and nobody (including us) can recover it.</p>
           </div>
         </li>
         <li class="feature-item">
@@ -8708,7 +8707,7 @@ pub fn render_account_page(
     let secret_html = match new_secret {
         Some(sec) => format!(
             r#"<div class="key-reveal">
-              <p><strong>{copy_now_strong}</strong> &mdash; {copy_now_rest}</p>
+              <p><strong>{copy_now_strong}</strong>: {copy_now_rest}</p>
               <input class="key-reveal-input" type="text" readonly value="{sec}" aria-label="{aria_key}" />
             </div>"#,
             copy_now_strong = esc(copy_now_strong),
@@ -9098,7 +9097,7 @@ pub fn handle_contribute_post(
             db,
             Some(viewer),
             Some(target_slug),
-            Some((true, "Thanks — your suggested edit is now in the review queue.")),
+            Some((true, "Thanks, your suggested edit is now in the review queue.")),
             None,
         ),
         Err(err) => render_contribute_page(
@@ -9207,7 +9206,7 @@ pub fn render_review_page(
                               <p><strong>Proposed title:</strong> {prop_title}</p>
                               <p><strong>Summary:</strong> {prop_summary}</p>
                               <p><strong>National framework:</strong> {prop_nat}</p>
-                              <p><strong>Local lookup playbook:</strong> {prop_local}</p>
+                              <p><strong>Local lookup guide:</strong> {prop_local}</p>
                               <p><strong>Body markdown:</strong> {prop_body}</p>
                               <p class="meta">Worked examples: {examples_count} &middot; Common traps: {traps_count}</p>
                             </div>
@@ -9311,7 +9310,7 @@ pub fn render_developers_page(viewer: Option<&ViewerSession>) -> ApiResult<Strin
         <h2 class="panel-title">Public knowledge &amp; agent endpoints</h2>
         <div class="source-item">
           <a class="source-link" href="/api/v1/agent/fact?q=Osaka&amp;format=md">GET /api/v1/agent/fact?q=...&amp;format=md</a>
-          <div class="source-meta">Ultra-cheap single-call verified fact endpoint (~200 tokens, ETag/304, primary .go.jp/.lg.jp citations) for Claude, Gemini, and tool-using agents</div>
+          <div class="source-meta">Low-token single-call verified fact endpoint (~200 tokens, ETag/304, primary .go.jp/.lg.jp citations) for Claude, Gemini, and tool-using agents</div>
         </div>
         <div class="source-item">
           <a class="source-link" href="/llms.txt">GET /llms.txt</a>
@@ -9363,7 +9362,7 @@ pub fn render_developers_page(viewer: Option<&ViewerSession>) -> ApiResult<Strin
         </div>
         <div class="source-item">
           <a class="source-link" href="/api/v1/tools/form-helper?western_year=2019&amp;month=5&amp;day=1">GET|POST /api/v1/tools/form-helper</a>
-          <div class="source-meta">Exact Western/Wareki era converter (1868–2100) + field-by-field cheat sheets for 5 recurring Japanese government forms (?western_year=&amp;month=&amp;day=&amp;era=&amp;era_year=&amp;form=)</div>
+          <div class="source-meta">Exact Western/Wareki era converter (1868–2100) + field-by-field guides for 5 common Japanese government forms (?western_year=&amp;month=&amp;day=&amp;era=&amp;era_year=&amp;form=)</div>
         </div>
         <div class="source-item">
           <a class="source-link" href="/api/v1/phrases?q=juminhyo">GET /api/v1/phrases</a>
@@ -10366,7 +10365,7 @@ pub fn render_packet_detail_page(slug: &str, viewer: Option<&ViewerSession>) -> 
         citations_html = citations_html,
     );
 
-    let packet_summary = format!("{pkt_title} — {where_to_go} ({deadline})");
+    let packet_summary = format!("{pkt_title}: {where_to_go} ({deadline})");
     Ok(layout_with_desc(
         pkt_title,
         "tools",

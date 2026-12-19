@@ -3,7 +3,7 @@ name = "japanhandbook"
 version = "1.0.0"
 edition = "2021"
 license = "Apache-2.0"
-description = "JapanHandbook — evidence-backed Japan living guide, civic tools, pull-request editorial workflow, and local-encryption personal vault in pure Rust"
+description = "JapanHandbook: evidence-backed Japan living guide, civic tools, pull-request editorial workflow, and local-encryption personal vault in pure Rust"
 
 [lib]
 name = "japanhandbook"

@@ -2,26 +2,26 @@
   "slug": "hello-work-unemployment",
   "title": "Filing for unemployment benefits at Hello Work",
   "japanese_title": "ハローワークでの雇用保険（失業手当）受給手続き",
-  "where_to_go": "The Hello Work office (ハローワーク / 公共職業安定所) assigned to your home address — Employment Insurance Benefits Counter (雇用保険給付課)",
+  "where_to_go": "The Hello Work office (ハローワーク / 公共職業安定所) assigned to your home address: Employment Insurance Benefits Counter (雇用保険給付課)",
   "deadline": "Visit as soon as your former employer mails your Separation Notices (離職票-1 & 離職票-2), usually 10–14 days after your last working day. Benefits expire 1 year after your separation date",
   "typical_fee": "Free",
   "estimated_time": "60–120 minutes on your first visit (includes job-seeker registration + benefit eligibility interview)",
   "what_to_bring": [
     "Employment Insurance Separation Notices 1 and 2 (雇用保険被保険者離職票-1、離職票-2) issued by your former employer",
-    "Residence Card (在留カード) — required to verify you are legally permitted to work in Japan",
-    "My Number Card (マイナンバーカード) — OR a Juminhyo showing your number plus photo ID",
-    "2 ID photos (3.0cm × 2.4cm, front-facing upper body, taken within 3 months — some Hello Work offices waive photos if you present a My Number Card)",
-    "Your personal Japanese bank book or cash card (for Basic Allowance 基本手当 direct deposit; foreign banks and some internet banks may not be accepted — check first)",
+    "Residence Card (在留カード); required to verify you are legally permitted to work in Japan",
+    "My Number Card (マイナンバーカード), or a Juminhyo showing your number plus photo ID",
+    "2 ID photos (3.0cm × 2.4cm, front-facing upper body, taken within 3 months; some Hello Work offices waive photos if you present a My Number Card)",
+    "Your personal Japanese bank book or cash card (for Basic Allowance 基本手当 direct deposit; foreign banks and some internet banks may not be accepted, check first)",
     "Employment Insurance Insured Person's Certificate (雇用保険被保険者証), if you have it",
-    "Personal seal (認印 — non-Shachihata), optional at most counters now but useful as backup"
+    "Personal seal (認印; non-Shachihata), optional at most counters now but useful as backup"
   ],
   "steps": [
-    "Inspect the Reason for Separation (離職理由) box on Rishokuhyo-2 BEFORE handing it in: company-initiated layoff/bankruptcy (会社都合) pays faster and longer than voluntary resignation (自己都合) — if your employer marked voluntary resignation inaccurately, tell Hello Work immediately and bring supporting emails/notices.",
+    "Inspect the Reason for Separation (離職理由) box on Rishokuhyo-2 before handing it in: company-initiated layoff/bankruptcy (会社都合) pays faster and longer than voluntary resignation (自己都合); if your employer marked voluntary resignation inaccurately, tell Hello Work immediately and bring supporting emails/notices.",
     "Register as a Job Seeker (求職申込み) using the counter tablet or pre-register online via Hello Work Internet Service before arriving to cut wait time.",
     "Submit your Rishokuhyo-1 & -2, Residence Card, My Number Card, photos, and bank details at the Employment Insurance Benefits counter (雇用保険受給資格決定).",
     "Attend the mandatory Employment Insurance Briefing Session (雇用保険受給者初回説明会) on the date Hello Work assigns (usually 1–3 weeks later) to receive your Eligibility Certificate (雇用保険受給資格者証).",
-    "Complete the 7-day waiting period (待期期間 — applies to everyone), followed by either immediate eligibility (company-initiated separation) or the 1-month benefit restriction period (給付制限 — shortened from 2 months to 1 month for standard voluntary resignation since April 2025).",
-    "Report in person every 4 weeks on your assigned Certification Day (認定日) with proof of at least 2 qualifying job-search activities (求職活動実績) to keep benefits flowing — and ask about Education & Training Grants (教育訓練給付金) if you plan to reskill!"
+    "Complete the 7-day waiting period (待期期間; applies to everyone), followed by either immediate eligibility (company-initiated separation) or the 1-month benefit restriction period (給付制限; shortened from 2 months to 1 month for standard voluntary resignation since April 2025).",
+    "Report in person every 4 weeks on your assigned Certification Day (認定日) with proof of at least 2 qualifying job-search activities (求職活動実績) to keep benefits flowing, and ask about Education & Training Grants (教育訓練給付金) if you plan to reskill."
   ],
   "counter_phrases": [
     {

@@ -1,10 +1,10 @@
 //! Reader-language (`ReaderLang`) internationalization layer for JapanHandbook.
 //!
-//! JapanHandbook distinguishes two languages cleanly:
+//! JapanHandbook separates two language layers:
 //! - **Country / Counter language (`ja`)**: Japanese official terms, counter phrases,
 //!   ward names, and municipal search queries remain Japanese (`lang="ja"`).
-//! - **Reader language (`ReaderLang`)**: The language the resident reads in — currently
-//!   English (`en`) and Simplified Chinese (`zh-Hans`), structured so adding Traditional
+//! - **Reader language (`ReaderLang`)**: The language the resident reads in: currently
+//!   English (`en`), Japanese (`ja`), and Simplified Chinese (`zh-Hans`), structured so adding Traditional
 //!   Chinese (`zh-Hant`), Korean (`ko`), Vietnamese (`vi`), etc. requires only:
 //!   1. Adding a variant to [`ReaderLang`] and a corresponding [`UiStrings`] table.
 //!   2. Adding localized values keyed by BCP-47 code (`"zh-Hans"`, `"ko"`, ...) in
@@ -578,7 +578,7 @@ const STRINGS_EN: UiStrings = UiStrings {
     scam_page_title: "Am I being scammed?",
     scam_step1_heading: "What\u{2019}s happening?",
     scam_step1_lead: "Select the situation closest to yours to check applicable Japanese consumer law.",
-    scam_free_label: "Other situation — describe what happened",
+    scam_free_label: "Other situation: describe what happened",
     scam_check_btn: "Check it",
     scam_start_new: "Start a new check",
     scam_change_answers: "Change my answers",
@@ -618,7 +618,7 @@ const STRINGS_EN: UiStrings = UiStrings {
     extras_calendar_title: "Japan resident calendar & statutory deadlines",
     extras_calendar_eyebrow: "Civic Deadlines & .ics",
     extras_calendar_dl_annual: "Download annual calendar (.ics)",
-    extras_calendar_dl_annual_note: "Download annual dates (.ics) — enter a trigger date below for life-event .ics",
+    extras_calendar_dl_annual_note: "Download annual dates (.ics): enter a trigger date below for life-event .ics",
     extras_calendar_all: "All",
     extras_calendar_annual: "Annual",
     extras_calendar_life_events: "Life events",
@@ -865,7 +865,7 @@ const STRINGS_ZH_HANS: UiStrings = UiStrings {
     extras_calendar_title: "日本居民法定日历与截止日期",
     extras_calendar_eyebrow: "法定日历与 .ics",
     extras_calendar_dl_annual: "下载年度日历 (.ics)",
-    extras_calendar_dl_annual_note: "下载年度日历 (.ics) — 人生事件请在下方输入触发日期导出单条 .ics",
+    extras_calendar_dl_annual_note: "下载年度日历 (.ics)；人生事件请在下方输入触发日期导出单条 .ics",
     extras_calendar_all: "全部",
     extras_calendar_annual: "年度固定",
     extras_calendar_life_events: "人生事件",
@@ -1112,7 +1112,7 @@ const STRINGS_JA: UiStrings = UiStrings {
     extras_calendar_title: "日本の法定手続きカレンダー・締切一覧",
     extras_calendar_eyebrow: "法定締切＆.ics出力",
     extras_calendar_dl_annual: "年間カレンダー (.ics) をダウンロード",
-    extras_calendar_dl_annual_note: "年間カレンダー (.ics) をダウンロード — ライフイベント用は下で基準日を入力してください",
+    extras_calendar_dl_annual_note: "年間カレンダー (.ics) をダウンロード（ライフイベント用は下で基準日を入力してください）",
     extras_calendar_all: "すべて",
     extras_calendar_annual: "毎年固定",
     extras_calendar_life_events: "ライフイベント",
@@ -1706,7 +1706,7 @@ fn tool_ui_for(lang: ReaderLang) -> Option<&'static HashMap<String, String>> {
 }
 
 /// Returns localized tool UI copy from external `$CONTENT_DIR/translations/<lang>/tool_ui.json`,
-/// falling back cleanly to `en_fallback` when in English or if a key is absent.
+/// falling back to `en_fallback` when in English or if a key is absent.
 pub fn tool_text<'a>(lang: ReaderLang, key: &str, en_fallback: &'a str) -> &'a str {
     if let Some(map) = tool_ui_for(lang) {
         if let Some(val) = map.get(key) {

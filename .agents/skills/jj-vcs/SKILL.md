@@ -10,7 +10,7 @@ description: >-
 
 # Jujutsu (`jj`) Workflow & Stack Navigation Guide
 
-Use this skill whenever navigating forward or backward through commit stacks, splitting uncommitted work into atomic commits, amending mid-stack changes, or verifying every commit in a stack in colocated Git+`jj` repositories.
+Use this skill whenever moving forward or backward through commit stacks, splitting uncommitted work into atomic commits, amending mid-stack changes, or verifying every commit in a stack in colocated Git+`jj` repositories.
 
 Complete CLI quick reference: [references/jj-cheatsheet.md](./references/jj-cheatsheet.md).
 
@@ -68,7 +68,7 @@ TIP=$(jj --no-pager log --no-graph -r 'heads(@::)' -T 'change_id.short()')
 # 2. Walk/jump to the failing commit in the stack
 jj edit <change-id>
 
-# 3. Edit files directly — jj auto-snapshots edits into <change-id> and auto-rebases descendants
+# 3. Edit files directly; jj auto-snapshots edits into <change-id> and auto-rebases descendants
 
 # 4. Verify the commit passes all repository gates
 ./scripts/lint_gate.sh

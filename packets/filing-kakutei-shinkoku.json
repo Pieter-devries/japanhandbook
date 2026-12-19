@@ -2,25 +2,25 @@
   "slug": "filing-kakutei-shinkoku",
   "title": "Filing your annual tax return (Kakutei Shinkoku)",
   "japanese_title": "確定申告の窓口相談・提出手続き",
-  "where_to_go": "Your local National Tax Office (税務署 — Zeimusho) or designated seasonal Tax Filing Venue (確定申告会場), OR file online via e-Tax",
+  "where_to_go": "Your local National Tax Office (税務署; Zeimusho) or designated seasonal Tax Filing Venue (確定申告会場), or file online via e-Tax",
   "deadline": "February 16 to March 15 each year (adjusted to the next business day if March 15 is a weekend; tax refunds can be filed from January 1 for up to 5 years)",
   "typical_fee": "Free to file and consult at the Tax Office (any owed income tax is due by March 15 unless enrolled in April automatic bank debit 振替納税)",
   "estimated_time": "45–90 minutes with a booked LINE entry ticket (10–15 minutes if only dropping off an already-completed paper return)",
   "what_to_bring": [
-    "Your smartphone (charged!) — Tax Office venues now guide almost all visitors to file via smartphone e-Tax on site",
-    "My Number Card (マイナンバーカード) PLUS both PINs (your 4-digit User Auth PIN and your 6–16-character Digital Signature password) — OR Residence Card + Juminhyo showing your number if you do not have the card",
-    "Original Withholding Tax Slip (源泉徴収票 — Gensen Choshuhyo) from every employer you worked for during the calendar year",
+    "Your smartphone (charged): Tax Office venues now guide almost all visitors to file via smartphone e-Tax on site",
+    "My Number Card (マイナンバーカード) plus both PINs (your 4-digit User Auth PIN and your 6–16-character Digital Signature password), or Residence Card + Juminhyo showing your number if you do not have the card",
+    "Original Withholding Tax Slip (源泉徴収票; Gensen Choshuhyo) from every employer you worked for during the calendar year",
     "Business/freelance income and expense ledgers (収支内訳書 or 青色申告決算書) and overseas income/RSU/stock-sale summaries converted to JPY at the TTM rate on each transaction date",
-    "Deduction certificates: Medical Expense Summary Sheet (医療費控除の明細書 — pre-totaled by person and clinic!), Furusato Nozei donation receipts (寄附金受領証明書), and life/earthquake/social insurance deduction slips",
+    "Deduction certificates: Medical Expense Summary Sheet (医療費控除の明細書, pre-totaled by person and clinic), Furusato Nozei donation receipts (寄附金受領証明書), and life/earthquake/social insurance deduction slips",
     "Your Japanese bank book or cash card (for direct deposit of any tax refund 還付金)",
     "Advance Entry Ticket (入場整理券) booked on the National Tax Agency (国税庁) official LINE account if you want staff guidance (no ticket needed just to drop off a finished paper return)"
   ],
   "steps": [
-    "Book an Entry Ticket (入場整理券) 1–2 weeks in advance via the National Tax Agency official LINE account (国税庁 LINE公式アカウント) — same-day walk-in tickets often sell out by late morning in March.",
-    "Pre-calculate your medical expenses, freelance totals, or foreign-income JPY conversions BEFORE arriving; Tax Office staff will not add up a bag of loose receipts at the desk.",
+    "Book an Entry Ticket (入場整理券) 1–2 weeks in advance via the National Tax Agency official LINE account (国税庁 LINE公式アカウント); same-day walk-in tickets often sell out by late morning in March.",
+    "Pre-calculate your medical expenses, freelance totals, or foreign-income JPY conversions before arriving; Tax Office staff will not add up a bag of loose receipts at the desk.",
     "Check in at your reserved time slot, show your LINE ticket screen, and tell staff you want to file using smartphone e-Tax (スマホで確定申告).",
     "Follow the staff member's guidance to scan your My Number Card with your phone, enter your Gensen Choshuhyo and deduction totals, and transmit the return electronically.",
-    "Save the electronic submission receipt PDF (受信通知) on your phone — you will need a copy for mortgages, childcare applications, or future visa/PR checks.",
+    "Save the electronic submission receipt PDF (受信通知) on your phone: you will need a copy for mortgages, childcare applications, or future visa/PR checks.",
     "If you owe additional tax (納税), pay by March 15 via Pay-easy/internet banking, QR code at a convenience store (up to ¥300,000), credit card, or enroll in direct bank debit (振替納税) to pay in April."
   ],
   "counter_phrases": [
@@ -50,8 +50,8 @@
     }
   ],
   "watch_out": [
-    "No paper receipt stamp from January 2025 onward: The National Tax Agency stopped stamping paper duplicate copies (収受日付印) at the counter — filing via e-Tax gives you an instant official electronic receipt instead.",
-    "Filing for Furusato Nozei overrides One-Stop Exception: If you file a Kakutei Shinkoku for any reason (e.g., medical deduction or side income), ALL your Furusato Nozei One-Stop applications are canceled automatically, so you must re-enter EVERY donation on your return.",
+    "No paper receipt stamp from January 2025 onward: The National Tax Agency stopped stamping paper duplicate copies (収受日付印) at the counter; filing via e-Tax gives you an instant official electronic receipt instead.",
+    "Filing for Furusato Nozei overrides One-Stop Exception: If you file a Kakutei Shinkoku for any reason (e.g., medical deduction or side income), all your Furusato Nozei One-Stop applications are canceled automatically, so you must re-enter every donation on your return.",
     "Do not forget Resident Tax on side income under ¥200,000: Salaried employees with under ¥200,000 in side income are exempt from national income tax filing, but must still file a municipal Resident Tax declaration (住民税申告) at Ward Office.",
     "Check the ¥50M Overseas Asset Report rule: If you are a Permanent Tax Resident (over 5 of the last 10 years in Japan) and held over ¥50 million in foreign assets on December 31, you must also file the Overseas Asset Report (国外財産調書) by June 30."
   ],

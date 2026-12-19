@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Playwright & AI-Agent Persona Dogfood Suite for JapanHandbook.
 
-100% Pure Python (zero JS/TS/Node in repository) driving real headless Chromium
+Pure Python (zero JS/TS/Node in repository) driving real headless Chromium
 across Desktop (1440x900) and Mobile (390x844) viewports, top-searched 2025/2026
 foreign-resident CUJs, modern AI-agent retrieval flows (/llms.txt,
 /api/v1/agent/fact, Accept: text/markdown, ETag/304), and end-to-end gap filing
@@ -103,7 +103,7 @@ class DogfoodState:
             )
         )
         badge = "PASS" if passed else "FAIL"
-        print(f"  [{badge}] {persona} :: {step} — {detail}")
+        print(f"  [{badge}] {persona} :: {step}: {detail}")
 
 
 def find_cached_chromium() -> str | None:
@@ -369,7 +369,7 @@ def open_context(
 
 
 def run_persona_alex(browser: Any, state: DogfoodState) -> None:
-    """Persona 1: Alex — Week-1 New Arrival in Setagaya (EN, Mobile 390x844)."""
+    """Persona 1: Alex (Week-1 New Arrival in Setagaya, EN, Mobile 390x844)."""
     name = "1-Alex (EN Arrival Mobile)"
     ctx, page, errs = open_context(browser, {"width": 390, "height": 844}, "en-US")
     try:
@@ -450,7 +450,7 @@ def run_persona_alex(browser: Any, state: DogfoodState) -> None:
             console_errors=errs,
         )
 
-        # Counter packet + move-in upfront fees (top renting pain point)
+        # Counter packet + move-in upfront fees (top renting issue)
         resp = page.goto(
             f"{state.base_url}/packets/moving-in-ward-office",
             wait_until="domcontentloaded",
@@ -503,7 +503,7 @@ def run_persona_alex(browser: Any, state: DogfoodState) -> None:
 
 
 def run_persona_mei(browser: Any, state: DogfoodState) -> None:
-    """Persona 2: Mei — Expecting Mom in Yokohama (zh-Hans, Mobile 390x844)."""
+    """Persona 2: Mei (Expecting Mom in Yokohama, zh-Hans, Mobile 390x844)."""
     name = "2-Mei (zh-Hans Family Mobile)"
     ctx, page, errs = open_context(browser, {"width": 390, "height": 844}, "zh-CN")
     try:
@@ -608,7 +608,7 @@ def run_persona_mei(browser: Any, state: DogfoodState) -> None:
 
 
 def run_persona_yuki(browser: Any, state: DogfoodState) -> None:
-    """Persona 3: Yuki — Building a House in Kamakura (ja, Desktop 1440x900)."""
+    """Persona 3: Yuki (Building a House in Kamakura, ja, Desktop 1440x900)."""
     name = "3-Yuki (JA Homeowner Desktop)"
     ctx, page, errs = open_context(browser, {"width": 1440, "height": 900}, "ja-JP")
     try:
@@ -707,7 +707,7 @@ def run_persona_yuki(browser: Any, state: DogfoodState) -> None:
 
 
 def run_persona_priya(browser: Any, state: DogfoodState) -> None:
-    """Persona 4: Priya — Senior Engineer Relocating to Osaka / Kansai (EN, Desktop 1440x900)."""
+    """Persona 4: Priya (Senior Engineer Relocating to Osaka / Kansai, EN, Desktop 1440x900)."""
     name = "4-Priya (EN Kansai Desktop)"
     ctx, page, errs = open_context(browser, {"width": 1440, "height": 900}, "en-US")
     try:
@@ -814,7 +814,7 @@ def run_persona_priya(browser: Any, state: DogfoodState) -> None:
 
 
 def run_persona_sam(browser: Any, state: DogfoodState) -> None:
-    """Persona 5: Sam — ADHD Meds, Mental Health & Tax Season (EN, Mobile 390x844)."""
+    """Persona 5: Sam (ADHD Meds, Mental Health & Tax Season, EN, Mobile 390x844)."""
     name = "5-Sam (EN Meds+Tax Mobile)"
     ctx, page, errs = open_context(browser, {"width": 390, "height": 844}, "en-US")
     try:
@@ -897,7 +897,7 @@ def run_persona_sam(browser: Any, state: DogfoodState) -> None:
 
 
 def run_persona_jordan(browser: Any, state: DogfoodState) -> None:
-    """Persona 6: Jordan — Leaving Japan & Landlord Deposit Fight (EN, Desktop 1440x900)."""
+    """Persona 6: Jordan (Leaving Japan & Landlord Deposit Fight, EN, Desktop 1440x900)."""
     name = "6-Jordan (EN Exit Desktop)"
     ctx, page, errs = open_context(browser, {"width": 1440, "height": 900}, "en-US")
     try:
@@ -1019,7 +1019,7 @@ def run_persona_jordan(browser: Any, state: DogfoodState) -> None:
 
 
 def run_persona_dev_top_searches(browser: Any, state: DogfoodState) -> None:
-    """Persona 7: Dev — Top-Searched 2025/2026 Foreigner Pain Points (EN, Desktop 1440x900).
+    """Persona 7: Dev (Top-Searched 2025/2026 Foreigner Issues, EN, Desktop 1440x900).
 
     Covers top r/japanlife & ISA survey searches: job-loss grace period, bank account
     in first 6 months, guarantor/housing discrimination, driver's license conversion,
@@ -1051,7 +1051,7 @@ def run_persona_dev_top_searches(browser: Any, state: DogfoodState) -> None:
                 console_errors=errs,
             )
 
-        # Verify /packets/converting-drivers-license counter sheet opens cleanly
+        # Verify /packets/converting-drivers-license counter sheet opens directly
         resp = page.goto(
             f"{state.base_url}/packets/converting-drivers-license",
             wait_until="domcontentloaded",
@@ -1108,7 +1108,7 @@ def run_persona_claude_chatgpt(browser: Any, state: DogfoodState) -> None:
             name, f"Agent discovery {path}", ok, f"HTTP {st}, {extra}", url=f"{state.base_url}{path}"
         )
 
-    # B. Covered real-world Claude Code / ChatGPT prompts via /api/v1/agent/fact
+    # B. Covered representative Claude Code / ChatGPT prompts via /api/v1/agent/fact
     covered_prompts = [
         ("Osaka first 14 days move-in", "Osaka moving first 14 days", ["osaka", "kansai", "ward", "14"]),
         ("Bringing Adderall or Vyvanse", "Adderall Vyvanse Japan", ["adderall", "prohibited", "stimulant", "vyvanse"]),
@@ -1195,7 +1195,7 @@ def run_persona_claude_chatgpt(browser: Any, state: DogfoodState) -> None:
 
     # E. Top-Searched 2025/2026 Foreigner & AI-User Gap Probes
     # Checks what modern Claude Code / ChatGPT users ask AND whether the TOP-1 match
-    # truly answers the specific discriminating details (not just a tangentially related guide).
+    # truly answers the specific discriminating details (rather than a tangentially related guide).
     gap_probes = [
         (
             "digital-nomad-visa",
@@ -1225,7 +1225,7 @@ def run_persona_claude_chatgpt(browser: Any, state: DogfoodState) -> None:
             "black-company-pawahara-roki",
             "content: Black companies, unpaid overtime (zangyo), power harassment (pawahara), and Labor Standards Office",
             "nationwide / work",
-            "My employer in Japan is not paying overtime (zangyo) or is harassing me (pawahara) — how do I report to the Labor Standards Office?",
+            "My employer in Japan is not paying overtime (zangyo) or is harassing me (pawahara): how do I report to the Labor Standards Office?",
             "black company unpaid overtime pawahara labor standards office",
             ["overtime", "harassment", "labor standards"],
         ),
@@ -1249,7 +1249,7 @@ def run_persona_claude_chatgpt(browser: Any, state: DogfoodState) -> None:
             "kyoto-bicycle-impound",
             "content: Kansai / Kyoto bicycle parking impound zones and recovery fees",
             "kansai / kyoto",
-            "My bicycle was impounded in Kyoto — where do I find the storage yard and how much is the recovery fee?",
+            "My bicycle was impounded in Kyoto: where do I find the storage yard and how much is the recovery fee?",
             "Kyoto bicycle parking impound fee",
             ["kyoto", "impound", "bicycle"],
         ),
@@ -1263,7 +1263,7 @@ def run_persona_claude_chatgpt(browser: Any, state: DogfoodState) -> None:
         ),
         (
             "pet-dog-import-rabies-quarantine",
-            "content: Bringing a dog/cat from abroad — 180-day rabies titer test & Narita/Kansai Animal Quarantine",
+            "content: Bringing a dog/cat from abroad: 180-day rabies titer test & Narita/Kansai Animal Quarantine",
             "nationwide / pets",
             "How do I bring my dog from the US to Japan without 180-day airport quarantine?",
             "bringing dog US quarantine rabies 180 days",
@@ -1271,9 +1271,9 @@ def run_persona_claude_chatgpt(browser: Any, state: DogfoodState) -> None:
         ),
         (
             "neighbor-noise-110-vs-9110",
-            "content: Neighbor noise complaints in Japan — landlord mediation vs #9110 police consultation vs 110",
+            "content: Neighbor noise complaints in Japan: landlord mediation vs #9110 police consultation vs 110",
             "nationwide / housing",
-            "My neighbor in Japan is making loud noise at 2am — should I call the management company, #9110, or 110?",
+            "My neighbor in Japan is making loud noise at 2am: should I call the management company, #9110, or 110?",
             "neighbor noise complaint police 110 9110",
             ["noise", "9110", "landlord"],
         ),
@@ -1376,7 +1376,7 @@ def test_gap_request_submission_in_playwright(
         safe_title = scrub_pii(gap.issue_title.removeprefix("content:").strip())[:180]
         safe_q = scrub_pii(
             f"Dogfood content gap: {gap.question} "
-            f"(Searched '{gap.query}' — current top match: '{gap.top_title or 'none'}', "
+            f"(Searched '{gap.query}'; current top match: '{gap.top_title or 'none'}', "
             f"keyword coverage {gap.matched_keywords}/{gap.expected_keywords}.)"
         )
         page.locator('form[action="/requests"] input[name="title"]').fill(safe_title)

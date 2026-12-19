@@ -766,7 +766,7 @@ mod tests {
     fn checklist_reconciles_prefecture_and_municipality_cross_filter() {
         let db = test_db();
 
-        // Mismatched pref + hub city clears the leftover city hub cleanly.
+        // Mismatched pref + hub city clears the leftover city hub.
         let mismatched =
             build_checklist(&db, &json!({ "pref": "kanagawa", "mun": "setagaya-ku" })).unwrap();
         assert_eq!(mismatched["has_profile"], true);

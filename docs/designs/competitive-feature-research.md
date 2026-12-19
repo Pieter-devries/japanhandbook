@@ -1,15 +1,15 @@
-# JapanHandbook — Competitive Feature Research, FY2026 Statutory Synthesis & Zero-JS Architecture
+# JapanHandbook: Competitive Feature Research, FY2026 Statutory Synthesis & Zero-JS Architecture
 
-> **Status:** Wave 1 Synthesis & Wave 2 Architecture Blueprint (v1.1 Expansion)  
+> **Status:** Phase 1 Synthesis & Phase 2 Architecture Blueprint (v1.1 Expansion)  
 > **Scope:** 6 new zero-JS resident tools integrated into JapanHandbook's Pure-Rust SSR, REST API (`/api/v1/*`), and `japanhandbook` CLI without increasing top-level nav complexity or loosening Zero-JS / Zero-PII / My Number guarantees.
 
 ---
 
 ## 1. Competitive Feature Audit & UX Benchmark Synthesis
 
-To beat fragmented expat blogs, ad-heavy broker funnels, and JS-heavy single-purpose calculators, Wave 1 benchmarked 14 leading Japan expat, financial, and civic platforms alongside global civic design systems:
+To beat fragmented expat blogs, ad-heavy broker funnels, and JS-heavy single-purpose calculators, Phase 1 benchmarked 14 leading Japan expat, financial, and civic platforms alongside global civic design systems:
 
-| Platform | Domain | Best UX & Product Patterns | Concrete Gaps JapanHandbook Beats (100% Zero-JS) |
+| Platform | Domain | Best UX & Product Patterns | Concrete Gaps JapanHandbook Covers (Zero-JS) |
 | :--- | :--- | :--- | :--- |
 | **kei3.japanfinance.org** | Take-home pay | Multi-mode inputs (salary + bonus, RSU, Blue Return, commuting); official NTA tooltips; percentile framing | Lacks coupled Furusato Nozei safe cap, Year-1 vs. Year-2 Resident Tax June lag alert, housing affordability handoff, and requires client JS |
 | **japantaxcalculator.com** | Take-home pay | Instant employee vs. freelancer toggle; color-coded percentage split bar (Tax / Shakai Hoken / Net); annual + monthly cards | Missing FY2026 Basic Deduction (`¥1.04M`) & Employment Deduction (`¥740k`) overhaul and FY2026 `0.23%` Child Support levy; no Kanto prefecture rate switching |
@@ -23,7 +23,7 @@ To beat fragmented expat blogs, ad-heavy broker funnels, and JS-heavy single-pur
 | **Tokyo-Tsunagari (TIPS) / CLAIR** | Official / quasi-gov | Authoritative multilingual orientation portals (`clair.or.jp`, `tokyo-tsunagari.or.jp`) | Siloed across agencies and PDFs; no interactive estimators, `.ics` deadline export, or unified mail/phrase search |
 | **All About Berlin** | Civic handbook benchmark | Pairs plain-English guides directly with single-purpose calculators, letter helpers, and a centralized glossary (`/phrases`) | JapanHandbook matches this cohesion while enforcing strict zero-JS CSP (`script-src 'none'`) and primary statutory citations |
 | **GOV.UK** | Civic design system | 2/3 form measure (`--flow-width: 640px`), verdict-first `.verdict` banner, KPI `.calc-stat-grid`, key-value `.breakdown-list`, native `<details>` progressive disclosure, stateless `GET` flows | Adopted natively in Pure-Rust SSR + `web/handbook.css` |
-| **Singapore LifeSG** | Moments of Life | Bundles cross-agency tasks by real-world life events rather than ministry silos, with concrete day-count timelines | Drives `/checklist` and `/calendar` action windows (`8-day`, `14-day`, `20-day`, `30-day`) |
+| **Singapore LifeSG** | Moments of Life | Bundles cross-agency tasks by practical life events rather than ministry silos, with concrete day-count timelines | Drives `/checklist` and `/calendar` action windows (`8-day`, `14-day`, `20-day`, `30-day`) |
 
 ### Key UX Principles Adopted in Zero-JS Pure HTML + CSS
 1. **Stateless `GET`-First Calculators & Checklists:** Bookmarkable, shareable, Back-button-safe URLs that echo submitted inputs and chain state across tools (e.g., `/tools/take-home` → `/tools/movein-cost?monthly_net_income_yen=...` → `/areas/compare`).
@@ -55,10 +55,10 @@ To beat fragmented expat blogs, ad-heavy broker funnels, and JS-heavy single-pur
 ### 2.2 Social Insurance (`社会保険`, Kanto FY2026 vs. FY2025)
 | Premium | FY2025 Employee | FY2026 Employee | Statutory Cap & Effective Timing |
 | :--- | :---: | :---: | :--- |
-| **Kyokai Kenpo — Tokyo** | `4.955%` | **`4.925%`** | Total `9.85%`; effective Mar 2026 (`3月分`); Grade 50 monthly cap `¥1,390,000`, bonus cap `¥5,730,000/yr` |
-| **Kyokai Kenpo — Kanagawa** | `4.960%` | **`4.960%`** | Total `9.92%`; same monthly & annual bonus caps |
-| **Kyokai Kenpo — Saitama** | `4.880%` | **`4.835%`** | Total `9.67%`; same monthly & annual bonus caps |
-| **Kyokai Kenpo — Chiba** | `4.895%` | **`4.865%`** | Total `9.73%`; same monthly & annual bonus caps |
+| **Kyokai Kenpo: Tokyo** | `4.955%` | **`4.925%`** | Total `9.85%`; effective Mar 2026 (`3月分`); Grade 50 monthly cap `¥1,390,000`, bonus cap `¥5,730,000/yr` |
+| **Kyokai Kenpo: Kanagawa** | `4.960%` | **`4.960%`** | Total `9.92%`; same monthly & annual bonus caps |
+| **Kyokai Kenpo: Saitama** | `4.880%` | **`4.835%`** | Total `9.67%`; same monthly & annual bonus caps |
+| **Kyokai Kenpo: Chiba** | `4.895%` | **`4.865%`** | Total `9.73%`; same monthly & annual bonus caps |
 | **Nursing Care (`介護保険`, Age 40–64)** | `0.795%` | **`0.810%`** | Total `1.62%` nationwide; effective Mar 2026 (`3月分`) |
 | **Child & Childcare Support (`子ども・子育て支援金`)** | N/A | **`0.115%`** | Total **`0.23%`**; new statutory levy effective Apr 2026 (`4月分`) on monthly SMR & bonus |
 | **Kosei Nenkin (`厚生年金`)** | `9.150%` | **`9.150%`** | Total `18.30%`; Grade 32 monthly cap `¥650,000`, bonus cap `¥1,500,000/payment` |
@@ -73,7 +73,7 @@ To beat fragmented expat blogs, ad-heavy broker funnels, and JS-heavy single-pur
 
 ### 2.4 MLIT Brokerage Act Art. 46 & UR "4 Zeros"
 - **Brokerage Fee Cap (`仲介手数料`):** Combined landlord + tenant commission cannot exceed `1.0 month + 10% tax`. Residential default is **`<= 0.5 month + 10% tax` (`0.55 mo`)** per party; charging `1.0 month + 10% tax` (`1.10 mo`) to the tenant requires **explicit prior consent before brokerage engagement**, never retroactively at signing (note statutory low-value `空き家等` exception; always verify terms directly with agency/landlord).
-- **UR Rental Housing (`ur-net.go.jp/chintai/whats/`):** **4 Zeros (`4つのナシ`)** — `¥0` key money (`礼金`), `¥0` brokerage fee (`仲介手数料`), `¥0` renewal fee (`更新料`), and `¥0` guarantor/guarantor-company (`保証人`).
+- **UR Rental Housing (`ur-net.go.jp/chintai/whats/`):** **4 Zeros (`4つのナシ`)**: `¥0` key money (`礼金`), `¥0` brokerage fee (`仲介手数料`), `¥0` renewal fee (`更新料`), and `¥0` guarantor/guarantor-company (`保証人`).
 
 ---
 

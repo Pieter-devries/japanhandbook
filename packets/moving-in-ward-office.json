@@ -2,25 +2,25 @@
   "slug": "moving-in-ward-office",
   "title": "Moving into a new ward or city",
   "japanese_title": "転入届の手続き",
-  "where_to_go": "Your new ward or city hall — Resident Affairs Counter (市民課 / 住民課 / 戸籍住民課)",
+  "where_to_go": "Your new ward or city hall: Resident Affairs Counter (市民課 / 住民課 / 戸籍住民課)",
   "deadline": "Within 14 days of moving into your new address (also satisfies your mandatory immigration address update)",
   "typical_fee": "Free (¥200–¥300 per copy if you also request a Juminhyo resident certificate)",
   "estimated_time": "30–60 minutes (60–120+ minutes in March–April moving season)",
   "what_to_bring": [
     "Residence Card (在留カード) for every moving family member (required to print the new address on the back)",
-    "Moving-Out Certificate (転出証明書) from your previous ward/city — OR your My Number Card (マイナンバーカード) with its 4-digit PIN if you filed your moving-out notice online via Mynaportal",
-    "Passport (パスポート) — required if arriving directly from overseas without a previous Japanese address",
+    "Moving-Out Certificate (転出証明書) from your previous ward/city, or your My Number Card (マイナンバーカード) with its 4-digit PIN if you filed your moving-out notice online via Mynaportal",
+    "Passport (パスポート); required if arriving directly from overseas without a previous Japanese address",
     "My Number Card (マイナンバーカード) for every family member who has one, plus your 4-digit and 6–16-character passwords to update the address chip",
     "National Health Insurance card or Eligibility Confirmation Certificate (資格確認書) if enrolled in municipal health insurance",
     "Documents proving family relationship (marriage/birth certificate with Japanese translation) if registering a household head and dependents arriving from overseas",
     "Exact new address in Japanese (including building name and room number) written on your phone or lease"
   ],
   "steps": [
-    "Take a queue ticket at the Resident Registration counter (住民異動 / 転入届) — tell reception if you already filed online via Mynaportal (マイナポータルで転出届を出しました).",
+    "Take a queue ticket at the Resident Registration counter (住民異動 / 転入届); tell reception if you already filed online via Mynaportal (マイナポータルで転出届を出しました).",
     "Fill out the Resident Moving-In Form (住民異動届) using the sample sheet at the writing desk, including your move-in date, old address, new address, and household head (世帯主).",
     "Hand in the form with everyone's Residence Cards, Moving-Out Certificate (or My Number Card), and passports (if arriving from abroad).",
     "Wait while staff register your address, print the new address on the back of your Residence Card, and update your My Number Card IC chip (you will enter your PINs on a counter keypad).",
-    "Before leaving the building, visit the National Health Insurance (国民健康保険), National Pension (国民年金), and Child Allowance (児童手当) counters if applicable — staff will usually hand you a routing slip.",
+    "Before leaving the building, visit the National Health Insurance (国民健康保険), National Pension (国民年金), and Child Allowance (児童手当) counters if applicable; staff will usually hand you a routing slip.",
     "Request 1–2 copies of your Juminhyo (住民票の写し) if you need them for a bank account, driver's license, or employer."
   ],
   "counter_phrases": [
@@ -59,7 +59,7 @@
     "Do not miss the 14-day legal window: Filing late without a valid reason can result in a fine of up to ¥200,000 under the Immigration Control Act and delays with health insurance or visa renewals.",
     "Online filing does not skip the counter visit: Mynaportal only handles the Moving-Out notice and visit reservation; you must still appear in person at your new ward office to complete Moving-In.",
     "Update your My Number Card within 90 days: If you forget to bring your My Number Card during move-in and fail to update its chip within 90 days of moving, the card becomes permanently invalid.",
-    "Moving within the same ward uses a different form: If your new address is in the same ward or city, file a Moving-Within-Ward Notice (転居届) instead — no Moving-Out Certificate is needed."
+    "Moving within the same ward uses a different form: If your new address is in the same ward or city, file a Moving-Within-Ward Notice (転居届) instead; no Moving-Out Certificate is needed."
   ],
   "related_guide_slug": "ward-office-juminhyo-inkan-moving-kanto",
   "citations": [

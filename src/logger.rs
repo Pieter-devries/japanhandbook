@@ -37,7 +37,7 @@ impl Level {
 }
 
 /// PII-safe structured JSON logger.
-/// Logs ONLY allowlisted request metadata (ts, level, request_id, method, path, status,
+/// Logs only allowlisted request metadata (ts, level, request_id, method, path, status,
 /// duration_ms, error_code) and safe lifecycle events. Never logs bodies, query strings,
 /// headers, tokens, or IP addresses.
 #[derive(Clone)]

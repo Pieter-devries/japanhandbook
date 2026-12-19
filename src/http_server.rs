@@ -192,7 +192,7 @@ impl RunningServer {
         for h in self.ops_worker_handles.drain(..) {
             let _ = h.join();
         }
-        // Close background email queue after HTTP workers exit so all accepted jobs drain cleanly.
+        // Close background email queue after HTTP workers exit so all accepted jobs drain.
         if let Ok(mut slot) = self.state.email_tx.lock() {
             slot.take();
         }
