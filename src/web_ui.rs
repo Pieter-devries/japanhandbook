@@ -7913,10 +7913,17 @@ pub fn handle_requests_post(
         .map(str::trim)
         .unwrap_or("");
 
+    let lang = i18n::current_reader_lang();
+
     if title.is_empty() || question.is_empty() {
+        let msg = match lang {
+            ReaderLang::Ja => "「知りたいこと」と「詳細」の両方を入力してください。",
+            ReaderLang::ZhHans => "请填写“想了解的问题”和“详细说明”。",
+            ReaderLang::En => "Please fill in both what you want to know and a few details.",
+        };
         let fb = RequestFormFeedback {
             is_success: false,
-            message: "Please fill in both what you want to know and a few details.",
+            message: msg,
             prev_title: title,
             prev_question: question,
             prev_city: city,
@@ -7925,9 +7932,14 @@ pub fn handle_requests_post(
     }
 
     if title.len() > 200 || question.len() > 2000 || city.len() > 80 {
+        let msg = match lang {
+            ReaderLang::Ja => "テーマは200バイト以内、詳細は2,000バイト以内（市区町村は80バイト以内）で入力してください。",
+            ReaderLang::ZhHans => "主题请控制在 200 字节以内，详细说明控制在 2,000 字节以内（市区町村 80 字节以内）。",
+            ReaderLang::En => "Please keep your topic under 200 characters and details under 2,000 characters.",
+        };
         let fb = RequestFormFeedback {
             is_success: false,
-            message: "Please keep your topic under 200 characters and details under 2,000 characters.",
+            message: msg,
             prev_title: title,
             prev_question: question,
             prev_city: city,
@@ -7972,9 +7984,14 @@ pub fn handle_requests_post(
         return render_requests_page(db, "recent", Some(&fb), viewer);
     }
 
+    let ok_msg = match lang {
+        ReaderLang::Ja => "ありがとうございます。質問をリストに追加しました。",
+        ReaderLang::ZhHans => "感谢提问，已将您的问题加入列表。",
+        ReaderLang::En => "Thanks, we've added your question to the list.",
+    };
     let fb = RequestFormFeedback {
         is_success: true,
-        message: "Thanks, we've added your question to the list.",
+        message: ok_msg,
         prev_title: "",
         prev_question: "",
         prev_city: "",
@@ -8010,7 +8027,12 @@ pub fn render_requests_page(
         ));
     }
     if reqs.is_empty() {
-        req_html.push_str(r#"<div class="empty-state">Nobody has asked yet; be the first.</div>"#);
+        let empty_msg = match lang {
+            ReaderLang::Ja => "まだ質問はありません。最初の質問を投稿してみましょう。",
+            ReaderLang::ZhHans => "暂无提问，欢迎发布第一个问题。",
+            ReaderLang::En => "Nobody has asked yet; be the first.",
+        };
+        req_html.push_str(&format!(r#"<div class="empty-state">{empty_msg}</div>"#));
     } else {
         req_html.push_str(r#"<ul class="request-list">"#);
         for r in &reqs {
@@ -8024,13 +8046,15 @@ pub fn render_requests_page(
             let vote_control = match viewer {
                 Some(v) => {
                     let voted_cls = if r.viewer_has_voted { " voted" } else { "" };
-                    let vote_label = if r.viewer_has_voted { "voted" } else { "upvote" };
-                    let aria_pressed = if r.viewer_has_voted { "true" } else { "false" };
-                    let aria_lbl = if r.viewer_has_voted {
-                        "Remove upvote for this topic"
-                    } else {
-                        "Upvote this topic"
+                    let (vote_label, aria_lbl) = match (r.viewer_has_voted, lang) {
+                        (true, ReaderLang::Ja) => ("投票済", "この質問の投票を取り消す"),
+                        (false, ReaderLang::Ja) => ("投票", "この質問に投票する"),
+                        (true, ReaderLang::ZhHans) => ("已投票", "取消对此问题的投票"),
+                        (false, ReaderLang::ZhHans) => ("投票", "支持此问题"),
+                        (true, ReaderLang::En) => ("voted", "Remove upvote for this topic"),
+                        (false, ReaderLang::En) => ("upvote", "Upvote this topic"),
                     };
+                    let aria_pressed = if r.viewer_has_voted { "true" } else { "false" };
                     let vote_action = if r.viewer_has_voted {
                         "remove"
                     } else {
@@ -8055,13 +8079,13 @@ pub fn render_requests_page(
                     )
                 }
                 None => {
-                    let vote_aria = match lang {
-                        ReaderLang::Ja => format!("{} 件の投票", r.vote_count),
-                        ReaderLang::ZhHans => format!("{} 票", r.vote_count),
-                        ReaderLang::En => format!("{} votes", r.vote_count),
+                    let (vote_aria, count_unit) = match lang {
+                        ReaderLang::Ja => (format!("{} 件の投票", r.vote_count), "件"),
+                        ReaderLang::ZhHans => (format!("{} 票", r.vote_count), "票"),
+                        ReaderLang::En => (format!("{} votes", r.vote_count), "asked"),
                     };
                     format!(
-                        r#"<span class="vote-count" aria-label="{}">{}<small>asked</small></span>"#,
+                        r#"<span class="vote-count" aria-label="{}">{}<small>{count_unit}</small></span>"#,
                         esc(&vote_aria),
                         r.vote_count
                     )
@@ -8108,9 +8132,14 @@ pub fn render_requests_page(
                 esc(human_proposal_status(&p.status))
             ));
         }
+        let props_heading = match lang {
+            ReaderLang::Ja => "レビュー中のガイド改善提案",
+            ReaderLang::ZhHans => "审核中的指南改进建议",
+            ReaderLang::En => "Guide improvements in review",
+        };
         format!(
             r#"<div class="panel">
-              <h2 class="panel-title">Guide improvements in review</h2>
+              <h2 class="panel-title">{props_heading}</h2>
               {rows}
             </div>"#
         )
@@ -8154,6 +8183,44 @@ pub fn render_requests_page(
         None => String::new(),
     };
 
+    let (
+        req_title_lbl,
+        req_title_ph,
+        req_q_lbl,
+        req_q_ph,
+        req_q_hint,
+        req_city_lbl,
+        req_city_ph,
+    ) = match lang {
+        ReaderLang::Ja => (
+            "知りたいこと",
+            "例：横浜市の犬の登録と狂犬病予防注射",
+            "詳細",
+            "どのような手続きやルールを調べたいですか？",
+            "どの言語でも記入できます。個人情報やマイナンバーは書かないでください。",
+            "市区町村（任意）",
+            "例：世田谷区、鎌倉市",
+        ),
+        ReaderLang::ZhHans => (
+            "想了解的问题",
+            "例如：横滨市宠物狗登记与狂犬病疫苗",
+            "详细说明",
+            "您遇到了什么情况，或想核实哪项规则？",
+            "可用任意语言填写。请勿填写个人信息或个人编号（My Number）。",
+            "市区町村（可选）",
+            "例如：世田谷区、镰仓市",
+        ),
+        ReaderLang::En => (
+            "What do you want to know?",
+            "e.g. Dog registration and rabies shots in Yokohama",
+            "Details",
+            "What happened or what rule are you trying to check?",
+            "Write in any language. Skip personal details and your My Number.",
+            "City or ward (optional)",
+            "e.g. Setagaya-ku, Kamakura",
+        ),
+    };
+
     let body = format!(
         r#"<section class="stack">
       <div class="page-header">
@@ -8167,17 +8234,17 @@ pub fn render_requests_page(
           <form method="POST" action="/requests" class="flow-form">
             {csrf_input}
             <div class="field">
-              <label for="req-title">What do you want to know?</label>
-              <input id="req-title" name="title" type="text" maxlength="200" required value="{prev_title}" placeholder="e.g. Dog registration and rabies shots in Yokohama" />
+              <label for="req-title">{req_title_lbl}</label>
+              <input id="req-title" name="title" type="text" maxlength="200" required value="{prev_title}" placeholder="{req_title_ph}" />
             </div>
             <div class="field">
-              <label for="req-question">Details</label>
-              <textarea id="req-question" name="question" rows="4" maxlength="2000" required placeholder="What happened or what rule are you trying to check?">{prev_question}</textarea>
-              <p class="field-hint">Skip personal details and your My Number.</p>
+              <label for="req-question">{req_q_lbl}</label>
+              <textarea id="req-question" name="question" rows="4" maxlength="2000" required placeholder="{req_q_ph}">{prev_question}</textarea>
+              <p class="field-hint">{req_q_hint}</p>
             </div>
             <div class="field">
-              <label for="req-city">City or ward (optional)</label>
-              <input id="req-city" name="city" type="text" maxlength="80" value="{prev_city}" placeholder="e.g. Setagaya-ku, Kamakura" />
+              <label for="req-city">{req_city_lbl}</label>
+              <input id="req-city" name="city" type="text" maxlength="80" value="{prev_city}" placeholder="{req_city_ph}" />
             </div>
             <div class="form-actions">
               <button type="submit" class="btn btn-primary">{send_btn}</button>

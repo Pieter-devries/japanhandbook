@@ -69,7 +69,7 @@ All 10 tools (`tools::list_tools()`) and `/scam-check` share Pure-Rust `src/serv
 - Verified by an expanded **80-query resident search benchmark** (`search_benchmark_80_messy_foreigner_queries_top3_relevance`) + cross-entity/tool assertions (`tests/search_benchmark.rs`, `>= 95%` Top-3 accuracy across typos, plain English, kanji, romaji, and Kanto ward names) and **207 Rust tests (3,324 assertions)** across `src/` and `tests/`.
 
 ### 3.5 Auth, Living-Document Loop & Automated GitHub Draft-PR Pipeline
-- **Zero-JS Cookie Auth + Per-Session CSRF:** `/login`, `/register`, `/logout`, `/account` (mint/revoke `jh_pat_...` Personal API Keys), `/requests` (anonymous ask + authenticated upvoting), `/contribute`, `/review`.
+- **Zero-JS Cookie Auth + Per-Session CSRF:** `/login`, `/register`, `/logout`, `/account` (mint/revoke `jh_pat_...` Personal API Keys), `/requests` (anonymous ask in any language + localized `en`/`ja`/`zh-Hans` form, feedback, empty state, and authenticated upvoting), `/contribute`, `/review`.
 - **Resident Question → GitHub Draft PR Worker (`scripts/question_pr_worker.py`):**
   - Runs hourly via `systemd --user` timer (`ops/systemd/japanhandbook-question-worker.timer`) with **zero cloud API keys** (uses local authenticated `agy` CLI with `gemini-4-neon-medium`).
   - Authenticates via a single-repo **Private GitHub App** (RS256 JWT via `openssl` → auto-renewing 1-hour installation token, bot-authored Draft PRs, zero inbox email spam).
