@@ -6278,12 +6278,26 @@ pub fn render_medicine_checker_page(
 fn render_wareki_conversion(conv: &Value) -> String {
     let lang = i18n::current_reader_lang();
     let dir = str_at(conv, "direction");
+    let has_month = conv.get("month").and_then(Value::as_u64).is_some();
+    let wy_num = conv.get("western_year").and_then(Value::as_i64);
     let main_text = if dir == "wareki_to_western" {
         format!(
             "{} = {}",
             str_at(conv, "wareki_ja"),
             str_at(conv, "western_display")
         )
+    } else if !has_month {
+        match wy_num {
+            Some(2019) => "2019 = 平成31年 / 令和元年".to_string(),
+            Some(1989) => "1989 = 昭和64年 / 平成元年".to_string(),
+            Some(1926) => "1926 = 大正15年 / 昭和元年".to_string(),
+            Some(1912) => "1912 = 明治45年 / 大正元年".to_string(),
+            _ => format!(
+                "{} = {}",
+                str_at(conv, "western_display"),
+                str_at(conv, "wareki_full_ja")
+            ),
+        }
     } else {
         format!(
             "{} = {}",
@@ -6291,10 +6305,10 @@ fn render_wareki_conversion(conv: &Value) -> String {
             str_at(conv, "wareki_full_ja")
         )
     };
-    let (boundary_lbl, l_en, l_read, l_abbr, l_wy) = match lang {
-        ReaderLang::Ja => ("改元年の注意：", "英語表記：", "読み方：", "略記：", "西暦："),
-        ReaderLang::ZhHans => ("改元边界提示：", "英文：", "读音：", "简称：", "西历："),
-        ReaderLang::En => ("Era boundary note:", "English:", "Reading:", "Short form:", "Western year:"),
+    let boundary_lbl = match lang {
+        ReaderLang::Ja => "改元年：",
+        ReaderLang::ZhHans => "改元年：",
+        ReaderLang::En => "Transition year:",
     };
     let note_html = conv
         .get("transition_note")
@@ -6302,7 +6316,7 @@ fn render_wareki_conversion(conv: &Value) -> String {
         .filter(|s| !s.is_empty())
         .map_or_else(String::new, |note| {
             format!(
-                r#"<div class="notice notice-amber"><div><strong>{boundary_lbl}</strong> {}</div></div>"#,
+                r#"<p class="wareki-note"><strong>{boundary_lbl}</strong> {}</p>"#,
                 esc(note)
             )
         });
@@ -6314,13 +6328,16 @@ fn render_wareki_conversion(conv: &Value) -> String {
     };
 
     format!(
-        r#"<div class="wareki-result" id="conversion-result">
-        <p class="wareki-display" lang="ja">{main_text}</p>
-        <div class="wareki-meta">
-          <span><strong>{l_en}</strong> {en}</span>
-          <span><strong>{l_read}</strong> <span lang="ja">{read}</span>{romaji_html}</span>
-          <span><strong>{l_abbr}</strong> {abbr}</span>
-          <span><strong>{l_wy}</strong> {wy}</span>
+        r#"<div class="wareki-result">
+        <div class="wareki-result-row">
+          <p class="wareki-display" lang="ja">{main_text}</p>
+          <div class="wareki-meta">
+            <span>{en}</span>
+            <span aria-hidden="true">&middot;</span>
+            <span><span lang="ja">{read}</span>{romaji_html}</span>
+            <span aria-hidden="true">&middot;</span>
+            <strong>{abbr}</strong>
+          </div>
         </div>
         {note_html}
       </div>"#,
@@ -6328,7 +6345,6 @@ fn render_wareki_conversion(conv: &Value) -> String {
         en = esc(str_at(conv, "wareki_en")),
         read = esc(str_at(conv, "era_reading")),
         abbr = esc(str_at(conv, "wareki_abbr")),
-        wy = esc(str_at(conv, "western_display")),
     )
 }
 
@@ -6454,15 +6470,36 @@ pub fn render_form_helper_page(
     let disclaimer = pick_str(ds.map(|d| d.disclaimer.as_str()), str_at(payload, "disclaimer"));
     let sel_form = str_at(payload, "selected_form_id");
 
-    let wy_val = form_val(prefill, "western_year", "2026");
-    let mo_val = form_val(prefill, "month", "");
-    let dy_val = form_val(prefill, "day", "");
-    let era_val = form_val(prefill, "era", "heisei").to_ascii_lowercase();
-    let ey_val = form_val(prefill, "era_year", "2");
     let raw_mode = form_val(prefill, "mode", "");
     let raw_wy = form_val(prefill, "western_year", "");
     let raw_era = form_val(prefill, "era", "");
     let raw_ey = form_val(prefill, "era_year", "");
+    let conv_val = payload.get("conversion").filter(|v| !v.is_null());
+
+    // Keep both sides of the converter synced to the active conversion result
+    let wy_val = if !raw_wy.is_empty() {
+        raw_wy.clone()
+    } else if let Some(wy) = conv_val.and_then(|c| c.get("western_year")).and_then(Value::as_i64) {
+        wy.to_string()
+    } else {
+        "2026".to_string()
+    };
+    let mo_val = form_val(prefill, "month", "");
+    let dy_val = form_val(prefill, "day", "");
+    let era_val = if !raw_era.is_empty() {
+        raw_era.to_ascii_lowercase()
+    } else if let Some(era) = conv_val.and_then(|c| c.get("era")).and_then(Value::as_str) {
+        era.to_ascii_lowercase()
+    } else {
+        "reiwa".to_string()
+    };
+    let ey_val = if !raw_ey.is_empty() {
+        raw_ey.clone()
+    } else if let Some(ey) = conv_val.and_then(|c| c.get("era_year")).and_then(Value::as_u64) {
+        ey.to_string()
+    } else {
+        "8".to_string()
+    };
 
     let form_hidden = if !sel_form.is_empty() && sel_form != "all" {
         format!(
@@ -6473,13 +6510,10 @@ pub fn render_form_helper_page(
         String::new()
     };
 
-    let conv_html = payload
-        .get("conversion")
-        .filter(|v| !v.is_null())
-        .map_or_else(String::new, render_wareki_conversion);
+    let conv_html = conv_val.map_or_else(String::new, render_wareki_conversion);
 
     let quick_chips = render_chips(&[
-        ("2026 -> 令和8年", "/tools/form-helper?western_year=2026#conversion-result"),
+        ("2026 → 令和8年", "/tools/form-helper?western_year=2026#conversion-result"),
         (
             "2019-04-30 (平成31年)",
             "/tools/form-helper?western_year=2019&month=4&day=30#conversion-result",
@@ -6498,17 +6532,17 @@ pub fn render_form_helper_page(
         ),
         (
             match lang {
-                ReaderLang::Ja => "平成2年 -> 1990年",
-                ReaderLang::ZhHans => "平成 2 年 -> 1990 年",
-                ReaderLang::En => "Heisei 2 -> 1990",
+                ReaderLang::Ja => "平成2年 → 1990年",
+                ReaderLang::ZhHans => "平成 2 年 → 1990 年",
+                ReaderLang::En => "Heisei 2 → 1990",
             },
             "/tools/form-helper?era=heisei&era_year=2#conversion-result",
         ),
         (
             match lang {
-                ReaderLang::Ja => "昭和64年 -> 1989年",
-                ReaderLang::ZhHans => "昭和 64 年 -> 1989 年",
-                ReaderLang::En => "Showa 64 -> 1989",
+                ReaderLang::Ja => "昭和64年 → 1989年",
+                ReaderLang::ZhHans => "昭和 64 年 → 1989 年",
+                ReaderLang::En => "Showa 64 → 1989",
             },
             "/tools/form-helper?era=showa&era_year=64#conversion-result",
         ),
@@ -6592,47 +6626,47 @@ pub fn render_form_helper_page(
         "Wareki era converter & Japanese paper-form helper",
         "Convert exact Western dates and Japanese eras (Meiji through Reiwa, including transition dates and 元年) and read field-by-field guides for Japan\u{2019}s 5 most common government forms.",
     ));
-    let (priv_lbl, h_w2j, l_wy, l_mo, l_dy, hint_w2j, h_j2w, l_era, l_ey, hint_j2w, cheat_lbl, forms_h2) =
+    let (priv_lbl, h_w2j, l_wy, l_mo, l_dy, ph_mo, ph_dy, h_j2w, l_era, l_ey, cheat_lbl, forms_h2) =
         match lang {
             ReaderLang::Ja => (
                 "プライバシー注意：",
-                "西暦 &rarr; 和暦（元号）変換",
+                "西暦 &rarr; 和暦",
                 "西暦年（1868〜2100）",
                 "月（任意・1〜12）",
                 "日（任意・1〜31）",
-                "改元年（2019年・1989年・1926年・1912年）は月日を入れると正確な元号を判定します。",
-                "和暦 &rarr; 西暦変換",
+                "月",
+                "日",
+                "和暦 &rarr; 西暦",
                 "元号",
-                "和暦の年（元年は 1 を入力）",
-                "例：平成2年 → 1990年、昭和64年 → 1989年、令和8年 → 2026年。",
+                "和暦の年（元年は 1）",
                 "西暦・和暦 早見表（1980年〜2026年）",
                 "日本の主要公的申請書 5種類の記入項目ガイド",
             ),
             ReaderLang::ZhHans => (
                 "隐私提示：",
-                "西历 &rarr; 和历转换",
+                "西历 &rarr; 和历",
                 "西历年份（1868–2100）",
                 "月（选填，1–12）",
                 "日（选填，1–31）",
-                "改元边界年份（2019、1989、1926、1912）请填写月日以精确判定元号。",
-                "和历 &rarr; 西历转换",
+                "月",
+                "日",
+                "和历 &rarr; 西历",
                 "日本年号（元号）",
                 "年号年份（元年填 1）",
-                "示例：平成2年 → 1990，昭和64年 → 1989，令和8年 → 2026。",
                 "和历速查对照表（1980–2026）",
                 "日本 5 种常见行政申请表逐项填写指南",
             ),
             ReaderLang::En => (
                 "Privacy note:",
-                "Western date &rarr; Wareki (西暦 &rarr; 和暦)",
-                "Western year (1868&ndash;2100)",
-                "Month (optional, 1&ndash;12)",
-                "Day (optional, 1&ndash;31)",
-                "Add month and day for boundary years (2019, 1989, 1926, 1912) to resolve the exact era.",
-                "Wareki &rarr; Western year (和暦 &rarr; 西暦)",
-                "Japanese era (元号)",
-                "Era year (use 1 for 元年)",
-                "Example: 平成2年 &rarr; 1990, 昭和64年 &rarr; 1989, 令和8年 &rarr; 2026.",
+                "Western &rarr; Wareki",
+                "Western year (1868–2100)",
+                "Month (optional, 1–12)",
+                "Day (optional, 1–31)",
+                "MM",
+                "DD",
+                "Wareki &rarr; Western",
+                "Japanese era",
+                "Era year (1 for 元年)",
                 "Quick Wareki reference table (1980&ndash;2026)",
                 "Annotated field-by-field guides for key Japanese government forms",
             ),
@@ -6649,61 +6683,40 @@ pub fn render_form_helper_page(
 
       <div class="notice notice-amber"><div><strong>{priv_lbl}</strong> {disclaimer}</div></div>
       {err_html}
-      {conv_html}
-      {quick_chips}
 
-      <div class="two-col two-col-even">
-        <div class="panel stack">
-          <h2>{h_w2j}</h2>
-          <form method="GET" action="/tools/form-helper#conversion-result" class="flow-form">
+      <div class="panel wareki-card" id="conversion-result">
+        {conv_html}
+        <div class="wareki-forms">
+          <form method="GET" action="/tools/form-helper#conversion-result" class="wareki-inline-form">
             <input type="hidden" name="mode" value="western_to_wareki" />
             {form_hidden}
-            <div class="field">
-              <label for="fh-wy">{l_wy}</label>
-              <input id="fh-wy" name="western_year" type="number" min="1868" max="2100" step="1" value="{wy_val}" required />
-            </div>
-            <div class="field-row">
-              <div class="field">
-                <label for="fh-mo">{l_mo}</label>
-                <input id="fh-mo" name="month" type="number" min="1" max="12" step="1" value="{mo_val}" placeholder="e.g. 5" />
-              </div>
-              <div class="field">
-                <label for="fh-dy">{l_dy}</label>
-                <input id="fh-dy" name="day" type="number" min="1" max="31" step="1" value="{dy_val}" placeholder="e.g. 1" />
-              </div>
-            </div>
-            <p class="field-hint">{hint_w2j}</p>
-            <div class="form-actions">
-              <button type="submit" class="btn btn-primary">{btn_wareki}</button>
+            <span class="wareki-form-lbl">{h_w2j}</span>
+            <div class="wareki-inputs">
+              <input id="fh-wy" name="western_year" type="number" min="1868" max="2100" step="1" value="{wy_val}" required aria-label="{l_wy}" class="wareki-in-yr" />
+              <input id="fh-mo" name="month" type="number" min="1" max="12" step="1" value="{mo_val}" placeholder="{ph_mo}" aria-label="{l_mo}" class="wareki-in-sm" />
+              <input id="fh-dy" name="day" type="number" min="1" max="31" step="1" value="{dy_val}" placeholder="{ph_dy}" aria-label="{l_dy}" class="wareki-in-sm" />
+              <button type="submit" class="btn btn-primary btn-sm">{btn_wareki}</button>
             </div>
           </form>
-        </div>
 
-        <div class="panel stack">
-          <h2>{h_j2w}</h2>
-          <form method="GET" action="/tools/form-helper#conversion-result" class="flow-form">
+          <form method="GET" action="/tools/form-helper#conversion-result" class="wareki-inline-form">
             <input type="hidden" name="mode" value="wareki_to_western" />
             {form_hidden}
-            <div class="field">
-              <label for="fh-era">{l_era}</label>
-              <select id="fh-era" name="era">
-                <option value="reiwa"{e_r}>令和 Reiwa (2019&ndash;present, 1&ndash;82)</option>
-                <option value="heisei"{e_h}>平成 Heisei (1989&ndash;2019, 1&ndash;31)</option>
-                <option value="showa"{e_s}>昭和 Showa (1926&ndash;1989, 1&ndash;64)</option>
-                <option value="taisho"{e_t}>大正 Taisho (1912&ndash;1926, 1&ndash;15)</option>
-                <option value="meiji"{e_m}>明治 Meiji (1868&ndash;1912, 1&ndash;45)</option>
+            <span class="wareki-form-lbl">{h_j2w}</span>
+            <div class="wareki-inputs">
+              <select id="fh-era" name="era" aria-label="{l_era}" class="wareki-in-era">
+                <option value="reiwa"{e_r}>令和 Reiwa (2019&ndash;)</option>
+                <option value="heisei"{e_h}>平成 Heisei (1989&ndash;2019)</option>
+                <option value="showa"{e_s}>昭和 Showa (1926&ndash;1989)</option>
+                <option value="taisho"{e_t}>大正 Taisho (1912&ndash;1926)</option>
+                <option value="meiji"{e_m}>明治 Meiji (1868&ndash;1912)</option>
               </select>
-            </div>
-            <div class="field">
-              <label for="fh-ey">{l_ey}</label>
-              <input id="fh-ey" name="era_year" type="number" min="1" max="82" step="1" value="{ey_val}" required />
-            </div>
-            <p class="field-hint">{hint_j2w}</p>
-            <div class="form-actions">
-              <button type="submit" class="btn btn-primary">{btn_western}</button>
+              <input id="fh-ey" name="era_year" type="number" min="1" max="82" step="1" value="{ey_val}" required aria-label="{l_ey}" class="wareki-in-sm" />
+              <button type="submit" class="btn btn-primary btn-sm">{btn_western}</button>
             </div>
           </form>
         </div>
+        {quick_chips}
       </div>
 
       <details class="disclosure">
