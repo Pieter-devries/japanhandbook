@@ -2060,23 +2060,146 @@ fn hub_pages_render_seamless_stationery_hanko_and_strict_zero_js_hygiene() {
             check_hygiene(&areas_path, &areas_html);
             assert!(areas_html.contains(r#"class="stationery-head""#));
             assert!(areas_html.contains(r#"class="ink-glyph""#));
+            assert!(areas_html.contains(r#"class="area-city-pin""#));
+            for redundant in [
+                "area-card-meta",
+                "City hall &middot; English desk",
+                "役所窓口 &middot; 多言語相談",
+                "市区役所 &middot; 外语咨询",
+            ] {
+                assert!(
+                    !areas_html.contains(redundant),
+                    "{areas_path} must omit superfluous repeated card meta `{redundant}`"
+                );
+            }
+            if lang_qs == "?lang=ja" || lang_qs == "?lang=zh-Hans" {
+                for en_sub in ["area-jp", "Kyoto City", "Shibuya Ward"] {
+                    assert!(
+                        !areas_html.contains(en_sub),
+                        "{areas_path} must omit redundant city subtitle `{en_sub}`"
+                    );
+                }
+                assert!(
+                    !home_html.contains(r#"class="domain-jp""#),
+                    "{home_path} must omit redundant domain-jp subtitle"
+                );
+                assert!(
+                    !topic_html.contains(r#"class="domain-jp""#),
+                    "{topic_path} must omit redundant domain-jp subtitle"
+                );
+            } else {
+                assert!(areas_html.contains(r#"class="area-jp""#));
+                assert!(areas_html.contains("京都市"));
+                assert!(home_html.contains(r#"class="domain-jp""#));
+                assert!(topic_html.contains(r#"class="domain-jp""#));
+            }
 
             let packets_path = format!("/packets{qs}");
             let packets_html = srv.get(&packets_path).text();
             check_hygiene(&packets_path, &packets_html);
             assert!(packets_html.contains(r#"class="stationery-head""#));
             assert!(packets_html.contains(r#"class="stationery-hanko stationery-hanko-wide""#));
+            if lang_qs == "?lang=ja" || lang_qs == "?lang=zh-Hans" {
+                assert!(
+                    !packets_html.contains(r#"class="packet-jp""#),
+                    "{packets_path} must omit redundant packet-jp subtitle on index cards"
+                );
+            } else {
+                assert!(packets_html.contains(r#"class="packet-jp""#));
+            }
         }
     }
 
-    // Verify default /guides ledger view renders .topic-band-heading icons cleanly
+    // Verify all 13 area translations in JA and zh-Hans use the flat schema (no English fallback)
+    for area in japanhandbook::areas::all_areas() {
+        for lang in [
+            japanhandbook::i18n::ReaderLang::Ja,
+            japanhandbook::i18n::ReaderLang::ZhHans,
+        ] {
+            let tr = japanhandbook::i18n::localized_area_content(&area.slug, lang)
+                .unwrap_or_else(|| panic!("missing {lang:?} translation for {}", area.slug));
+            assert!(
+                !tr.city_hall_name.trim().is_empty()
+                    && !tr.city_hall_address.trim().is_empty()
+                    && !tr.city_hall_hours.trim().is_empty()
+                    && !tr.english_support_name.trim().is_empty()
+                    && !tr.english_support_details.trim().is_empty(),
+                "incomplete flat city_hall/english_support fields in {lang:?} for {}",
+                area.slug
+            );
+        }
+    }
+
+    // Verify /areas/kyoto-shi, /areas/compare, and /calendar omit redundant subtitles in JA & zh-Hans
+    for lang_qs in ["?lang=ja", "?lang=zh-Hans"] {
+        let kyoto_html = srv.get(&format!("/areas/kyoto-shi{lang_qs}")).text();
+        check_hygiene(&format!("/areas/kyoto-shi{lang_qs}"), &kyoto_html);
+        assert!(!kyoto_html.contains("Kyoto City"));
+        assert!(!kyoto_html.contains(r#"class="domain-jp""#));
+
+        let cmp_html = srv
+            .get(&format!("/areas/compare?a=kyoto-shi&b=shibuya-ku&{}", &lang_qs[1..]))
+            .text();
+        check_hygiene("/areas/compare", &cmp_html);
+        assert!(!cmp_html.contains("Kyoto City"));
+        assert!(!cmp_html.contains("Shibuya Ward"));
+
+        let cal_html = srv.get(&format!("/calendar{lang_qs}")).text();
+        check_hygiene(&format!("/calendar{lang_qs}"), &cal_html);
+        assert!(!cal_html.contains(r#"class="domain-jp""#));
+    }
+
+    // Verify default /guides ledger view renders .topic-band-heading icons cleanly (EN keeps domain-jp)
     let guides_ledger_html = srv.get("/guides").text();
     check_hygiene("/guides", &guides_ledger_html);
     assert!(guides_ledger_html.contains(r#"class="topic-band-heading""#));
+    assert!(guides_ledger_html.contains(r#"class="domain-jp""#));
+    let guides_ja_html = srv.get("/guides?lang=ja").text();
+    assert!(!guides_ja_html.contains(r#"class="domain-jp""#));
+    let guides_zh_html = srv.get("/guides?lang=zh-Hans").text();
+    assert!(!guides_zh_html.contains(r#"class="domain-jp""#));
 
     // Verify /checklist reuses the shared 3A stationery tool and packet cards
     let chk_html = srv.get("/checklist?interests=moving,banking").text();
     check_hygiene("/checklist", &chk_html);
     assert!(chk_html.contains(r#"class="stationery-hanko stationery-hanko-wide""#));
     assert!(chk_html.contains(r#"class="ink-glyph""#));
+
+    // Verify /tools/form-helper omits romaji in JA & zh-Hans while EN keeps it
+    let fh_en = srv
+        .get("/tools/form-helper?mode=western_to_wareki&western_year=2026")
+        .text();
+    assert!(fh_en.contains("(Reiwa)"));
+    for lang_qs in ["&lang=ja", "&lang=zh-Hans"] {
+        let fh_cjk = srv
+            .get(&format!(
+                "/tools/form-helper?mode=western_to_wareki&western_year=2026{lang_qs}"
+            ))
+            .text();
+        assert!(
+            !fh_cjk.contains("(Reiwa)"),
+            "form-helper{lang_qs} must omit (Reiwa) romaji"
+        );
+    }
+
+    // Verify Japanese search for 転入届 does not duplicate identical search-result-term
+    let search_ja = srv
+        .get("/?q=%E8%BB%A2%E5%85%A5%E5%B1%8A&lang=ja")
+        .text();
+    assert!(!search_ja.contains(r#"<span class="search-result-term" lang="ja">転入届</span>"#));
+
+    // Verify saved-city banner on /areas omits redundant English/kanji city subtitles
+    let areas_ja_saved = http_request(
+        &srv.base_url,
+        "GET",
+        "/areas?lang=ja",
+        &[("Cookie", "jh_city=kamakura-shi")],
+        None,
+    )
+    .unwrap()
+    .text();
+    assert!(areas_ja_saved.contains("鎌倉市"));
+    assert!(!areas_ja_saved.contains("Kamakura City"));
+    assert!(!areas_ja_saved.contains("Chiba City"));
+    assert!(!areas_ja_saved.contains("area-card-meta"));
 }

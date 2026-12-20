@@ -467,6 +467,11 @@ pub fn render_packet_card(
     fact2: &str,
 ) -> String {
     let (icon_svg, hanko) = packet_icon_and_hanko(slug);
+    let jp_html = if jp_title.trim().is_empty() || jp_title.trim() == title.trim() {
+        String::new()
+    } else {
+        format!(r#"<span class="packet-jp" lang="ja">{}</span>"#, esc(jp_title))
+    };
     let facts = match (fact1.trim(), fact2.trim()) {
         ("", "") => String::new(),
         (a, "") => esc(a),
@@ -481,7 +486,7 @@ pub fn render_packet_card(
           </div>
           <div class="stationery-body">
             <span class="packet-title">{title}</span>
-            <span class="packet-jp" lang="ja">{jp_title}</span>
+            {jp_html}
           </div>
           <span class="packet-facts">{facts}</span>
         </a>"#,
@@ -489,7 +494,7 @@ pub fn render_packet_card(
         icon_svg = icon_svg,
         hanko = esc(hanko),
         title = esc(title),
-        jp_title = esc(jp_title),
+        jp_html = jp_html,
         facts = facts,
     )
 }

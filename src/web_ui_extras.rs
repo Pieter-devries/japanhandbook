@@ -553,16 +553,20 @@ fn render_take_home_breakdown(res: &Value) -> String {
             let note = str_at(r, "rate_note");
             let ann = yen_from_val(r, "annual_yen");
             let mo = yen_from_val(r, "monthly_yen");
+            let jp_html = if jp.trim().is_empty() || jp.trim() == label.trim() {
+                String::new()
+            } else {
+                format!(r#" <span class="meta" lang="ja">{}</span>"#, esc(jp))
+            };
             rows_html.push_str(&format!(
                 r#"<div class="breakdown-row">
                   <div>
-                    <strong>{label}</strong> <span class="meta" lang="ja">{jp}</span>
+                    <strong>{label}</strong>{jp_html}
                     <div class="meta">{note}</div>
                   </div>
                   <span><strong>{ann}</strong>{per_yr} <span class="meta">({mo}{per_mo})</span></span>
                 </div>"#,
                 label = esc(label),
-                jp = esc(jp),
                 note = esc(note),
                 ann = esc(&ann),
                 mo = esc(&mo),
@@ -2370,16 +2374,22 @@ fn render_movein_breakdown_and_templates(res: &Value) -> String {
                 "prepaid" => format!(r#"<span class="pill pill-indigo">{badge_prepaid}</span>"#),
                 _ => format!(r#"<span class="pill pill-amber">{badge_sunk}</span>"#),
             };
+            let label = str_at(r, "label");
+            let jp = str_at(r, "japanese_label");
+            let jp_html = if jp.trim().is_empty() || jp.trim() == label.trim() {
+                String::new()
+            } else {
+                format!(r#" <span class="meta" lang="ja">{}</span>"#, esc(jp))
+            };
             rows_html.push_str(&format!(
                 r#"<div class="breakdown-row">
                   <div>
-                    <strong>{}</strong> <span class="meta" lang="ja">{}</span> {badge}
+                    <strong>{}</strong>{jp_html} {badge}
                     <div class="meta">{}</div>
                   </div>
                   <span><strong>{}</strong></span>
                 </div>"#,
-                esc(str_at(r, "label")),
-                esc(str_at(r, "japanese_label")),
+                esc(label),
                 esc(str_at(r, "note")),
                 esc(&yen_from_val(r, "amount_yen")),
             ));
@@ -2659,9 +2669,12 @@ fn render_mail_detail(item: &Value) -> String {
         .filter(|s| !s.trim().is_empty())
         .unwrap_or_else(|| str_at(item, "title"));
     let ja_title = str_at(item, "japanese_title");
-    let headline = if lang == ReaderLang::Ja && title == ja_title {
+    let headline = if ja_title.trim().is_empty()
+        || title.trim() == ja_title.trim()
+        || (lang == ReaderLang::Ja && title.contains(ja_title.trim()))
+    {
         title.to_string()
-    } else if lang == ReaderLang::Ja {
+    } else if matches!(lang, ReaderLang::Ja | ReaderLang::ZhHans) {
         format!("{title}（{ja_title}）")
     } else {
         format!("{title} ({ja_title})")
@@ -2973,20 +2986,26 @@ fn render_mail_cards(payload: &Value, q: &str, cat: &str, urg: &str) -> String {
             .map(|t| t.typical_deadline.as_str())
             .filter(|s| !s.trim().is_empty())
             .unwrap_or_else(|| str_at(item, "typical_deadline"));
+        let jp_raw = str_at(item, "japanese_title");
+        let mail_jp_html = if jp_raw.trim().is_empty() || jp_raw.trim() == title.trim() {
+            String::new()
+        } else {
+            format!(r#"<div class="mail-card-jp" lang="ja">{}</div>"#, esc(jp_raw))
+        };
         cards.push_str(&format!(
             r#"<a class="mail-card{active_cls}" href="/tools/mail-decoder?doc={id}{suffix}#decoded" rel="nofollow">
               <div class="mail-card-top">
                 <strong class="mail-card-title">{title}</strong>
                 <span class="pill {u_cls}">{u_label}</span>
               </div>
-              <div class="mail-card-jp" lang="ja">{jp}</div>
+              {mail_jp_html}
               <p class="mail-card-clues">{clues}</p>
               <span class="mail-card-meta">{sender} &middot; {deadline}</span>
             </a>"#,
             id = url_enc(id),
             title = esc(title),
             u_label = esc(u_label),
-            jp = esc(str_at(item, "japanese_title")),
+            mail_jp_html = mail_jp_html,
             clues = esc(&clues_owned),
             sender = esc(sender),
             deadline = esc(deadline),
@@ -3668,7 +3687,7 @@ fn render_deadline_card(d: &Value, event_date: Option<&str>) -> String {
             {ics_action}
           </div>
           <h3>{title}</h3>
-          <div class="domain-jp" lang="ja">{jp}</div>
+          {deadline_jp_html}
           <p class="meta"><strong>{applies_lbl}</strong> {trigger}</p>
           <p>{summary}</p>
           <div class="trap-card"><strong class="trap-title">{watch_lbl}</strong><span class="trap-body">{watch_out}</span></div>
@@ -3680,7 +3699,14 @@ fn render_deadline_card(d: &Value, event_date: Option<&str>) -> String {
         date_label = esc(date_label),
         cat = esc(cat_label),
         title = esc(title),
-        jp = esc(str_at(d, "japanese_title")),
+        deadline_jp_html = if lang == ReaderLang::En {
+            format!(
+                r#"<div class="domain-jp" lang="ja">{}</div>"#,
+                esc(str_at(d, "japanese_title"))
+            )
+        } else {
+            String::new()
+        },
         trigger = esc(trigger),
         summary = esc(summary),
         watch_out = esc(watch_out),
@@ -4558,7 +4584,7 @@ fn render_checklist_results(payload: &Value) -> String {
                 r#"<div class="desk-grid">
                   <div class="desk-card">
                     <span class="desk-title">{office_lbl} &middot; {}</span>
-                    <p class="desk-row"><strong>{}</strong> (<span lang="ja">{}</span>)</p>
+                    <p class="desk-row"><strong>{}</strong>{}</p>
                     <p class="desk-row">{}</p>
                     <p class="desk-row">{}</p>
                     <div class="cluster no-print">
@@ -4576,7 +4602,11 @@ fn render_checklist_results(payload: &Value) -> String {
                 </div>"#,
                 esc(pref),
                 esc(ch_name),
-                esc(str_at(hub, "japanese_name")),
+                if lang == ReaderLang::En {
+                    format!(r#" (<span lang="ja">{}</span>)"#, esc(str_at(hub, "japanese_name")))
+                } else {
+                    String::new()
+                },
                 esc(ch_addr),
                 esc(ch_hours),
                 render_phone_cell(str_at(ch, "phone")),
@@ -4603,11 +4633,16 @@ fn render_checklist_results(payload: &Value) -> String {
             );
             let where_to_go = pick_str(p_tr.map(|t| t.where_to_go.as_str()), str_at(p, "where_to_go"));
             let deadline = pick_str(p_tr.map(|t| t.deadline.as_str()), str_at(p, "deadline"));
+            let jp_title = if lang == ReaderLang::En {
+                str_at(p, "japanese_title")
+            } else {
+                ""
+            };
             pkt_cards.push_str(&crate::web_ui_visuals::render_packet_card(
                 str_at(p, "url"),
                 p_slug,
                 title,
-                str_at(p, "japanese_title"),
+                jp_title,
                 where_to_go,
                 deadline,
             ));
@@ -5357,17 +5392,17 @@ fn render_compare_desktop(areas: &[Value], topics: &[String]) -> String {
             ReaderLang::ZhHans => kenpo_tot.replace(" total", "（劳资合计）"),
             ReaderLang::En => kenpo_tot.to_string(),
         };
-        let sub_name = if lang == ReaderLang::Ja && name == str_at(a, "japanese_name") {
-            str_at(a, "name")
+        let sub_html = if lang == ReaderLang::En {
+            format!(r#"<div class="meta" lang="ja">{}</div>"#, esc(str_at(a, "japanese_name")))
         } else {
-            str_at(a, "japanese_name")
+            String::new()
         };
 
         head_cols.push_str(&format!(
-            r#"<th scope="col"><a href="/areas/{slug}">{name}</a><div class="meta" lang="ja">{jp}</div><span class="pill">{pref}</span></th>"#,
+            r#"<th scope="col"><a href="/areas/{slug}">{name}</a>{sub_html}<span class="pill">{pref}</span></th>"#,
             slug = url_enc(slug),
             name = esc(name),
-            jp = esc(sub_name),
+            sub_html = sub_html,
             pref = esc(pref),
         ));
         struc_cols.push_str(&format!(
@@ -5921,6 +5956,8 @@ fn render_medicine_cards(payload: &Value, q: &str, cat: &str, verdict: &str) -> 
             str_at(entry, "japanese_name")
         };
 
+        let card_sub_lang = if lang == ReaderLang::Ja { "en" } else { "ja" };
+
         cards.push_str(&format!(
             r#"<a class="mail-card{active_cls}" href="/tools/medicine-checker?med={id}{suffix}#med-detail" rel="nofollow">
               <div class="mail-card-top">
@@ -5928,7 +5965,7 @@ fn render_medicine_cards(payload: &Value, q: &str, cat: &str, verdict: &str) -> 
                 <span class="pill {pill_cls}">{v_label}</span>
               </div>
               <div class="med-brands">{brand_prefix}{brands}</div>
-              <div class="mail-card-jp" lang="ja">{card_sub}</div>
+              <div class="mail-card-jp" lang="{card_sub_lang}">{card_sub}</div>
               <p class="mail-card-clues">{limit}</p>
             </a>"#,
             id = url_enc(id),
@@ -6270,12 +6307,18 @@ fn render_wareki_conversion(conv: &Value) -> String {
             )
         });
 
+    let romaji_html = if lang == ReaderLang::En && !str_at(conv, "era_romaji").trim().is_empty() {
+        format!(" ({})", esc(str_at(conv, "era_romaji")))
+    } else {
+        String::new()
+    };
+
     format!(
         r#"<div class="wareki-result" id="conversion-result">
         <p class="wareki-display" lang="ja">{main_text}</p>
         <div class="wareki-meta">
           <span><strong>{l_en}</strong> {en}</span>
-          <span><strong>{l_read}</strong> <span lang="ja">{read}</span> ({romaji})</span>
+          <span><strong>{l_read}</strong> <span lang="ja">{read}</span>{romaji_html}</span>
           <span><strong>{l_abbr}</strong> {abbr}</span>
           <span><strong>{l_wy}</strong> {wy}</span>
         </div>
@@ -6284,7 +6327,6 @@ fn render_wareki_conversion(conv: &Value) -> String {
         main_text = esc(&main_text),
         en = esc(str_at(conv, "wareki_en")),
         read = esc(str_at(conv, "era_reading")),
-        romaji = esc(str_at(conv, "era_romaji")),
         abbr = esc(str_at(conv, "wareki_abbr")),
         wy = esc(str_at(conv, "western_display")),
     )
@@ -6308,7 +6350,7 @@ fn render_paper_form_sheet(form: &Value) -> String {
             let meaning = pick_str(f_tr.map(|x| x.meaning.as_str()), str_at(f, "english"));
             let example = pick_str(f_tr.map(|x| x.example.as_str()), str_at(f, "example"));
             let tip = pick_str(f_tr.map(|x| x.tip.as_str()), str_at(f, "tip"));
-            let meta_read = if lang == ReaderLang::Ja {
+            let meta_read = if matches!(lang, ReaderLang::Ja | ReaderLang::ZhHans) {
                 format!(r#"<span class="meta">({})</span>"#, esc(str_at(f, "reading")))
             } else {
                 format!(
@@ -6368,7 +6410,7 @@ fn render_paper_form_sheet(form: &Value) -> String {
         <div class="panel-head">
           <div>
             <h2>{title}</h2>
-            <div class="meta" lang="ja">{jp_title}</div>
+            {form_jp_html}
           </div>
           <span class="pill pill-indigo">{count} {field_unit}</span>
         </div>
@@ -6382,7 +6424,14 @@ fn render_paper_form_sheet(form: &Value) -> String {
       </article>"#,
         id = esc(id),
         title = esc(title),
-        jp_title = esc(str_at(form, "japanese_title")),
+        form_jp_html = {
+            let jp = str_at(form, "japanese_title");
+            if jp.trim().is_empty() || jp.trim() == title.trim() {
+                String::new()
+            } else {
+                format!(r#"<div class="meta" lang="ja">{}</div>"#, esc(jp))
+            }
+        },
         count = form
             .get("fields")
             .and_then(Value::as_array)
