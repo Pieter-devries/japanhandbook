@@ -123,6 +123,16 @@
   --motif-opacity-hero: 0.055;
   --motif-opacity-footer: 0.035;
 
+  /* Seamless stationery & subtle hanko (3A) */
+  --bg-stationery: #fcfbf7;
+  --border-stationery: rgba(28, 27, 24, 0.09);
+  --ink-glyph-muted: #b8b0a0;
+  --hanko-subtle-bg: rgba(176, 52, 37, 0.025);
+  --hanko-subtle-border: rgba(176, 52, 37, 0.28);
+  --hanko-subtle-border-hover: rgba(176, 52, 37, 0.46);
+  --hanko-subtle-ink: rgba(176, 52, 37, 0.62);
+  --hanko-subtle-ink-hover: rgba(176, 52, 37, 0.82);
+
   /* Motion */
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
@@ -221,6 +231,16 @@
     --btn-primary-shadow: 0 1px 0 rgba(0, 0, 0, 0.28);
     --motif-opacity-hero: 0.07;
     --motif-opacity-footer: 0.045;
+
+    /* Seamless stationery & subtle hanko (3A) */
+    --bg-stationery: #1a1c22;
+    --border-stationery: rgba(236, 233, 226, 0.09);
+    --ink-glyph-muted: #5b6273;
+    --hanko-subtle-bg: rgba(242, 133, 116, 0.06);
+    --hanko-subtle-border: rgba(242, 133, 116, 0.34);
+    --hanko-subtle-border-hover: rgba(242, 133, 116, 0.54);
+    --hanko-subtle-ink: rgba(242, 133, 116, 0.72);
+    --hanko-subtle-ink-hover: rgba(242, 133, 116, 0.92);
   }
 }
 
@@ -291,6 +311,16 @@
   --btn-primary-shadow: 0 1px 0 rgba(0, 0, 0, 0.28);
   --motif-opacity-hero: 0.07;
   --motif-opacity-footer: 0.045;
+
+  /* Seamless stationery & subtle hanko (3A) */
+  --bg-stationery: #1a1c22;
+  --border-stationery: rgba(236, 233, 226, 0.09);
+  --ink-glyph-muted: #5b6273;
+  --hanko-subtle-bg: rgba(242, 133, 116, 0.06);
+  --hanko-subtle-border: rgba(242, 133, 116, 0.34);
+  --hanko-subtle-border-hover: rgba(242, 133, 116, 0.54);
+  --hanko-subtle-ink: rgba(242, 133, 116, 0.72);
+  --hanko-subtle-ink-hover: rgba(242, 133, 116, 0.92);
 }
 
 /* Always print black-on-white paper regardless of active night mode */
@@ -344,5 +374,13 @@
     --hanko-indigo-border: #1f3a5f;
     --brand-seal-inset: transparent;
     --btn-primary-shadow: none;
+    --bg-stationery: #ffffff;
+    --border-stationery: #cccccc;
+    --ink-glyph-muted: #777777;
+    --hanko-subtle-bg: transparent;
+    --hanko-subtle-border: #b03425;
+    --hanko-subtle-border-hover: #b03425;
+    --hanko-subtle-ink: #b03425;
+    --hanko-subtle-ink-hover: #b03425;
   }
 }

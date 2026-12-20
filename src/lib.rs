@@ -21,6 +21,7 @@ pub mod telemetry;
 pub mod web_ui;
 pub mod web_ui_extras;
 pub mod web_ui_ops;
+pub mod web_ui_visuals;
 pub mod wire_opt;
 
 use std::sync::Arc;
