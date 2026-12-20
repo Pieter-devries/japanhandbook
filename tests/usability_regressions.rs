@@ -2202,4 +2202,20 @@ fn hub_pages_render_seamless_stationery_hanko_and_strict_zero_js_hygiene() {
     assert!(!areas_ja_saved.contains("Kamakura City"));
     assert!(!areas_ja_saved.contains("Chiba City"));
     assert!(!areas_ja_saved.contains("area-card-meta"));
+
+    // Verify /requests form labels, placeholders, hints, and any-language prompt are localized
+    let req_en = srv.get("/requests").text();
+    assert!(req_en.contains("Write in any language."));
+    let req_ja = srv.get("/requests?lang=ja").text();
+    assert!(req_ja.contains("知りたいこと"));
+    assert!(req_ja.contains("どの言語でも記入できます。"));
+    assert!(req_ja.contains("市区町村（任意）"));
+    assert!(!req_ja.contains("What do you want to know?"));
+    assert!(!req_ja.contains("Skip personal details and your My Number."));
+    let req_zh = srv.get("/requests?lang=zh-Hans").text();
+    assert!(req_zh.contains("想了解的问题"));
+    assert!(req_zh.contains("可用任意语言填写。"));
+    assert!(req_zh.contains("市区町村（可选）"));
+    assert!(!req_zh.contains("What do you want to know?"));
+    assert!(!req_zh.contains("Skip personal details and your My Number."));
 }
