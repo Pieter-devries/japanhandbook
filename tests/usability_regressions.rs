@@ -545,7 +545,7 @@ fn calculator_split_workspace_and_compare_matrix_ergonomics() {
 
     // 3. /tools/form-helper & /tools/medicine-checker ergonomic grids
     let fh_html = srv.get("/tools/form-helper").text();
-    assert!(fh_html.contains("two-col-even"));
+    assert!(fh_html.contains("wareki-card") && fh_html.contains("wareki-forms"));
 
     let med_html = srv
         .get("/tools/medicine-checker?med=concerta-methylphenidate")
@@ -2165,11 +2165,25 @@ fn hub_pages_render_seamless_stationery_hanko_and_strict_zero_js_hygiene() {
     assert!(chk_html.contains(r#"class="stationery-hanko stationery-hanko-wide""#));
     assert!(chk_html.contains(r#"class="ink-glyph""#));
 
-    // Verify /tools/form-helper omits romaji in JA & zh-Hans while EN keeps it
+    // Verify /tools/form-helper omits romaji in JA & zh-Hans while EN keeps it,
+    // syncs both forms to the active conversion, and shows dual-era transition headlines
     let fh_en = srv
         .get("/tools/form-helper?mode=western_to_wareki&western_year=2026")
         .text();
     assert!(fh_en.contains("(Reiwa)"));
+    assert!(fh_en.contains(r#"class="panel wareki-card""#));
+    assert!(fh_en.contains("2026 → 令和8年"));
+    assert!(!fh_en.contains("2026 -> 令和8年"));
+    let fh_1989 = srv
+        .get("/tools/form-helper?western_year=1989")
+        .text();
+    assert!(fh_1989.contains("1989 = 昭和64年 / 平成元年"));
+    assert!(fh_1989.contains(r#"<option value="heisei" selected>"#));
+    assert!(fh_1989.contains(r#"id="fh-ey" name="era_year" type="number" min="1" max="82" step="1" value="1""#));
+    let fh_h2 = srv
+        .get("/tools/form-helper?era=heisei&era_year=2")
+        .text();
+    assert!(fh_h2.contains(r#"id="fh-wy" name="western_year" type="number" min="1868" max="2100" step="1" value="1990""#));
     for lang_qs in ["&lang=ja", "&lang=zh-Hans"] {
         let fh_cjk = srv
             .get(&format!(
