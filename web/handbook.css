@@ -5427,39 +5427,44 @@ a.utility-title::before {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: var(--space-2);
   min-width: 0;
   max-width: 100%;
   margin-top: auto;
-  padding-top: var(--space-2);
-  border-top: 1px solid var(--border-stone);
+  padding-top: var(--space-1);
   overflow-wrap: anywhere;
-}
-
-.area-card-meta {
-  font-size: var(--text-xs);
-  color: var(--ink-muted);
 }
 
 .area-city-action {
   display: inline-flex;
   align-items: center;
-  min-height: 40px;
-  padding: var(--space-1) var(--space-2);
-  border-radius: var(--radius-sm);
+  gap: 6px;
+  min-height: 36px;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-stone);
+  background: var(--bg-surface);
+  color: var(--ink-secondary);
   font-size: var(--text-xs);
-  font-weight: var(--weight-semibold);
-  color: var(--accent-indigo);
-  text-decoration: underline;
-  text-decoration-color: var(--accent-indigo-line);
-  text-underline-offset: 0.16em;
-  transition: color var(--dur-fast) var(--ease);
+  font-weight: var(--weight-medium);
+  text-decoration: none;
+  transition: border-color var(--dur-fast) var(--ease),
+    background-color var(--dur-fast) var(--ease),
+    color var(--dur-fast) var(--ease);
 }
 
-.area-city-action:hover {
-  color: var(--accent-indigo-hover);
-  text-decoration-color: currentColor;
+.area-city-action:hover,
+.area-city-action:focus-visible {
+  border-color: var(--accent-indigo-line);
+  background: var(--accent-indigo-soft);
+  color: var(--accent-indigo);
+  text-decoration: none;
+}
+
+.area-city-pin {
+  flex-shrink: 0;
+  opacity: 0.78;
 }
 
 .saved-city-banner {

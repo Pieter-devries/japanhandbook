@@ -1708,6 +1708,14 @@ fn render_local_playbook(
                 .filter(|s| !s.is_empty())
                 .unwrap_or(&area.english_support.name);
             let phone_html = render_phone_link(&area.city_hall.phone);
+            let desk_jp_html = if lang == ReaderLang::En {
+                format!(
+                    r#" <span class="local-city-desk-jp" lang="ja">{}</span>"#,
+                    esc(&area.japanese_name)
+                )
+            } else {
+                String::new()
+            };
             format!(
                 r#"<div class="local-city-desk">
                   <div class="local-city-desk-head">
@@ -1717,7 +1725,7 @@ fn render_local_playbook(
                       <a href="/areas">{chg_lbl}</a>
                     </div>
                   </div>
-                  <div class="local-city-desk-title"><strong>{ch_name}</strong> <span class="local-city-desk-jp" lang="ja">{jp}</span></div>
+                  <div class="local-city-desk-title"><strong>{ch_name}</strong>{desk_jp_html}</div>
                   <div class="local-city-desk-meta">{hours}</div>
                   <div class="local-city-desk-meta">{en_desk_lbl}: {en_name}</div>
                   <div class="local-city-desk-meta">{phone_html}</div>
@@ -1728,7 +1736,7 @@ fn render_local_playbook(
                 hub_lbl = esc(ui.city_desk_area_hub),
                 chg_lbl = esc(ui.city_desk_change),
                 ch_name = esc(ch_name_str),
-                jp = esc(&area.japanese_name),
+                desk_jp_html = desk_jp_html,
                 hours = esc(hours_str),
                 en_desk_lbl = esc(ui.city_desk_english_desk),
                 en_name = esc(en_name_str),
@@ -2522,10 +2530,18 @@ fn render_instant_answer_card(
             ReaderLang::ZhHans => "查看单据字段解析与处理步骤",
             ReaderLang::En => "Open full mail anatomy & steps",
         };
+        let jp_suffix = if mail.japanese_title.trim().is_empty()
+            || mail.japanese_title.trim() == title.trim()
+            || (lang == ReaderLang::Ja && title.contains(mail.japanese_title.trim()))
+        {
+            String::new()
+        } else {
+            format!(r#" <span class="meta" lang="ja">{}</span>"#, esc(&mail.japanese_title))
+        };
         return format!(
             r#"<div class="instant-answer {card_cls}">
               <div class="instant-answer-head"><span class="instant-answer-badge">{badge_lbl}</span><span class="pill {pill_cls}">{urg_lbl}</span></div>
-              <p class="instant-answer-title">{title} <span class="meta" lang="ja">{jp}</span></p>
+              <p class="instant-answer-title">{title}{jp_suffix}</p>
               <p class="instant-answer-body">{summary}</p>
               <p class="meta">{deadline}</p>
               <div class="instant-answer-actions">
@@ -2534,7 +2550,6 @@ fn render_instant_answer_card(
             </div>"#,
             urg_lbl = esc(urg_lbl),
             title = esc(title),
-            jp = esc(&mail.japanese_title),
             summary = esc(summary),
             deadline = esc(deadline),
             id = url_enc(&mail.id),
@@ -3346,7 +3361,7 @@ fn localize_search_entity_card(ent: &Value, lang: ReaderLang) -> (String, String
                 } else {
                     raw_summary.to_string()
                 };
-                return (title, kind_label, summary, raw_jp.to_string());
+                return (title, kind_label, summary, String::new());
             }
         }
         "tool" => {
@@ -3759,12 +3774,16 @@ pub fn render_home_page(
                     let url = ent.get("url").and_then(Value::as_str).unwrap_or("/");
                     let (title, kind_label, summary, jp_title) =
                         localize_search_entity_card(ent, lang);
-                    let jp_html = if jp_title.trim().is_empty() {
+                    let jp_trimmed = jp_title.trim();
+                    let jp_html = if jp_trimmed.is_empty()
+                        || jp_trimmed == title.trim()
+                        || (lang == ReaderLang::Ja && title.contains(jp_trimmed))
+                    {
                         String::new()
                     } else {
                         format!(
                             r#"<span class="search-result-term" lang="ja">{}</span>"#,
-                            esc(&jp_title)
+                            esc(jp_trimmed)
                         )
                     };
                     search_results_html.push_str(&format!(
@@ -3978,6 +3997,11 @@ pub fn render_home_page(
                 preview.push_str(&format!(r#"<li>{}</li>"#, esc(g_title)));
             }
             let (d_icon, d_hanko) = crate::web_ui_visuals::domain_icon_and_hanko(cat);
+            let domain_jp_html = if lang == ReaderLang::En {
+                format!(r#"<div class="domain-jp" lang="ja">{}</div>"#, esc(jp))
+            } else {
+                String::new()
+            };
             domain_cards.push_str(&format!(
                 r#"<a class="domain-card" href="/topics/{}">
                   <div class="domain-card-top">
@@ -3990,7 +4014,7 @@ pub fn render_home_page(
                       <span class="stationery-hanko" lang="ja" aria-hidden="true">{}</span>
                     </div>
                   </div>
-                  <div class="domain-jp" lang="ja">{}</div>
+                  {}
                   <ul class="domain-list">{}</ul>
                 </a>"#,
                 url_enc(cat),
@@ -3998,7 +4022,7 @@ pub fn render_home_page(
                 esc(title),
                 esc(&count_label),
                 esc(d_hanko),
-                esc(jp),
+                domain_jp_html,
                 preview
             ));
         }
@@ -4496,6 +4520,11 @@ pub fn render_guides_index_page(
                     format!(r#"<div class="guide-ledger">{rows}</div>"#)
                 };
                 let (d_icon, _) = crate::web_ui_visuals::domain_icon_and_hanko(cat);
+                let domain_jp_html = if lang == ReaderLang::En {
+                    format!(r#"<div class="domain-jp" lang="ja">{}</div>"#, esc(jp))
+                } else {
+                    String::new()
+                };
                 bands.push_str(&format!(
                     r#"<section class="topic-band" id="{anchor_id}">
                       <div class="topic-band-header">
@@ -4503,7 +4532,7 @@ pub fn render_guides_index_page(
                           <span class="stationery-icon" aria-hidden="true">{d_icon}</span>
                           <div>
                             <h2>{title} <span class="topic-band-count">{count}</span></h2>
-                            <div class="domain-jp" lang="ja">{jp}</div>
+                            {domain_jp_html}
                           </div>
                         </div>
                         <a href="/topics/{cat_enc}">{view_topic} &rarr;</a>
@@ -4514,7 +4543,7 @@ pub fn render_guides_index_page(
                     anchor_id = esc(&anchor_id),
                     title = esc(title),
                     count = items.len(),
-                    jp = esc(jp),
+                    domain_jp_html = domain_jp_html,
                     cat_enc = url_enc(cat),
                     view_topic = esc(ui.guides_view_topic),
                 ));
@@ -4610,6 +4639,11 @@ pub fn render_topic_hub_page(
     };
 
     let (topic_icon, topic_hanko) = crate::web_ui_visuals::domain_icon_and_hanko(category);
+    let topic_jp_html = if lang == ReaderLang::En {
+        format!(r#"<div class="domain-jp" lang="ja">{}</div>"#, esc(jp))
+    } else {
+        String::new()
+    };
     let body = format!(
         r#"<section class="stack">
       <a class="back-link" href="/guides">&larr; {back_guides}</a>
@@ -4619,7 +4653,7 @@ pub fn render_topic_hub_page(
           <span class="stationery-hanko" lang="ja" aria-hidden="true">{topic_hanko}</span>
         </div>
         <h1>{title}</h1>
-        <div class="domain-jp" lang="ja">{jp}</div>
+        {topic_jp_html}
         <p class="lead">{desc} <span class="muted">&middot; {count_str}</span></p>
       </div>
       {filter_bar}
@@ -4630,7 +4664,7 @@ pub fn render_topic_hub_page(
         topic_icon = topic_icon,
         topic_hanko = esc(topic_hanko),
         title = esc(title),
-        jp = esc(jp),
+        topic_jp_html = topic_jp_html,
         desc = esc(desc),
         count_str = esc(&count_str),
         filter_bar = filter_bar,
@@ -7324,16 +7358,23 @@ fn render_scam_result(
                 let t_jp = tpl.get("japanese_title").and_then(Value::as_str).unwrap_or("");
                 let t_when = tpl.get("when_to_use").and_then(Value::as_str).unwrap_or("");
                 let t_body = tpl.get("japanese_body").and_then(Value::as_str).unwrap_or("");
+                let t_jp_html = if t_jp.trim().is_empty()
+                    || t_jp.trim() == t_title.trim()
+                    || (lang == ReaderLang::Ja && t_title.contains(t_jp.trim()))
+                {
+                    String::new()
+                } else {
+                    format!(r#" <span lang="ja">({})</span>"#, esc(t_jp))
+                };
                 blocks.push_str(&format!(
                     r#"<div class="notice-template">
                       <div class="notice-template-head">
-                        <span><strong>{}</strong> <span lang="ja">({})</span></span>
+                        <span><strong>{}</strong>{t_jp_html}</span>
                         <span class="meta">{}</span>
                       </div>
                       <textarea class="notice-template-text" readonly rows="8" lang="ja" aria-label="{}">{}</textarea>
                     </div>"#,
                     esc(t_title),
-                    esc(t_jp),
                     esc(t_when),
                     esc(ui.aria_formal_jp_notice),
                     esc(t_body),
@@ -9791,14 +9832,12 @@ pub fn render_areas_index_page(
         Some(saved) => {
             let banner_copy = match lang {
                 ReaderLang::ZhHans => format!(
-                    r#"您已保存的城市为 <strong>{}</strong>（<span lang="ja">{}</span>）。本地指南搜索、市区役所信息、税后薪资费率与个人清单将自动预填。"#,
-                    esc(&saved.name),
-                    esc(&saved.japanese_name),
+                    r#"您已保存的城市为 <strong>{}</strong>。本地指南搜索、市区役所信息、税后薪资费率与个人清单将自动预填。"#,
+                    esc(localized_area_pill_name(saved, lang, false)),
                 ),
                 ReaderLang::Ja => format!(
-                    r#"設定中の市区町村は <strong><span lang="ja">{}</span></strong>（{}）です。自治体検索、役所窓口情報、協会けんぽ料率、チェックリストに自動反映されます。"#,
+                    r#"設定中の市区町村は <strong>{}</strong> です。自治体検索、役所窓口情報、協会けんぽ料率、チェックリストに自動反映されます。"#,
                     esc(&saved.japanese_name),
-                    esc(&saved.name),
                 ),
                 ReaderLang::En => format!(
                     r#"Your saved city is <strong>{}</strong> (<span lang="ja">{}</span>). Local guide searches, City Hall details, take-home tax rates, and your checklist pre-fill automatically."#,
@@ -9840,15 +9879,10 @@ pub fn render_areas_index_page(
             .map(|t| t.summary.as_str())
             .filter(|s| !s.trim().is_empty())
             .unwrap_or(&a.summary);
-        let card_meta = match lang {
-            ReaderLang::Ja => format!("役所窓口 &middot; 多言語相談 &middot; 地域情報 {} 件", a.highlights.len()),
-            ReaderLang::ZhHans => format!("市区役所 &middot; 外语咨询 &middot; {} 项本地规则", a.highlights.len()),
-            ReaderLang::En => format!("City hall &middot; English desk &middot; {} local topics", a.highlights.len()),
-        };
-        let jp_sub_html = if lang == ReaderLang::Ja && area_name == a.japanese_name {
-            format!(r#"<div class="area-jp">{}</div>"#, esc(&a.name))
-        } else {
+        let jp_sub_html = if lang == ReaderLang::En {
             format!(r#"<div class="area-jp" lang="ja">{}</div>"#, esc(&a.japanese_name))
+        } else {
+            String::new()
         };
         let is_saved = active_city.is_some_and(|c| c.slug == a.slug);
         let slug_enc = url_enc(&a.slug);
@@ -9856,7 +9890,7 @@ pub fn render_areas_index_page(
             format!(r#"<span class="pill pill-sage">{}</span>"#, esc(ui.areas_saved_city))
         } else {
             format!(
-                r#"<a class="area-city-action" href="/set-city?city={slug_enc}&amp;next={return_enc}" rel="nofollow">{}</a>"#,
+                r#"<a class="area-city-action" href="/set-city?city={slug_enc}&amp;next={return_enc}" rel="nofollow"><svg class="area-city-pin" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6.5-8 12-8 12s-8-5.5-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="2.6"/></svg>{}</a>"#,
                 esc(ui.areas_set_city),
             )
         };
@@ -9875,7 +9909,6 @@ pub fn render_areas_index_page(
                 </div>
               </a>
               <div class="area-card-footer">
-                <span class="area-card-meta">{card_meta}</span>
                 {city_action_html}
               </div>
             </article>"#,
@@ -10038,10 +10071,10 @@ pub fn render_area_detail_page(slug: &str, viewer: Option<&ViewerSession>) -> Ap
         ReaderLang::ZhHans => "带上可打印的材料清单和窗口出示日语短语前往办理。",
         ReaderLang::En => "Bring a printable checklist and Japanese phrases to show at the counter.",
     };
-    let jp_sub = if lang == ReaderLang::Ja && area_name == area.japanese_name {
-        area.name.as_str()
+    let jp_sub_html = if lang == ReaderLang::En {
+        format!(r#"<div class="domain-jp" lang="ja">{}</div>"#, esc(&area.japanese_name))
     } else {
-        area.japanese_name.as_str()
+        String::new()
     };
 
     let body = format!(
@@ -10055,7 +10088,7 @@ pub fn render_area_detail_page(slug: &str, viewer: Option<&ViewerSession>) -> Ap
 
       <div class="page-header">
         <h1>{name}</h1>
-        <div class="domain-jp" lang="ja">{jp}</div>
+        {jp_sub_html}
         <p class="lead">{summary}</p>
         <div class="cluster area-actions">
           {my_city_cta}
@@ -10108,7 +10141,7 @@ pub fn render_area_detail_page(slug: &str, viewer: Option<&ViewerSession>) -> Ap
         checked_iso = esc(&area.last_verified_at),
         checked_date = esc(&checked_date),
         name = esc(area_name),
-        jp = esc(jp_sub),
+        jp_sub_html = jp_sub_html,
         summary = esc(area_summary),
         cmp_lbl = esc(ui.footer_link_compare),
         chk_lbl = esc(ui.journey_build_checklist_btn),
@@ -10160,12 +10193,17 @@ pub fn render_packets_index_page(viewer: Option<&ViewerSession>) -> ApiResult<St
             .map(|t| t.typical_fee.as_str())
             .filter(|s| !s.trim().is_empty())
             .unwrap_or(&p.typical_fee);
+        let jp_title = if lang == ReaderLang::En {
+            p.japanese_title.as_str()
+        } else {
+            ""
+        };
         let href = format!("/packets/{}", url_enc(&p.slug));
         cards.push_str(&crate::web_ui_visuals::render_packet_card(
             &href,
             &p.slug,
             title,
-            &p.japanese_title,
+            jp_title,
             deadline,
             fee,
         ));
@@ -10337,7 +10375,7 @@ pub fn render_packet_detail_page(slug: &str, viewer: Option<&ViewerSession>) -> 
 
       <article class="packet-sheet">
         <h1>{title}</h1>
-        <p class="packet-jp" lang="ja">{jp_title}</p>
+        {pkt_jp_html}
 
         <div class="fact-strip">
           <div class="fact-item">
@@ -10400,7 +10438,11 @@ pub fn render_packet_detail_page(slug: &str, viewer: Option<&ViewerSession>) -> 
         checked_iso = esc(&pkt.last_verified_at),
         checked_date = esc(&checked_date),
         print_tip = esc(print_tip),
-        jp_title = esc(&pkt.japanese_title),
+        pkt_jp_html = if lang == ReaderLang::Ja || pkt_title.trim() == pkt.japanese_title.trim() {
+            String::new()
+        } else {
+            format!(r#"<p class="packet-jp" lang="ja">{}</p>"#, esc(&pkt.japanese_title))
+        },
         where_lbl = esc(ui.packet_where_to_go),
         where_to_go = esc(where_to_go),
         deadline_lbl = esc(ui.packet_deadline),
@@ -10720,17 +10762,24 @@ fn render_calc_result_blocks(res: &Value) -> String {
         let t_jp = tpl.get("japanese_title").and_then(Value::as_str).unwrap_or("");
         let t_body = tpl.get("japanese_body").and_then(Value::as_str).unwrap_or("");
         if !t_body.is_empty() {
+            let t_jp_html = if t_jp.trim().is_empty()
+                || t_jp.trim() == t_title.trim()
+                || (lang == ReaderLang::Ja && t_title.contains(t_jp.trim()))
+            {
+                String::new()
+            } else {
+                format!(r#" <span lang="ja">{}</span>"#, esc(t_jp))
+            };
             notice_tpl_html = format!(
                 r#"<section class="result-section">
                   <h2>{}</h2>
                   <div class="notice-template">
-                    <div class="notice-template-head"><span><strong>{}</strong> <span lang="ja">{}</span></span></div>
+                    <div class="notice-template-head"><span><strong>{}</strong>{t_jp_html}</span></div>
                     <textarea class="notice-template-text" readonly rows="8" lang="ja" aria-label="{}">{}</textarea>
                   </div>
                 </section>"#,
                 t_ui(lang, "common.send_in_jp", "Send this in Japanese"),
                 esc(t_title),
-                esc(t_jp),
                 esc(ui.aria_jp_notice_tpl),
                 esc(t_body),
             );
@@ -11645,13 +11694,18 @@ pub fn render_loan_finder_page(
                             esc(&localized_human_date(ver, lang))
                         )
                     };
+                    let jp_html = if jp.trim().is_empty() || jp.trim() == name.trim() {
+                        String::new()
+                    } else {
+                        format!(r#"<div class="meta" lang="ja">{}</div>"#, esc(jp))
+                    };
                     lenders_html.push_str(&format!(
                         r#"<div class="review-card stack">
                           <div class="area-card-top">
                             <strong>{}</strong>
                             <span class="pill">{}</span>
                           </div>
-                          <div class="meta" lang="ja">{}</div>
+                          {jp_html}
                           <p>{}</p>
                           <div class="breakdown-list">
                             <div class="breakdown-row"><div><strong>{row_ltv}</strong><div class="meta">{}</div></div></div>
@@ -11664,7 +11718,6 @@ pub fn render_loan_finder_page(
                         </div>"#,
                         esc(name),
                         esc(status_label),
-                        esc(jp),
                         esc(elig_note),
                         esc(ltv),
                         esc(eng),
@@ -11737,9 +11790,16 @@ pub fn render_loan_finder_page(
                 }
             }
 
+            let purpose_jp_html = if purpose_jp.trim().is_empty()
+                || purpose_jp.trim() == purpose_label.trim()
+            {
+                String::new()
+            } else {
+                format!(r#" (<span lang="ja">{}</span>)"#, esc(purpose_jp))
+            };
             format!(
                 r##"<div id="result" class="calc-result-pane stack"><div class="verdict verdict-{v_cls}">
-                <span class="verdict-eyebrow">{purpose_label} (<span lang="ja">{purpose_jp}</span>)</span>
+                <span class="verdict-eyebrow">{purpose_label}{purpose_jp_html}</span>
                 <h2 class="verdict-title">{headline}</h2>
                 <p class="verdict-body">{summary}</p>
               </div>
@@ -11775,7 +11835,6 @@ pub fn render_loan_finder_page(
               <div class="no-print calc-edit-jump"><a class="back-link" href="#edit-inputs">{edit_inputs} &darr;</a></div></div>"##,
                 v_cls = v_cls,
                 purpose_label = esc(purpose_label),
-                purpose_jp = esc(purpose_jp),
                 headline = esc(headline),
                 summary = esc(summary),
                 stats_html = stats_html,
