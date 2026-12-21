@@ -43,7 +43,7 @@
   - Competitive synthesis and FY2026 statutory specification recorded in [docs/designs/competitive-feature-research.md](designs/competitive-feature-research.md).
 
 ### 3.2 Zero-JS Calculators, Mail Decoder, Medicine Checker, Form Helper & Scam Check (Web + REST API + CLI)
-All 10 tools (`tools::list_tools()`) and `/scam-check` share Pure-Rust `src/services/*` engines across Web SSR (`src/web_ui.rs`, `src/web_ui_extras.rs`), `/api/v1/*`, and `japanhandbook` CLI (`src/bin/japanhandbook.rs`), keeping the 5-item top/mobile nav intact:
+All 10 tools (`tools::list_tools()`) and `/scam-check` share Pure-Rust `src/services/*` engines across Web SSR (`src/web_ui.rs`, `src/web_ui_extras.rs`), `/api/v1/*`, and `japanhandbook` CLI (`src/bin/japanhandbook.rs`), keeping the 5-item top/mobile nav intact and marking calculator/tool forms with `autocomplete="off" data-form-type="other"` so password managers do not trigger personal Identity/DOB autofill (while leaving auth forms untouched):
 1. **PR Points Calculator** (`/tools/pr-points`, `/api/v1/tools/pr-points`, `japanhandbook tools pr-points`): ISA HSP 70/80-point fast-track & 10-year/Spouse PR eligibility with sticky inputs.
 2. **Tax Residency & Exit Tax Checker** (`/tools/tax-residency`, `/api/v1/tools/tax-residency`, `japanhandbook tools tax-residency`): 5-year NPR vs. Permanent Tax Resident status, >¥50M Overseas Asset Report (June 30), ≥¥100M Exit Tax.
 3. **Move-Out Deposit & Wallpaper Estimator** (`/tools/moveout-cost`, `/api/v1/tools/moveout-cost`, `japanhandbook tools moveout-cost`): MLIT 6-year straight-line depreciation & ready-to-send Japanese itemized bill request.

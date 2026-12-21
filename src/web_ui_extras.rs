@@ -394,7 +394,7 @@ fn render_take_home_form(src: Option<&Value>) -> String {
     };
 
     format!(
-        r#"<form method="GET" action="/tools/take-home" class="flow-form">
+        r#"<form method="GET" action="/tools/take-home" class="flow-form" autocomplete="off" data-form-type="other">
         <div class="field-row">
           <div class="field">
             <label for="th-gross">{gross_label}</label>
@@ -1442,7 +1442,7 @@ fn render_furusato_form(prefill: Option<&Value>, result: Option<&Value>) -> Stri
     };
 
     format!(
-        r#"<form method="POST" action="{form_action}" class="flow-form">
+        r#"<form method="POST" action="{form_action}" class="flow-form" autocomplete="off" data-form-type="other">
         <input type="hidden" name="mode" value="{mode_val}" />
         {mode_specific_fields}
         <div class="field-row">
@@ -2133,7 +2133,7 @@ fn render_movein_form(prefill: Option<&Value>, result: Option<&Value>) -> String
     let lang = i18n::current_reader_lang();
     let ui = i18n::ui(lang);
     format!(
-        r#"<form method="GET" action="/tools/movein-cost" class="flow-form">
+        r#"<form method="GET" action="/tools/movein-cost" class="flow-form" autocomplete="off" data-form-type="other">
         <div class="field-row">
           <div class="field">
             <label for="mi-rent">{rent_lbl}</label>
@@ -3951,7 +3951,7 @@ pub fn render_calendar_page(
         </div>
       </div>
 
-      <form method="GET" action="/calendar" class="calendar-date-form panel no-print">
+      <form method="GET" action="/calendar" class="calendar-date-form panel no-print" autocomplete="off" data-form-type="other">
         {cat_hidden}
         {kind_hidden}
         <div class="field-row">
@@ -4305,7 +4305,7 @@ fn render_checklist_form(profile: &Value, has_profile: bool) -> String {
     };
 
     format!(
-        r#"<form method="GET" action="/checklist" class="flow-form checklist-form">
+        r#"<form method="GET" action="/checklist" class="flow-form checklist-form" autocomplete="off" data-form-type="other">
         <fieldset class="question">
           <legend class="question-legend">{lg_pref}</legend>
           <div class="choice-pill-group">{pref_pills}</div>
@@ -6687,31 +6687,31 @@ pub fn render_form_helper_page(
       <div class="panel wareki-card" id="conversion-result">
         {conv_html}
         <div class="wareki-forms">
-          <form method="GET" action="/tools/form-helper#conversion-result" class="wareki-inline-form">
+          <form method="GET" action="/tools/form-helper#conversion-result" class="wareki-inline-form" autocomplete="off" data-form-type="other">
             <input type="hidden" name="mode" value="western_to_wareki" />
             {form_hidden}
             <span class="wareki-form-lbl">{h_w2j}</span>
             <div class="wareki-inputs">
-              <input id="fh-wy" name="western_year" type="number" min="1868" max="2100" step="1" value="{wy_val}" required aria-label="{l_wy}" class="wareki-in-yr" />
-              <input id="fh-mo" name="month" type="number" min="1" max="12" step="1" value="{mo_val}" placeholder="{ph_mo}" aria-label="{l_mo}" class="wareki-in-sm" />
-              <input id="fh-dy" name="day" type="number" min="1" max="31" step="1" value="{dy_val}" placeholder="{ph_dy}" aria-label="{l_dy}" class="wareki-in-sm" />
+              <input id="fh-wy" name="western_year" type="number" min="1868" max="2100" step="1" value="{wy_val}" required aria-label="{l_wy}" class="wareki-in-yr" autocomplete="off" data-form-type="other" />
+              <input id="fh-mo" name="month" type="number" min="1" max="12" step="1" value="{mo_val}" placeholder="{ph_mo}" aria-label="{l_mo}" class="wareki-in-sm" autocomplete="off" data-form-type="other" />
+              <input id="fh-dy" name="day" type="number" min="1" max="31" step="1" value="{dy_val}" placeholder="{ph_dy}" aria-label="{l_dy}" class="wareki-in-sm" autocomplete="off" data-form-type="other" />
               <button type="submit" class="btn btn-primary btn-sm">{btn_wareki}</button>
             </div>
           </form>
 
-          <form method="GET" action="/tools/form-helper#conversion-result" class="wareki-inline-form">
+          <form method="GET" action="/tools/form-helper#conversion-result" class="wareki-inline-form" autocomplete="off" data-form-type="other">
             <input type="hidden" name="mode" value="wareki_to_western" />
             {form_hidden}
             <span class="wareki-form-lbl">{h_j2w}</span>
             <div class="wareki-inputs">
-              <select id="fh-era" name="era" aria-label="{l_era}" class="wareki-in-era">
+              <select id="fh-era" name="era" aria-label="{l_era}" class="wareki-in-era" autocomplete="off" data-form-type="other">
                 <option value="reiwa"{e_r}>令和 Reiwa (2019&ndash;)</option>
                 <option value="heisei"{e_h}>平成 Heisei (1989&ndash;2019)</option>
                 <option value="showa"{e_s}>昭和 Showa (1926&ndash;1989)</option>
                 <option value="taisho"{e_t}>大正 Taisho (1912&ndash;1926)</option>
                 <option value="meiji"{e_m}>明治 Meiji (1868&ndash;1912)</option>
               </select>
-              <input id="fh-ey" name="era_year" type="number" min="1" max="82" step="1" value="{ey_val}" required aria-label="{l_ey}" class="wareki-in-sm" />
+              <input id="fh-ey" name="era_year" type="number" min="1" max="82" step="1" value="{ey_val}" required aria-label="{l_ey}" class="wareki-in-sm" autocomplete="off" data-form-type="other" />
               <button type="submit" class="btn btn-primary btn-sm">{btn_western}</button>
             </div>
           </form>

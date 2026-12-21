@@ -2180,6 +2180,7 @@ fn hub_pages_render_seamless_stationery_hanko_and_strict_zero_js_hygiene() {
     assert!(fh_1989.contains("1989 = 昭和64年 / 平成元年"));
     assert!(fh_1989.contains(r#"<option value="heisei" selected>"#));
     assert!(fh_1989.contains(r#"id="fh-ey" name="era_year" type="number" min="1" max="82" step="1" value="1""#));
+    assert!(fh_1989.contains(r#"autocomplete="off" data-form-type="other""#));
     let fh_h2 = srv
         .get("/tools/form-helper?era=heisei&era_year=2")
         .text();
