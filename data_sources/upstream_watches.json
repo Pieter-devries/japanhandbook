@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "verified_at": "2026-12-17",
+  "verified_at": "2026-12-21",
   "tracked_tools": [
     "pr-points",
     "tax-residency",
@@ -61,6 +61,7 @@
         "325AC0000000226_20300619_507AC0000000074",
         "325AC0000000226_20290624_508AC0000000051",
         "325AC0000000226_20290401_508AC0000000002",
+        "325AC0000000226_20290101_508AC0000000102",
         "325AC0000000226_20290101_508AC0000000002",
         "325AC0000000226_20281211_507AC0000000087",
         "325AC0000000226_20280604_508AC0000000031",
@@ -152,8 +153,10 @@
       "authority_type": "national_gov",
       "url": "https://laws.e-gov.go.jp/api/2/law_revisions/327AC1000000176",
       "tools": ["movein-cost", "moveout-cost", "scam-check"],
-      "expected_current_revision_id": "327AC1000000176_20260401_507AC0000000068",
-      "known_upcoming_revision_ids": [],
+      "expected_current_revision_id": "327AC1000000176_20261218_508AC0000000098",
+      "known_upcoming_revision_ids": [
+        "327AC1000000176_20280617_508AC0000000098"
+      ],
       "review_by": "2027-06-30",
       "param_refs": [
         "calculator_rules.json#movein_cost.brokerage_default_months",
@@ -206,10 +209,11 @@
       "authority_type": "national_gov",
       "url": "https://laws.e-gov.go.jp/api/2/law_revisions/326CO0000000319",
       "tools": ["pr-points", "tax-residency", "calendar", "form-helper", "mail-decoder"],
-      "expected_current_revision_id": "326CO0000000319_20261001_508AC0000000032",
+      "expected_current_revision_id": "326CO0000000319_20261218_508AC0000000098",
       "known_upcoming_revision_ids": [
         "326CO0000000319_20290331_508AC0000000032",
         "326CO0000000319_20281031_508AC0000000032",
+        "326CO0000000319_20280617_508AC0000000098",
         "326CO0000000319_20270401_506AC0000000060",
         "326CO0000000319_20270331_507AC0000000039"
       ],
