@@ -6278,7 +6278,7 @@ fn render_scam_step1(notice_msg: Option<&str>, prev_notes: &str) -> String {
       <ul class="situation-grid">
         {cards}
       </ul>
-      <form method="POST" action="/scam-check" class="situation-card-free">
+      <form method="POST" action="/scam-check" class="situation-card-free" autocomplete="off" data-form-type="other">
         <input type="hidden" name="situation" value="describe" />
         <label for="free-notes">{free_lbl}</label>
         <textarea id="free-notes" name="notes" rows="4" maxlength="4000" placeholder="{notes_ph}">{prev_notes}</textarea>
@@ -6940,7 +6940,7 @@ fn render_scam_step2(
         <h1>{title}</h1>
       </div>
       {err_html}
-      <form method="POST" action="/scam-check" class="flow-form">
+      <form method="POST" action="/scam-check" class="flow-form" autocomplete="off" data-form-type="other">
         <input type="hidden" name="situation" value="{sit_id}" />
         <input type="hidden" name="category" value="{cat}" />
         {fixed_channel_input}
@@ -11044,7 +11044,7 @@ pub fn render_pr_points_page(
         {result_html}
 
         <div class="calc-form-pane panel">
-          <form method="POST" action="/tools/pr-points#result" class="flow-form" id="edit-inputs">
+          <form method="POST" action="/tools/pr-points#result" class="flow-form" id="edit-inputs" autocomplete="off" data-form-type="other">
         <fieldset class="question">
           <legend class="question-legend">{track_legend}</legend>
           <div class="choice-pill-group">
@@ -11220,7 +11220,7 @@ pub fn render_tax_residency_page(
         {result_html}
 
         <div class="calc-form-pane panel">
-          <form method="POST" action="/tools/tax-residency#result" class="flow-form" id="edit-inputs">
+          <form method="POST" action="/tools/tax-residency#result" class="flow-form" id="edit-inputs" autocomplete="off" data-form-type="other">
         <div class="field">
           <label for="tax-years">{years_lbl}</label>
           <input id="tax-years" name="years_in_japan_last_10_years" type="number" min="0" max="10" step="any" value="{cur_years}" required />
@@ -11367,7 +11367,7 @@ pub fn render_moveout_cost_page(
         {result_html}
 
         <div class="calc-form-pane panel">
-          <form method="POST" action="/tools/moveout-cost#result" class="flow-form" id="edit-inputs">
+          <form method="POST" action="/tools/moveout-cost#result" class="flow-form" id="edit-inputs" autocomplete="off" data-form-type="other">
         <div class="field-row">
           <div class="field">
             <label for="mo-years">{years_lbl}</label>
@@ -11948,7 +11948,7 @@ pub fn render_loan_finder_page(
         {result_html}
 
         <div class="calc-form-pane panel">
-          <form method="POST" action="/tools/loan-finder#result" class="flow-form" id="edit-inputs">
+          <form method="POST" action="/tools/loan-finder#result" class="flow-form" id="edit-inputs" autocomplete="off" data-form-type="other">
         <fieldset class="question">
           <legend class="question-legend">{purpose_legend}</legend>
           <div class="choice-pill-group">
