@@ -117,20 +117,61 @@ impl Db {
         Ok(())
     }
 
-    /// Incrementally seeds any guide in `seeds` whose slug is not yet present in `guides`.
-    /// Never overwrites existing user-merged guides or revisions.
+    /// Incrementally seeds any guide in `seeds` whose slug is not yet present in `guides`,
+    /// and refreshes unmodified bundled seed rows (`current_revision = 1` with `proposal_id IS NULL`)
+    /// when seed metadata or content changes. Never overwrites community-created or merged guides.
     pub fn seed_guides(&self, seeds: &[GuideSeed]) -> ApiResult<usize> {
         let mut conn = self.lock();
         let tx = conn.transaction_with_behavior(rusqlite::TransactionBehavior::Immediate)?;
         let now = now_iso8601();
         let mut inserted = 0usize;
 
+        struct ExistingSeedRow {
+            revision: i64,
+            has_community_rev1: bool,
+            title: String,
+            summary: String,
+            category: String,
+            region: String,
+            scope_json: String,
+            topics_json: String,
+            japanese_terms_json: String,
+            sections_json: String,
+            citations_json: String,
+            last_verified_at: String,
+        }
+
         for seed in seeds {
-            let existing: Option<(i64, String, String, String)> = tx
+            let existing: Option<ExistingSeedRow> = tx
                 .query_row(
-                    "SELECT current_revision, japanese_terms_json, sections_json, citations_json FROM guides WHERE slug = ?1",
+                    "SELECT g.current_revision,
+                            EXISTS(
+                                SELECT 1 FROM guide_revisions gr
+                                WHERE gr.guide_slug = g.slug
+                                  AND gr.revision = 1
+                                  AND gr.proposal_id IS NOT NULL
+                            ),
+                            g.title, g.summary, g.category, g.region,
+                            g.scope_json, g.topics_json, g.japanese_terms_json,
+                            g.sections_json, g.citations_json, g.last_verified_at
+                     FROM guides g WHERE g.slug = ?1",
                     params![seed.slug],
-                    |row| Ok((row.get(0)?, row.get(1)?, row.get(2)?, row.get(3)?)),
+                    |row| {
+                        Ok(ExistingSeedRow {
+                            revision: row.get(0)?,
+                            has_community_rev1: row.get::<_, i64>(1)? != 0,
+                            title: row.get(2)?,
+                            summary: row.get(3)?,
+                            category: row.get(4)?,
+                            region: row.get(5)?,
+                            scope_json: row.get(6)?,
+                            topics_json: row.get(7)?,
+                            japanese_terms_json: row.get(8)?,
+                            sections_json: row.get(9)?,
+                            citations_json: row.get(10)?,
+                            last_verified_at: row.get(11)?,
+                        })
+                    },
                 )
                 .ok();
 
@@ -161,21 +202,32 @@ impl Db {
                 "revision": 1,
             });
 
-            if let Some((rev, old_terms, old_sections, old_citations)) = existing {
-                // Refresh unmodified seed rows (revision 1) when bundled seed content improves,
-                // while never overwriting guides with merged community PR revisions (rev > 1).
-                if rev == 1
-                    && (old_terms != terms_json
-                        || old_sections != sections_json
-                        || old_citations != citations_json)
-                {
+            if let Some(old) = existing {
+                // Refresh unmodified bundled seed rows (revision 1, proposal_id IS NULL) whenever
+                // bundled metadata or content improves, while never overwriting community-created
+                // guides or merged community PR revisions (rev > 1).
+                let seed_changed = old.title != seed.title
+                    || old.summary != seed.summary
+                    || old.category != seed.category
+                    || old.region != seed.region
+                    || old.scope_json != scope_json
+                    || old.topics_json != topics_json
+                    || old.japanese_terms_json != terms_json
+                    || old.sections_json != sections_json
+                    || old.citations_json != citations_json
+                    || old.last_verified_at != seed.last_verified_at;
+                if old.revision == 1 && !old.has_community_rev1 && seed_changed {
                     tx.execute(
                         "UPDATE guides
                          SET title = ?2, summary = ?3, category = ?4, region = ?5,
                              scope_json = ?6, topics_json = ?7, japanese_terms_json = ?8,
                              sections_json = ?9, citations_json = ?10,
                              last_verified_at = ?11, updated_at = ?12
-                         WHERE slug = ?1 AND current_revision = 1",
+                         WHERE slug = ?1 AND current_revision = 1
+                           AND NOT EXISTS (
+                               SELECT 1 FROM guide_revisions
+                               WHERE guide_slug = ?1 AND revision = 1 AND proposal_id IS NOT NULL
+                           )",
                         params![
                             seed.slug,
                             seed.title,

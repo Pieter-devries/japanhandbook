@@ -586,6 +586,136 @@ fn truncate_text(s: &str, max_chars: usize) -> String {
     out
 }
 
+/// Trims any trailing unclosed opening bracket/quote (`(`, `（`, `「`, `《`) left after truncation.
+fn strip_unclosed_openers(s: &mut String, min_chars: usize) {
+    for (open, close) in [('(', ')'), ('（', '）'), ('「', '」'), ('《', '》')] {
+        while s.matches(open).count() > s.matches(close).count() {
+            if let Some(idx) = s.rfind(open) {
+                if s[..idx].chars().count() >= min_chars {
+                    s.truncate(idx);
+                    continue;
+                }
+            }
+            break;
+        }
+    }
+}
+
+/// Truncates a `<meta name="description">` cleanly at word or CJK punctuation boundaries
+/// without splitting numeric thousands separators (e.g. `10,000`) or leaving unclosed brackets.
+fn truncate_meta_desc(s: &str, max_chars: usize) -> String {
+    let trimmed = s.trim();
+    if trimmed.chars().count() <= max_chars {
+        return trimmed.to_string();
+    }
+    let budget = max_chars.saturating_sub(1);
+    let prefix: String = trimmed.chars().take(budget).collect();
+    let min_chars = budget / 2;
+
+    let mut cut_str = if let Some(cut) = prefix
+        .char_indices()
+        .rev()
+        .find(|&(idx, ch)| {
+            let next_char = trimmed[idx + ch.len_utf8()..].chars().next();
+            let is_numeric_comma = ch == ',' && next_char.is_some_and(|n| n.is_ascii_digit());
+            let is_break = !is_numeric_comma
+                && (ch.is_whitespace() || matches!(ch, '。' | '、' | '，' | '；' | ',' | ';'));
+            is_break && prefix[..idx].chars().count() >= min_chars
+        })
+        .map(|(idx, _)| idx)
+    {
+        prefix[..cut].to_string()
+    } else {
+        prefix.clone()
+    };
+
+    strip_unclosed_openers(&mut cut_str, min_chars / 2);
+    let clean = cut_str
+        .trim_end_matches(|c: char| {
+            c.is_whitespace()
+                || matches!(
+                    c,
+                    ',' | ';' | ':' | '、' | '，' | '；' | '(' | '（' | '「' | '《' | '-'
+                )
+        })
+        .trim();
+    if !clean.is_empty() {
+        format!("{clean}…")
+    } else {
+        format!("{}…", prefix.trim_end())
+    }
+}
+
+/// Trims overly long guide titles cleanly at clause boundaries for `<title>` / `og:title`
+/// while preserving full `<h1>` headings on the page.
+fn compact_seo_title(title: &str, lang: ReaderLang) -> String {
+    let trimmed = title.trim();
+    let max_chars = match lang {
+        ReaderLang::En => 72,
+        ReaderLang::Ja | ReaderLang::ZhHans => 44,
+    };
+    if trimmed.chars().count() <= max_chars {
+        return trimmed.to_string();
+    }
+
+    let scan_window: String = trimmed.chars().take(max_chars + 3).collect();
+    let prefix: String = trimmed.chars().take(max_chars).collect();
+    let min_chars = max_chars / 2;
+    let separators = match lang {
+        ReaderLang::En => &[": ", ", ", " & ", " / ", " - "][..],
+        ReaderLang::Ja | ReaderLang::ZhHans => &["：", "、", "・", "／", "（", ": ", ", "][..],
+    };
+
+    let mut best_end: Option<usize> = None;
+    for sep in separators {
+        for (idx, _) in scan_window.match_indices(sep) {
+            let head = &scan_window[..idx];
+            let char_len = head.chars().count();
+            let balanced_parens = head.matches('(').count() == head.matches(')').count()
+                && head.matches('（').count() == head.matches('）').count()
+                && head.matches('「').count() == head.matches('」').count()
+                && head.matches('《').count() == head.matches('》').count();
+            if char_len >= min_chars
+                && char_len <= max_chars
+                && balanced_parens
+                && best_end.is_none_or(|cur| idx > cur)
+            {
+                best_end = Some(idx);
+            }
+        }
+    }
+
+    let mut candidate = String::new();
+    if let Some(idx) = best_end {
+        candidate.push_str(&scan_window[..idx]);
+    } else if lang == ReaderLang::En {
+        if let Some(idx) = prefix.rfind(|c: char| c.is_whitespace()) {
+            if prefix[..idx].chars().count() >= min_chars {
+                candidate.push_str(&prefix[..idx]);
+            } else {
+                candidate.push_str(&prefix);
+            }
+        } else {
+            candidate.push_str(&prefix);
+        }
+    } else {
+        candidate.push_str(&prefix);
+    }
+
+    strip_unclosed_openers(&mut candidate, min_chars / 2);
+
+    let cleaned = candidate
+        .trim_end_matches(|c: char| {
+            c.is_whitespace() || matches!(c, ':' | ',' | '&' | '/' | '-' | '：' | '、' | '・')
+        })
+        .trim();
+    if cleaned.is_empty() {
+        truncate_meta_desc(trimmed, max_chars)
+    } else {
+        cleaned.to_string()
+    }
+}
+
 /// Escapes `text` and highlights case-insensitive token occurrences (len >= 2)
 /// with `<mark class="search-hit">...</mark>`, safely across UTF-8 boundaries.
 fn highlight_snippet_html(text: &str, query: &str) -> String {
@@ -2833,23 +2963,23 @@ pub(crate) fn layout_with_desc(
         "index, follow, max-snippet:-1"
     };
     let meta_desc = match meta_desc_override.map(str::trim).filter(|s| !s.is_empty()) {
-        Some(d) => truncate_text(d, 160),
+        Some(d) => truncate_meta_desc(d, 160),
         None => match lang {
-            ReaderLang::Ja => truncate_text(
+            ReaderLang::Ja => truncate_meta_desc(
                 &format!(
                     "{}｜日本在住の外国人向け公式出典つき生活ガイド・手取り計算・役所手続き・防犯診断。",
                     title
                 ),
                 160,
             ),
-            ReaderLang::ZhHans => truncate_text(
+            ReaderLang::ZhHans => truncate_meta_desc(
                 &format!(
                     "{}｜面向在日长期外籍居民的官方来源生活指南、税后薪资计算、役所手续与防骗核查。",
                     title
                 ),
                 160,
             ),
-            ReaderLang::En => truncate_text(
+            ReaderLang::En => truncate_meta_desc(
                 &format!(
                     "{}: Primary-source-backed living guide, calculators, and city-hall handbook for foreign residents in Japan.",
                     title
@@ -5601,8 +5731,9 @@ pub fn render_guide_page(
         citations = citations,
     );
 
+    let seo_title = compact_seo_title(guide_title, lang);
     Ok(layout_with_desc(
-        guide_title,
+        &seo_title,
         "handbook",
         "",
         &extra_dev_links,
@@ -10229,8 +10360,22 @@ pub fn render_area_detail_page(slug: &str, viewer: Option<&ViewerSession>) -> Ap
         citations_html = citations_html,
     );
 
+    let area_seo_title = match lang {
+        ReaderLang::Ja => format!("{area_name}の役所窓口・英語相談・生活手続きガイド"),
+        ReaderLang::ZhHans => format!("{area_name}役所窗口、外语咨询与生活手续指南"),
+        ReaderLang::En => {
+            if area_name.ends_with(" City") {
+                format!("{area_name} Hall, Resident Services & Local Guide")
+            } else if area_name.ends_with(" Ward") {
+                format!("{area_name} Office, Resident Services & Local Guide")
+            } else {
+                format!("{area_name} City Hall, Resident Services & Local Guide")
+            }
+        }
+    };
+
     Ok(layout_with_desc(
-        area_name,
+        &area_seo_title,
         "areas",
         "",
         "",
@@ -10533,9 +10678,45 @@ pub fn render_packet_detail_page(slug: &str, viewer: Option<&ViewerSession>) -> 
         citations_html = citations_html,
     );
 
-    let packet_summary = format!("{pkt_title}: {where_to_go} ({deadline})");
+    let packet_seo_title = match lang {
+        ReaderLang::Ja if !pkt_title.contains("持ち物") && pkt_title.chars().count() <= 28 => {
+            if pkt_title.contains('（') || pkt_title.contains('(') {
+                format!("{pkt_title}｜持ち物・手順")
+            } else {
+                format!("{pkt_title}（持ち物・手順）")
+            }
+        }
+        ReaderLang::ZhHans if !pkt_title.contains("材料") && pkt_title.chars().count() <= 24 => {
+            if pkt_title.contains('（') || pkt_title.contains('(') {
+                format!("{pkt_title}｜所需材料与步骤")
+            } else {
+                format!("{pkt_title}（所需材料与步骤）")
+            }
+        }
+        ReaderLang::En if pkt_title.chars().count() <= 48 => {
+            format!("{pkt_title}: Checklist & Steps")
+        }
+        ReaderLang::En if pkt_title.chars().count() <= 58 => {
+            format!("{pkt_title}: Checklist")
+        }
+        _ => pkt_title.to_string(),
+    };
+    let bring_count = active_bring.len();
+    let step_count = active_steps.len();
+    let phrase_count = pkt.counter_phrases.len();
+    let packet_summary = match lang {
+        ReaderLang::Ja => format!(
+            "{pkt_title}の持ち物リスト（全{bring_count}点）・{step_count}ステップの手順・窓口フレーズ{phrase_count}選と注意点を公式出典つきで解説。"
+        ),
+        ReaderLang::ZhHans => format!(
+            "{pkt_title}所需材料清单（共 {bring_count} 项）、{step_count} 步办理流程、{phrase_count} 条实用日语短句与注意事项，附官方来源。"
+        ),
+        ReaderLang::En => format!(
+            "{pkt_title}: {bring_count}-item checklist, {step_count} step-by-step instructions, {phrase_count} Japanese phrases, and official sources."
+        ),
+    };
     Ok(layout_with_desc(
-        pkt_title,
+        &packet_seo_title,
         "tools",
         "",
         "",

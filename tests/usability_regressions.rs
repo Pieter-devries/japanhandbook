@@ -2234,3 +2234,322 @@ fn hub_pages_render_seamless_stationery_hanko_and_strict_zero_js_hygiene() {
     assert!(!req_zh.contains("What do you want to know?"));
     assert!(!req_zh.contains("Skip personal details and your My Number."));
 }
+
+fn extract_tag_inner(html: &str, open: &str, close: &str) -> String {
+    let start = html
+        .find(open)
+        .map(|i| i + open.len())
+        .unwrap_or_else(|| panic!("Missing {open}"));
+    let end = html[start..]
+        .find(close)
+        .unwrap_or_else(|| panic!("Missing {close} after {open}"))
+        + start;
+    html[start..end].to_string()
+}
+
+#[test]
+fn seed_guides_refreshes_rev1_title_and_summary_without_touching_rev2() {
+    let db = japanhandbook::db::Db::open_in_memory().expect("open in-memory db");
+    db.migrate().expect("migrate schema");
+    let all_seeds = japanhandbook::seeds::all_kanto_guides();
+    let base_seed = all_seeds
+        .iter()
+        .find(|g| g.slug == "japanese-license-renewal-gold-points-tickets-kanto")
+        .expect("license renewal seed")
+        .clone();
+    let rev2_seed = all_seeds
+        .iter()
+        .find(|g| g.slug == "retiring-in-japan-pension-claims-senior-benefits-kanto")
+        .expect("retiring seed")
+        .clone();
+    let community_rev1_seed = all_seeds
+        .iter()
+        .find(|g| g.slug == "foreign-license-conversion-gaiten-osaka-kansai")
+        .expect("osaka seed")
+        .clone();
+
+    let mut stale_seed = base_seed.clone();
+    stale_seed.title = "Japanese Driver's License Renewal in Kanto".to_string();
+    stale_seed.summary = "Stale Kanto summary.".to_string();
+    stale_seed.last_verified_at = "2025-01-01".to_string();
+    db.seed_guides(&[stale_seed, rev2_seed.clone(), community_rev1_seed.clone()])
+        .expect("initial seed");
+
+    // Simulate (a) a merged revision-2 guide and (b) a community-created revision-1 guide
+    // (proposal_id IS NOT NULL), neither of which may ever be overwritten by seed_guides.
+    {
+        let conn = db.lock();
+        conn.execute(
+            "UPDATE guides SET current_revision = 2, title = 'Community Merged Title' WHERE slug = ?1",
+            rusqlite::params![rev2_seed.slug],
+        )
+        .expect("bump rev2");
+        let prop_id = japanhandbook::crypto::uuid_v4();
+        let author_id: String = conn
+            .query_row(
+                "SELECT id FROM users WHERE lower(email) = 'community-guest@japanhandbook.local'",
+                [],
+                |row| row.get(0),
+            )
+            .expect("guest sentinel user");
+        conn.execute(
+            "INSERT INTO change_proposals (id, proposal_type, target_slug, title, rationale, proposed_payload_json, citations_json, status, author_user_id, created_at, updated_at)
+             VALUES (?1, 'create_guide', ?2, 'Community Created Rev1 Title', 'test', '{}', '[]', 'merged', ?3, '2026-01-01T00:00:00Z', '2026-01-01T00:00:00Z')",
+            rusqlite::params![prop_id, community_rev1_seed.slug, author_id],
+        )
+        .expect("insert merged proposal");
+        conn.execute(
+            "UPDATE guide_revisions SET proposal_id = ?1 WHERE guide_slug = ?2 AND revision = 1",
+            rusqlite::params![prop_id, community_rev1_seed.slug],
+        )
+        .expect("tag community rev1");
+        conn.execute(
+            "UPDATE guides SET title = 'Community Created Rev1 Title' WHERE slug = ?1",
+            rusqlite::params![community_rev1_seed.slug],
+        )
+        .expect("update community rev1 title");
+    }
+
+    // Re-seed with updated title/summary/last_verified_at only (terms, sections, citations unchanged).
+    db.seed_guides(&[base_seed.clone(), rev2_seed.clone(), community_rev1_seed.clone()])
+        .expect("refresh seed");
+
+    let (title, summary, verified): (String, String, String) = db
+        .lock()
+        .query_row(
+            "SELECT title, summary, last_verified_at FROM guides WHERE slug = ?1",
+            rusqlite::params![base_seed.slug],
+            |row| Ok((row.get(0)?, row.get(1)?, row.get(2)?)),
+        )
+        .expect("query refreshed rev1");
+    assert_eq!(title, base_seed.title);
+    assert_eq!(summary, base_seed.summary);
+    assert_eq!(verified, base_seed.last_verified_at);
+    assert!(!title.contains("in Kanto"));
+
+    let rev1_snapshot: String = db
+        .lock()
+        .query_row(
+            "SELECT snapshot_json FROM guide_revisions WHERE guide_slug = ?1 AND revision = 1",
+            rusqlite::params![base_seed.slug],
+            |row| row.get(0),
+        )
+        .expect("query rev1 snapshot");
+    assert!(rev1_snapshot.contains(&base_seed.title));
+
+    let rev2_title: String = db
+        .lock()
+        .query_row(
+            "SELECT title FROM guides WHERE slug = ?1",
+            rusqlite::params![rev2_seed.slug],
+            |row| row.get(0),
+        )
+        .expect("query rev2 title");
+    assert_eq!(rev2_title, "Community Merged Title");
+
+    let comm_rev1_title: String = db
+        .lock()
+        .query_row(
+            "SELECT title FROM guides WHERE slug = ?1",
+            rusqlite::params![community_rev1_seed.slug],
+            |row| row.get(0),
+        )
+        .expect("query community rev1 title");
+    assert_eq!(comm_rev1_title, "Community Created Rev1 Title");
+}
+
+fn assert_balanced_seo_text(context: &str, text: &str) {
+    for (open, close) in [('(', ')'), ('（', '）'), ('「', '」'), ('《', '》')] {
+        assert_eq!(
+            text.matches(open).count(),
+            text.matches(close).count(),
+            "{context} has unbalanced {open}{close}: {text:?}"
+        );
+    }
+    assert!(
+        !text.contains("）（") && !text.contains(")(") && !text.contains(",,"),
+        "{context} has malformed punctuation: {text:?}"
+    );
+}
+
+#[test]
+fn seo_page1_titles_and_meta_descriptions_stay_concise_and_actionable() {
+    let srv = TestServer::start();
+
+    // 1. Long guide <title> tags compact cleanly at clause boundaries while keeping full <h1>.
+    for (path, expected_title_part, expected_h1_part) in [
+        (
+            "/guides/retiring-in-japan-pension-claims-senior-benefits-kanto",
+            "Retiring in Japan: 10-Year Pension Eligibility, Claiming at 60–75",
+            "Nenkin Net &amp; Senior Benefits",
+        ),
+        (
+            "/guides/foreign-license-conversion-gaiten-osaka-kansai",
+            "Foreign Driver&#39;s License Conversion (Gaiten / Gaimen Kirikae) in Osaka",
+            "Kadoma, Komyoike &amp; Oct 2025 Rules",
+        ),
+        (
+            "/guides/japanese-license-renewal-gold-points-tickets-kanto",
+            "Japanese Driver&#39;s License Renewal, Gold Status, Violation Points",
+            "Violation Points &amp; DUI Rules",
+        ),
+        (
+            "/guides/wills-estate-planning-inheritance-foreigners-kanto",
+            "Wills, Estate Planning &amp; Cross-Border Inheritance for Foreign Residents",
+            "Foreign Residents",
+        ),
+        (
+            "/guides/foreign-license-conversion-gaiten-osaka-kansai?lang=ja",
+            "大阪の外国免許切替（外免切替）：門真・光明池運転免許試験場と2025年10月厳格化ルール",
+            "厳格化ルール",
+        ),
+        (
+            "/guides/foreign-license-conversion-gaiten-osaka-kansai?lang=zh-Hans",
+            "大阪外国驾照换领（外免切替）：门真、光明池驾照中心与 2025 年 10 月新规",
+            "2025 年 10 月新规",
+        ),
+    ] {
+        let html = srv.get(path).text();
+        let title = extract_tag_inner(&html, "<title>", "</title>");
+        let raw_head = title.strip_suffix(" | JapanHandbook").expect("brand suffix");
+        assert!(
+            raw_head.contains(expected_title_part),
+            "{path} title should contain {expected_title_part:?}, got {title:?}"
+        );
+        assert!(
+            !raw_head.contains("in Kanto"),
+            "{path} title must not contain stale 'in Kanto': {title:?}"
+        );
+        assert!(
+            html.contains(expected_h1_part),
+            "{path} full <h1> heading must stay intact"
+        );
+        let desc = extract_tag_inner(&html, r#"<meta name="description" content=""#, r#"""#);
+        assert!(
+            desc.chars().count() <= 170,
+            "{path} meta description too long: {desc:?}"
+        );
+        assert_balanced_seo_text(path, &desc);
+        assert!(
+            !desc.ends_with(" r…")
+                && !desc.ends_with("Departm…")
+                && !desc.ends_with("full-scre…")
+                && !desc.ends_with("50-…"),
+            "{path} meta description must not chop mid-word: {desc:?}"
+        );
+    }
+
+    // 2. All 16 counter packets across EN/JA/zh-Hans emit clean, balanced titles & meta descriptions.
+    for pkt in japanhandbook::packets::all_packets() {
+        for (qs, must_have_desc) in [
+            ("", "step-by-step"),
+            ("?lang=ja", "持ち物リスト"),
+            ("?lang=zh-Hans", "所需材料清单"),
+        ] {
+            let path = format!("/packets/{}{qs}", pkt.slug);
+            let html = srv.get(&path).text();
+            let title = extract_tag_inner(&html, "<title>", "</title>");
+            let desc = extract_tag_inner(&html, r#"<meta name="description" content=""#, r#"""#);
+            assert!(
+                desc.contains(must_have_desc),
+                "{path} meta description missing {must_have_desc:?}: {desc:?}"
+            );
+            assert!(
+                !desc.contains("…"),
+                "{path} structured packet meta should fit without truncation: {desc:?}"
+            );
+            assert_balanced_seo_text(&path, &title);
+            assert_balanced_seo_text(&path, &desc);
+        }
+    }
+    let marriage_en = srv.get("/packets/registering-marriage").text();
+    assert!(extract_tag_inner(&marriage_en, "<title>", "</title>")
+        .contains(": Checklist &amp; Steps"));
+    let inkan_en = srv.get("/packets/registering-personal-seal-inkan").text();
+    assert!(extract_tag_inner(&inkan_en, "<title>", "</title>").contains(": Checklist"));
+    let inkan_ja = srv
+        .get("/packets/registering-personal-seal-inkan?lang=ja")
+        .text();
+    assert!(extract_tag_inner(&inkan_ja, "<title>", "</title>").contains("持ち物・手順"));
+
+    // 3. All 13 area hubs across EN/JA/zh-Hans have accurate, non-duplicated titles.
+    for area in japanhandbook::areas::all_areas() {
+        let en_html = srv.get(&format!("/areas/{}", area.slug)).text();
+        let en_title = extract_tag_inner(&en_html, "<title>", "</title>");
+        assert!(
+            !en_title.contains("City City") && !en_title.contains("Ward City"),
+            "/areas/{} has duplicated hall/ward label: {en_title:?}",
+            area.slug
+        );
+        assert!(
+            en_title.contains("Resident Services &amp; Local Guide"),
+            "/areas/{} EN title missing local guide suffix: {en_title:?}",
+            area.slug
+        );
+
+        let ja_html = srv.get(&format!("/areas/{}?lang=ja", area.slug)).text();
+        let ja_title = extract_tag_inner(&ja_html, "<title>", "</title>");
+        assert!(
+            ja_title.contains("の役所窓口・英語相談・生活手続きガイド"),
+            "/areas/{}?lang=ja title unexpected: {ja_title:?}",
+            area.slug
+        );
+        assert!(
+            !ja_title.contains("マイナンバー"),
+            "/areas/{}?lang=ja title must not overpromise My Number content: {ja_title:?}",
+            area.slug
+        );
+
+        let zh_html = srv.get(&format!("/areas/{}?lang=zh-Hans", area.slug)).text();
+        let zh_title = extract_tag_inner(&zh_html, "<title>", "</title>");
+        assert!(
+            zh_title.contains("役所窗口、外语咨询与生活手续指南"),
+            "/areas/{}?lang=zh-Hans title unexpected: {zh_title:?}",
+            area.slug
+        );
+    }
+    let kawasaki_en = srv.get("/areas/kawasaki-shi").text();
+    assert!(extract_tag_inner(&kawasaki_en, "<title>", "</title>")
+        .starts_with("Kawasaki City Hall, Resident Services &amp; Local Guide"));
+    let minato_en = srv.get("/areas/minato-ku").text();
+    assert!(extract_tag_inner(&minato_en, "<title>", "</title>")
+        .starts_with("Minato Ward Office, Resident Services &amp; Local Guide"));
+    let minato_ja = srv.get("/areas/minato-ku?lang=ja").text();
+    assert!(minato_ja.contains("<h1>港区</h1>"));
+
+    // 4. Medicine checker and phrases emit clean SEO snippets free of UI counter chrome.
+    for (path, expected_title, banned_desc) in [
+        (
+            "/tools/medicine-checker",
+            "Japan Medicine Import Checker: Prescriptions, ADHD Meds &amp; Rules",
+            "Showing ",
+        ),
+        (
+            "/tools/medicine-checker?lang=ja",
+            "海外処方薬・市販薬の日本持ち込みチェッカー（ADHD薬・輸入確認書）",
+            "件表示中",
+        ),
+        (
+            "/tools/medicine-checker?lang=zh-Hans",
+            "日本入境携带药品查询：处方药、ADHD 药物与进口确认书",
+            "当前显示",
+        ),
+        ("/phrases", "Japanese phrasebook &amp; counter glossary", "Showing "),
+        ("/phrases?lang=ja", "役所・暮らしの日本語フレーズ集", "語を表示中"),
+        ("/phrases?lang=zh-Hans", "实用日语词典与窗口词汇", "当前显示"),
+    ] {
+        let html = srv.get(path).text();
+        let title = extract_tag_inner(&html, "<title>", "</title>");
+        let desc = extract_tag_inner(&html, r#"<meta name="description" content=""#, r#"""#);
+        assert!(
+            title.contains(expected_title),
+            "{path} expected title containing {expected_title:?}, got {title:?}"
+        );
+        assert!(
+            !desc.contains(banned_desc),
+            "{path} meta description must not leak UI counter chrome {banned_desc:?}: {desc:?}"
+        );
+        assert_balanced_seo_text(path, &desc);
+    }
+}
+
