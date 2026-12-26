@@ -3511,13 +3511,25 @@ pub fn render_phrases_page(payload: &Value, viewer: Option<&ViewerSession>) -> A
         q_val = esc(q),
     );
 
+    let meta_desc = match lang {
+        ReaderLang::ZhHans => format!(
+            "检索 {total} 条已核实的日本役所、医院、租房与税务高频实用日语词汇，含汉字、假名与中文释义，支持双栏打印与全屏窗口出示卡。"
+        ),
+        ReaderLang::Ja => format!(
+            "役所・病院・賃貸・税務の現場で使う公式日本語フレーズ・専門用語{total}語を検索。読み方付き一覧の印刷や窓口で見せられる全画面カードに対応。"
+        ),
+        ReaderLang::En => format!(
+            "Search {total} verified Japanese bureaucracy phrases and city-hall terms with kanji, kana, romaji, printable 2-column sheets, and counter flashcards."
+        ),
+    };
+
     Ok(layout_with_desc(
         ui.extras_phrases_title,
         "tools",
         "",
         "",
         viewer,
-        Some(&lead_text),
+        Some(&meta_desc),
         &body,
     ))
 }
@@ -6262,13 +6274,34 @@ pub fn render_medicine_checker_page(
         guide_label = esc(str_at(portals, "mhlw_guide_label")),
     );
 
+    let (seo_title, meta_desc) = match lang {
+        ReaderLang::ZhHans => (
+            "日本入境携带药品查询：处方药、ADHD 药物与进口确认书",
+            format!(
+                "对照日本厚生劳动省麻药取缔部（NCD）精神药物克数上限、违禁成分清单与进口确认书规则，查询 {total_cat} 种海外处方药、ADHD 药物、安眠药与常备药入境规定。"
+            ),
+        ),
+        ReaderLang::Ja => (
+            "海外処方薬・市販薬の日本持ち込みチェッカー（ADHD薬・輸入確認書）",
+            format!(
+                "厚生労働省・麻薬取締部（NCD）の向精神薬上限・禁止成分・輸入確認書ルールに基づき、海外処方薬・ADHD治療薬・睡眠薬・市販薬{total_cat}品目の持ち込み可否を確認できます。"
+            ),
+        ),
+        ReaderLang::En => (
+            "Japan Medicine Import Checker: Prescriptions, ADHD Meds & Rules",
+            format!(
+                "Check {total_cat} prescriptions, ADHD meds (Adderall, Vyvanse, Concerta), sleep aids, and OTC drugs against Japan\u{2019}s MHLW & NCD import and Yunyu Kakunin-sho rules."
+            ),
+        ),
+    };
+
     Ok(layout_with_desc(
-        page_title,
+        seo_title,
         "tools",
         "",
         "",
         viewer,
-        Some(&lead_text),
+        Some(&meta_desc),
         &body,
     ))
 }
